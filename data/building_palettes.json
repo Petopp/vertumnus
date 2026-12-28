@@ -1,0 +1,117 @@
+{
+ "settlement": {
+  "wall": "#8d6b48",
+  "roof": "#6e5238",
+  "accent": "#d9b45a"
+ },
+ "town_center": {
+  "wall": "#b9ab92",
+  "roof": "#8c4a38",
+  "accent": "#d9b45a"
+ },
+ "capitol": {
+  "wall": "#b9ab92",
+  "roof": "#8c4a38",
+  "accent": "#d9b45a"
+ },
+ "house": {
+  "wall": "#8d6b48",
+  "roof": "#6e5238",
+  "accent": "#d9b45a"
+ },
+ "farm": {
+  "wall": "#a88a4e",
+  "roof": "#c9ab5c",
+  "accent": "#d9b45a"
+ },
+ "temple": {
+  "wall": "#b9ab92",
+  "roof": "#8c4a38",
+  "accent": "#d9b45a"
+ },
+ "university": {
+  "wall": "#b9ab92",
+  "roof": "#8c4a38",
+  "accent": "#d9b45a"
+ },
+ "dock": {
+  "wall": "#8d6b48",
+  "roof": "#6e5238",
+  "accent": "#d9b45a"
+ },
+ "naval_yard": {
+  "wall": "#8b949c",
+  "roof": "#4f5a66",
+  "accent": "#d9b45a"
+ },
+ "barracks": {
+  "wall": "#b9ab92",
+  "roof": "#8c4a38",
+  "accent": "#d9b45a"
+ },
+ "stable": {
+  "wall": "#8d6b48",
+  "roof": "#6e5238",
+  "accent": "#d9b45a"
+ },
+ "airport": {
+  "wall": "#8b949c",
+  "roof": "#4f5a66",
+  "accent": "#d9b45a"
+ },
+ "factory": {
+  "wall": "#8b949c",
+  "roof": "#4f5a66",
+  "accent": "#d9b45a"
+ },
+ "cyber_factory": {
+  "wall": "#8b949c",
+  "roof": "#4f5a66",
+  "accent": "#d9b45a"
+ },
+ "tower": {
+  "wall": "#b9ab92",
+  "roof": "#8c4a38",
+  "accent": "#d9b45a"
+ },
+ "wall": {
+  "wall": "#b9ab92",
+  "roof": "#8c4a38",
+  "accent": "#d9b45a"
+ },
+ "gate": {
+  "wall": "#b9ab92",
+  "roof": "#8c4a38",
+  "accent": "#d9b45a"
+ },
+ "aa_gun": {
+  "wall": "#8b949c",
+  "roof": "#4f5a66",
+  "accent": "#d9b45a"
+ },
+ "fortress": {
+  "wall": "#b9ab92",
+  "roof": "#8c4a38",
+  "accent": "#d9b45a"
+ },
+ "space_dock": {
+  "wall": "#8b949c",
+  "roof": "#4f5a66",
+  "accent": "#d9b45a"
+ },
+ "space_turret": {
+  "wall": "#8b949c",
+  "roof": "#4f5a66",
+  "accent": "#d9b45a"
+ },
+ "drone_station": {
+  "wall": "#8b949c",
+  "roof": "#4f5a66",
+  "accent": "#d9b45a"
+ },
+ "laser_defense": {
+  "wall": "#8b949c",
+  "roof": "#4f5a66",
+  "accent": "#d9b45a"
+ }
+}

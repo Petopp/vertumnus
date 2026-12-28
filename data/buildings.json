@@ -1,0 +1,741 @@
+{
+  "settlement": {
+    "id": "settlement",
+    "name": "Settlement",
+    "de": "Siedlung",
+    "epoch": 1,
+    "available_all": true,
+    "role": "dropoff",
+    "cost": {
+      "wood": 110,
+      "stone": 30
+    },
+    "hp": 1600,
+    "attack": 0,
+    "range": 0.0,
+    "vision": 10.0,
+    "pop_cap": 5,
+    "build_time": 22.0,
+    "trains": [
+      "citizen"
+    ],
+    "research": [
+      "economy"
+    ],
+    "size": [
+      6.4,
+      4.8,
+      6.4
+    ],
+    "last_epoch": 15
+  },
+  "town_center": {
+    "id": "town_center",
+    "name": "Town Center",
+    "de": "Stadtzentrum",
+    "epoch": 2,
+    "available_all": true,
+    "role": "town_center",
+    "cost": {
+      "wood": 160,
+      "stone": 160
+    },
+    "hp": 2400,
+    "attack": 20,
+    "range": 9.0,
+    "vision": 11.0,
+    "pop_cap": 10,
+    "build_time": 35.0,
+    "trains": [
+      "citizen"
+    ],
+    "research": [
+      "economy",
+      "civic"
+    ],
+    "size": [
+      8.0,
+      6.4,
+      8.0
+    ],
+    "last_epoch": 15
+  },
+  "capitol": {
+    "id": "capitol",
+    "name": "Capitol",
+    "de": "Hauptstadt",
+    "epoch": 6,
+    "available_all": true,
+    "role": "capitol",
+    "cost": {
+      "wood": 240,
+      "stone": 300,
+      "gold": 80
+    },
+    "hp": 4200,
+    "attack": 30,
+    "range": 10.0,
+    "vision": 12.0,
+    "pop_cap": 15,
+    "build_time": 55.0,
+    "trains": [
+      "citizen"
+    ],
+    "research": [
+      "economy",
+      "civic"
+    ],
+    "size": [
+      8.8,
+      8.0,
+      8.8
+    ]
+  },
+  "house": {
+    "id": "house",
+    "name": "House",
+    "de": "Haus",
+    "epoch": 1,
+    "available_all": true,
+    "role": "house",
+    "cost": {
+      "wood": 60,
+      "stone": 20
+    },
+    "hp": 700,
+    "attack": 0,
+    "range": 0.0,
+    "vision": 6.0,
+    "pop_cap": 5,
+    "build_time": 14.0,
+    "trains": [],
+    "research": [],
+    "size": [
+      4.8,
+      4.0,
+      4.8
+    ],
+    "last_epoch": 15
+  },
+  "farm": {
+    "id": "farm",
+    "name": "Farm",
+    "de": "Bauernhof",
+    "epoch": 2,
+    "available_all": false,
+    "role": "farm",
+    "cost": {
+      "wood": 60
+    },
+    "hp": 500,
+    "attack": 0,
+    "range": 0.0,
+    "vision": 6.0,
+    "pop_cap": 0,
+    "build_time": 16.0,
+    "trains": [],
+    "research": [],
+    "size": [
+      8.0,
+      2.0,
+      8.0
+    ],
+    "last_epoch": 15
+  },
+  "temple": {
+    "id": "temple",
+    "name": "Temple",
+    "de": "Tempel",
+    "epoch": 1,
+    "available_all": true,
+    "role": "temple",
+    "cost": {
+      "wood": 110,
+      "stone": 140
+    },
+    "hp": 1300,
+    "attack": 0,
+    "range": 0.0,
+    "vision": 9.0,
+    "pop_cap": 3,
+    "build_time": 26.0,
+    "trains": [],
+    "research": [
+      "culture"
+    ],
+    "size": [
+      6.4,
+      4.8,
+      6.4
+    ],
+    "last_epoch": 15
+  },
+  "university": {
+    "id": "university",
+    "name": "University",
+    "de": "Universität",
+    "epoch": 4,
+    "available_all": false,
+    "role": "university",
+    "cost": {
+      "wood": 130,
+      "stone": 130,
+      "gold": 50
+    },
+    "hp": 1400,
+    "attack": 0,
+    "range": 0.0,
+    "vision": 10.0,
+    "pop_cap": 0,
+    "build_time": 30.0,
+    "trains": [],
+    "research": [
+      "science"
+    ],
+    "size": [
+      6.4,
+      5.6,
+      6.4
+    ],
+    "last_epoch": 15
+  },
+  "barracks": {
+    "id": "barracks",
+    "name": "Barracks",
+    "de": "Kaserne",
+    "epoch": 1,
+    "available_all": true,
+    "role": "barracks",
+    "cost": {
+      "wood": 150,
+      "stone": 80
+    },
+    "hp": 1500,
+    "attack": 0,
+    "range": 0.0,
+    "vision": 8.0,
+    "pop_cap": 0,
+    "build_time": 24.0,
+    "trains": [
+      "infantry",
+      "ranged"
+    ],
+    "research": [
+      "military"
+    ],
+    "size": [
+      6.4,
+      4.8,
+      6.4
+    ],
+    "last_epoch": 15
+  },
+  "stable": {
+    "id": "stable",
+    "name": "Stable",
+    "de": "Stall",
+    "epoch": 3,
+    "available_all": false,
+    "role": "stable",
+    "cost": {
+      "wood": 180,
+      "stone": 40
+    },
+    "hp": 1400,
+    "attack": 0,
+    "range": 0.0,
+    "vision": 8.0,
+    "pop_cap": 0,
+    "build_time": 26.0,
+    "trains": [
+      "cavalry"
+    ],
+    "research": [
+      "military"
+    ],
+    "size": [
+      6.4,
+      4.8,
+      6.4
+    ],
+    "last_epoch": 9
+  },
+  "dock": {
+    "id": "dock",
+    "name": "Dock",
+    "de": "Hafen",
+    "epoch": 2,
+    "available_all": false,
+    "role": "dock",
+    "cost": {
+      "wood": 190
+    },
+    "hp": 1200,
+    "attack": 0,
+    "range": 0.0,
+    "vision": 9.0,
+    "pop_cap": 0,
+    "build_time": 22.0,
+    "trains": [
+      "naval"
+    ],
+    "research": [
+      "military"
+    ],
+    "size": [
+      6.4,
+      3.2,
+      6.4
+    ],
+    "last_epoch": 15
+  },
+  "naval_yard": {
+    "id": "naval_yard",
+    "name": "Naval Yard",
+    "de": "Werft",
+    "epoch": 10,
+    "available_all": false,
+    "role": "naval_yard",
+    "cost": {
+      "stone": 120,
+      "iron": 170
+    },
+    "hp": 1500,
+    "attack": 0,
+    "range": 0.0,
+    "vision": 9.0,
+    "pop_cap": 0,
+    "build_time": 30.0,
+    "trains": [
+      "naval"
+    ],
+    "research": [
+      "military"
+    ],
+    "size": [
+      12.0,
+      6.0,
+      12.0
+    ],
+    "last_epoch": 15
+  },
+  "airport": {
+    "id": "airport",
+    "name": "Airport",
+    "de": "Flughafen",
+    "epoch": 10,
+    "available_all": false,
+    "role": "airport",
+    "cost": {
+      "stone": 170,
+      "iron": 170,
+      "gold": 90
+    },
+    "hp": 1700,
+    "attack": 0,
+    "range": 0.0,
+    "vision": 10.0,
+    "pop_cap": 0,
+    "build_time": 38.0,
+    "trains": [
+      "air"
+    ],
+    "research": [
+      "military"
+    ],
+    "size": [
+      11,
+      6,
+      28
+    ],
+    "last_epoch": 15
+  },
+  "factory": {
+    "id": "factory",
+    "name": "Factory",
+    "de": "Fabrik",
+    "epoch": 10,
+    "available_all": false,
+    "role": "factory",
+    "cost": {
+      "stone": 160,
+      "iron": 220
+    },
+    "hp": 1800,
+    "attack": 0,
+    "range": 0.0,
+    "vision": 9.0,
+    "pop_cap": 0,
+    "build_time": 36.0,
+    "trains": [
+      "armor",
+      "siege"
+    ],
+    "research": [
+      "military"
+    ],
+    "size": [
+      11.0,
+      6.0,
+      11.0
+    ],
+    "last_epoch": 15
+  },
+  "cyber_factory": {
+    "id": "cyber_factory",
+    "name": "Cyber Factory",
+    "de": "Cyber-Fabrik",
+    "epoch": 13,
+    "available_all": false,
+    "role": "cyber_factory",
+    "cost": {
+      "stone": 60,
+      "iron": 260,
+      "gold": 160
+    },
+    "hp": 2200,
+    "attack": 0,
+    "range": 0.0,
+    "vision": 10.0,
+    "pop_cap": 0,
+    "build_time": 44.0,
+    "trains": [
+      "cyber"
+    ],
+    "research": [
+      "military"
+    ],
+    "size": [
+      8.0,
+      5.6,
+      8.0
+    ]
+  },
+  "tower": {
+    "id": "tower",
+    "name": "Tower",
+    "de": "Turm",
+    "epoch": 2,
+    "available_all": true,
+    "role": "tower",
+    "cost": {
+      "wood": 30,
+      "stone": 90
+    },
+    "hp": 1100,
+    "attack": 25,
+    "range": 11.0,
+    "vision": 30.0,
+    "pop_cap": 0,
+    "build_time": 18.0,
+    "trains": [],
+    "research": [],
+    "size": [
+      4.0,
+      8.0,
+      4.0
+    ]
+  },
+  "wall": {
+    "id": "wall",
+    "name": "Wall",
+    "de": "Mauer",
+    "epoch": 2,
+    "available_all": false,
+    "role": "wall",
+    "cost": {
+      "stone": 25
+    },
+    "hp": 900,
+    "attack": 0,
+    "range": 0.0,
+    "vision": 3.0,
+    "pop_cap": 0,
+    "build_time": 8.0,
+    "trains": [],
+    "research": [],
+    "size": [
+      3.6,
+      3.4,
+      1.4
+    ]
+  },
+  "gate": {
+    "id": "gate",
+    "name": "Gate",
+    "de": "Tor",
+    "epoch": 2,
+    "available_all": false,
+    "role": "gate",
+    "cost": {
+      "wood": 15,
+      "stone": 50
+    },
+    "hp": 1000,
+    "attack": 0,
+    "range": 0.0,
+    "vision": 5.0,
+    "pop_cap": 0,
+    "build_time": 12.0,
+    "trains": [],
+    "research": [],
+    "size": [
+      10.8,
+      6.0,
+      3.2
+    ]
+  },
+  "aa_gun": {
+    "id": "aa_gun",
+    "name": "AA Gun Emplacement",
+    "de": "Flak-Stellung",
+    "epoch": 10,
+    "available_all": false,
+    "role": "aa_gun",
+    "cost": {
+      "stone": 30,
+      "iron": 80,
+      "gold": 40
+    },
+    "hp": 1000,
+    "attack": 60,
+    "range": 14.0,
+    "vision": 20.0,
+    "pop_cap": 0,
+    "build_time": 20.0,
+    "trains": [],
+    "research": [],
+    "size": [
+      5.5,
+      3.5,
+      5.5
+    ]
+  },
+  "fortress": {
+    "id": "fortress",
+    "name": "Fortress",
+    "de": "Festung",
+    "epoch": 3,
+    "available_all": false,
+    "role": "fortress",
+    "cost": {
+      "wood": 80,
+      "stone": 300,
+      "iron": 60
+    },
+    "hp": 3000,
+    "attack": 40,
+    "range": 12.0,
+    "vision": 32.0,
+    "pop_cap": 0,
+    "build_time": 40.0,
+    "trains": [
+      "infantry"
+    ],
+    "research": [
+      "military"
+    ],
+    "size": [
+      8.0,
+      6.4,
+      8.0
+    ],
+    "last_epoch": 15
+  },
+  "space_dock": {
+    "id": "space_dock",
+    "name": "Space Dock",
+    "de": "Raumdock",
+    "epoch": 15,
+    "available_all": false,
+    "role": "space_dock",
+    "cost": {
+      "stone": 80,
+      "iron": 340,
+      "gold": 220
+    },
+    "hp": 4000,
+    "attack": 0,
+    "range": 0.0,
+    "vision": 12.0,
+    "pop_cap": 0,
+    "build_time": 60.0,
+    "trains": [
+      "air",
+      "cyber"
+    ],
+    "research": [
+      "military"
+    ],
+    "size": [
+      9.6,
+      6.4,
+      9.6
+    ]
+  },
+  "space_turret": {
+    "id": "space_turret",
+    "name": "Space Turret",
+    "de": "Raumturm",
+    "epoch": 15,
+    "available_all": false,
+    "role": "space_turret",
+    "cost": {
+      "stone": 90,
+      "iron": 190,
+      "gold": 50
+    },
+    "hp": 2500,
+    "attack": 150,
+    "range": 16.0,
+    "vision": 34.0,
+    "pop_cap": 0,
+    "build_time": 36.0,
+    "trains": [],
+    "research": [],
+    "size": [
+      4.8,
+      8.0,
+      4.8
+    ]
+  },
+  "archery_range": {
+    "id": "archery_range",
+    "name": "Archery Range",
+    "de": "Schießplatz",
+    "epoch": 2,
+    "available_all": true,
+    "role": "barracks",
+    "cost": {
+      "wood": 180,
+      "stone": 40
+    },
+    "hp": 1500,
+    "attack": 0,
+    "range": 0.0,
+    "vision": 8.0,
+    "pop_cap": 0,
+    "build_time": 24.0,
+    "trains": [
+      "ranged"
+    ],
+    "research": [],
+    "size": [
+      7.0,
+      4.0,
+      7.0
+    ],
+    "last_epoch": 7
+  },
+  "siege_factory": {
+    "id": "siege_factory",
+    "name": "Siege Workshop",
+    "de": "Belagerungswerkstatt",
+    "epoch": 4,
+    "available_all": false,
+    "role": "factory",
+    "cost": {
+      "wood": 190,
+      "stone": 50,
+      "iron": 40
+    },
+    "hp": 1800,
+    "attack": 0,
+    "range": 0.0,
+    "vision": 9.0,
+    "pop_cap": 0,
+    "build_time": 36.0,
+    "trains": [
+      "siege"
+    ],
+    "research": [],
+    "size": [
+      8.0,
+      5.0,
+      8.0
+    ],
+    "last_epoch": 15
+  },
+  "hospital": {
+    "id": "hospital",
+    "name": "Hospital",
+    "de": "Hospital",
+    "epoch": 4,
+    "available_all": false,
+    "role": "university",
+    "cost": {
+      "wood": 130,
+      "stone": 150
+    },
+    "hp": 1400,
+    "attack": 0,
+    "range": 0.0,
+    "vision": 10.0,
+    "pop_cap": 0,
+    "build_time": 30.0,
+    "trains": [],
+    "research": [
+      "medicine"
+    ],
+    "size": [
+      6.4,
+      5.6,
+      6.4
+    ],
+    "last_epoch": 15
+  },
+  "drone_station": {
+    "id": "drone_station",
+    "name": "Drone Station",
+    "de": "Drohnenstation",
+    "epoch": 12,
+    "available_all": false,
+    "role": "drone_station",
+    "cost": {
+      "stone": 80,
+      "iron": 180,
+      "gold": 90
+    },
+    "hp": 1500,
+    "attack": 0,
+    "range": 0.0,
+    "vision": 12.0,
+    "pop_cap": 0,
+    "build_time": 36.0,
+    "trains": [
+      "drone"
+    ],
+    "research": [],
+    "size": [
+      9.0,
+      5.0,
+      8.6
+    ]
+  },
+  "laser_defense": {
+    "id": "laser_defense",
+    "name": "Laser Defense",
+    "de": "Laserabwehr",
+    "epoch": 14,
+    "available_all": false,
+    "role": "laser_defense",
+    "cost": {
+      "stone": 40,
+      "iron": 130,
+      "gold": 120
+    },
+    "hp": 1300,
+    "attack": 45,
+    "range": 15.0,
+    "vision": 20.0,
+    "pop_cap": 0,
+    "build_time": 28.0,
+    "trains": [],
+    "research": [],
+    "size": [
+      5.0,
+      4.0,
+      5.0
+    ]
+  }
+}

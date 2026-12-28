@@ -1,0 +1,5 @@
+Sprachaufnahmen aus 0 A.D.
+Urheber: Wildfire Games, http://www.wildfiregames.com/
+Lizenz: CC BY-SA 3.0, http://creativecommons.org/licenses/by-sa/3.0/
+Quelle: https://github.com/0ad/0ad (binaries/data/mods/public/audio/voice)
+Die Dateien sind unveraendert.

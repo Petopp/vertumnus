@@ -1,0 +1,645 @@
+game_title|Vertumnus – Realms in Transition|Vertumnus – Royaumes en mutation|Vertumnus – Reinos en transformación
+game_subtitle|Godot 4 · 15 epochs · 200 units · Tech tree · LAN and AI|Godot 4 · 15 époques · 200 unités · Arbre technologique · LAN et IA|Godot 4 · 15 épocas · 200 unidades · Árbol tecnológico · LAN e IA
+lobby_name|Player name|Nom du joueur|Nombre del jugador
+lobby_ip|Host IP|IP de l'hôte|IP del anfitrión
+lobby_civ|Civilization|Civilisation|Civilización
+lobby_color|Color|Couleur|Color
+lobby_host|Host LAN|Héberger (LAN)|Crear partida LAN
+lobby_join|Join LAN|Rejoindre (LAN)|Unirse a LAN
+lobby_start|Start game|Lancer la partie|Empezar partida
+lobby_skirmish|Play against AI|Jouer contre l'IA|Jugar contra la IA
+lobby_ai_count|AI opponents|Adversaires IA|Rivales IA
+lobby_difficulty|Difficulty|Difficulté|Dificultad
+lobby_players|Players|Joueurs|Jugadores
+lobby_no_players|No players connected.|Aucun joueur connecté.|No hay jugadores conectados.
+lobby_host_tag|(Host)|(Hôte)|(Anfitrión)
+lobby_you_tag|(you)|(vous)|(tú)
+lobby_default_name|Player|Joueur|Jugador
+lobby_hosting|LAN host active on port %d.|Hôte LAN actif sur le port %d.|Anfitrión LAN activo en el puerto %d.
+lobby_connecting|Connecting ...|Connexion ...|Conectando ...
+lobby_connected|Connected.|Connecté.|Conectado.
+lobby_failed|Connection failed.|Échec de la connexion.|La conexión ha fallado.
+lobby_disconnected|Disconnected.|Déconnecté.|Desconectado.
+lobby_host_error|Hosting failed (error %d).|Échec de l'hébergement (erreur %d).|No se pudo crear la partida (error %d).
+lobby_join_error|Joining failed (error %d).|Impossible de rejoindre (erreur %d).|No se pudo unir (error %d).
+lobby_local_only|No internet service, no lobby servers: local network or AI games only.|Aucun service internet ni serveur : réseau local ou partie contre l'IA uniquement.|Sin servicio de internet ni servidores: solo red local o partida contra la IA.
+lobby_help|LAN: one player hosts, the others connect with the host IP. Or start right away against the AI.|LAN : un joueur héberge, les autres se connectent avec son IP. Ou lancez directement une partie contre l'IA.|LAN: un jugador crea la partida y los demás se conectan con su IP. O empieza directamente contra la IA.
+difficulty_easy|Easy|Facile|Fácil
+difficulty_normal|Normal|Normale|Normal
+difficulty_hard|Hard|Difficile|Difícil
+res_food|Food|Nourriture|Comida
+res_wood|Wood|Bois|Madera
+res_gold|Gold|Or|Oro
+res_stone|Stone|Pierre|Piedra
+res_iron|Iron|Fer|Hierro
+res_pop|Population|Population|Población
+res_epoch|Epoch|Époque|Época
+hud_nothing_selected|Nothing selected|Aucune sélection|Nada seleccionado
+hud_no_selection|Select a unit or building|Sélectionnez une unité ou un bâtiment|Selecciona una unidad o un edificio
+hud_build|Build|Construire|Construir
+hud_techs|Technologies|Technologies|Tecnologías
+hud_epoch|Advance epoch|Passer à l'époque suivante|Avanzar de época
+hud_stop|Stop|Arrêter|Detener
+hud_idle_worker|Idle citizen|Citoyen inactif|Ciudadano ocioso
+hud_cancel|Cancel|Annuler|Cancelar
+hud_back|Back|Retour|Atrás
+hud_researching|Research in progress|Recherche en cours|Investigación en curso
+hud_advancing|Advancing epoch|Changement d'époque en cours|Avanzando de época
+hud_hint|Right click: order · B build · R rotate · F attack move · X stop · G hold · H main building · . idle citizen · F2 army · Space focus · WASD/middle button camera · Esc menu|Clic droit : ordre · B construire · R tourner · F attaque en marche · X stop · G tenir · H bâtiment principal · . citoyen inactif · F2 armée · Espace centrer · WASD/molette caméra · Échap menu|Clic derecho: orden · B construir · R girar · F ataque en marcha · X parar · G mantener · H edificio principal · . ciudadano ocioso · F2 ejército · Espacio centrar · WASD/botón central cámara · Esc menú
+msg_not_enough|Not enough resources.|Ressources insuffisantes.|No hay suficientes recursos.
+msg_pop_full|Population limit reached.|Limite de population atteinte.|Límite de población alcanzado.
+msg_no_idle|No idle citizen found.|Aucun citoyen inactif.|No hay ciudadanos ociosos.
+msg_epoch_locked|This epoch is not unlocked yet.|Cette époque n'est pas encore débloquée.|Esta época aún no está desbloqueada.
+msg_placed|%s is being built.|Construction : %s.|Se está construyendo: %s.
+msg_completed|%s completed.|%s : terminé.|%s: terminado.
+msg_trained|%s trained.|%s : formé.|%s: entrenado.
+msg_researched|%s researched.|%s : recherche terminée.|%s: investigado.
+msg_epoch_up|New epoch: %s|Nouvelle époque : %s|Nueva época: %s
+msg_epoch_max|The last epoch has been reached.|La dernière époque est atteinte.|Has alcanzado la última época.
+msg_epoch_buildings|At least two finished buildings are required.|Au moins deux bâtiments terminés sont nécessaires.|Se necesitan al menos dos edificios terminados.
+msg_epoch_start|Advancing to %s.|Passage à l'époque %s.|Avanzando a %s.
+msg_busy|Research is already running.|Une recherche est déjà en cours.|Ya hay una investigación en curso.
+options_title|Options|Options|Opciones
+options_graphics|Graphics|Graphismes|Gráficos
+options_sound|Sound|Son|Sonido
+options_fullscreen|Fullscreen|Plein écran|Pantalla completa
+options_resolution|Resolution|Résolution|Resolución
+options_vsync|VSync|VSync|VSync
+options_max_fps|Max. FPS|IPS max.|FPS máx.
+options_shadows|Shadows|Ombres|Sombras
+options_msaa|Anti-aliasing|Anticrénelage|Suavizado de bordes
+options_msaa_off|Off|Désactivé|Desactivado
+options_fog|Fog of war|Brouillard de guerre|Niebla de guerra
+options_ui_scale|Text and menu size|Taille du texte et des menus|Tamaño de texto y menús
+options_graphics_hint|Changes to window, resolution and anti-aliasing apply immediately.|Les changements de fenêtre, de résolution et d'anticrénelage s'appliquent immédiatement.|Los cambios de ventana, resolución y suavizado se aplican al instante.
+options_master|Master volume|Volume général|Volumen general
+options_music|Music|Musique|Música
+options_sfx|Effects|Effets|Efectos
+options_ambient|Ambience|Ambiance|Ambiente
+options_muted|Mute|Muet|Silenciar
+options_sound_hint|Music and ambience adjust immediately; effects cover clicks, gathering, building and combat.|La musique et l'ambiance changent immédiatement ; les effets couvrent clics, récolte, construction et combat.|La música y el ambiente cambian al instante; los efectos incluyen clics, recolección, construcción y combate.
+options_apply|Apply|Appliquer|Aplicar
+options_reset|Reset|Réinitialiser|Restablecer
+options_close|Close|Fermer|Cerrar
+hud_nuke_test|Nuclear test|Essai nucléaire|Prueba nuclear
+msg_nuke|Atomic bomb detonated!|Bombe atomique déclenchée !|¡Bomba atómica detonada!
+msg_nuke_cd|Nuclear test not ready yet.|Essai nucléaire pas encore prêt.|La prueba nuclear aún no está lista.
+msg_nuke_target|Click a target for the nuclear test.|Cliquez sur une cible pour l'essai nucléaire.|Haz clic en un objetivo para la prueba nuclear.
+options_device|Output device|Périphérique de sortie|Dispositivo de salida
+options_test_sound|Test sound|Tester le son|Probar sonido
+options_voice|Voices|Voix|Voces
+options_language_auto|Automatic (system language)|Automatique (langue du système)|Automático (idioma del sistema)
+\nR: drehen|\nR: rotate|\nR : tourner|\nR: girar
+ (erlegt)| (killed)| (abattu)| (cazado)
+%d %s ausgewählt: Rechtsklick auf die Karte schickt nur diese los|%d %s selected: right click on the map sends only these|%d %s sélectionnés : un clic droit sur la carte n'envoie qu'eux|%d %s seleccionados: un clic derecho en el mapa envía solo estos
+%d frei (.)|%d idle (.)|%d inactifs (.)|%d ociosos (.)
+%d von %d an Bord|%d of %d on board|%d sur %d à bord|%d de %d a bordo
+%d%% billiger|%d%% cheaper|%d%% moins cher|%d%% más barato
+%d%% schneller gebaut|%d%% built faster|construit %d%% plus vite|se construye %d%% más rápido
+%s\n%s: %s\nBürger daran: %d|%s\n%s: %s\nCitizens working: %d|%s\n%s : %s\nCitoyens au travail : %d|%s\n%s: %s\nCiudadanos trabajando: %d
+%s - Klick bricht ab|%s - click to cancel|%s - cliquer pour annuler|%s - clic para cancelar
+%s: %d im Flughafen, %d unterwegs\nKlick: eine auswählen, Umschalt+Klick: alle dieses Typs|%s: %d in the airport, %d in the air\nClick: select one, Shift+click: all of this type|%s : %d à l'aéroport, %d en vol\nClic : en choisir un, Maj+clic : tous ceux de ce type|%s: %d en el aeropuerto, %d en vuelo\nClic: elegir uno, Mayús+clic: todos de este tipo
+%s: Treibstoff knapp, Rückflug|%s: low fuel, returning|%s : carburant faible, retour|%s: poco combustible, regresando
++%d%% Ackerbau|+%d%% farming|+%d%% agriculture|+%d%% agricultura
++%d%% Angriff|+%d%% attack|+%d%% attaque|+%d%% ataque
++%d%% Bevölkerung|+%d%% population|+%d%% population|+%d%% población
++%d%% Eisen|+%d%% iron|+%d%% fer|+%d%% hierro
++%d%% Feuerrate|+%d%% rate of fire|+%d%% cadence de tir|+%d%% cadencia de fuego
++%d%% Fischfang|+%d%% fishing|+%d%% pêche|+%d%% pesca
++%d%% Flugzeit|+%d%% flight time|+%d%% autonomie de vol|+%d%% tiempo de vuelo
++%d%% Flächenschaden|+%d%% area damage|+%d%% dégâts de zone|+%d%% daño en área
++%d%% Gold|+%d%% gold|+%d%% or|+%d%% oro
++%d%% Holz|+%d%% wood|+%d%% bois|+%d%% madera
++%d%% Jagd und Sammeln|+%d%% hunting and foraging|+%d%% chasse et cueillette|+%d%% caza y recolección
++%d%% Lebenspunkte|+%d%% hit points|+%d%% points de vie|+%d%% puntos de vida
++%d%% Panzerung|+%d%% armor|+%d%% blindage|+%d%% blindaje
++%d%% Reichweite|+%d%% range|+%d%% portée|+%d%% alcance
++%d%% Stein|+%d%% stone|+%d%% pierre|+%d%% piedra
++%d%% Tempo|+%d%% speed|+%d%% vitesse|+%d%% velocidad
+Alle Gebäudemodelle ansehen und schlechte markieren.|View all building models and mark bad ones.|Voir tous les modèles de bâtiments et signaler les mauvais.|Ver todos los modelos de edificios y marcar los malos.
+Alle Gegner sind geschlagen.|All opponents have been defeated.|Tous les adversaires sont vaincus.|Todos los rivales han sido derrotados.
+Alle Sammelpunkte entfernt: Flugzeuge kehren zurück und parken|All rally points removed: aircraft return and park|Tous les points de ralliement supprimés : les avions rentrent|Puntos de reunión eliminados: los aviones regresan
+Alle starten|Launch all|Tout faire décoller|Despegar todos
+Angriff: %d|Attack: %d|Attaque : %d|Ataque: %d
+Angriffsbewegung: Ziel anklicken|Attack move: click a target|Attaque en marche : cliquez sur une cible|Ataque en marcha: haz clic en un objetivo
+Atombomber|Atomic bomber|Bombardier atomique|Bombardero atómico
+Auf dem Träger: %d von %d|On the carrier: %d of %d|Sur le porte-avions : %d sur %d|En el portaaviones: %d de %d
+Aufstieg: |Advancing: |Passage : |Avance:
+Aufwerten zu %s (U)\n%s|Upgrade to %s (U)\n%s|Améliorer en %s (U)\n%s|Mejorar a %s (U)\n%s
+Ausgeladen|Unloaded|Débarqué|Desembarcado
+Ausladen (%d)|Unload (%d)|Débarquer (%d)|Desembarcar (%d)
+Ausserhalb der Karte|Outside the map|Hors de la carte|Fuera del mapa
+B Bauen · R Gebäude drehen · F Angriffsbewegung · X Stopp · G Position halten\nH Haupthaus · . freier Bürger · Rücktaste zum Angriff · Rechtsklick auf die Karte: Befehl\nF2 Armee · Leertaste zur Auswahl · Entf auflösen · Umschalt mehrfach bauen\nMittlere Maustaste Karte ziehen · Strg/Opt+Zahl Gruppe|B build · R rotate building · F attack move · X stop · G hold position\nH main building · . idle citizen · Backspace to the attack · right click on the map: order\nF2 army · Space to selection · Del disband · Shift build several\nMiddle mouse drag map · Ctrl/Opt+number group|B construire · R tourner le bâtiment · F attaque en marche · X stop · G tenir la position\nH bâtiment principal · . citoyen inactif · Retour arrière vers l'attaque · clic droit sur la carte : ordre\nF2 armée · Espace vers la sélection · Suppr dissoudre · Maj construire plusieurs\nBouton central déplacer la carte · Ctrl/Opt+chiffre groupe|B construir · R girar edificio · F ataque en marcha · X parar · G mantener posición\nH edificio principal · . ciudadano ocioso · Retroceso ir al ataque · clic derecho en el mapa: orden\nF2 ejército · Espacio a la selección · Supr disolver · Mayús construir varios\nBotón central mover mapa · Ctrl/Opt+número grupo
+Bauen|Build|Construire|Construir
+Baum|Tree|Arbre|Árbol
+Baustelle: %d %%|Construction: %d %%|Chantier : %d %%|Obra: %d %%
+Bauzeit: %.0f|Build time: %.0f|Temps de construction : %.0f|Tiempo de construcción: %.0f
+Beendet das Spiel.|Quits the game.|Quitte le jeu.|Cierra el juego.
+Beerenbusch|Berry bush|Buisson à baies|Arbusto de bayas
+Begrenzt|Limited|Limitées|Limitados
+Begrenzt: Bäume, Minen und Beeren gehen zur Neige.\nUnbegrenzt: Vorkommen versiegen nie. Beim Mehrspielerspiel gilt die Wahl des Gastgebers.|Limited: trees, mines and berries run out.\nUnlimited: deposits never run out. In multiplayer the host's choice applies.|Limitées : arbres, mines et baies s'épuisent.\nIllimitées : les gisements sont inépuisables. En multijoueur, le choix de l'hôte s'applique.|Limitados: árboles, minas y bayas se agotan.\nIlimitados: los yacimientos no se agotan. En multijugador decide el anfitrión.
+Beim Mehrspielerspiel gilt die Wahl des Gastgebers.\nGrößere Karten laden länger.|In multiplayer the host's choice applies.\nLarger maps take longer to load.|En multijoueur, le choix de l'hôte s'applique.\nLes grandes cartes sont plus longues à charger.|En multijugador decide el anfitrión.\nLos mapas grandes tardan más en cargar.
+Belagerung|Siege|Siège|Asedio
+Berittene Schützen|Mounted ranged|Tireurs montés|Tiradores montados
+Bevölkerung: %d|Population: %d|Population : %d|Población: %d
+Bevölkerung: +%d|Population: +%d|Population : +%d|Población: +%d
+Bevölkerungskapazität: %d|Population capacity: %d|Capacité de population : %d|Capacidad de población: %d
+Blau|Blue|Bleu|Azul
+Bogenschützen|Archers|Archers|Arqueros
+Bomber|Bomber|Bombardier|Bombardero
+Bürger und Fischerboote|Citizens and fishing boats|Citoyens et bateaux de pêche|Ciudadanos y barcos de pesca
+Dein Volk ist untergegangen.|Your people have perished.|Votre peuple a péri.|Tu pueblo ha caído.
+Der Träger ist voll (höchstens %d Flugzeuge)|The carrier is full (at most %d aircraft)|Le porte-avions est plein (%d avions au maximum)|El portaaviones está lleno (máximo %d aviones)
+Ebenen|Plains|Plaines|Llanuras
+Einsteigen|Boarding|Embarquement|Embarcando
+Eisen|Iron|Fer|Hierro
+Eisenvorkommen|Iron deposit|Gisement de fer|Yacimiento de hierro
+Elefant|Elephant|Éléphant|Elefante
+Epoche %d|Epoch %d|Époque %d|Época %d
+Epoche: %s|Epoch: %s|Époque : %s|Época: %s
+F: Angriffsbewegung. Die Einheiten greifen alles an, was ihnen unterwegs begegnet.|F: attack move. Units attack everything they meet on the way.|F : attaque en marche. Les unités attaquent tout ce qu'elles croisent.|F: ataque en marcha. Las unidades atacan todo lo que encuentren.
+Fehlt: |Missing: |Il manque : |Falta:
+Flugzeuge im Hangar: %d / %d|Aircraft in hangar: %d / %d|Avions au hangar : %d / %d|Aviones en el hangar: %d / %d
+Flächenschaden: %.1f|Area damage: %.1f|Dégâts de zone : %.1f|Daño en área: %.1f
+Forschung: %s|Research: %s|Recherche : %s|Investigación: %s
+Forschungszeit: %.0f|Research time: %.0f|Temps de recherche : %.0f|Tiempo de investigación: %.0f
+Fregatten und Kreuzer|Frigates and cruisers|Frégates et croiseurs|Fragatas y cruceros
+G: Einheiten halten ihre Stellung und laufen niemandem nach.|G: units hold their position and chase nobody.|G : les unités tiennent leur position et ne poursuivent personne.|G: las unidades mantienen su posición y no persiguen a nadie.
+Galeeren, Transporter, U-Boote|Galleys, transports, submarines|Galères, transports, sous-marins|Galeras, transportes, submarinos
+Ganzes Volk|Whole nation|Tout le peuple|Todo el pueblo
+Gebäude und Mauern|Buildings and walls|Bâtiments et murailles|Edificios y murallas
+Gebäude-Schau|Building gallery|Galerie des bâtiments|Galería de edificios
+Gelaende zu steil|Terrain too steep|Terrain trop escarpé|Terreno demasiado empinado
+Gelb|Yellow|Jaune|Amarillo
+Gelände wird geformt …|Shaping the terrain …|Modelage du terrain …|Dando forma al terreno …
+Geschwindigkeit: %.1f|Speed: %.1f|Vitesse : %.1f|Velocidad: %.1f
+Geschütze|Cannons|Canons|Cañones
+Gold|Gold|Or|Oro
+Goldvorkommen|Gold deposit|Gisement d'or|Yacimiento de oro
+Groß|Large|Grande|Grande
+Großroboter|Giant robots|Robots géants|Robots gigantes
+Grün|Green|Vert|Verde
+Grundfläche: %d x %d|Footprint: %d x %d|Emprise : %d x %d|Superficie: %d x %d
+Gruppe %d belegt (%d Einheiten)|Group %d assigned (%d units)|Groupe %d défini (%d unités)|Grupo %d asignado (%d unidades)
+HP: %d / %d|HP: %d / %d|PV : %d / %d|PV: %d / %d
+Halten (G)|Hold (G)|Tenir (G)|Mantener (G)
+Hier steht schon ein Gebaeude|There is already a building here|Il y a déjà un bâtiment ici|Aquí ya hay un edificio
+Hirsch|Deer|Cerf|Ciervo
+Holz|Wood|Bois|Madera
+Hubschrauber|Helicopter|Hélicoptère|Helicóptero
+Im Flughafen (da/gesamt)|In the airport (here/total)|À l'aéroport (présents/total)|En el aeropuerto (presentes/total)
+Jedes Volk hat eigene Stärken – ein Blick auf den Hinweis in der Auswahl lohnt sich.|Every nation has its own strengths – check the tooltip in the selection.|Chaque peuple a ses forces : consultez l'info-bulle dans la liste.|Cada pueblo tiene sus virtudes: mira la descripción en la lista.
+Jäger|Fighter|Chasseur|Caza
+KI %d|AI %d|IA %d|IA %d
+Kampfroboter|Combat robots|Robots de combat|Robots de combate
+Karte|Map|Carte|Mapa
+Karte wird aufgebaut …|Building the map …|Création de la carte …|Creando el mapa …
+Kartengröße|Map size|Taille de la carte|Tamaño del mapa
+Kategorie: %s|Category: %s|Catégorie : %s|Categoría: %s
+Keine freien Flugzeuge|No free aircraft|Aucun avion disponible|No hay aviones libres
+Kontinental|Continental|Continentale|Continental
+Kosten: |Cost: |Coût : |Coste:
+Kosten: %s|Cost: %s|Coût : %s|Coste: %s
+Landeanflug|Landing approach|Approche d'atterrissage|Aproximación para aterrizar
+Landschaft wächst …|The landscape is growing …|Le paysage prend vie …|El paisaje está creciendo …
+Lanzenreiter|Lancers|Lanciers à cheval|Lanceros a caballo
+Lebenspunkte: %d|Hit points: %d|Points de vie : %d|Puntos de vida: %d
+Letzte Handgriffe …|Final touches …|Dernières touches …|Últimos retoques …
+Mauern schützen, Tore lassen die eigenen Truppen durch.|Walls protect, gates let your own troops through.|Les murailles protègent, les portes laissent passer vos troupes.|Las murallas protegen, las puertas dejan pasar a tus tropas.
+Menü|Menu|Menu|Menú
+Nahkämpfer|Melee infantry|Infanterie de mêlée|Infantería cuerpo a cuerpo
+Nahrung|Food|Nourriture|Comida
+Nicht im Wasser baubar|Cannot build in water|Impossible de construire dans l'eau|No se puede construir en el agua
+Niederlage|Defeat|Défaite|Derrota
+Normal|Normal|Normale|Normal
+Nur am Ufer baubar|Can only be built on the shore|Constructible seulement sur la rive|Solo se puede construir en la orilla
+Näher an die Küste fahren|Sail closer to the coast|Approchez-vous de la côte|Acércate a la costa
+Näher ans Wasser|Closer to the water|Plus près de l'eau|Más cerca del agua
+Oberfläche wird aufgebaut …|Building the surface …|Création de la surface …|Creando la superficie …
+Orange|Orange|Orange|Naranja
+Panzer|Tanks|Chars|Tanques
+Patrouille: Klicke den zweiten Punkt der Strecke|Patrol: click the second point of the route|Patrouille : cliquez sur le second point du trajet|Patrulla: haz clic en el segundo punto de la ruta
+Pause|Pause|Pause|Pausa
+Position halten|Holding position|Position tenue|Manteniendo posición
+Priester|Priests|Prêtres|Sacerdotes
+Propheten|Prophets|Prophètes|Profetas
+R dreht ein Gebäude vor dem Bauen, Umschalt+R in die andere Richtung.|R rotates a building before placing it, Shift+R the other way.|R tourne un bâtiment avant de le poser, Maj+R dans l'autre sens.|R gira un edificio antes de construirlo, Mayús+R en sentido contrario.
+Rechtsklick auf die Übersichtskarte schickt die Auswahl dorthin.|Right click on the minimap sends your selection there.|Un clic droit sur la mini-carte y envoie la sélection.|Un clic derecho en el minimapa envía allí la selección.
+Reichweite: %.0f|Range: %.0f|Portée : %.0f|Alcance: %.0f
+Reichweite: %.1f|Range: %.1f|Portée : %.1f|Alcance: %.1f
+Riesig|Huge|Immense|Enorme
+Rohstoff oder Baum im Weg|A resource or tree is in the way|Une ressource ou un arbre gêne|Un recurso o un árbol estorba
+Rohstoffe|Resources|Ressources|Recursos
+Rohstoffe werden verteilt …|Distributing resources …|Répartition des ressources …|Repartiendo recursos …
+Rot|Red|Rouge|Rojo
+Rücktaste springt zum Ort des letzten Angriffs.|Backspace jumps to the last attack.|Retour arrière mène à la dernière attaque.|Retroceso salta al último ataque.
+Sammeln|Gathering|Récolte|Recolección
+Sammelpunkt %s entfernt|Rally point %s removed|Point de ralliement %s supprimé|Punto de reunión %s eliminado
+Sammelpunkt %s gesetzt|Rally point %s set|Point de ralliement %s défini|Punto de reunión %s fijado
+Sammelpunkt %s: Ziel anklicken (Klick auf den Flughafen entfernt ihn)|Rally point %s: click a target (click the airport to remove it)|Point de ralliement %s : cliquez sur une cible (cliquez sur l'aéroport pour le supprimer)|Punto de reunión %s: haz clic en un objetivo (clic en el aeropuerto para quitarlo)
+Sammelpunkt gesetzt|Rally point set|Point de ralliement défini|Punto de reunión fijado
+Schlachtschiffe und Träger|Battleships and carriers|Cuirassés et porte-avions|Acorazados y portaaviones
+Schwertreiter|Mounted swordsmen|Cavaliers à l'épée|Jinetes con espada
+Schützen|Ranged infantry|Tireurs|Tiradores
+Sichtweite: %.0f|Line of sight: %.0f|Champ de vision : %.0f|Visión: %.0f
+Sieg!|Victory!|Victoire !|¡Victoria!
+Speerkämpfer|Spearmen|Lanciers|Lanceros
+Spiel beenden|Quit game|Quitter le jeu|Salir del juego
+Spiel wird vorbereitet …|Preparing the game …|Préparation de la partie …|Preparando la partida …
+Spieler|Player|Joueur|Jugador
+Stein|Stone|Pierre|Piedra
+Steinvorkommen|Stone deposit|Gisement de pierre|Yacimiento de piedra
+Tauchen / Auftauchen|Dive / surface|Plonger / faire surface|Sumergir / emerger
+Trainiert: %s|Trains: %s|Forme : %s|Entrena: %s
+Transportschiff ist voll|The transport ship is full|Le navire de transport est plein|El barco de transporte está lleno
+Treibstoff: %d %%|Fuel: %d %%|Carburant : %d %%|Combustible: %d %%
+Türkis|Turquoise|Turquoise|Turquesa
+U-Boote: Tauchen / Auftauchen|Submarines: dive / surface|Sous-marins : plonger / faire surface|Submarinos: sumergir / emerger
+Unbegrenzt|Unlimited|Illimitées|Ilimitados
+Untätigen Bürger auswählen (Taste . oder Komma)|Select an idle citizen (key . or comma)|Sélectionner un citoyen inactif (touche . ou virgule)|Seleccionar un ciudadano ocioso (tecla . o coma)
+Violett|Purple|Violet|Violeta
+Vollbild an/aus (F11)|Toggle fullscreen (F11)|Plein écran oui/non (F11)|Pantalla completa sí/no (F11)
+Voraussetzungen: %s|Requires: %s|Prérequis : %s|Requisitos: %s
+Waffe: %s|Weapon: %s|Arme : %s|Arma: %s
+Waldland|Forest|Forêt|Bosque
+Warteschlange: %d|Queue: %d|File d'attente : %d|Cola: %d
+Wege werden berechnet …|Calculating paths …|Calcul des chemins …|Calculando caminos …
+Weiß|White|Blanc|Blanco
+Weiterschauen|Keep watching|Continuer à regarder|Seguir mirando
+Weiterspielen|Resume|Reprendre|Continuar
+Wer zuerst die nächste Epoche erreicht, bekommt bessere Einheiten.|Whoever reaches the next epoch first gets better units.|Le premier à atteindre l'époque suivante obtient de meilleures unités.|Quien llegue antes a la siguiente época consigue mejores unidades.
+Wir werden angegriffen!  (Rücktaste: hinschauen)|We are under attack!  (Backspace: take a look)|Nous sommes attaqués !  (Retour arrière : voir)|¡Nos atacan!  (Retroceso: mirar)
+Wälder wachsen …|Forests are growing …|Les forêts poussent …|Los bosques están creciendo …
+Ziel %s|Target %s|Cible %s|Objetivo %s
+Ziel über „Ziel Jäger / Bomber / Atombomber“ setzen|Set a target with “Target fighter / bomber / atomic bomber”|Définissez une cible avec « Cible chasseur / bombardier / bombardier atomique »|Fija un objetivo con «Objetivo caza / bombardero / bombardero atómico»
+Ziele löschen|Clear targets|Effacer les cibles|Borrar objetivos
+Zu weit im Wasser|Too far into the water|Trop loin dans l'eau|Demasiado dentro del agua
+Zum Abliefern wird ein Hafen gebraucht|A harbor is needed to deliver|Il faut un port pour livrer|Se necesita un puerto para entregar
+Zum Hauptmenü|Main menu|Menu principal|Menú principal
+Zweiter Weltkrieg: Der Gegner greift in 90 Sekunden an.|World War II: the enemy attacks in 90 seconds.|Seconde Guerre mondiale : l'ennemi attaque dans 90 secondes.|Segunda Guerra Mundial: el enemigo ataca en 90 segundos.
+p%d[e%d pop%d/%d units=%d]|p%d[e%d pop%d/%d units=%d]|p%d[e%d pop%d/%d units=%d]|p%d[e%d pop%d/%d units=%d]
+Spiel laden|Load game|Charger une partie|Cargar partida
+LAN: Mitspieler müssen vorher beigetreten sein. Die Plätze werden in Beitrittsreihenfolge vergeben.|LAN: other players must have joined first. Seats are given out in the order of joining.|LAN : les autres joueurs doivent d'abord rejoindre. Les places sont attribuées dans l'ordre d'arrivée.|LAN: los demás deben unirse antes. Los puestos se asignan por orden de llegada.
+Noch keine Spielstände. Speichern geht im Spiel über das Menü (Esc) oder F5.|No saved games yet. Save during a game via the menu (Esc) or F5.|Aucune sauvegarde. Sauvegardez en jeu via le menu (Échap) ou F5.|Aún no hay partidas guardadas. Guarda durante el juego con el menú (Esc) o F5.
+Laden|Load|Charger|Cargar
+Löschen|Delete|Supprimer|Borrar
+Wirklich?|Really?|Vraiment ?|¿Seguro?
+Der Spielstand lässt sich nicht lesen.|The saved game cannot be read.|Impossible de lire la sauvegarde.|No se puede leer la partida guardada.
+Nur der Gastgeber kann einen Spielstand laden.|Only the host can load a saved game.|Seul l'hôte peut charger une sauvegarde.|Solo el anfitrión puede cargar una partida.
+In diesem Spielstand gibt es nur %d Plätze für Menschen.|This saved game only has %d seats for human players.|Cette sauvegarde n'a que %d places pour des joueurs humains.|Esta partida solo tiene %d puestos para jugadores.
+Speichern kann nur der Gastgeber.|Only the host can save.|Seul l'hôte peut sauvegarder.|Solo el anfitrión puede guardar.
+Speichern fehlgeschlagen.|Saving failed.|Échec de la sauvegarde.|No se pudo guardar.
+Spiel gespeichert.|Game saved.|Partie sauvegardée.|Partida guardada.
+Spiel speichern (F5)|Save game (F5)|Sauvegarder (F5)|Guardar partida (F5)
+Gespeicherte Partie fortsetzen. Im LAN lädt der Gastgeber, nachdem alle beigetreten sind.|Continue a saved game. On a LAN the host loads it after everyone has joined.|Reprendre une partie. En LAN, l'hôte la charge une fois tout le monde arrivé.|Continuar una partida. En LAN la carga el anfitrión cuando todos se han unido.
+Diese Karte verwenden|Use this map|Utiliser cette carte|Usar este mapa
+Gleichmäßig verteilen|Spread evenly|Répartir également|Repartir por igual
+Karte ansehen, neu würfeln und die Startplätze verschieben.|Preview the map, reroll it and move the starting positions.|Voir la carte, la régénérer et déplacer les positions de départ.|Ver el mapa, generar otro y mover las posiciones iniciales.
+Karte anpassen|Customize map|Personnaliser la carte|Personalizar el mapa
+Landanteil|Land share|Part de terre|Proporción de tierra
+Marken ziehen verschiebt den Start; auf eine andere ziehen tauscht die Plätze.|Drag a marker to move a start; drop it on another to swap places.|Faites glisser un repère pour déplacer un départ ; déposez-le sur un autre pour échanger.|Arrastra una marca para mover el inicio; suéltala sobre otra para intercambiar.
+Neue Karte würfeln|Reroll map|Nouvelle carte|Generar otro mapa
+Plätze drehen|Rotate positions|Faire tourner les places|Girar posiciones
+Zu nah an einem anderen Startplatz.|Too close to another starting position.|Trop près d'une autre position de départ.|Demasiado cerca de otra posición inicial.
+Mittelmeer|Mediterranean|Méditerranée|Mediterráneo
+Mittelmeerraum|Mediterranean region|Bassin méditerranéen|Región mediterránea
+Zentralasien|Central Asia|Asie centrale|Asia Central
+Ostasien|East Asia|Asie de l’Est|Asia Oriental
+Nordamerika|North America|Amérique du Nord|Norteamérica
+Hochland|Highlands|Hautes terres|Tierras altas
+Große Inseln|Large islands|Grandes îles|Islas grandes
+Kleine Inseln|Small islands|Petites îles|Islas pequeñas
+Turnierinseln|Tournament islands|Îles de tournoi|Islas de torneo
+Viel Land, rundherum Küste mit Buchten, dazu einige Seen.|Mostly land, a coast with bays all around and a few lakes.|Surtout des terres, une côte découpée tout autour et quelques lacs.|Mucha tierra, costa con bahías alrededor y algunos lagos.
+Viel Land um ein Binnenmeer mit Meeresarm.|Lots of land around an inland sea with an inlet.|Beaucoup de terres autour d'une mer intérieure et d'un bras de mer.|Mucha tierra alrededor de un mar interior con un brazo de mar.
+Viele Hügel, kein Wasser.|Many hills, no water.|Beaucoup de collines, pas d'eau.|Muchas colinas, sin agua.
+Sanftes Flachland ohne Wasser.|Gentle flat land without water.|Plaines douces sans eau.|Llanura suave sin agua.
+Dichte Wälder, Küste und kleine Seen.|Dense forests, coast and small lakes.|Forêts denses, côte et petits lacs.|Bosques densos, costa y lagos pequeños.
+Jeder Spieler auf einer großen Insel. Zum Übersetzen braucht es Schiffe oder Flugzeuge.|Each player on a large island. You need ships or aircraft to cross.|Chaque joueur sur une grande île. Il faut des navires ou des avions pour traverser.|Cada jugador en una isla grande. Para cruzar hacen falta barcos o aviones.
+Kleinere Inseln und einige unbewohnte dazwischen.|Smaller islands with some uninhabited ones in between.|Des îles plus petites et quelques îles inhabitées entre elles.|Islas más pequeñas y algunas deshabitadas entre ellas.
+Kleine Heimatinseln, ringsum offenes Meer.|Small home islands surrounded by open sea.|Petites îles natales entourées par la mer.|Pequeñas islas natales rodeadas de mar abierto.
+Hier kann nicht abgesetzt werden|Cannot unload here|Impossible de débarquer ici|Aquí no se puede desembarcar
+Start-Epoche|Starting epoch|Époque de départ|Época inicial
+End-Epoche|Final epoch|Époque finale|Época final
+Beim Mehrspielerspiel gilt die Wahl des Gastgebers.|In multiplayer the host's choice applies.|En multijoueur, le choix de l'hôte s'applique.|En multijugador vale la elección del anfitrión.
+Dies ist die letzte Epoche dieser Partie.|This is the final epoch of this game.|C'est la dernière époque de cette partie.|Esta es la última época de esta partida.
+Arbeiter kommen hier nicht hin|Your workers cannot reach this spot|Vos ouvriers ne peuvent pas atteindre cet endroit|Tus trabajadores no pueden llegar aquí
+Spiel speichern … (F5 schnell)|Save game … (F5 quick save)|Sauvegarder … (F5 rapide)|Guardar partida … (F5 rápido)
+Spiel speichern|Save game|Sauvegarder la partie|Guardar partida
+Name des Spielstands|Name of the saved game|Nom de la sauvegarde|Nombre de la partida guardada
+Neu speichern|Save as new|Nouvelle sauvegarde|Guardar como nueva
+Spielstand|Saved game|Sauvegarde|Partida guardada
+Überschreiben|Overwrite|Écraser|Sobrescribir
+Entfernen (Entf)|Remove (Del)|Supprimer (Suppr)|Eliminar (Supr)
+Umkreis räumen (Umschalt+Entf)|Clear area (Shift+Del)|Dégager la zone (Maj+Suppr)|Despejar zona (Mayús+Supr)
+Dieses Vorkommen zerstören, um Platz zu schaffen. Der Rohstoff geht verloren.|Destroy this deposit to make room. The resource is lost.|Détruire ce gisement pour faire de la place. La ressource est perdue.|Destruir este yacimiento para hacer sitio. El recurso se pierde.
+Alle gleichartigen Vorkommen im nahen Umkreis zerstören.|Destroy all deposits of the same kind nearby.|Détruire tous les gisements de même type à proximité.|Destruir todos los yacimientos del mismo tipo cercanos.
+Zu nah an fremden Gebäuden|Too close to foreign buildings|Trop près de bâtiments étrangers|Demasiado cerca de edificios ajenos
+Nur in der Nähe eigener Gebäude oder Einheiten möglich|Only possible near your own buildings or units|Possible uniquement près de vos bâtiments ou unités|Solo cerca de tus edificios o unidades
+Hauptmonitor|Main monitor|Écran principal|Monitor principal
+Spiel wirklich beenden?\nNicht gespeicherter Fortschritt geht verloren.|Really quit the game?\nUnsaved progress will be lost.|Quitter le jeu ?\nLa progression non sauvegardée sera perdue.|¿Salir del juego?\nSe perderá el progreso no guardado.
+Beenden|Quit|Quitter|Salir
+Abbrechen|Cancel|Annuler|Cancelar
+Gruppe %d: %d Einheiten, Klick wählt aus, zweiter Klick springt hin|Group %d: %d units, click selects, click again to jump there|Groupe %d : %d unités, clic pour choisir, deuxième clic pour y aller|Grupo %d: %d unidades, clic para elegir, segundo clic para ir allí
+Team|Team|Équipe|Equipo
+Kein Team|No team|Aucune équipe|Sin equipo
+Team %d|Team %d|Équipe %d|Equipo %d
+Teams der Computergegner|Computer opponents' teams|Équipes des adversaires|Equipos de los rivales
+Spieler im selben Team sind verbündet. Ohne Team ist jeder gegen jeden.|Players on the same team are allies. Without a team it is everyone against everyone.|Les joueurs d'une même équipe sont alliés. Sans équipe, c'est chacun pour soi.|Los jugadores del mismo equipo son aliados. Sin equipo, todos contra todos.
+Kein Platz am Ufer|No room on the shore|Pas de place sur la rive|No hay sitio en la orilla
+Nr.|No.|N°|N.º
+Name|Name|Nom|Nombre
+Typ|Type|Type|Tipo
+Volk|Civilization|Civilisation|Civilización
+Farbe|Colour|Couleur|Color
+KI-Stufe|AI level|Niveau IA|Nivel IA
+Bereit|Ready|Prêt|Listo
+Ping|Ping|Ping|Ping
+Offen|Open|Ouvert|Abierto
+Geschlossen|Closed|Fermé|Cerrado
+Mensch|Human|Humain|Humano
+Computer|Computer|Ordinateur|Ordenador
+Gastgeber|Host|Hôte|Anfitrión
+Wartet|Waiting|En attente|Esperando
+Computer hinzufügen|Add computer|Ajouter un ordinateur|Añadir ordenador
+Setzt einen Computergegner auf den ersten offenen Platz.|Puts a computer opponent on the first open slot.|Place un adversaire ordinateur sur la première place libre.|Pone un rival de ordenador en el primer puesto libre.
+Einstellungen der Mitspieler sperren|Lock players' settings|Verrouiller les réglages des joueurs|Bloquear ajustes de los jugadores
+Mitspieler können Volk, Farbe und Team dann nicht mehr selbst ändern.|Players can then no longer change their civilization, colour and team themselves.|Les joueurs ne peuvent alors plus changer eux-mêmes leur civilisation, couleur et équipe.|Los jugadores ya no podrán cambiar su civilización, color y equipo.
+Einstellungen vom Gastgeber gesperrt|Settings locked by the host|Réglages verrouillés par l'hôte|Ajustes bloqueados por el anfitrión
+„Offen“ oder „Geschlossen“ entfernt den Mitspieler aus der Lobby.|"Open" or "Closed" removes the player from the lobby.|« Ouvert » ou « Fermé » retire le joueur du salon.|«Abierto» o «Cerrado» saca al jugador de la sala.
+Ohne Team (jeder gegen jeden)|No team (everyone against everyone)|Sans équipe (chacun pour soi)|Sin equipo (todos contra todos)
+Verbinde mit dem Gastgeber …|Connecting to the host …|Connexion à l'hôte …|Conectando con el anfitrión …
+Noch nicht alle Mitspieler sind bereit.|Not all players are ready yet.|Tous les joueurs ne sont pas encore prêts.|Aún no todos los jugadores están listos.
+Es braucht mindestens zwei Spieler.|At least two players are needed.|Il faut au moins deux joueurs.|Se necesitan al menos dos jugadores.
+Der Gastgeber hat dich aus der Lobby entfernt.|The host removed you from the lobby.|L'hôte t'a retiré du salon.|El anfitrión te ha sacado de la sala.
+Die Lobby ist voll.|The lobby is full.|Le salon est plein.|La sala está llena.
+Lobby verlassen|Leave lobby|Quitter le salon|Salir de la sala
+Einzelspiel mit den Computergegnern aus der Tabelle.|Single player game with the computer opponents from the table.|Partie solo contre les adversaires ordinateur du tableau.|Partida individual con los rivales de ordenador de la tabla.
+Keine Netzwerkverbindung gefunden|No network connection found|Aucune connexion réseau trouvée|No se encontró conexión de red
+Deine IP-Adresse: %s (Port %d)|Your IP address: %s (port %d)|Ton adresse IP : %s (port %d)|Tu dirección IP: %s (puerto %d)
+Mitspieler tragen diese Adresse beim Beitreten als IP-Adresse ein.|Other players enter this address as the IP address when joining.|Les autres joueurs saisissent cette adresse comme adresse IP pour rejoindre.|Los demás jugadores introducen esta dirección como IP al unirse.
+Start abgebrochen.|Start cancelled.|Lancement annulé.|Inicio cancelado.
+Alle Spieler sind im selben Team. Es braucht mindestens zwei gegnerische Parteien.|All players are on the same team. At least two opposing sides are needed.|Tous les joueurs sont dans la même équipe. Il faut au moins deux camps adverses.|Todos los jugadores están en el mismo equipo. Se necesitan al menos dos bandos rivales.
+Die End-Epoche liegt vor der Start-Epoche.|The end epoch is before the start epoch.|L'époque finale précède l'époque de départ.|La época final es anterior a la época inicial.
+Noch nicht bereit: %s|Not ready yet: %s|Pas encore prêt : %s|Aún no está listo: %s
+Start abgebrochen: Die Einstellungen haben sich geändert.|Start cancelled: the settings have changed.|Lancement annulé : les paramètres ont changé.|Inicio cancelado: la configuración ha cambiado.
+Start abgebrochen: Ein Mitspieler hat die Verbindung verloren.|Start cancelled: a player lost the connection.|Lancement annulé : un joueur a perdu la connexion.|Inicio cancelado: un jugador perdió la conexión.
+Startvorrat|Starting resources|Ressources de départ|Recursos iniciales
+Niedrig|Low|Faibles|Bajos
+Hoch|High|Élevées|Altos
+Sehr hoch|Very high|Très élevées|Muy altos
+Rohstoffe zu Beginn: Niedrig halb so viel, Hoch doppelt, Sehr hoch fünfmal so viel.|Resources at the start: Low is half as much, High double, Very high five times as much.|Ressources au départ : Faibles la moitié, Élevées le double, Très élevées cinq fois plus.|Recursos al inicio: Bajos la mitad, Altos el doble, Muy altos cinco veces más.
+Keine|None|Aucune|Ninguno
+Bevölkerung|Population|Population|Población
+Höchstzahl an Einheiten je Spieler (Häuser zählen nur bis zu dieser Grenze).|Maximum number of units per player (houses only count up to this limit).|Nombre maximal d'unités par joueur (les maisons ne comptent que jusqu'à cette limite).|Número máximo de unidades por jugador (las casas solo cuentan hasta este límite).
+Teamstart|Team start|Départ d'équipe|Inicio de equipo
+Zusammen|Together|Ensemble|Juntos
+Verteilt|Spread out|Dispersé|Repartidos
+Zusammen: Verbündete beginnen nebeneinander, zwischen den Teams bleibt mehr Abstand.|Together: allies start next to each other, with more space between the teams.|Ensemble : les alliés commencent côte à côte, avec plus d'espace entre les équipes.|Juntos: los aliados empiezan uno al lado del otro, con más espacio entre equipos.
+Startplätze|Start positions|Positions de départ|Posiciones iniciales
+Nach Platz|By slot|Par place|Por puesto
+Zufällig|Random|Aléatoire|Aleatorio
+Zufällig: Die Reihenfolge der Startplätze wird beim Start ausgewürfelt.|Random: the order of the start positions is rolled when the game starts.|Aléatoire : l'ordre des positions de départ est tiré au sort au lancement.|Aleatorio: el orden de las posiciones iniciales se sortea al empezar.
+Meldet dem Gastgeber, dass du startbereit bist. Jede Änderung an deinem Platz nimmt das zurück.|Tells the host you are ready to start. Any change to your slot withdraws it.|Indique à l'hôte que tu es prêt. Toute modification de ta place l'annule.|Avisa al anfitrión de que estás listo. Cualquier cambio en tu puesto lo anula.
+Start in %d … (abbrechen)|Starting in %d … (cancel)|Lancement dans %d … (annuler)|Inicio en %d … (cancelar)
+Bereit gemeldet|Ready|Prêt|Listo
+Start in %d …|Starting in %d …|Lancement dans %d …|Inicio en %d …
+Spielstil|Play style|Style de jeu|Estilo de juego
+Ausgewogen|Balanced|Équilibré|Equilibrado
+Angriffslustig|Aggressive|Agressif|Agresivo
+Verteidigend|Defensive|Défensif|Defensivo
+Wirtschaftlich|Economic|Économique|Económico
+Der Spielstil wird beim Start ausgewürfelt.|The play style is rolled when the game starts.|Le style de jeu est tiré au sort au lancement.|El estilo de juego se sortea al empezar.
+Baut, forscht und greift gleichmäßig an.|Builds, researches and attacks evenly.|Construit, recherche et attaque de façon équilibrée.|Construye, investiga y ataca de forma equilibrada.
+Greift früh und oft an, baut mehr Kasernen.|Attacks early and often, builds more barracks.|Attaque tôt et souvent, construit plus de casernes.|Ataca pronto y a menudo, construye más cuarteles.
+Baut Türme, hält viele Truppen daheim, greift selten an.|Builds towers, keeps many troops at home, rarely attacks.|Construit des tours, garde beaucoup de troupes chez lui, attaque rarement.|Construye torres, mantiene muchas tropas en casa, ataca rara vez.
+Viele Bürger, schneller Aufstieg, greift später mit großer Armee an.|Many citizens, fast advancement, attacks later with a large army.|Beaucoup de citoyens, progression rapide, attaque plus tard avec une grande armée.|Muchos ciudadanos, avance rápido, ataca más tarde con un gran ejército.
+Teams vom Gastgeber gesperrt|Teams locked by the host|Équipes verrouillées par l'hôte|Equipos bloqueados por el anfitrión
+%d Teams|%d teams|%d équipes|%d equipos
+Anzahl der Teams für die zufällige Verteilung.|Number of teams for the random distribution.|Nombre d'équipes pour la répartition aléatoire.|Número de equipos para el reparto aleatorio.
+Teams zufällig|Random teams|Équipes aléatoires|Equipos aleatorios
+Verteilt alle Spieler zufällig und möglichst gleich groß auf die Teams (Menschen zuerst gleichmäßig).|Distributes all players randomly into teams of equal size where possible (humans spread evenly first).|Répartit tous les joueurs au hasard en équipes de taille aussi égale que possible (les humains d'abord).|Reparte a todos los jugadores al azar en equipos lo más iguales posible (primero los humanos).
+Teams sperren|Lock teams|Verrouiller les équipes|Bloquear equipos
+Mitspieler können ihr Team dann nicht mehr selbst wechseln.|Other players can then no longer change their team themselves.|Les autres joueurs ne peuvent alors plus changer d'équipe eux-mêmes.|Los demás jugadores ya no pueden cambiar de equipo por sí mismos.
+Spieler aus der Lobby entfernen (Platz wird wieder offen).|Remove the player from the lobby (the slot becomes open again).|Retirer le joueur du salon (la place redevient libre).|Quitar al jugador de la sala (el puesto vuelve a quedar libre).
+Zufälliges Volk|Random civilization|Civilisation aléatoire|Civilización aleatoria
+Das Volk wird beim Start ausgewürfelt.|The civilization is rolled when the game starts.|La civilisation est tirée au sort au lancement.|La civilización se sortea al empezar.
+%s hat die Verbindung verloren.|%s has lost the connection.|%s a perdu la connexion.|%s ha perdido la conexión.
+%s hat die Verbindung verloren. Der Computer übernimmt in 60 Sekunden.|%s has lost the connection. The computer takes over in 60 seconds.|%s a perdu la connexion. L'ordinateur prend le relais dans 60 secondes.|%s ha perdido la conexión. El ordenador toma el control en 60 segundos.
+%s hat noch kein Volk.|%s has no civilization yet.|%s n'a pas encore de civilisation.|%s aún no tiene civilización.
+%s ist mehreren Völkern zugeordnet.|%s is assigned to several civilizations.|%s est attribué à plusieurs civilisations.|%s está asignado a varias civilizaciones.
+%s ist wieder im Spiel.|%s is back in the game.|%s est de retour dans la partie.|%s ha vuelto a la partida.
+%s wurde besiegt.|%s has been defeated.|%s a été vaincu.|%s ha sido derrotado.
+Alle Parteien wurden gleichzeitig vernichtet.|All sides were destroyed at the same time.|Tous les camps ont été détruits en même temps.|Todos los bandos fueron destruidos a la vez.
+Als Zuschauer siehst du weiter alles, was dein Team sieht. Steuern kannst du nichts mehr.|As a spectator you still see everything your team sees. You can no longer control anything.|En tant que spectateur, tu vois toujours ce que voit ton équipe. Tu ne peux plus rien contrôler.|Como espectador sigues viendo todo lo que ve tu equipo. Ya no puedes controlar nada.
+Art|Type|Type|Tipo
+Atomwaffen|Nuclear weapons|Armes nucléaires|Armas nucleares
+Aus (0 %)|Off (0 %)|Désactivé (0 %)|Desactivado (0 %)
+Behalten|Keep|Conserver|Mantener
+Besiegt|Defeated|Vaincu|Derrotado
+Computer (KI)|Computer (AI)|Ordinateur (IA)|Ordenador (IA)
+Deine Streitkräfte wurden besiegt. Dein Team ist ausgeschieden.|Your forces have been defeated. Your team is out.|Tes forces ont été vaincues. Ton équipe est éliminée.|Tus fuerzas han sido derrotadas. Tu equipo está eliminado.
+Deine Streitkräfte wurden besiegt. Dein Team kämpft weiter.|Your forces have been defeated. Your team fights on.|Tes forces ont été vaincues. Ton équipe continue le combat.|Tus fuerzas han sido derrotadas. Tu equipo sigue luchando.
+Der Computer übernimmt vorübergehend das Volk von %s.|The computer temporarily takes over the civilization of %s.|L'ordinateur reprend temporairement la civilisation de %s.|El ordenador toma temporalmente la civilización de %s.
+Der Spielstand ist beschädigt.|The saved game is damaged.|La sauvegarde est endommagée.|La partida guardada está dañada.
+Der Spielstand ist leer oder beschädigt.|The saved game is empty or damaged.|La sauvegarde est vide ou endommagée.|La partida guardada está vacía o dañada.
+Der Spielstand ist unvollständig (%s fehlt).|The saved game is incomplete (%s missing).|La sauvegarde est incomplète (%s manquant).|La partida guardada está incompleta (falta %s).
+Der Spielstand ist zu alt oder beschädigt.|The saved game is too old or damaged.|La sauvegarde est trop ancienne ou endommagée.|La partida guardada es demasiado antigua o está dañada.
+Der Spielstand stammt aus einer neueren Spielversion.|The saved game comes from a newer game version.|La sauvegarde provient d'une version plus récente du jeu.|La partida guardada procede de una versión más reciente.
+Der Spielstand wurde nicht gefunden.|The saved game was not found.|La sauvegarde est introuvable.|No se encontró la partida guardada.
+Die Partie läuft bereits.|The game is already running.|La partie est déjà en cours.|La partida ya está en marcha.
+Die Partie läuft bereits. Wiedereinstieg nicht möglich (unbekannte oder schon benutzte Kennung).|The game is already running. Rejoining is not possible (unknown or already used code).|La partie est déjà en cours. Impossible de revenir (code inconnu ou déjà utilisé).|La partida ya está en marcha. No es posible volver a entrar (código desconocido o ya usado).
+Die Verbindung zum Gastgeber ist abgebrochen. Die Partie ist beendet; du kannst ihr wieder beitreten, sobald der Gastgeber erneut eröffnet.|The connection to the host was lost. The game has ended; you can rejoin once the host opens it again.|La connexion à l'hôte a été perdue. La partie est terminée ; tu pourras la rejoindre dès que l'hôte la rouvrira.|Se perdió la conexión con el anfitrión. La partida ha terminado; podrás volver a unirte cuando el anfitrión la abra de nuevo.
+Ein zugeordneter Spieler ist nicht mehr verbunden.|An assigned player is no longer connected.|Un joueur attribué n'est plus connecté.|Un jugador asignado ya no está conectado.
+Einheiten|Units|Unités|Unidades
+Epoche|Epoch|Époque|Época
+Ergebnis|Result|Résultat|Resultado
+Gebäude|Buildings|Bâtiments|Edificios
+Gespeicherter Spieler|Saved player|Joueur sauvegardé|Jugador guardado
+KI übernimmt jetzt|AI takes over now|L'IA prend le relais|La IA toma el control
+LAN: Mitspieler müssen vorher beigetreten sein. Vor dem Laden legst du fest, wer welches Volk übernimmt.|LAN: other players must have joined first. Before loading you decide who takes which civilization.|LAN : les autres joueurs doivent déjà avoir rejoint. Avant le chargement, tu choisis qui reprend quelle civilisation.|LAN: los demás jugadores deben haberse unido antes. Antes de cargar decides quién toma cada civilización.
+Mittel (50 %)|Medium (50 %)|Moyen (50 %)|Medio (50 %)
+Name gleich|same name|même nom|mismo nombre
+Neu verteilen|Redistribute|Redistribuer|Redistribuir
+Partie angehalten.|Game paused.|Partie en pause.|Partida en pausa.
+Partie angehalten: %s hat die Verbindung verloren.|Game paused: %s has lost the connection.|Partie en pause : %s a perdu la connexion.|Partida en pausa: %s ha perdido la conexión.
+Partie vom Gastgeber angehalten.|Game paused by the host.|Partie mise en pause par l'hôte.|Partida pausada por el anfitrión.
+Pause / Weiter|Pause / Resume|Pause / Reprendre|Pausa / Seguir
+Reduziert (25 %)|Reduced (25 %)|Réduit (25 %)|Reducido (25 %)
+Schaden einer Atomexplosion an Verbündeten. Eigene Einheiten trifft sie immer voll.|Damage of a nuclear explosion to allies. Your own units always take full damage.|Dégâts d'une explosion nucléaire aux alliés. Tes propres unités subissent toujours tous les dégâts.|Daño de una explosión nuclear a los aliados. Tus propias unidades siempre reciben daño completo.
+Sicherung|Backup|Sauvegarde de secours|Copia de seguridad
+Sicherung speichern|Save backup|Enregistrer une sauvegarde|Guardar copia
+Sieger|Winner|Vainqueur|Ganador
+So laden|Load like this|Charger ainsi|Cargar así
+Spiel verlassen|Leave game|Quitter la partie|Abandonar partida
+Spieldauer: %s|Game time: %s|Durée de la partie : %s|Duración: %s
+Spieler zuordnen|Assign players|Attribuer les joueurs|Asignar jugadores
+Spieler, Teams oder Karte haben sich geändert: Die von Hand gesetzten Startplätze passen nicht mehr.|Players, teams or map have changed: the manually placed start positions no longer fit.|Joueurs, équipes ou carte ont changé : les positions de départ placées à la main ne conviennent plus.|Han cambiado jugadores, equipos o mapa: las posiciones iniciales colocadas a mano ya no encajan.
+Spielstand speichern|Save game|Sauvegarder la partie|Guardar partida
+Unbekannter Spielerplatz im Spielstand.|Unknown player slot in the saved game.|Place de joueur inconnue dans la sauvegarde.|Puesto de jugador desconocido en la partida guardada.
+Unentschieden|Draw|Match nul|Empate
+Verbindungsverlust|Connection loss|Perte de connexion|Pérdida de conexión
+Verbündetenschaden|Allied damage|Dégâts aux alliés|Daño a aliados
+Verlierer|Loser|Perdant|Perdedor
+Volk, Einheiten und Team bleiben erhalten. Mit seiner Kennung kann der Spieler wieder beitreten.|Civilization, units and team are kept. With their code the player can rejoin.|Civilisation, unités et équipe sont conservées. Avec son code, le joueur peut revenir.|Se conservan civilización, unidades y equipo. Con su código el jugador puede volver.
+Vollständig (100 %)|Full (100 %)|Complet (100 %)|Completo (100 %)
+Was mit dem Volk eines Mitspielers geschieht, dessen Verbindung während der Partie abbricht.|What happens to the civilization of a player whose connection drops during the game.|Ce qui arrive à la civilisation d'un joueur dont la connexion tombe pendant la partie.|Qué ocurre con la civilización de un jugador cuya conexión se corta durante la partida.
+Wer übernimmt welches gespeicherte Volk? Nicht besetzte Völker spielt der Computer mit dem gespeicherten Stand weiter.|Who takes which saved civilization? Unassigned civilizations are played on by the computer from the saved state.|Qui reprend quelle civilisation sauvegardée ? Les civilisations non attribuées sont jouées par l'ordinateur à partir de l'état sauvegardé.|¿Quién toma cada civilización guardada? Las no asignadas las sigue jugando el ordenador desde el estado guardado.
+Wie viel Flächenschaden (Artillerie, Bomben, Torpedos ...) Verbündete von deinen Waffen bekommen.\nEigene Einheiten bekommen wie bisher den halben Flächenschaden.|How much area damage (artillery, bombs, torpedoes ...) allies take from your weapons.\nYour own units still take half area damage.|Dégâts de zone (artillerie, bombes, torpilles ...) subis par les alliés à cause de tes armes.\nTes propres unités subissent toujours la moitié.|Cuánto daño de área (artillería, bombas, torpedos ...) reciben los aliados de tus armas.\nTus propias unidades siguen recibiendo la mitad.
+Wiedereinstieg in die laufende Partie ...|Rejoining the running game ...|Retour dans la partie en cours ...|Volviendo a la partida en curso ...
+Zusammenfassung:|Summary:|Résumé :|Resumen:
+Zuschauen|Watch|Regarder|Observar
+Zustand|Status|État|Estado
+ausgeschieden|out|éliminé|eliminado
+bitte prüfen|please check|à vérifier|compruébalo
+erkannt|recognized|reconnu|reconocido
+im Spiel|in game|en jeu|en juego
+Übernimmt|Taken by|Repris par|Lo toma
+Wie Verbündetenschaden|Like allied damage|Comme les dégâts aux alliés|Como el daño a aliados
+Immer aus|Always off|Toujours désactivé|Siempre desactivado
+Immer voller Schaden|Always full damage|Toujours dégâts complets|Siempre daño completo
+KI übernimmt sofort|AI takes over at once|L'IA prend le relais tout de suite|La IA toma el control al instante
+KI übernimmt nach 60 s|AI takes over after 60 s|L'IA prend le relais après 60 s|La IA toma el control tras 60 s
+Gastgeber entscheidet|Host decides|L'hôte décide|Decide el anfitrión
+Partie pausieren|Pause the game|Mettre la partie en pause|Pausar la partida
+Computer|Computer|Ordinateur|Ordenador
+Mensch|Human|Humain|Humano
+Spieler|Player|Joueur|Jugador
+%s (Zuschauer) hat die Verbindung verloren.|%s (spectator) lost the connection.|%s (spectateur) a perdu la connexion.|%s (espectador) ha perdido la conexión.
+%s schaut wieder zu.|%s is watching again.|%s regarde de nouveau.|%s vuelve a mirar.
+Wie Verbündete|Like allies|Comme alliés|Como aliados
+Immer voll|Always full|Toujours total|Siempre total
+KI sofort|AI at once|IA immédiate|IA al instante
+KI nach 60 s|AI after 60 s|IA après 60 s|IA tras 60 s
+Gastgeber wählt|Host chooses|L'hôte choisit|Elige el host
+Schnellspiel|Quick game|Partie rapide|Partida rápida
+Partie einrichten|Set up game|Configurer la partie|Configurar partida
+Mehrspieler|Multiplayer|Multijoueur|Multijugador
+Extras|Extras|Extras|Extras
+Zurück|Back|Retour|Volver
+Spiel erstellen|Create game|Créer une partie|Crear partida
+Spiel beitreten|Join game|Rejoindre une partie|Unirse a una partida
+Beitreten|Join|Rejoindre|Unirse
+Partie starten|Start game|Lancer la partie|Empezar partida
+IP-Adresse des Gastgebers|Host IP address|Adresse IP de l'hôte|Dirección IP del anfitrión
+Bitte die IP-Adresse des Gastgebers eingeben.|Please enter the host's IP address.|Veuillez saisir l'adresse IP de l'hôte.|Introduce la dirección IP del anfitrión.
+%d KI|%d AI|%d IA|%d IA
+Lobby (Gast)|Lobby (guest)|Salon (invité)|Sala (invitado)
+Lobby (Gastgeber)|Lobby (host)|Salon (hôte)|Sala (anfitrión)
+Schnellspiel ist mit dieser Aufstellung nicht möglich: %s|Quick game is not possible with this setup: %s|Partie rapide impossible avec cette configuration : %s|La partida rápida no es posible con esta configuración: %s
+Das Spiel konnte nicht erstellt werden. Läuft auf diesem Rechner schon eine Partie als Gastgeber? (Fehler %d)|The game could not be created. Is this computer already hosting a game? (error %d)|La partie n'a pas pu être créée. Cet ordinateur héberge-t-il déjà une partie ? (erreur %d)|No se pudo crear la partida. ¿Este equipo ya aloja una partida? (error %d)
+Diese Adresse ist nicht erreichbar oder ungültig: %s|This address is unreachable or invalid: %s|Cette adresse est injoignable ou invalide : %s|Esta dirección no es accesible o no es válida: %s
+Der Gastgeber unter %s antwortet nicht. Stimmt die IP-Adresse, und hat er das Spiel schon erstellt?|The host at %s does not respond. Is the IP address correct, and has the game been created yet?|L'hôte %s ne répond pas. L'adresse IP est-elle correcte et la partie est-elle déjà créée ?|El anfitrión %s no responde. ¿Es correcta la dirección IP y ya ha creado la partida?
+Die Verbindung zur Lobby ist beendet. Der Gastgeber hat sie geschlossen oder ist nicht mehr erreichbar.|The connection to the lobby has ended. The host closed it or is no longer reachable.|La connexion au salon est terminée. L'hôte l'a fermé ou n'est plus joignable.|La conexión con la sala ha terminado. El anfitrión la cerró o ya no está accesible.
+intro_skip|Skip|Passer|Saltar
+Quellen und Lizenzen|Sources and licences|Sources et licences|Fuentes y licencias
+Von opengameart.org, Lizenz CC0:|From opengameart.org, CC0 licence:|Depuis opengameart.org, licence CC0 :|De opengameart.org, licencia CC0:
+Geräusche|Sound effects|Bruitages|Efectos de sonido
+Die Dateien sind unverändert.|The files are unmodified.|Les fichiers ne sont pas modifiés.|Los archivos no se han modificado.
+Naturmodelle|Nature models|Modèles de nature|Modelos de naturaleza
+Gebäude aller Epochen in fünf regionalen Baustilen: eigene Modelle für Vertumnus.|Buildings of all eras in five regional styles: original models made for Vertumnus.|Bâtiments de toutes les époques dans cinq styles régionaux : modèles créés pour Vertumnus.|Edificios de todas las épocas en cinco estilos regionales: modelos creados para Vertumnus.
+Mit KI erzeugt|Generated with AI|Créé avec l'IA|Creado con IA
+Einheitenstimmen, Sprecher im Intro und moderne Waffengeräusche: ElevenLabs|Unit voices, intro narrator and modern weapon sounds: ElevenLabs|Voix des unités, narrateur de l'intro et sons des armes modernes : ElevenLabs|Voces de las unidades, narrador de la introducción y sonidos de armas modernas: ElevenLabs
+Musik im Intro und im Menü: Suno|Intro and menu music: Suno|Musique de l'intro et du menu : Suno|Música de la introducción y del menú: Suno
+Hintergrundbilder: ChatGPT (OpenAI)|Background images: ChatGPT (OpenAI)|Images de fond : ChatGPT (OpenAI)|Imágenes de fondo: ChatGPT (OpenAI)
+Musik|Music|Musique|Música
+Symbole und Knöpfe: ElevenLabs, einzelne selbst gezeichnet|Icons and buttons: ElevenLabs, some drawn by hand|Icônes et boutons : ElevenLabs, certains dessinés par nos soins|Iconos y botones: ElevenLabs, algunos dibujados por nosotros
+Bürger aller Epochen und neue Fußsoldaten|Citizens of all epochs and new foot soldiers|Citoyens de toutes les époques et nouveaux fantassins|Ciudadanos de todas las épocas y nuevos soldados de a pie
+Modelle, Texturen und Bewegungen wurden für dieses Spiel geändert und stehen unter derselben Lizenz.|Models, textures and animations were modified for this game and are under the same licence.|Les modèles, textures et animations ont été modifiés pour ce jeu et sont sous la même licence.|Los modelos, texturas y animaciones se modificaron para este juego y están bajo la misma licencia.
+Kleidung und Geräte der Steinzeit sowie Kleidung, Hüte und Maschinen ab der Renaissance sind für dieses Spiel gemacht.|Stone Age clothing and tools, and the clothing, hats and machines from the Renaissance onwards, were made for this game.|Les vêtements et outils de l’âge de pierre, ainsi que les vêtements, chapeaux et machines à partir de la Renaissance, ont été créés pour ce jeu.|La ropa y las herramientas de la Edad de Piedra, así como la ropa, los sombreros y las máquinas a partir del Renacimiento, se crearon para este juego.
+Bürger-Schau|Citizen gallery|Galerie des citoyens|Galería de ciudadanos
+Die Bürger aller Epochen bei allen Tätigkeiten ansehen.|View the citizens of every epoch in all their activities.|Voir les citoyens de toutes les époques dans toutes leurs activités.|Ver a los ciudadanos de todas las épocas en todas sus actividades.
+Stehen|Standing|Debout|De pie
+Gehen|Walking|Marche|Caminar
+Holz hacken|Chopping wood|Couper du bois|Cortar leña
+Bergbau|Mining|Extraction minière|Minería
+Feldarbeit|Farming|Travail des champs|Trabajo en el campo
+Tragen|Carrying|Transport|Transportar
+Jagen und Kämpfen|Hunting and fighting|Chasse et combat|Cazar y luchar
+Sterben|Dying|Mort|Morir
+Pfeile links/rechts: Tätigkeit · hoch/runter: Epoche · Linksklick: ansehen|Arrows left/right: activity · up/down: epoch · left click: view|Flèches gauche/droite : activité · haut/bas : époque · clic gauche : voir|Flechas izquierda/derecha: actividad · arriba/abajo: época · clic izquierdo: ver
+Q/E oder rechte Maustaste ziehen: drehen · Mausrad: Zoom · WASD: schieben|Q/E or drag right mouse button: rotate · mouse wheel: zoom · WASD: move|Q/E ou glisser avec le bouton droit : tourner · molette : zoom · WASD : déplacer|Q/E o arrastrar con el botón derecho: girar · rueda: zoom · WASD: mover
+M: als schlecht markieren · O: Übersicht · Esc: zurück zum Menü|M: mark as bad · O: overview · Esc: back to the menu|M : marquer comme mauvais · O : vue d’ensemble · Échap : retour au menu|M: marcar como malo · O: vista general · Esc: volver al menú
+Nr. %d von %d: %s, %s|No. %d of %d: %s, %s|N° %d sur %d : %s, %s|N.º %d de %d: %s, %s
+SCHLECHT|BAD|MAUVAIS|MALO
+Markiert: %s|Marked: %s|Marqués : %s|Marcados: %s
+nichts|none|aucun|ninguno
+Mann|Man|Homme|Hombre
+Frau|Woman|Femme|Mujer
+Soldaten-Schau|Soldier gallery|Galerie des soldats|Galería de soldados
+Die neuen Fußsoldaten beim Stehen, Gehen und Kämpfen ansehen.|View the new foot soldiers standing, walking and fighting.|Voir les nouveaux fantassins immobiles, en marche et au combat.|Ver a los nuevos soldados de a pie quietos, caminando y luchando.
+Kämpfen|Fighting|Combat|Combatir
+Pfeile links/rechts: Bewegung · hoch/runter: Einheit · Linksklick: ansehen|Arrows left/right: movement · up/down: unit · left click: view|Flèches gauche/droite : mouvement · haut/bas : unité · clic gauche : voir|Flechas izquierda/derecha: movimiento · arriba/abajo: unidad · clic izquierdo: ver
+Schiffsmodelle|Ship models|Modèles de navires|Modelos de barcos
+Schiffe und Flöße: eigene Modelle für Vertumnus.|Ships and rafts: original models made for Vertumnus.|Navires et radeaux : modèles créés pour Vertumnus.|Barcos y balsas: modelos creados para Vertumnus.
+Fahrzeuge, Flugzeuge, Tiere und Gelände|Vehicles, aircraft, animals and terrain|Véhicules, avions, animaux et terrain|Vehículos, aviones, animales y terreno
+Eigene Modelle und selbst gezeichnete Texturen für Vertumnus.|Original models and hand-made textures created for Vertumnus.|Modèles et textures créés pour Vertumnus.|Modelos y texturas propios creados para Vertumnus.
+Eine Drohne ist mit leerem Akku abgestürzt|A drone crashed with an empty battery|Un drone s’est écrasé, batterie vide|Un dron se estrelló sin batería
+Drohnen: höchstens %d (je Station %d)|Drones: at most %d (%d per station)|Drones : %d au maximum (%d par station)|Drones: %d como máximo (%d por estación)
+Drohnen: %d / %d|Drones: %d / %d|Drones : %d / %d|Drones: %d / %d
+Landeplätze belegt: %d / %d|Landing pads in use: %d / %d|Aires occupées : %d / %d|Plataformas ocupadas: %d / %d
+Akku: %d %%|Battery: %d %%|Batterie : %d %%|Batería: %d %%
+Funk gestört|Signal jammed|Signal brouillé|Señal interferida
+Fliegt zum Laden|Returning to recharge|Retour pour recharge|Vuelve a cargar
+Lädt an der Station|Charging at the station|En charge à la station|Cargando en la estación
+Störradius: %d|Jamming radius: %d|Rayon de brouillage : %d|Radio de interferencia: %d
+Drohnen im Schwarm: %d / %d|Drones in swarm: %d / %d|Drones dans l’essaim : %d / %d|Drones en el enjambre: %d / %d
+Schriften|Fonts|Polices|Tipografías
+Bürger im Umkreis arbeiten 10 % schneller, der Epochenaufstieg kostet 5 % weniger. Mehrere Tempel zählen einmal.|Citizens nearby work 10% faster and advancing an epoch costs 5% less. Several temples count once.|Les citoyens à proximité travaillent 10 % plus vite et le passage d'époque coûte 5 % de moins. Plusieurs temples comptent une fois.|Los ciudadanos cercanos trabajan un 10 % más rápido y avanzar de época cuesta un 5 % menos. Varios templos cuentan una vez.
+Heilt Bürger, Fußsoldaten und Reiter im Umkreis.|Heals citizens, foot soldiers and cavalry nearby.|Soigne les citoyens, fantassins et cavaliers à proximité.|Cura a ciudadanos, infantería y caballería cercanos.
+Alle Forschungen laufen 15 % schneller. Mehrere Universitäten zählen einmal.|All research runs 15% faster. Several universities count once.|Toutes les recherches vont 15 % plus vite. Plusieurs universités comptent une fois.|Todas las investigaciones van un 15 % más rápido. Varias universidades cuentan una vez.
+Besonderheit|Special trait|Particularité|Particularidad
+Bürger tragen %d%% mehr|citizens carry %d%% more|les citoyens portent %d%% de plus|los ciudadanos cargan %d%% más
+Forschung %d%% schneller|research %d%% faster|recherche %d%% plus rapide|investigación %d%% más rápida
+Reiter +%d%% Lebenspunkte|cavalry +%d%% health|cavalerie +%d%% points de vie|caballería +%d%% de vida
+Tempel wirken %d%% weiter|temples reach %d%% further|temples : portée +%d%%|templos: alcance +%d%%
+Epochenaufstieg %d%% billiger|epoch advance %d%% cheaper|passage d'époque %d%% moins cher|avance de época %d%% más barato
+Schiffe +%d%% Lebenspunkte|ships +%d%% health|navires +%d%% points de vie|barcos +%d%% de vida
+Hospitäler heilen %d%% schneller|hospitals heal %d%% faster|les hôpitaux soignent %d%% plus vite|los hospitales curan %d%% más rápido
+Bürger bauen %d%% schneller|citizens build %d%% faster|les citoyens construisent %d%% plus vite|los ciudadanos construyen %d%% más rápido
+Tempel: Bürger arbeiten weitere %d%% schneller|temples: citizens work another %d%% faster|temples : les citoyens travaillent encore %d%% plus vite|templos: los ciudadanos trabajan otro %d%% más rápido
+Bürger|Citizens|Citoyens|Ciudadanos
+Fußsoldaten|Foot soldiers|Fantassins|Soldados de a pie
+Fernkämpfer|Ranged fighters|Tireurs à distance|Combatientes a distancia
+Reiter|Cavalry|Cavaliers|Caballería
+Belagerungswaffen|Siege weapons|Armes de siège|Armas de asedio
+Schiffe|Ships|Navires|Barcos
+Flugzeuge|Aircraft|Avions|Aviones
+Drohnen|Drones|Drones|Drones
+Große Kriegsschiffe und Träger|Large warships and carriers|Grands navires de guerre et porte-avions|Grandes buques de guerra y portaaviones
+Leichte Kriegsschiffe und Kreuzer|Light warships and cruisers|Navires de guerre légers et croiseurs|Buques de guerra ligeros y cruceros
+Wohnraum: 5 Plätze, 7 ab Epoche 6, 10 ab Epoche 10. Bestehende Häuser wachsen mit.|Housing: 5 places, 7 from epoch 6, 10 from epoch 10. Existing houses grow too.|Logement : 5 places, 7 dès l’époque 6, 10 dès l’époque 10. Les maisons existantes en profitent aussi.|Viviendas: 5 plazas, 7 desde la época 6, 10 desde la época 10. Las casas existentes también crecen.
+Mehr Lebenspunkte und Bevölkerung, stärkere Verteidigung|More hit points and population, stronger defence|Plus de points de vie et de population, meilleure défense|Más puntos de vida y población, mejor defensa
+Der Vermittler wird nach einem Code gefragt …|Asking the relay server for a code …|Demande d’un code au serveur relais …|Pidiendo un código al servidor de enlace …
+Der Vermittler sucht die Partie …|The relay server is looking for the game …|Le serveur relais recherche la partie …|El servidor de enlace busca la partida …
+Die Partie ist im Internet erreichbar. Gib deinen Mitspielern den Code %s.|The game can be reached over the internet. Give the other players the code %s.|La partie est accessible par Internet. Donne le code %s aux autres joueurs.|La partida está disponible en Internet. Da el código %s a los demás jugadores.
+Die Verbindung zum Vermittler ist unterbrochen und wird neu aufgebaut. Neue Mitspieler können gerade nicht beitreten.|The connection to the relay server was lost and is being restored. New players cannot join right now.|La connexion au serveur relais est interrompue et va être rétablie. De nouveaux joueurs ne peuvent pas rejoindre pour le moment.|Se ha interrumpido la conexión con el servidor de enlace y se está restableciendo. Ahora no pueden unirse nuevos jugadores.
+Diesen Code gibt es nicht (mehr). Bitte prüfe die Eingabe oder frage den Gastgeber nach dem aktuellen Code.|This code does not exist (any more). Please check it or ask the host for the current code.|Ce code n’existe pas (ou plus). Vérifie la saisie ou demande le code actuel à l’hôte.|Este código no existe (o ya no). Compruébalo o pide al anfitrión el código actual.
+Der Gastgeber hat eine andere Spielversion. Bitte spielt beide mit derselben Fassung.|The host has a different game version. Please both use the same version.|L’hôte a une autre version du jeu. Utilisez tous les deux la même version.|El anfitrión tiene otra versión del juego. Usad ambos la misma versión.
+Der Gastgeber ist gerade nicht mit dem Vermittler verbunden. Bitte versuche es gleich noch einmal.|The host is not connected to the relay server right now. Please try again in a moment.|L’hôte n’est pas connecté au serveur relais pour le moment. Réessaie dans un instant.|El anfitrión no está conectado ahora al servidor de enlace. Inténtalo de nuevo en un momento.
+In dieser Partie ist kein Platz mehr frei.|There is no free place left in this game.|Il n’y a plus de place dans cette partie.|No queda ninguna plaza libre en esta partida.
+Der Vermittler ist ausgelastet. Bitte versuche es später noch einmal.|The relay server is busy. Please try again later.|Le serveur relais est surchargé. Réessaie plus tard.|El servidor de enlace está saturado. Inténtalo más tarde.
+Zu viele Versuche von diesem Internetanschluss. Bitte warte zehn Minuten.|Too many attempts from this internet connection. Please wait ten minutes.|Trop de tentatives depuis cette connexion Internet. Attends dix minutes.|Demasiados intentos desde esta conexión a Internet. Espera diez minutos.
+Der Vermittler passt nicht zu dieser Spielversion.|The relay server does not match this game version.|Le serveur relais ne correspond pas à cette version du jeu.|El servidor de enlace no corresponde a esta versión del juego.
+Der Vermittler %s ist nicht erreichbar. Besteht eine Internetverbindung?|The relay server %s cannot be reached. Is there an internet connection?|Le serveur relais %s est injoignable. Y a-t-il une connexion Internet ?|No se puede acceder al servidor de enlace %s. ¿Hay conexión a Internet?
+Internet-Code wird angefordert …|Requesting internet code …|Demande du code Internet …|Solicitando código de Internet …
+Internet-Code: %s|Internet code: %s|Code Internet : %s|Código de Internet: %s
+(Vermittler gerade nicht verbunden)|(relay server not connected right now)|(serveur relais non connecté pour le moment)|(servidor de enlace no conectado ahora)
+Der Vermittler kennt die Partie, aber der Gastgeber antwortet nicht. Bitte versuche es noch einmal.|The relay server knows the game, but the host does not answer. Please try again.|Le serveur relais connaît la partie, mais l’hôte ne répond pas. Réessaie.|El servidor de enlace conoce la partida, pero el anfitrión no responde. Inténtalo de nuevo.
+Im eigenen Netzwerk|On your own network|Sur ton propre réseau|En tu propia red
+Über das Internet|Over the internet|Par Internet|Por Internet
+Internetspiel erstellen|Create internet game|Créer une partie Internet|Crear partida por Internet
+Mit Code beitreten|Join with a code|Rejoindre avec un code|Unirse con un código
+Vermittler einstellen|Set relay server|Régler le serveur relais|Ajustar servidor de enlace
+Code des Gastgebers|Host’s code|Code de l’hôte|Código del anfitrión
+Der Vermittler bringt Spieler über das Internet zusammen. Alle Mitspieler brauchen denselben. Leer lassen für den voreingestellten.|The relay server connects players over the internet. All players need the same one. Leave empty for the default.|Le serveur relais met les joueurs en relation par Internet. Tous ont besoin du même. Laisse vide pour celui par défaut.|El servidor de enlace conecta a los jugadores por Internet. Todos necesitan el mismo. Déjalo vacío para el predeterminado.
+Adresse, wenn nötig mit Port|Address, with port if needed|Adresse, avec le port si nécessaire|Dirección, con puerto si hace falta
+Übernehmen|Apply|Appliquer|Aplicar
+Vermittler: %s|Relay server: %s|Serveur relais : %s|Servidor de enlace: %s
+Bitte den Code des Gastgebers eingeben. Er hat sechs Zeichen.|Please enter the host’s code. It has six characters.|Saisis le code de l’hôte. Il comporte six caractères.|Introduce el código del anfitrión. Tiene seis caracteres.
+Code kopieren|Copy code|Copier le code|Copiar código
+Kopiert den Code, damit du ihn deinen Mitspielern schicken kannst.|Copies the code so that you can send it to the other players.|Copie le code pour que tu puisses l’envoyer aux autres joueurs.|Copia el código para que puedas enviarlo a los demás jugadores.
+Code kopiert.|Code copied.|Code copié.|Código copiado.
+Mitspieler wählen „Mit Code beitreten“ und geben diesen Code ein.|Other players choose “Join with a code” and enter this code.|Les autres joueurs choisissent « Rejoindre avec un code » et saisissent ce code.|Los demás jugadores eligen «Unirse con un código» e introducen este código.
+Mit dem Vermittler %s kam keine sichere Verbindung zustande. Bitte prüfe die Adresse und die Uhrzeit dieses Rechners.|No secure connection to the relay server %s could be made. Please check the address and this computer’s clock.|Aucune connexion sécurisée au serveur relais %s n’a pu être établie. Vérifie l’adresse et l’heure de cet ordinateur.|No se ha podido establecer una conexión segura con el servidor de enlace %s. Comprueba la dirección y la hora de este ordenador.
+(direkt verbunden: %d von %d)|(connected directly: %d of %d)|(connexion directe : %d sur %d)|(conexión directa: %d de %d)

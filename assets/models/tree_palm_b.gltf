@@ -1,0 +1,182 @@
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "Vertumnus prop generator"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "name": "tree_palm_b",
+   "mesh": 0
+  }
+ ],
+ "meshes": [
+  {
+   "name": "tree_palm_b",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 4,
+     "material": 1
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "bark_dark",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 0
+    },
+    "metallicFactor": 0.0,
+    "roughnessFactor": 0.95
+   },
+   "doubleSided": true,
+   "image": "bark_dark.png"
+  },
+  {
+   "name": "frond_green",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 1
+    },
+    "metallicFactor": 0.0,
+    "roughnessFactor": 0.95
+   },
+   "doubleSided": true,
+   "image": "frond_green.png"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 3636,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 3636,
+   "byteLength": 3636,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 7272,
+   "byteLength": 2424,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 9696,
+   "byteLength": 1512,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 11208,
+   "byteLength": 1608,
+   "target": 34963
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "byteOffset": 0,
+   "componentType": 5126,
+   "count": 303,
+   "type": "VEC3",
+   "min": [
+    -2.510503507401677,
+    0.0,
+    -3.230503507401677
+   ],
+   "max": [
+    3.9505035074016766,
+    4.866090625,
+    3.230503507401677
+   ]
+  },
+  {
+   "bufferView": 1,
+   "byteOffset": 0,
+   "componentType": 5126,
+   "count": 303,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "byteOffset": 0,
+   "componentType": 5126,
+   "count": 303,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "byteOffset": 0,
+   "componentType": 5125,
+   "count": 378,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "byteOffset": 0,
+   "componentType": 5125,
+   "count": 402,
+   "type": "SCALAR"
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "tree_palm_b.bin",
+   "byteLength": 12816
+  }
+ ],
+ "images": [
+  {
+   "uri": "props/bark_dark.png"
+  },
+  {
+   "uri": "props/frond_green.png"
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  },
+  {
+   "sampler": 0,
+   "source": 1
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987,
+   "wrapS": 10497,
+   "wrapT": 10497
+  }
+ ]
+}

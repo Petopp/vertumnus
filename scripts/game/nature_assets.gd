@@ -1,0 +1,42 @@
+extends RefCounted
+
+## Zuordnung der alten Landschaftsobjekte zum CC0-Paket
+## 'Stylized Nature MegaKit' von Quaternius (assets/nature/License_Standard.txt).
+
+const TABLE := {
+	"tree_spruce_a": [["Pine_1", "Pine_2", "Pine_3", "Pine_4", "Pine_5"], 1.43, Color.WHITE],
+	"tree_spruce_b": [["Pine_1", "Pine_2", "Pine_3", "Pine_4", "Pine_5"], 1.43, Color.WHITE],
+	"tree_spruce_c": [["Pine_1", "Pine_2", "Pine_3", "Pine_4", "Pine_5"], 1.43, Color.WHITE],
+	"tree_spruce_d": [["Pine_1", "Pine_2", "Pine_3", "Pine_4", "Pine_5"], 1.43, Color.WHITE],
+	"tree_pine": [["Pine_1", "Pine_2", "Pine_3", "Pine_4", "Pine_5"], 1.43, Color.WHITE],
+	"tree_fir": [["Pine_1", "Pine_2", "Pine_3", "Pine_4", "Pine_5"], 1.43, Color.WHITE],
+	"tree_maple_a": [["CommonTree_1", "CommonTree_2", "CommonTree_3", "CommonTree_4", "CommonTree_5"], 1.43, Color.WHITE],
+	"tree_maple_b": [["CommonTree_1", "CommonTree_2", "CommonTree_3", "CommonTree_4", "CommonTree_5"], 1.43, Color.WHITE],
+	"tree_maple_c": [["CommonTree_1", "CommonTree_2", "CommonTree_3", "CommonTree_4", "CommonTree_5"], 1.43, Color.WHITE],
+	"tree_maple_d": [["CommonTree_1", "CommonTree_2", "CommonTree_3", "CommonTree_4", "CommonTree_5"], 1.43, Color.WHITE],
+	"tree_apple": [["CommonTree_1", "CommonTree_2", "CommonTree_3", "CommonTree_4", "CommonTree_5"], 1.43, Color.WHITE],
+	"tree_palm_a": [["CommonTree_1", "CommonTree_2", "CommonTree_3", "CommonTree_4", "CommonTree_5"], 1.43, Color.WHITE],
+	"tree_palm_b": [["CommonTree_1", "CommonTree_2", "CommonTree_3", "CommonTree_4", "CommonTree_5"], 1.43, Color.WHITE],
+	"tree_palm_c": [["CommonTree_1", "CommonTree_2", "CommonTree_3", "CommonTree_4", "CommonTree_5"], 1.43, Color.WHITE],
+	"node_wood_a": [["CommonTree_1", "CommonTree_2", "CommonTree_3", "CommonTree_4", "CommonTree_5"], 1.1, Color.WHITE],
+	"node_wood_b": [["CommonTree_1", "CommonTree_2", "CommonTree_3", "CommonTree_4", "CommonTree_5"], 1.1, Color.WHITE],
+	"node_wood_c": [["CommonTree_1", "CommonTree_2", "CommonTree_3", "CommonTree_4", "CommonTree_5"], 1.1, Color.WHITE],
+	"tree_acacia": [["TwistedTree_1", "TwistedTree_2"], 1.56, Color.WHITE],
+	"tree_dead_a": [["DeadTree_1", "DeadTree_2", "DeadTree_3"], 1.3, Color.WHITE],
+	"tree_dead_b": [["DeadTree_1", "DeadTree_2", "DeadTree_3"], 1.3, Color.WHITE],
+	"prop_bush": [["Bush_Common"], 0.9, Color.WHITE],
+	"node_food": [["Bush_Common_Flowers"], 0.9, Color.WHITE],
+	"prop_rock": [["Rock_Medium_1", "Rock_Medium_2", "Rock_Medium_3"], 0.8, Color.WHITE],
+	"prop_rocks": [["Rock_Medium_1", "Rock_Medium_2", "Rock_Medium_3"], 0.6, Color.WHITE],
+	"node_stone": [["Rock_Medium_1", "Rock_Medium_2", "Rock_Medium_3"], 0.9, Color.WHITE],
+	"node_gold": [["Rock_Medium_1", "Rock_Medium_2", "Rock_Medium_3"], 0.9, Color(1.9, 1.35, 0.25)],
+	"node_iron": [["Rock_Medium_1", "Rock_Medium_2", "Rock_Medium_3"], 0.9, Color(1.05, 0.55, 0.4)],
+	"prop_grass": [["Grass_Common_Short", "Grass_Wispy_Short"], 0.55, Color.WHITE],
+	"prop_crabgrass": [["Grass_Wispy_Short"], 0.45, Color.WHITE],
+	"prop_cattails": [["Grass_Common_Tall", "Grass_Wispy_Tall"], 0.7, Color.WHITE],
+	"prop_fern": [["Fern_1"], 0.4, Color.WHITE],
+	"prop_roses": [["Flower_3_Group"], 0.6, Color.WHITE],
+	"prop_daisies": [["Flower_4_Group"], 0.6, Color.WHITE],
+	"prop_thistles": [["Flower_3_Single"], 0.7, Color.WHITE],
+	"prop_violets": [["Flower_4_Single"], 0.6, Color.WHITE],
+}

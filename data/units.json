@@ -1,0 +1,4995 @@
+{
+ "culverin_cannon": {
+  "id": "culverin_cannon",
+  "name": "Culverin Cannon",
+  "de": "Feldschlange",
+  "epoch": 7,
+  "available_all": false,
+  "weapon": "FW",
+  "role": "siege",
+  "cost": {
+   "wood": 70,
+   "iron": 205,
+   "gold": 70
+  },
+  "attack": 80,
+  "hp": 220,
+  "range": 14.0,
+  "speed": 3.7,
+  "vision": 9.5,
+  "pop": 2,
+  "build_time": 62.0,
+  "splash_radius": 3.0,
+  "splash_friendly": 0.5,
+  "special": "Hits an area: strong against groups of soldiers, weak against buildings",
+  "last_epoch": 7,
+  "trained_at": [
+   "siege_factory"
+  ]
+ },
+ "basilisk_cannon": {
+  "id": "basilisk_cannon",
+  "name": "Basilisk Cannon",
+  "de": "Basilisk",
+  "epoch": 7,
+  "available_all": false,
+  "weapon": "SW",
+  "role": "siege",
+  "cost": {
+   "wood": 80,
+   "iron": 235,
+   "gold": 80
+  },
+  "attack": 145,
+  "hp": 325,
+  "range": 14.0,
+  "speed": 3.5,
+  "vision": 9.5,
+  "pop": 3,
+  "build_time": 72.0,
+  "splash_radius": 3.5,
+  "splash_friendly": 0.5,
+  "special": "Long range: strong against walls and buildings",
+  "last_epoch": 7,
+  "trained_at": [
+   "siege_factory"
+  ]
+ },
+ "bombard": {
+  "id": "bombard",
+  "name": "Bombard",
+  "de": "Bombarde",
+  "epoch": 6,
+  "available_all": false,
+  "weapon": "SW",
+  "role": "siege",
+  "cost": {
+   "wood": 70,
+   "iron": 205,
+   "gold": 70
+  },
+  "attack": 105,
+  "hp": 160,
+  "range": 15.0,
+  "speed": 3.4,
+  "vision": 9.5,
+  "pop": 3,
+  "build_time": 70.0,
+  "splash_radius": 4.0,
+  "splash_friendly": 0.5,
+  "special": "Long range: strong against walls and buildings",
+  "last_epoch": 7,
+  "trained_at": [
+   "siege_factory"
+  ]
+ },
+ "bronze_cannon": {
+  "id": "bronze_cannon",
+  "name": "Bronze Cannon",
+  "de": "Bronzekanone",
+  "epoch": 8,
+  "available_all": false,
+  "weapon": "FW",
+  "role": "siege",
+  "cost": {
+   "wood": 70,
+   "iron": 205,
+   "gold": 70
+  },
+  "attack": 80,
+  "hp": 245,
+  "range": 14.5,
+  "speed": 3.9,
+  "vision": 9.5,
+  "pop": 2,
+  "build_time": 62.0,
+  "splash_radius": 3.5,
+  "splash_friendly": 0.5,
+  "special": "Hits an area: strong against groups of soldiers, weak against buildings",
+  "last_epoch": 9,
+  "trained_at": [
+   "siege_factory"
+  ]
+ },
+ "serpentine_cannon": {
+  "id": "serpentine_cannon",
+  "name": "Serpentine Cannon",
+  "de": "Serpentine",
+  "epoch": 8,
+  "available_all": false,
+  "weapon": "SW",
+  "role": "siege",
+  "cost": {
+   "wood": 85,
+   "iron": 250,
+   "gold": 85
+  },
+  "attack": 195,
+  "hp": 340,
+  "range": 15.0,
+  "speed": 3.7,
+  "vision": 9.5,
+  "pop": 3,
+  "build_time": 70.0,
+  "splash_radius": 3.5,
+  "splash_friendly": 0.5,
+  "special": "Long range: strong against walls and buildings",
+  "last_epoch": 9,
+  "trained_at": [
+   "siege_factory"
+  ]
+ },
+ "57mm_at_gun": {
+  "id": "57mm_at_gun",
+  "name": "57mm AT Gun",
+  "de": "57-mm-Pak",
+  "epoch": 10,
+  "available_all": false,
+  "weapon": "AT",
+  "role": "siege",
+  "cost": {
+   "iron": 95,
+   "gold": 40
+  },
+  "attack": 56,
+  "hp": 370,
+  "range": 13.0,
+  "speed": 3.8,
+  "vision": 9.5,
+  "pop": 2,
+  "build_time": 45.0,
+  "splash_radius": 2.0,
+  "splash_friendly": 0.5,
+  "special": "Pierces armour, weak against soldiers",
+  "last_epoch": 11,
+  "trained_at": [
+   "siege_factory"
+  ]
+ },
+ "howitzer_cannon": {
+  "id": "howitzer_cannon",
+  "name": "Howitzer Cannon",
+  "de": "Haubitze",
+  "epoch": 10,
+  "available_all": false,
+  "weapon": "SW",
+  "role": "siege",
+  "cost": {
+   "iron": 310,
+   "gold": 130
+  },
+  "attack": 235,
+  "hp": 460,
+  "range": 17.0,
+  "speed": 3.8,
+  "vision": 9.5,
+  "pop": 3,
+  "build_time": 70.0,
+  "splash_radius": 5.0,
+  "splash_friendly": 0.5,
+  "special": "Long range: strong against walls and buildings",
+  "last_epoch": 12,
+  "trained_at": [
+   "siege_factory"
+  ]
+ },
+ "artillery": {
+  "id": "artillery",
+  "name": "Artillery",
+  "de": "Artillerie",
+  "epoch": 10,
+  "available_all": false,
+  "weapon": "FW",
+  "role": "siege",
+  "cost": {
+   "iron": 265,
+   "gold": 115
+  },
+  "attack": 160,
+  "hp": 240,
+  "range": 18.0,
+  "speed": 3.8,
+  "vision": 9.5,
+  "pop": 3,
+  "build_time": 65.0,
+  "splash_radius": 6.0,
+  "splash_friendly": 0.5,
+  "special": "Hits an area: strong against groups of soldiers, weak against buildings",
+  "last_epoch": 12,
+  "trained_at": [
+   "siege_factory"
+  ]
+ },
+ "120mm_at_gun": {
+  "id": "120mm_at_gun",
+  "name": "120mm AT Gun",
+  "de": "120-mm-Pak",
+  "epoch": 12,
+  "available_all": false,
+  "weapon": "AT",
+  "role": "siege",
+  "cost": {
+   "iron": 100,
+   "gold": 45
+  },
+  "attack": 70,
+  "hp": 455,
+  "range": 14.0,
+  "speed": 3.9,
+  "vision": 9.5,
+  "pop": 2,
+  "build_time": 45.0,
+  "splash_radius": 2.0,
+  "splash_friendly": 0.5,
+  "special": "Pierces armour, weak against soldiers",
+  "last_epoch": 12,
+  "trained_at": [
+   "siege_factory"
+  ]
+ },
+ "pulse_at_gun": {
+  "id": "pulse_at_gun",
+  "name": "Pulse AT Gun",
+  "de": "Impuls-Pak",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "AT",
+  "role": "siege",
+  "cost": {
+   "iron": 100,
+   "gold": 45
+  },
+  "attack": 75,
+  "hp": 535,
+  "range": 14.5,
+  "speed": 4.1,
+  "vision": 9.5,
+  "pop": 2,
+  "build_time": 45.0,
+  "splash_radius": 2.0,
+  "splash_friendly": 0.5,
+  "special": "Pierces armour, weak against soldiers",
+  "last_epoch": 13,
+  "trained_at": [
+   "siege_factory"
+  ]
+ },
+ "siege_howitzer": {
+  "id": "siege_howitzer",
+  "name": "Siege Howitzer",
+  "de": "Belagerungshaubitze",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "SW",
+  "role": "siege",
+  "cost": {
+   "iron": 350,
+   "gold": 150
+  },
+  "attack": 405,
+  "hp": 770,
+  "range": 18.0,
+  "speed": 4.4,
+  "vision": 9.5,
+  "pop": 3,
+  "build_time": 75.0,
+  "splash_radius": 5.0,
+  "splash_friendly": 0.5,
+  "special": "Long range: strong against walls and buildings",
+  "last_epoch": 15,
+  "trained_at": [
+   "siege_factory"
+  ]
+ },
+ "heavy_artillery": {
+  "id": "heavy_artillery",
+  "name": "Heavy Artillery",
+  "de": "Schwere Artillerie",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "FW",
+  "role": "siege",
+  "cost": {
+   "iron": 300,
+   "gold": 130
+  },
+  "attack": 245,
+  "hp": 445,
+  "range": 19.0,
+  "speed": 4.2,
+  "vision": 9.5,
+  "pop": 3,
+  "build_time": 70.0,
+  "splash_radius": 6.0,
+  "splash_friendly": 0.5,
+  "special": "Hits an area: strong against groups of soldiers, weak against buildings",
+  "last_epoch": 15,
+  "trained_at": [
+   "siege_factory"
+  ]
+ },
+ "plasma_at_gun": {
+  "id": "plasma_at_gun",
+  "name": "Plasma AT Gun",
+  "de": "Plasma-Pak",
+  "epoch": 14,
+  "available_all": false,
+  "weapon": "AT",
+  "role": "siege",
+  "cost": {
+   "iron": 105,
+   "gold": 45
+  },
+  "attack": 90,
+  "hp": 625,
+  "range": 15.0,
+  "speed": 4.2,
+  "vision": 9.5,
+  "pop": 2,
+  "build_time": 45.0,
+  "splash_radius": 2.0,
+  "splash_friendly": 0.5,
+  "special": "Pierces armour, weak against soldiers",
+  "last_epoch": 15,
+  "trained_at": [
+   "siege_factory"
+  ]
+ },
+ "stone_thrower": {
+  "id": "stone_thrower",
+  "name": "Stone Thrower",
+  "de": "Steinschleuder",
+  "epoch": 5,
+  "available_all": false,
+  "weapon": "FW",
+  "role": "siege",
+  "cost": {
+   "wood": 190,
+   "stone": 125
+  },
+  "attack": 65,
+  "hp": 185,
+  "range": 13.5,
+  "speed": 3.6,
+  "vision": 9.5,
+  "pop": 2,
+  "build_time": 60.0,
+  "splash_radius": 3.0,
+  "splash_friendly": 0.5,
+  "special": "Hits an area: strong against groups of soldiers, weak against buildings",
+  "last_epoch": 6,
+  "trained_at": [
+   "siege_factory"
+  ]
+ },
+ "catapult": {
+  "id": "catapult",
+  "name": "Catapult",
+  "de": "Katapult",
+  "epoch": 4,
+  "available_all": false,
+  "weapon": "SW",
+  "role": "siege",
+  "cost": {
+   "wood": 210,
+   "stone": 90
+  },
+  "attack": 80,
+  "hp": 160,
+  "range": 13.0,
+  "speed": 3.4,
+  "vision": 9.5,
+  "pop": 3,
+  "build_time": 65.0,
+  "splash_radius": 3.0,
+  "splash_friendly": 0.5,
+  "special": "Long range: strong against walls and buildings",
+  "last_epoch": 5,
+  "trained_at": [
+   "siege_factory"
+  ]
+ },
+ "ram": {
+  "id": "ram",
+  "name": "Ram",
+  "de": "Rammbock",
+  "epoch": 4,
+  "available_all": false,
+  "weapon": "SW",
+  "role": "siege",
+  "cost": {
+   "wood": 135,
+   "iron": 15
+  },
+  "attack": 105,
+  "hp": 375,
+  "range": 2.2,
+  "speed": 3.3,
+  "vision": 9.5,
+  "pop": 2,
+  "build_time": 45.0,
+  "splash_radius": 1.5,
+  "splash_friendly": 0.5,
+  "special": "Must get up close: very strong against walls and buildings",
+  "last_epoch": 5,
+  "trained_at": [
+   "siege_factory"
+  ]
+ },
+ "ballista": {
+  "id": "ballista",
+  "name": "Ballista",
+  "de": "Ballista",
+  "epoch": 4,
+  "available_all": false,
+  "weapon": "FW",
+  "role": "siege",
+  "cost": {
+   "wood": 180,
+   "iron": 120
+  },
+  "attack": 49,
+  "hp": 145,
+  "range": 12.5,
+  "speed": 3.6,
+  "vision": 9.5,
+  "pop": 2,
+  "build_time": 60.0,
+  "splash_radius": 2.5,
+  "splash_friendly": 0.5,
+  "special": "Hits an area: strong against groups of soldiers, weak against buildings",
+  "last_epoch": 4,
+  "trained_at": [
+   "siege_factory"
+  ]
+ },
+ "trebuchet": {
+  "id": "trebuchet",
+  "name": "Trebuchet",
+  "de": "Trebuchet",
+  "epoch": 6,
+  "available_all": false,
+  "weapon": "SW",
+  "role": "siege",
+  "cost": {
+   "wood": 225,
+   "stone": 95
+  },
+  "attack": 145,
+  "hp": 215,
+  "range": 17.0,
+  "speed": 3.0,
+  "vision": 9.5,
+  "pop": 3,
+  "build_time": 75.0,
+  "splash_radius": 3.5,
+  "splash_friendly": 0.5,
+  "special": "Long range: strong against walls and buildings",
+  "last_epoch": 6,
+  "trained_at": [
+   "siege_factory"
+  ]
+ },
+ "heavy_ram": {
+  "id": "heavy_ram",
+  "name": "Heavy Ram",
+  "de": "Schwerer Rammbock",
+  "epoch": 6,
+  "available_all": false,
+  "weapon": "SW",
+  "role": "siege",
+  "cost": {
+   "wood": 115,
+   "iron": 50
+  },
+  "attack": 155,
+  "hp": 535,
+  "range": 2.2,
+  "speed": 3.3,
+  "vision": 9.5,
+  "pop": 2,
+  "build_time": 50.0,
+  "splash_radius": 1.5,
+  "splash_friendly": 0.5,
+  "special": "Must get up close: very strong against walls and buildings",
+  "last_epoch": 7,
+  "trained_at": [
+   "siege_factory"
+  ]
+ },
+ "horseman": {
+  "id": "horseman",
+  "name": "Horseman",
+  "de": "Reiter",
+  "epoch": 3,
+  "available_all": false,
+  "weapon": "Shock",
+  "role": "cavalry",
+  "cost": {
+   "food": 100,
+   "wood": 25
+  },
+  "attack": 19,
+  "hp": 265,
+  "range": 2.0,
+  "speed": 6.8,
+  "vision": 9.5,
+  "pop": 2,
+  "build_time": 40.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fast in close combat, vulnerable to spears",
+  "last_epoch": 4,
+  "trained_at": [
+   "stable"
+  ]
+ },
+ "bronze_cavalry": {
+  "id": "bronze_cavalry",
+  "name": "Bronze Cavalry",
+  "de": "Bronze-Kavallerie",
+  "epoch": 3,
+  "available_all": false,
+  "weapon": "Pierce",
+  "role": "cavalry",
+  "cost": {
+   "food": 55,
+   "iron": 35,
+   "gold": 25
+  },
+  "attack": 20,
+  "hp": 265,
+  "range": 2.2,
+  "speed": 6.8,
+  "vision": 9.5,
+  "pop": 2,
+  "build_time": 44.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fast lancer: strong against other cavalry, vulnerable to spears",
+  "last_epoch": 3,
+  "trained_at": [
+   "stable"
+  ]
+ },
+ "war_elephant": {
+  "id": "war_elephant",
+  "name": "War Elephant",
+  "de": "Kriegselefant",
+  "epoch": 4,
+  "available_all": false,
+  "weapon": "Shock",
+  "role": "cavalry",
+  "cost": {
+   "food": 165,
+   "wood": 20,
+   "gold": 20
+  },
+  "attack": 32,
+  "hp": 605,
+  "range": 2.0,
+  "speed": 4.4,
+  "vision": 9.5,
+  "pop": 3,
+  "build_time": 70.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Slow, but takes a great deal of damage; vulnerable to spears",
+  "last_epoch": 5,
+  "trained_at": [
+   "stable"
+  ]
+ },
+ "cataphract": {
+  "id": "cataphract",
+  "name": "Cataphract",
+  "de": "Kataphrakt",
+  "epoch": 5,
+  "available_all": false,
+  "weapon": "Shock",
+  "role": "cavalry",
+  "cost": {
+   "food": 65,
+   "iron": 40,
+   "gold": 25
+  },
+  "attack": 26,
+  "hp": 470,
+  "range": 2.0,
+  "speed": 6.4,
+  "vision": 9.5,
+  "pop": 2,
+  "build_time": 50.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fast in close combat, vulnerable to spears",
+  "last_epoch": 6,
+  "trained_at": [
+   "stable"
+  ]
+ },
+ "persian_cavalry": {
+  "id": "persian_cavalry",
+  "name": "Persian Cavalry",
+  "de": "Persische Kavallerie",
+  "epoch": 4,
+  "available_all": false,
+  "weapon": "Pierce",
+  "role": "cavalry",
+  "cost": {
+   "food": 60,
+   "iron": 35,
+   "gold": 25
+  },
+  "attack": 23,
+  "hp": 280,
+  "range": 2.2,
+  "speed": 7.2,
+  "vision": 9.5,
+  "pop": 2,
+  "build_time": 44.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fast lancer: strong against other cavalry, vulnerable to spears",
+  "last_epoch": 5,
+  "trained_at": [
+   "stable"
+  ]
+ },
+ "knight": {
+  "id": "knight",
+  "name": "Knight",
+  "de": "Ritter",
+  "epoch": 6,
+  "available_all": false,
+  "weapon": "Pierce",
+  "role": "cavalry",
+  "cost": {
+   "food": 70,
+   "iron": 40,
+   "gold": 25
+  },
+  "attack": 37,
+  "hp": 485,
+  "range": 2.4,
+  "speed": 6.6,
+  "vision": 9.5,
+  "pop": 2,
+  "build_time": 52.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fast lancer: strong against other cavalry, vulnerable to spears",
+  "last_epoch": 7,
+  "trained_at": [
+   "stable"
+  ]
+ },
+ "cuirassier": {
+  "id": "cuirassier",
+  "name": "Cuirassier",
+  "de": "Kürassier",
+  "epoch": 7,
+  "available_all": false,
+  "weapon": "Shock",
+  "role": "cavalry",
+  "cost": {
+   "food": 75,
+   "iron": 45,
+   "gold": 30
+  },
+  "attack": 44,
+  "hp": 635,
+  "range": 2.0,
+  "speed": 6.6,
+  "vision": 9.5,
+  "pop": 2,
+  "build_time": 48.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fast in close combat, vulnerable to spears",
+  "last_epoch": 8,
+  "trained_at": [
+   "stable"
+  ]
+ },
+ "carabineer": {
+  "id": "carabineer",
+  "name": "Carbineer",
+  "de": "Karabinier",
+  "epoch": 7,
+  "available_all": false,
+  "weapon": "Gun",
+  "role": "ranged",
+  "cost": {
+   "food": 45,
+   "iron": 35,
+   "gold": 10
+  },
+  "attack": 49,
+  "hp": 370,
+  "range": 7.5,
+  "speed": 4.8,
+  "vision": 9.5,
+  "pop": 1,
+  "build_time": 32.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Firearm with a short range, strong against soldiers and cavalry",
+  "last_epoch": 7,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "dragoon": {
+  "id": "dragoon",
+  "name": "Dragoon",
+  "de": "Dragoner",
+  "epoch": 9,
+  "available_all": false,
+  "weapon": "Gun",
+  "role": "cavalry",
+  "cost": {
+   "food": 75,
+   "iron": 30,
+   "gold": 45
+  },
+  "attack": 60,
+  "hp": 520,
+  "range": 7.0,
+  "speed": 6.9,
+  "vision": 9.5,
+  "pop": 2,
+  "build_time": 46.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Mounted gunner with a short range",
+  "last_epoch": 9,
+  "trained_at": [
+   "stable"
+  ]
+ },
+ "imperial_cuirassier": {
+  "id": "imperial_cuirassier",
+  "name": "Imperial Cuirassier",
+  "de": "Kaiserlicher Kürassier",
+  "epoch": 9,
+  "available_all": false,
+  "weapon": "Shock",
+  "role": "cavalry",
+  "cost": {
+   "food": 80,
+   "iron": 30,
+   "gold": 50
+  },
+  "attack": 65,
+  "hp": 820,
+  "range": 2.0,
+  "speed": 6.7,
+  "vision": 9.5,
+  "pop": 2,
+  "build_time": 50.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fast in close combat, vulnerable to spears",
+  "last_epoch": 9,
+  "trained_at": [
+   "stable"
+  ]
+ },
+ "arquebus": {
+  "id": "arquebus",
+  "name": "Arquebus",
+  "de": "Arkebusier",
+  "epoch": 7,
+  "available_all": false,
+  "weapon": "Gun",
+  "role": "ranged",
+  "cost": {
+   "food": 40,
+   "iron": 30,
+   "gold": 10
+  },
+  "attack": 41,
+  "hp": 255,
+  "range": 7.5,
+  "speed": 4.9,
+  "vision": 9.5,
+  "pop": 1,
+  "build_time": 32.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Firearm with a short range, strong against soldiers and cavalry",
+  "last_epoch": 7,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "musketeer": {
+  "id": "musketeer",
+  "name": "Musketeer",
+  "de": "Musketier",
+  "epoch": 8,
+  "available_all": false,
+  "weapon": "Gun",
+  "role": "ranged",
+  "cost": {
+   "food": 40,
+   "iron": 35,
+   "gold": 10
+  },
+  "attack": 43,
+  "hp": 310,
+  "range": 8.0,
+  "speed": 5.0,
+  "vision": 9.5,
+  "pop": 1,
+  "build_time": 30.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Firearm with a short range, strong against soldiers and cavalry",
+  "last_epoch": 9,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "halberdier": {
+  "id": "halberdier",
+  "name": "Halberdier",
+  "de": "Hellebardier",
+  "epoch": 6,
+  "available_all": false,
+  "weapon": "Pierce",
+  "role": "infantry",
+  "cost": {
+   "food": 35,
+   "wood": 15,
+   "iron": 20
+  },
+  "attack": 30,
+  "hp": 235,
+  "range": 2.2,
+  "speed": 4.8,
+  "vision": 8.5,
+  "pop": 1,
+  "build_time": 30.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Close combat: strong against cavalry",
+  "last_epoch": 6,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "sharpshooter": {
+  "id": "sharpshooter",
+  "name": "Sharpshooter",
+  "de": "Scharfschütze",
+  "epoch": 10,
+  "available_all": false,
+  "weapon": "Gun",
+  "role": "ranged",
+  "cost": {
+   "food": 70,
+   "iron": 35,
+   "gold": 70
+  },
+  "attack": 140,
+  "hp": 295,
+  "range": 13.0,
+  "speed": 5.1,
+  "vision": 11.0,
+  "pop": 1,
+  "build_time": 60.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Hits single soldiers from very far away; also hits drones",
+  "last_epoch": 12,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "hand_cannoneer": {
+  "id": "hand_cannoneer",
+  "name": "Hand Cannoneer",
+  "de": "Handkanonier",
+  "epoch": 6,
+  "available_all": false,
+  "weapon": "FW",
+  "role": "ranged",
+  "cost": {
+   "food": 45,
+   "iron": 55,
+   "gold": 10
+  },
+  "attack": 32,
+  "hp": 195,
+  "range": 7.0,
+  "speed": 4.6,
+  "vision": 9.5,
+  "pop": 1,
+  "build_time": 36.0,
+  "splash_radius": 2.5,
+  "splash_friendly": 0.5,
+  "special": "Hits an area: strong against groups of soldiers, weak against buildings",
+  "last_epoch": 7,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "elite_guard": {
+  "id": "elite_guard",
+  "name": "Elite Guard",
+  "de": "Elitesoldat",
+  "epoch": 8,
+  "available_all": false,
+  "weapon": "Gun",
+  "role": "ranged",
+  "cost": {
+   "food": 40,
+   "iron": 30,
+   "gold": 30
+  },
+  "attack": 43,
+  "hp": 380,
+  "range": 8.0,
+  "speed": 5.0,
+  "vision": 9.5,
+  "pop": 1,
+  "build_time": 45.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Firearm with a short range, strong against soldiers and cavalry",
+  "last_epoch": 9,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "grenadier": {
+  "id": "grenadier",
+  "name": "Grenadier",
+  "de": "Grenadier",
+  "epoch": 9,
+  "available_all": false,
+  "weapon": "Gun",
+  "role": "ranged",
+  "cost": {
+   "food": 40,
+   "iron": 35,
+   "gold": 10
+  },
+  "attack": 46,
+  "hp": 380,
+  "range": 7.5,
+  "speed": 5.0,
+  "vision": 9.5,
+  "pop": 1,
+  "build_time": 32.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Firearm with a short range, strong against soldiers and cavalry",
+  "last_epoch": 9,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "partisan": {
+  "id": "partisan",
+  "name": "Partisan",
+  "de": "Partisan",
+  "epoch": 10,
+  "available_all": false,
+  "weapon": "Gun",
+  "role": "ranged",
+  "cost": {
+   "food": 40,
+   "iron": 30,
+   "gold": 10
+  },
+  "attack": 38,
+  "hp": 350,
+  "range": 9.0,
+  "speed": 5.4,
+  "vision": 9.5,
+  "pop": 1,
+  "build_time": 26.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Firearm with a short range, strong against soldiers and cavalry",
+  "last_epoch": 11,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "doughboy": {
+  "id": "doughboy",
+  "name": "Doughboy",
+  "de": "Infanterist",
+  "epoch": 10,
+  "available_all": false,
+  "weapon": "Gun",
+  "role": "ranged",
+  "cost": {
+   "food": 40,
+   "iron": 35,
+   "gold": 10
+  },
+  "attack": 46,
+  "hp": 370,
+  "range": 10.0,
+  "speed": 5.2,
+  "vision": 9.5,
+  "pop": 1,
+  "build_time": 30.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Rifle: strong against soldiers, weak against armour; also hits drones",
+  "last_epoch": 10,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "grenade_launcher": {
+  "id": "grenade_launcher",
+  "name": "Grenade Launcher",
+  "de": "Granatwerfer",
+  "epoch": 10,
+  "available_all": false,
+  "weapon": "AT",
+  "role": "ranged",
+  "cost": {
+   "food": 40,
+   "iron": 40,
+   "gold": 20
+  },
+  "attack": 23,
+  "hp": 405,
+  "range": 9.0,
+  "speed": 4.8,
+  "vision": 9.5,
+  "pop": 1,
+  "build_time": 34.0,
+  "splash_radius": 2.5,
+  "splash_friendly": 0.5,
+  "special": "Pierces armour, weak against soldiers",
+  "last_epoch": 10,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "sniper": {
+  "id": "sniper",
+  "name": "Sniper",
+  "de": "Scharfschütze",
+  "epoch": 10,
+  "available_all": false,
+  "weapon": "Gun",
+  "role": "ranged",
+  "cost": {
+   "food": 70,
+   "iron": 35,
+   "gold": 70
+  },
+  "attack": 165,
+  "hp": 295,
+  "range": 14.0,
+  "speed": 5.1,
+  "vision": 11.0,
+  "pop": 1,
+  "build_time": 60.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Hits single soldiers from very far away; also hits drones",
+  "last_epoch": 12,
+  "trained_at": []
+ },
+ "trench_mortar": {
+  "id": "trench_mortar",
+  "name": "Trench Mortar",
+  "de": "Grabenmörser",
+  "epoch": 10,
+  "available_all": false,
+  "weapon": "FW",
+  "role": "siege",
+  "cost": {
+   "food": 70,
+   "iron": 105
+  },
+  "attack": 85,
+  "hp": 315,
+  "range": 13.0,
+  "speed": 4.2,
+  "vision": 9.5,
+  "pop": 1,
+  "build_time": 45.0,
+  "splash_radius": 4.0,
+  "splash_friendly": 0.5,
+  "special": "Hits an area: strong against groups of soldiers, weak against buildings",
+  "last_epoch": 11,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "machine_gun": {
+  "id": "machine_gun",
+  "name": "Machine Gun",
+  "de": "Maschinengewehr",
+  "epoch": 10,
+  "available_all": false,
+  "weapon": "Gun",
+  "role": "ranged",
+  "cost": {
+   "food": 70,
+   "iron": 85,
+   "gold": 15
+  },
+  "attack": 70,
+  "hp": 460,
+  "range": 11.0,
+  "speed": 4.5,
+  "vision": 9.5,
+  "pop": 1,
+  "build_time": 45.0,
+  "splash_radius": 2.5,
+  "splash_friendly": 0.0,
+  "special": "Hits several soldiers standing close together; also hits drones",
+  "last_epoch": 12,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "marine": {
+  "id": "marine",
+  "name": "Marine",
+  "de": "Marineinfanterist",
+  "epoch": 11,
+  "available_all": false,
+  "weapon": "Gun",
+  "role": "ranged",
+  "cost": {
+   "food": 45,
+   "iron": 35,
+   "gold": 10
+  },
+  "attack": 51,
+  "hp": 475,
+  "range": 10.5,
+  "speed": 5.4,
+  "vision": 9.5,
+  "pop": 1,
+  "build_time": 32.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Rifle: strong against soldiers, weak against armour; also hits drones",
+  "last_epoch": 12,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "bazooka": {
+  "id": "bazooka",
+  "name": "Bazooka",
+  "de": "Panzerschreck",
+  "epoch": 11,
+  "available_all": false,
+  "weapon": "AT",
+  "role": "ranged",
+  "cost": {
+   "food": 40,
+   "iron": 40,
+   "gold": 20
+  },
+  "attack": 30,
+  "hp": 455,
+  "range": 9.0,
+  "speed": 4.9,
+  "vision": 9.5,
+  "pop": 1,
+  "build_time": 34.0,
+  "splash_radius": 2.5,
+  "splash_friendly": 0.5,
+  "special": "Pierces armour, weak against soldiers",
+  "last_epoch": 15,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "flame_thrower": {
+  "id": "flame_thrower",
+  "name": "Flame Thrower",
+  "de": "Flammenwerfer",
+  "epoch": 10,
+  "available_all": false,
+  "weapon": "SW",
+  "role": "infantry",
+  "cost": {
+   "food": 55,
+   "iron": 55,
+   "gold": 30
+  },
+  "attack": 33,
+  "hp": 370,
+  "range": 4.5,
+  "speed": 4.8,
+  "vision": 8.5,
+  "pop": 1,
+  "build_time": 40.0,
+  "splash_radius": 2.5,
+  "splash_friendly": 0.5,
+  "special": "Very short range: strong against soldiers and buildings",
+  "last_epoch": 12,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "stinger_soldier": {
+  "id": "stinger_soldier",
+  "name": "Stinger Soldier",
+  "de": "Stinger-Soldat",
+  "epoch": 12,
+  "available_all": false,
+  "weapon": "AA",
+  "role": "ranged",
+  "cost": {
+   "food": 45,
+   "iron": 35,
+   "gold": 35
+  },
+  "attack": 55,
+  "hp": 305,
+  "range": 15.0,
+  "speed": 4.9,
+  "vision": 9.5,
+  "pop": 1,
+  "build_time": 36.0,
+  "splash_radius": 3.0,
+  "splash_friendly": 0.5,
+  "special": "Air defence: strong against aircraft, weak against everything else",
+  "last_epoch": 15,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "heavy_mortar": {
+  "id": "heavy_mortar",
+  "name": "Heavy Mortar",
+  "de": "Schwerer Mörser",
+  "epoch": 12,
+  "available_all": false,
+  "weapon": "FW",
+  "role": "ranged",
+  "cost": {
+   "food": 70,
+   "iron": 105
+  },
+  "attack": 110,
+  "hp": 405,
+  "range": 15.0,
+  "speed": 4.2,
+  "vision": 9.5,
+  "pop": 1,
+  "build_time": 45.0,
+  "splash_radius": 5.0,
+  "splash_friendly": 0.5,
+  "special": "Hits an area: strong against groups of soldiers, weak against buildings",
+  "last_epoch": 15,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "sentinel": {
+  "id": "sentinel",
+  "name": "Sentinel",
+  "de": "Wächter",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "Laser",
+  "role": "ranged",
+  "cost": {
+   "food": 35,
+   "iron": 20,
+   "gold": 35
+  },
+  "attack": 65,
+  "hp": 620,
+  "range": 11.0,
+  "speed": 5.4,
+  "vision": 9.5,
+  "pop": 1,
+  "build_time": 32.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Laser weapon: equally strong against every target; also hits drones",
+  "last_epoch": 13,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "guardian": {
+  "id": "guardian",
+  "name": "Guardian",
+  "de": "Gardist",
+  "epoch": 14,
+  "available_all": false,
+  "weapon": "Laser",
+  "role": "ranged",
+  "cost": {
+   "food": 40,
+   "iron": 20,
+   "gold": 40
+  },
+  "attack": 75,
+  "hp": 795,
+  "range": 11.5,
+  "speed": 5.4,
+  "vision": 9.5,
+  "pop": 1,
+  "build_time": 34.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Laser weapon: equally strong against every target; also hits drones",
+  "last_epoch": 15,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "club_man": {
+  "id": "club_man",
+  "name": "Club Man",
+  "de": "Keulenkämpfer",
+  "epoch": 1,
+  "available_all": false,
+  "weapon": "Shock",
+  "role": "infantry",
+  "cost": {
+   "food": 45,
+   "wood": 10
+  },
+  "attack": 9,
+  "hp": 120,
+  "range": 1.6,
+  "speed": 4.9,
+  "vision": 8.5,
+  "pop": 1,
+  "build_time": 24.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Close combat: strong against foot soldiers",
+  "last_epoch": 2,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "rock_thrower": {
+  "id": "rock_thrower",
+  "name": "Rock Thrower",
+  "de": "Steinschleuderer",
+  "epoch": 1,
+  "available_all": false,
+  "weapon": "Shock",
+  "role": "infantry",
+  "cost": {
+   "food": 40,
+   "stone": 15
+  },
+  "attack": 9,
+  "hp": 85,
+  "range": 6.0,
+  "speed": 4.9,
+  "vision": 8.5,
+  "pop": 1,
+  "build_time": 24.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Throws over a short distance",
+  "last_epoch": 2,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "spear_man": {
+  "id": "spear_man",
+  "name": "Spear Man",
+  "de": "Speerkämpfer",
+  "epoch": 2,
+  "available_all": false,
+  "weapon": "Pierce",
+  "role": "infantry",
+  "cost": {
+   "food": 40,
+   "wood": 25
+  },
+  "attack": 15,
+  "hp": 100,
+  "range": 1.8,
+  "speed": 4.9,
+  "vision": 8.5,
+  "pop": 1,
+  "build_time": 24.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Close combat: strong against cavalry",
+  "last_epoch": 3,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "wall_breaker": {
+  "id": "wall_breaker",
+  "name": "Wall Breaker",
+  "de": "Mauerbrecher",
+  "epoch": 2,
+  "available_all": false,
+  "weapon": "SW",
+  "role": "infantry",
+  "cost": {
+   "food": 35,
+   "wood": 80
+  },
+  "attack": 45,
+  "hp": 135,
+  "range": 1.8,
+  "speed": 4.0,
+  "vision": 8.5,
+  "pop": 1,
+  "build_time": 40.0,
+  "splash_radius": 1.5,
+  "splash_friendly": 0.5,
+  "special": "Smashes walls and buildings at close range",
+  "last_epoch": 3,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "mace_man": {
+  "id": "mace_man",
+  "name": "Mace Man",
+  "de": "Mace Man",
+  "epoch": 3,
+  "available_all": false,
+  "weapon": "Shock",
+  "role": "infantry",
+  "cost": {
+   "food": 40,
+   "wood": 15,
+   "iron": 15
+  },
+  "attack": 14,
+  "hp": 170,
+  "range": 1.6,
+  "speed": 4.9,
+  "vision": 8.5,
+  "pop": 1,
+  "build_time": 26.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Close combat: strong against foot soldiers",
+  "last_epoch": 3,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "short_sword": {
+  "id": "short_sword",
+  "name": "Short Sword",
+  "de": "Short Sword",
+  "epoch": 4,
+  "available_all": false,
+  "weapon": "Shock",
+  "role": "infantry",
+  "cost": {
+   "food": 45,
+   "iron": 30
+  },
+  "attack": 16,
+  "hp": 210,
+  "range": 1.6,
+  "speed": 5.0,
+  "vision": 8.5,
+  "pop": 1,
+  "build_time": 30.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Close combat: strong against foot soldiers",
+  "last_epoch": 5,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "phalanx": {
+  "id": "phalanx",
+  "name": "Phalanx",
+  "de": "Phalanx",
+  "epoch": 4,
+  "available_all": false,
+  "weapon": "Pierce",
+  "role": "infantry",
+  "cost": {
+   "food": 35,
+   "wood": 20,
+   "iron": 15
+  },
+  "attack": 19,
+  "hp": 165,
+  "range": 2.2,
+  "speed": 4.6,
+  "vision": 8.5,
+  "pop": 1,
+  "build_time": 30.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Close combat: strong against cavalry",
+  "last_epoch": 5,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "barbarian": {
+  "id": "barbarian",
+  "name": "Barbarian",
+  "de": "Barbar",
+  "epoch": 5,
+  "available_all": false,
+  "weapon": "Shock",
+  "role": "infantry",
+  "cost": {
+   "food": 45,
+   "iron": 30
+  },
+  "attack": 19,
+  "hp": 230,
+  "range": 1.6,
+  "speed": 5.3,
+  "vision": 8.5,
+  "pop": 1,
+  "build_time": 28.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Close combat: strong against foot soldiers",
+  "last_epoch": 6,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "viking": {
+  "id": "viking",
+  "name": "Viking",
+  "de": "Wikinger",
+  "epoch": 5,
+  "available_all": false,
+  "weapon": "Shock",
+  "role": "infantry",
+  "cost": {
+   "food": 45,
+   "iron": 30
+  },
+  "attack": 21,
+  "hp": 230,
+  "range": 1.6,
+  "speed": 5.2,
+  "vision": 8.5,
+  "pop": 1,
+  "build_time": 30.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Close combat: strong against foot soldiers",
+  "last_epoch": 6,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "long_sword": {
+  "id": "long_sword",
+  "name": "Long Sword",
+  "de": "Langschwertkämpfer",
+  "epoch": 6,
+  "available_all": false,
+  "weapon": "Shock",
+  "role": "infantry",
+  "cost": {
+   "food": 50,
+   "iron": 30
+  },
+  "attack": 25,
+  "hp": 315,
+  "range": 1.7,
+  "speed": 4.8,
+  "vision": 8.5,
+  "pop": 1,
+  "build_time": 34.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Close combat: strong against foot soldiers",
+  "last_epoch": 7,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "pike_man": {
+  "id": "pike_man",
+  "name": "Pike Man",
+  "de": "Pikenier",
+  "epoch": 7,
+  "available_all": false,
+  "weapon": "Pierce",
+  "role": "infantry",
+  "cost": {
+   "food": 40,
+   "wood": 25,
+   "iron": 15
+  },
+  "attack": 35,
+  "hp": 265,
+  "range": 2.4,
+  "speed": 4.7,
+  "vision": 8.5,
+  "pop": 1,
+  "build_time": 30.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Close combat: strong against cavalry",
+  "last_epoch": 8,
+  "trained_at": [
+   "barracks"
+  ]
+ },
+ "slinger": {
+  "id": "slinger",
+  "name": "Slinger",
+  "de": "Schleuderer",
+  "epoch": 2,
+  "available_all": false,
+  "weapon": "Arrow",
+  "role": "ranged",
+  "cost": {
+   "food": 35,
+   "stone": 25
+  },
+  "attack": 9,
+  "hp": 75,
+  "range": 8.0,
+  "speed": 5.1,
+  "vision": 9.5,
+  "pop": 1,
+  "build_time": 26.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Ranged: strong against foot soldiers, nearly useless against armour and buildings",
+  "last_epoch": 2,
+  "trained_at": [
+   "archery_range"
+  ]
+ },
+ "simple_bowman": {
+  "id": "simple_bowman",
+  "name": "Simple Bowman",
+  "de": "Einfacher Bogenschütze",
+  "epoch": 3,
+  "available_all": false,
+  "weapon": "Arrow",
+  "role": "ranged",
+  "cost": {
+   "food": 30,
+   "wood": 45
+  },
+  "attack": 13,
+  "hp": 110,
+  "range": 9.0,
+  "speed": 5.1,
+  "vision": 9.5,
+  "pop": 1,
+  "build_time": 32.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Ranged: strong against foot soldiers, nearly useless against armour and buildings",
+  "last_epoch": 3,
+  "trained_at": [
+   "archery_range"
+  ]
+ },
+ "javelin_thrower": {
+  "id": "javelin_thrower",
+  "name": "Javelin Thrower",
+  "de": "Speerwerfer",
+  "epoch": 3,
+  "available_all": false,
+  "weapon": "Pierce",
+  "role": "infantry",
+  "cost": {
+   "food": 35,
+   "wood": 35
+  },
+  "attack": 13,
+  "hp": 105,
+  "range": 6.5,
+  "speed": 5.2,
+  "vision": 8.5,
+  "pop": 1,
+  "build_time": 28.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Throws over a short distance",
+  "last_epoch": 3,
+  "trained_at": [
+   "archery_range"
+  ]
+ },
+ "chariot_archer": {
+  "id": "chariot_archer",
+  "name": "Chariot Archer",
+  "de": "Streitwagenbogenschütze",
+  "epoch": 4,
+  "available_all": false,
+  "weapon": "Arrow",
+  "role": "cavalry",
+  "cost": {
+   "food": 45,
+   "wood": 60,
+   "iron": 10
+  },
+  "attack": 18,
+  "hp": 200,
+  "range": 8.0,
+  "speed": 6.6,
+  "vision": 9.5,
+  "pop": 2,
+  "build_time": 48.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Shoots from a distance and gets away quickly",
+  "last_epoch": 5,
+  "trained_at": [
+   "archery_range"
+  ]
+ },
+ "elephant_archer": {
+  "id": "elephant_archer",
+  "name": "Elephant Archer",
+  "de": "Elefantenschütze",
+  "epoch": 4,
+  "available_all": false,
+  "weapon": "Arrow",
+  "role": "cavalry",
+  "cost": {
+   "food": 145,
+   "wood": 40,
+   "gold": 20
+  },
+  "attack": 24,
+  "hp": 575,
+  "range": 9.0,
+  "speed": 4.3,
+  "vision": 9.5,
+  "pop": 3,
+  "build_time": 70.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Archers on an elephant: slow, but takes a great deal of damage",
+  "last_epoch": 5,
+  "trained_at": [
+   "archery_range"
+  ]
+ },
+ "composite_bow": {
+  "id": "composite_bow",
+  "name": "Composite Bow",
+  "de": "Kompositbogenschütze",
+  "epoch": 4,
+  "available_all": false,
+  "weapon": "Arrow",
+  "role": "ranged",
+  "cost": {
+   "food": 30,
+   "wood": 45
+  },
+  "attack": 14,
+  "hp": 125,
+  "range": 9.5,
+  "speed": 5.1,
+  "vision": 9.5,
+  "pop": 1,
+  "build_time": 34.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Ranged: strong against foot soldiers, nearly useless against armour and buildings",
+  "last_epoch": 5,
+  "trained_at": [
+   "archery_range"
+  ]
+ },
+ "pilum": {
+  "id": "pilum",
+  "name": "Pilum",
+  "de": "Pilumträger",
+  "epoch": 4,
+  "available_all": false,
+  "weapon": "Pierce",
+  "role": "infantry",
+  "cost": {
+   "food": 35,
+   "wood": 20,
+   "iron": 15
+  },
+  "attack": 15,
+  "hp": 145,
+  "range": 6.0,
+  "speed": 5.0,
+  "vision": 8.5,
+  "pop": 1,
+  "build_time": 28.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Throws over a short distance",
+  "last_epoch": 5,
+  "trained_at": [
+   "archery_range"
+  ]
+ },
+ "cross_bow": {
+  "id": "cross_bow",
+  "name": "Cross Bow",
+  "de": "Cross Bow",
+  "epoch": 5,
+  "available_all": false,
+  "weapon": "Arrow",
+  "role": "ranged",
+  "cost": {
+   "food": 35,
+   "wood": 45,
+   "iron": 35
+  },
+  "attack": 34,
+  "hp": 135,
+  "range": 9.0,
+  "speed": 4.9,
+  "vision": 9.5,
+  "pop": 1,
+  "build_time": 34.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Ranged: strong against foot soldiers, nearly useless against armour and buildings",
+  "last_epoch": 7,
+  "trained_at": [
+   "archery_range"
+  ]
+ },
+ "cavalry_archer": {
+  "id": "cavalry_archer",
+  "name": "Cavalry Archer",
+  "de": "Berittener Bogenschütze",
+  "epoch": 6,
+  "available_all": false,
+  "weapon": "Arrow",
+  "role": "cavalry",
+  "cost": {
+   "food": 75,
+   "wood": 40,
+   "gold": 15
+  },
+  "attack": 31,
+  "hp": 295,
+  "range": 8.5,
+  "speed": 7.2,
+  "vision": 9.5,
+  "pop": 2,
+  "build_time": 50.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Shoots from a distance and gets away quickly",
+  "last_epoch": 7,
+  "trained_at": [
+   "archery_range"
+  ]
+ },
+ "long_bow": {
+  "id": "long_bow",
+  "name": "Long Bow",
+  "de": "Langbogenschütze",
+  "epoch": 6,
+  "available_all": false,
+  "weapon": "Arrow",
+  "role": "ranged",
+  "cost": {
+   "food": 35,
+   "wood": 50
+  },
+  "attack": 21,
+  "hp": 180,
+  "range": 11.0,
+  "speed": 5.0,
+  "vision": 9.5,
+  "pop": 1,
+  "build_time": 42.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Ranged: strong against foot soldiers, nearly useless against armour and buildings",
+  "last_epoch": 7,
+  "trained_at": [
+   "archery_range"
+  ]
+ },
+ "citizen": {
+  "id": "citizen",
+  "name": "Citizen",
+  "de": "Bürger",
+  "epoch": 1,
+  "available_all": true,
+  "weapon": "Varied",
+  "role": "citizen",
+  "cost": {
+   "food": 50
+  },
+  "attack": 4,
+  "hp": 65,
+  "range": 1.5,
+  "speed": 5.2,
+  "vision": 8.0,
+  "pop": 1,
+  "build_time": 25.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Gathers, builds and repairs",
+  "last_epoch": 15,
+  "trained_at": [
+   "capitol",
+   "town_center"
+  ]
+ },
+ "fishing_raft": {
+  "id": "fishing_raft",
+  "name": "Fishing Raft",
+  "de": "Fishing Raft",
+  "epoch": 2,
+  "available_all": false,
+  "weapon": "FB",
+  "role": "naval",
+  "cost": {
+   "wood": 50
+  },
+  "attack": 0,
+  "hp": 120,
+  "range": 12.0,
+  "speed": 5.0,
+  "vision": 10.0,
+  "pop": 1,
+  "build_time": 30.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Catches fish",
+  "last_epoch": 3,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "transport_raft": {
+  "id": "transport_raft",
+  "name": "Transport Raft",
+  "de": "Transport Raft",
+  "epoch": 2,
+  "available_all": false,
+  "weapon": "T",
+  "role": "naval",
+  "cost": {
+   "wood": 195
+  },
+  "attack": 0,
+  "hp": 150,
+  "range": 12.0,
+  "speed": 5.0,
+  "vision": 10.0,
+  "pop": 2,
+  "build_time": 50.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Carries up to 8 units across the water",
+  "last_epoch": 2,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "war_raft": {
+  "id": "war_raft",
+  "name": "War Raft",
+  "de": "War Raft",
+  "epoch": 2,
+  "available_all": false,
+  "weapon": "F",
+  "role": "naval",
+  "cost": {
+   "wood": 145,
+   "iron": 35
+  },
+  "attack": 12,
+  "hp": 220,
+  "range": 7.0,
+  "speed": 5.0,
+  "vision": 10.0,
+  "pop": 2,
+  "build_time": 45.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Versatile warship",
+  "last_epoch": 2,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "transport_copper": {
+  "id": "transport_copper",
+  "name": "Cargo Boat",
+  "de": "Frachtboot",
+  "epoch": 3,
+  "available_all": false,
+  "weapon": "T",
+  "role": "naval",
+  "cost": {
+   "wood": 210
+  },
+  "attack": 0,
+  "hp": 235,
+  "range": 12.0,
+  "speed": 5.2,
+  "vision": 10.0,
+  "pop": 2,
+  "build_time": 50.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Carries up to 12 units across the water",
+  "last_epoch": 3,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "frigate_copper": {
+  "id": "frigate_copper",
+  "name": "Rowing Warboat",
+  "de": "Ruderboot",
+  "epoch": 3,
+  "available_all": false,
+  "weapon": "F",
+  "role": "naval",
+  "cost": {
+   "wood": 160,
+   "iron": 40
+  },
+  "attack": 16,
+  "hp": 285,
+  "range": 8.0,
+  "speed": 5.8,
+  "vision": 10.0,
+  "pop": 2,
+  "build_time": 60.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Versatile warship",
+  "last_epoch": 3,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "battleship_copper": {
+  "id": "battleship_copper",
+  "name": "Great Warboat",
+  "de": "Großes Kriegsboot",
+  "epoch": 3,
+  "available_all": false,
+  "weapon": "B",
+  "role": "naval",
+  "cost": {
+   "wood": 415,
+   "iron": 60,
+   "gold": 120
+  },
+  "attack": 33,
+  "hp": 615,
+  "range": 9.0,
+  "speed": 4.9,
+  "vision": 10.0,
+  "pop": 5,
+  "build_time": 130.0,
+  "splash_radius": 3.0,
+  "splash_friendly": 0.5,
+  "special": "Slow, heavily armoured, hits hard and over a wide area",
+  "last_epoch": 3,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "galley_copper": {
+  "id": "galley_copper",
+  "name": "Light Galley",
+  "de": "Leichte Galeere",
+  "epoch": 3,
+  "available_all": false,
+  "weapon": "G",
+  "role": "naval",
+  "cost": {
+   "wood": 165,
+   "iron": 40
+  },
+  "attack": 17,
+  "hp": 345,
+  "range": 6.0,
+  "speed": 7.0,
+  "vision": 10.0,
+  "pop": 2,
+  "build_time": 55.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fast rowing ship with a short range",
+  "last_epoch": 3,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "fishing_boat_bronze": {
+  "id": "fishing_boat_bronze",
+  "name": "Fishing Boat",
+  "de": "Fischerboot",
+  "epoch": 4,
+  "available_all": false,
+  "weapon": "FB",
+  "role": "naval",
+  "cost": {
+   "wood": 60
+  },
+  "attack": 0,
+  "hp": 275,
+  "range": 12.0,
+  "speed": 5.4,
+  "vision": 10.0,
+  "pop": 1,
+  "build_time": 30.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Catches fish",
+  "last_epoch": 7,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "frigate_bronze": {
+  "id": "frigate_bronze",
+  "name": "Bireme",
+  "de": "Bireme",
+  "epoch": 4,
+  "available_all": false,
+  "weapon": "F",
+  "role": "naval",
+  "cost": {
+   "wood": 165,
+   "iron": 40
+  },
+  "attack": 19,
+  "hp": 350,
+  "range": 8.5,
+  "speed": 6.0,
+  "vision": 10.0,
+  "pop": 2,
+  "build_time": 60.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Versatile warship",
+  "last_epoch": 4,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "battleship_bronze": {
+  "id": "battleship_bronze",
+  "name": "Quinquereme",
+  "de": "Quinquereme",
+  "epoch": 4,
+  "available_all": false,
+  "weapon": "B",
+  "role": "naval",
+  "cost": {
+   "wood": 440,
+   "iron": 65,
+   "gold": 125
+  },
+  "attack": 40,
+  "hp": 765,
+  "range": 9.5,
+  "speed": 5.0,
+  "vision": 10.0,
+  "pop": 5,
+  "build_time": 130.0,
+  "splash_radius": 3.0,
+  "splash_friendly": 0.5,
+  "special": "Slow, heavily armoured, hits hard and over a wide area",
+  "last_epoch": 4,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "galley_bronze": {
+  "id": "galley_bronze",
+  "name": "Trireme",
+  "de": "Triere",
+  "epoch": 4,
+  "available_all": false,
+  "weapon": "G",
+  "role": "naval",
+  "cost": {
+   "wood": 175,
+   "iron": 45
+  },
+  "attack": 21,
+  "hp": 425,
+  "range": 6.5,
+  "speed": 7.0,
+  "vision": 10.0,
+  "pop": 2,
+  "build_time": 55.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fast rowing ship with a short range",
+  "last_epoch": 4,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "transport_bronze": {
+  "id": "transport_bronze",
+  "name": "Cargo Sailer",
+  "de": "Frachtsegler",
+  "epoch": 4,
+  "available_all": false,
+  "weapon": "T",
+  "role": "naval",
+  "cost": {
+   "wood": 220
+  },
+  "attack": 0,
+  "hp": 350,
+  "range": 12.0,
+  "speed": 5.4,
+  "vision": 10.0,
+  "pop": 2,
+  "build_time": 50.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Carries up to 14 units across the water",
+  "last_epoch": 7,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "frigate_byzantine": {
+  "id": "frigate_byzantine",
+  "name": "Patrol Sailer",
+  "de": "Wachsegler",
+  "epoch": 5,
+  "available_all": false,
+  "weapon": "F",
+  "role": "naval",
+  "cost": {
+   "wood": 175,
+   "iron": 45
+  },
+  "attack": 23,
+  "hp": 435,
+  "range": 9.0,
+  "speed": 6.0,
+  "vision": 10.0,
+  "pop": 2,
+  "build_time": 60.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Versatile warship",
+  "last_epoch": 5,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "battleship_byzantine": {
+  "id": "battleship_byzantine",
+  "name": "Great Dromon",
+  "de": "Große Dromone",
+  "epoch": 5,
+  "available_all": false,
+  "weapon": "B",
+  "role": "naval",
+  "cost": {
+   "wood": 470,
+   "iron": 65,
+   "gold": 135
+  },
+  "attack": 48,
+  "hp": 945,
+  "range": 10.0,
+  "speed": 5.0,
+  "vision": 10.0,
+  "pop": 5,
+  "build_time": 130.0,
+  "splash_radius": 3.0,
+  "splash_friendly": 0.5,
+  "special": "Slow, heavily armoured, hits hard and over a wide area",
+  "last_epoch": 5,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "galley_byzantine": {
+  "id": "galley_byzantine",
+  "name": "Dromon",
+  "de": "Dromone",
+  "epoch": 5,
+  "available_all": false,
+  "weapon": "G",
+  "role": "naval",
+  "cost": {
+   "wood": 185,
+   "iron": 45
+  },
+  "attack": 25,
+  "hp": 530,
+  "range": 7.0,
+  "speed": 7.0,
+  "vision": 10.0,
+  "pop": 2,
+  "build_time": 55.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fast rowing ship with a short range",
+  "last_epoch": 5,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "frigate_middle": {
+  "id": "frigate_middle",
+  "name": "Cog",
+  "de": "Kogge",
+  "epoch": 6,
+  "available_all": false,
+  "weapon": "F",
+  "role": "naval",
+  "cost": {
+   "wood": 190,
+   "iron": 45
+  },
+  "attack": 27,
+  "hp": 565,
+  "range": 9.5,
+  "speed": 6.0,
+  "vision": 10.0,
+  "pop": 2,
+  "build_time": 60.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Versatile warship",
+  "last_epoch": 6,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "battleship_middle": {
+  "id": "battleship_middle",
+  "name": "Carrack",
+  "de": "Karacke",
+  "epoch": 6,
+  "available_all": false,
+  "weapon": "B",
+  "role": "naval",
+  "cost": {
+   "wood": 500,
+   "iron": 70,
+   "gold": 140
+  },
+  "attack": 57,
+  "hp": 1220,
+  "range": 10.5,
+  "speed": 5.0,
+  "vision": 10.0,
+  "pop": 5,
+  "build_time": 130.0,
+  "splash_radius": 3.0,
+  "splash_friendly": 0.5,
+  "special": "Slow, heavily armoured, hits hard and over a wide area",
+  "last_epoch": 7,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "galley_middle": {
+  "id": "galley_middle",
+  "name": "War Galley",
+  "de": "Kriegsgaleere",
+  "epoch": 6,
+  "available_all": false,
+  "weapon": "G",
+  "role": "naval",
+  "cost": {
+   "wood": 195,
+   "iron": 50
+  },
+  "attack": 30,
+  "hp": 655,
+  "range": 7.5,
+  "speed": 7.0,
+  "vision": 10.0,
+  "pop": 2,
+  "build_time": 55.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fast rowing ship with a short range",
+  "last_epoch": 6,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "frigate_renaissance": {
+  "id": "frigate_renaissance",
+  "name": "Caravel",
+  "de": "Karavelle",
+  "epoch": 7,
+  "available_all": false,
+  "weapon": "F",
+  "role": "naval",
+  "cost": {
+   "wood": 205,
+   "iron": 50
+  },
+  "attack": 37,
+  "hp": 700,
+  "range": 11.0,
+  "speed": 6.2,
+  "vision": 10.0,
+  "pop": 2,
+  "build_time": 60.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Versatile warship",
+  "last_epoch": 7,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "galleon_renaissance": {
+  "id": "galleon_renaissance",
+  "name": "Galleon",
+  "de": "Galeone",
+  "epoch": 7,
+  "available_all": false,
+  "weapon": "G",
+  "role": "naval",
+  "cost": {
+   "wood": 205,
+   "iron": 50
+  },
+  "attack": 33,
+  "hp": 845,
+  "range": 10.5,
+  "speed": 5.8,
+  "vision": 10.0,
+  "pop": 3,
+  "build_time": 70.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Sturdy sailing ship with many guns",
+  "last_epoch": 7,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "fishing_boat_imperial": {
+  "id": "fishing_boat_imperial",
+  "name": "Fishing Smack",
+  "de": "Fischkutter",
+  "epoch": 8,
+  "available_all": false,
+  "weapon": "FB",
+  "role": "naval",
+  "cost": {
+   "wood": 50,
+   "iron": 10
+  },
+  "attack": 0,
+  "hp": 395,
+  "range": 12.0,
+  "speed": 5.6,
+  "vision": 10.0,
+  "pop": 1,
+  "build_time": 30.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Catches fish",
+  "last_epoch": 10,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "transport_imperial": {
+  "id": "transport_imperial",
+  "name": "Merchantman",
+  "de": "Handelssegler",
+  "epoch": 8,
+  "available_all": false,
+  "weapon": "T",
+  "role": "naval",
+  "cost": {
+   "wood": 185,
+   "iron": 45
+  },
+  "attack": 0,
+  "hp": 540,
+  "range": 12.0,
+  "speed": 5.8,
+  "vision": 10.0,
+  "pop": 2,
+  "build_time": 50.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Carries up to 18 units across the water",
+  "last_epoch": 9,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "frigate_imperial": {
+  "id": "frigate_imperial",
+  "name": "Frigate",
+  "de": "Fregatte",
+  "epoch": 8,
+  "available_all": false,
+  "weapon": "F",
+  "role": "naval",
+  "cost": {
+   "wood": 165,
+   "iron": 80,
+   "gold": 25
+  },
+  "attack": 47,
+  "hp": 900,
+  "range": 11.5,
+  "speed": 6.4,
+  "vision": 10.0,
+  "pop": 2,
+  "build_time": 60.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Versatile warship",
+  "last_epoch": 8,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "battleship_imperial": {
+  "id": "battleship_imperial",
+  "name": "Ship of the Line",
+  "de": "Linienschiff",
+  "epoch": 8,
+  "available_all": false,
+  "weapon": "B",
+  "role": "naval",
+  "cost": {
+   "wood": 410,
+   "iron": 245,
+   "gold": 165
+  },
+  "attack": 90,
+  "hp": 2090,
+  "range": 13.0,
+  "speed": 5.3,
+  "vision": 10.0,
+  "pop": 5,
+  "build_time": 140.0,
+  "splash_radius": 3.5,
+  "splash_friendly": 0.5,
+  "special": "Slow, heavily armoured, hits hard and over a wide area",
+  "last_epoch": 8,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "galleon_imperial": {
+  "id": "galleon_imperial",
+  "name": "Heavy Galleon",
+  "de": "Schwere Galeone",
+  "epoch": 8,
+  "available_all": false,
+  "weapon": "G",
+  "role": "naval",
+  "cost": {
+   "wood": 165,
+   "iron": 80,
+   "gold": 25
+  },
+  "attack": 39,
+  "hp": 1045,
+  "range": 11.0,
+  "speed": 5.9,
+  "vision": 10.0,
+  "pop": 3,
+  "build_time": 70.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Sturdy sailing ship with many guns",
+  "last_epoch": 8,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "gunboat_cruiser": {
+  "id": "gunboat_cruiser",
+  "name": "Gunboat Cruiser",
+  "de": "Kanonenboot",
+  "epoch": 8,
+  "available_all": false,
+  "weapon": "C",
+  "role": "naval",
+  "cost": {
+   "wood": 170,
+   "iron": 85,
+   "gold": 30
+  },
+  "attack": 36,
+  "hp": 1370,
+  "range": 12.0,
+  "speed": 6.6,
+  "vision": 10.0,
+  "pop": 4,
+  "build_time": 80.0,
+  "splash_radius": 2.0,
+  "splash_friendly": 0.5,
+  "special": "Also shoots at aircraft",
+  "last_epoch": 9,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "frigate_royal": {
+  "id": "frigate_royal",
+  "name": "Heavy Frigate",
+  "de": "Schwere Fregatte",
+  "epoch": 9,
+  "available_all": false,
+  "weapon": "F",
+  "role": "naval",
+  "cost": {
+   "wood": 175,
+   "iron": 85,
+   "gold": 30
+  },
+  "attack": 58,
+  "hp": 1165,
+  "range": 12.0,
+  "speed": 6.5,
+  "vision": 10.0,
+  "pop": 2,
+  "build_time": 60.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Versatile warship",
+  "last_epoch": 9,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "battleship_royal": {
+  "id": "battleship_royal",
+  "name": "Three-Decker",
+  "de": "Dreidecker",
+  "epoch": 9,
+  "available_all": false,
+  "weapon": "B",
+  "role": "naval",
+  "cost": {
+   "wood": 440,
+   "iron": 265,
+   "gold": 175
+  },
+  "attack": 105,
+  "hp": 3040,
+  "range": 13.5,
+  "speed": 5.4,
+  "vision": 10.0,
+  "pop": 5,
+  "build_time": 140.0,
+  "splash_radius": 3.5,
+  "splash_friendly": 0.5,
+  "special": "Slow, heavily armoured, hits hard and over a wide area",
+  "last_epoch": 9,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "galleon_royal": {
+  "id": "galleon_royal",
+  "name": "Corvette",
+  "de": "Korvette",
+  "epoch": 9,
+  "available_all": false,
+  "weapon": "G",
+  "role": "naval",
+  "cost": {
+   "wood": 175,
+   "iron": 85,
+   "gold": 30
+  },
+  "attack": 47,
+  "hp": 1340,
+  "range": 11.5,
+  "speed": 6.0,
+  "vision": 10.0,
+  "pop": 3,
+  "build_time": 70.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Sturdy sailing ship with many guns",
+  "last_epoch": 9,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "transport_atomic": {
+  "id": "transport_atomic",
+  "name": "Troopship",
+  "de": "Truppentransporter",
+  "epoch": 10,
+  "available_all": false,
+  "weapon": "T",
+  "role": "naval",
+  "cost": {
+   "wood": 75,
+   "iron": 170
+  },
+  "attack": 0,
+  "hp": 775,
+  "range": 12.0,
+  "speed": 6.0,
+  "vision": 10.0,
+  "pop": 2,
+  "build_time": 50.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Carries up to 24 units across the water",
+  "last_epoch": 12,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "good_hope": {
+  "id": "good_hope",
+  "name": "Good Hope",
+  "de": "Good Hope",
+  "epoch": 10,
+  "available_all": false,
+  "weapon": "F",
+  "role": "naval",
+  "cost": {
+   "iron": 205,
+   "gold": 85
+  },
+  "attack": 54,
+  "hp": 1330,
+  "range": 14.0,
+  "speed": 6.8,
+  "vision": 10.0,
+  "pop": 2,
+  "build_time": 60.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Versatile warship",
+  "last_epoch": 10,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "dreadnought": {
+  "id": "dreadnought",
+  "name": "Dreadnought",
+  "de": "Dreadnought",
+  "epoch": 10,
+  "available_all": false,
+  "weapon": "B",
+  "role": "naval",
+  "cost": {
+   "iron": 650,
+   "gold": 280
+  },
+  "attack": 125,
+  "hp": 3770,
+  "range": 18.0,
+  "speed": 5.6,
+  "vision": 10.0,
+  "pop": 5,
+  "build_time": 150.0,
+  "splash_radius": 4.0,
+  "splash_friendly": 0.5,
+  "special": "Slow, heavily armoured, hits hard and over a wide area",
+  "last_epoch": 10,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "dardo_cruiser": {
+  "id": "dardo_cruiser",
+  "name": "Dardo Cruiser",
+  "de": "Dardo Cruiser",
+  "epoch": 10,
+  "available_all": false,
+  "weapon": "C",
+  "role": "naval",
+  "cost": {
+   "iron": 220,
+   "gold": 95
+  },
+  "attack": 60,
+  "hp": 1885,
+  "range": 15.0,
+  "speed": 7.0,
+  "vision": 10.0,
+  "pop": 4,
+  "build_time": 80.0,
+  "splash_radius": 2.5,
+  "splash_friendly": 0.5,
+  "special": "Also shoots at aircraft and finds submarines",
+  "last_epoch": 12,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "u_boat": {
+  "id": "u_boat",
+  "name": "U-Boat",
+  "de": "U-Boat",
+  "epoch": 10,
+  "available_all": false,
+  "weapon": "S",
+  "role": "naval",
+  "cost": {
+   "iron": 245,
+   "gold": 105
+  },
+  "attack": 125,
+  "hp": 885,
+  "range": 10.0,
+  "speed": 5.0,
+  "vision": 10.0,
+  "pop": 3,
+  "build_time": 85.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Dives: only submarine hunters can find it",
+  "last_epoch": 11,
+  "trained_at": [
+   "naval_yard"
+  ]
+ },
+ "fishing_boat_trawler": {
+  "id": "fishing_boat_trawler",
+  "name": "Fishing Boat - Trawler",
+  "de": "Fischerboot – Trawler",
+  "epoch": 11,
+  "available_all": false,
+  "weapon": "FB",
+  "role": "naval",
+  "cost": {
+   "wood": 20,
+   "iron": 45
+  },
+  "attack": 0,
+  "hp": 690,
+  "range": 12.0,
+  "speed": 5.8,
+  "vision": 10.0,
+  "pop": 1,
+  "build_time": 30.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Catches fish",
+  "last_epoch": 12,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "frigate_world_war": {
+  "id": "frigate_world_war",
+  "name": "Frigate - World War",
+  "de": "Fregatte (Weltkrieg)",
+  "epoch": 11,
+  "available_all": false,
+  "weapon": "F",
+  "role": "naval",
+  "cost": {
+   "iron": 215,
+   "gold": 90
+  },
+  "attack": 70,
+  "hp": 1580,
+  "range": 15.0,
+  "speed": 7.2,
+  "vision": 10.0,
+  "pop": 2,
+  "build_time": 70.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fast warship that finds and fights submarines",
+  "last_epoch": 12,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "bismarck": {
+  "id": "bismarck",
+  "name": "Bismarck",
+  "de": "Bismarck",
+  "epoch": 11,
+  "available_all": false,
+  "weapon": "B",
+  "role": "naval",
+  "cost": {
+   "iron": 685,
+   "gold": 295
+  },
+  "attack": 150,
+  "hp": 4675,
+  "range": 20.0,
+  "speed": 6.0,
+  "vision": 10.0,
+  "pop": 5,
+  "build_time": 150.0,
+  "splash_radius": 4.5,
+  "splash_friendly": 0.5,
+  "special": "Slow, heavily armoured, hits hard and over a wide area",
+  "last_epoch": 12,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "enterprise_carrier": {
+  "id": "enterprise_carrier",
+  "name": "Enterprise Carrier",
+  "de": "Enterprise Carrier",
+  "epoch": 11,
+  "available_all": false,
+  "weapon": "AC",
+  "role": "naval",
+  "cost": {
+   "iron": 435,
+   "gold": 185
+  },
+  "attack": 0,
+  "hp": 6050,
+  "range": 12.0,
+  "speed": 6.0,
+  "vision": 10.0,
+  "pop": 6,
+  "build_time": 170.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Carries up to 10 fighters",
+  "last_epoch": 13,
+  "trained_at": [
+   "naval_yard"
+  ]
+ },
+ "nautilus": {
+  "id": "nautilus",
+  "name": "Nautilus",
+  "de": "Nautilus",
+  "epoch": 12,
+  "available_all": false,
+  "weapon": "S",
+  "role": "naval",
+  "cost": {
+   "iron": 270,
+   "gold": 115
+  },
+  "attack": 195,
+  "hp": 1280,
+  "range": 11.0,
+  "speed": 5.8,
+  "vision": 10.0,
+  "pop": 3,
+  "build_time": 85.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Dives: only submarine hunters can find it",
+  "last_epoch": 13,
+  "trained_at": [
+   "naval_yard"
+  ]
+ },
+ "trident": {
+  "id": "trident",
+  "name": "Trident",
+  "de": "Trident",
+  "epoch": 12,
+  "available_all": false,
+  "weapon": "NS",
+  "role": "naval",
+  "cost": {
+   "iron": 840,
+   "gold": 360
+  },
+  "attack": 745,
+  "hp": 800,
+  "range": 20.0,
+  "speed": 5.6,
+  "vision": 10.0,
+  "pop": 5,
+  "build_time": 150.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Dives and fires powerful missiles over a long distance",
+  "last_epoch": 12,
+  "trained_at": [
+   "naval_yard"
+  ]
+ },
+ "fishing_boat_digital": {
+  "id": "fishing_boat_digital",
+  "name": "Factory Trawler",
+  "de": "Fangschiff",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "FB",
+  "role": "naval",
+  "cost": {
+   "wood": 20,
+   "iron": 45
+  },
+  "attack": 0,
+  "hp": 950,
+  "range": 12.0,
+  "speed": 6.2,
+  "vision": 10.0,
+  "pop": 1,
+  "build_time": 30.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Catches fish",
+  "last_epoch": 15,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "heavy_transport_ship": {
+  "id": "heavy_transport_ship",
+  "name": "Heavy Transport Ship",
+  "de": "Großtransporter",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "T",
+  "role": "naval",
+  "cost": {
+   "wood": 75,
+   "iron": 170
+  },
+  "attack": 0,
+  "hp": 950,
+  "range": 12.0,
+  "speed": 6.2,
+  "vision": 10.0,
+  "pop": 2,
+  "build_time": 60.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Carries up to 30 units across the water",
+  "last_epoch": 15,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "missile_frigate": {
+  "id": "missile_frigate",
+  "name": "Guided Missile Frigate",
+  "de": "Lenkwaffenfregatte",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "F",
+  "role": "naval",
+  "cost": {
+   "iron": 240,
+   "gold": 105
+  },
+  "attack": 115,
+  "hp": 2325,
+  "range": 18.0,
+  "speed": 7.4,
+  "vision": 10.0,
+  "pop": 2,
+  "build_time": 70.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fast warship that finds and fights submarines",
+  "last_epoch": 15,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "capital_ship": {
+  "id": "capital_ship",
+  "name": "Capital Ship",
+  "de": "Großkampfschiff",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "B",
+  "role": "naval",
+  "cost": {
+   "iron": 730,
+   "gold": 315
+  },
+  "attack": 205,
+  "hp": 5920,
+  "range": 22.0,
+  "speed": 6.4,
+  "vision": 10.0,
+  "pop": 5,
+  "build_time": 150.0,
+  "splash_radius": 5.0,
+  "splash_friendly": 0.5,
+  "special": "Slow, heavily armoured, hits hard and over a wide area",
+  "last_epoch": 15,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "air_defense_cruiser": {
+  "id": "air_defense_cruiser",
+  "name": "Air Defense Cruiser",
+  "de": "Luftabwehrkreuzer",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "C",
+  "role": "naval",
+  "cost": {
+   "iron": 250,
+   "gold": 105
+  },
+  "attack": 100,
+  "hp": 3170,
+  "range": 18.0,
+  "speed": 7.2,
+  "vision": 10.0,
+  "pop": 4,
+  "build_time": 80.0,
+  "splash_radius": 3.0,
+  "splash_friendly": 0.5,
+  "special": "Also shoots at aircraft and finds submarines",
+  "last_epoch": 15,
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "supercarrier": {
+  "id": "supercarrier",
+  "name": "Supercarrier",
+  "de": "Superträger",
+  "epoch": 14,
+  "available_all": false,
+  "weapon": "AC",
+  "role": "naval",
+  "cost": {
+   "iron": 440,
+   "gold": 190
+  },
+  "attack": 0,
+  "hp": 8130,
+  "range": 12.0,
+  "speed": 6.4,
+  "vision": 10.0,
+  "pop": 6,
+  "build_time": 170.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Carries up to 10 fighters",
+  "last_epoch": 15,
+  "trained_at": [
+   "naval_yard"
+  ]
+ },
+ "hunter_submarine": {
+  "id": "hunter_submarine",
+  "name": "Hunter Submarine",
+  "de": "Jagd-U-Boot",
+  "epoch": 14,
+  "available_all": false,
+  "weapon": "S",
+  "role": "naval",
+  "cost": {
+   "iron": 295,
+   "gold": 125
+  },
+  "attack": 255,
+  "hp": 1835,
+  "range": 12.0,
+  "speed": 6.4,
+  "vision": 10.0,
+  "pop": 3,
+  "build_time": 85.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Dives: only submarine hunters can find it",
+  "last_epoch": 15,
+  "trained_at": [
+   "naval_yard"
+  ]
+ },
+ "missile_submarine": {
+  "id": "missile_submarine",
+  "name": "Missile Submarine",
+  "de": "Raketen-U-Boot",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "NS",
+  "role": "naval",
+  "cost": {
+   "iron": 895,
+   "gold": 385
+  },
+  "attack": 965,
+  "hp": 995,
+  "range": 22.0,
+  "speed": 6.0,
+  "vision": 10.0,
+  "pop": 5,
+  "build_time": 150.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Dives and fires powerful missiles over a long distance",
+  "last_epoch": 15,
+  "trained_at": [
+   "naval_yard"
+  ]
+ },
+ "fokker_dr_1": {
+  "id": "fokker_dr_1",
+  "name": "Fokker DR.1",
+  "de": "Fokker DR.1",
+  "epoch": 10,
+  "available_all": false,
+  "weapon": "F/B",
+  "role": "air",
+  "cost": {
+   "iron": 85,
+   "gold": 85
+  },
+  "attack": 19,
+  "hp": 320,
+  "range": 7.0,
+  "speed": 9.8,
+  "vision": 12.0,
+  "pop": 2,
+  "build_time": 55.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fights aircraft and ground targets; fuel is limited",
+  "last_epoch": 10,
+  "trained_at": [
+   "airport"
+  ],
+  "flight_time": 105
+ },
+ "sopwith": {
+  "id": "sopwith",
+  "name": "Sopwith",
+  "de": "Sopwith",
+  "epoch": 10,
+  "available_all": false,
+  "weapon": "F",
+  "role": "air",
+  "cost": {
+   "iron": 85,
+   "gold": 85
+  },
+  "attack": 19,
+  "hp": 340,
+  "range": 7.0,
+  "speed": 9.8,
+  "vision": 12.0,
+  "pop": 2,
+  "build_time": 55.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fights aircraft and ground targets; fuel is limited",
+  "last_epoch": 10,
+  "trained_at": [
+   "airport"
+  ],
+  "flight_time": 110
+ },
+ "gotha": {
+  "id": "gotha",
+  "name": "Gotha",
+  "de": "Gotha",
+  "epoch": 10,
+  "available_all": false,
+  "weapon": "B",
+  "role": "air",
+  "cost": {
+   "iron": 185,
+   "gold": 185
+  },
+  "attack": 90,
+  "hp": 760,
+  "range": 8.0,
+  "speed": 9.8,
+  "vision": 12.0,
+  "pop": 3,
+  "build_time": 95.0,
+  "splash_radius": 5.0,
+  "splash_friendly": 0.5,
+  "special": "Bombs ground targets, defenceless against fighters",
+  "last_epoch": 10,
+  "trained_at": [
+   "airport"
+  ],
+  "flight_time": 130
+ },
+ "me_109": {
+  "id": "me_109",
+  "name": "ME 109",
+  "de": "Me 109",
+  "epoch": 11,
+  "available_all": false,
+  "weapon": "F/B",
+  "role": "air",
+  "cost": {
+   "iron": 90,
+   "gold": 90
+  },
+  "attack": 28,
+  "hp": 430,
+  "range": 8.0,
+  "speed": 9.8,
+  "vision": 12.0,
+  "pop": 2,
+  "build_time": 55.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fights aircraft and ground targets; fuel is limited",
+  "last_epoch": 11,
+  "trained_at": [
+   "airport"
+  ],
+  "flight_time": 95
+ },
+ "me_262": {
+  "id": "me_262",
+  "name": "ME 262",
+  "de": "Me 262",
+  "epoch": 11,
+  "available_all": false,
+  "weapon": "F/B",
+  "role": "air",
+  "cost": {
+   "iron": 90,
+   "gold": 90
+  },
+  "attack": 34,
+  "hp": 505,
+  "range": 8.0,
+  "speed": 9.8,
+  "vision": 12.0,
+  "pop": 2,
+  "build_time": 55.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fights aircraft and ground targets; fuel is limited",
+  "last_epoch": 11,
+  "trained_at": [
+   "airport"
+  ],
+  "flight_time": 85
+ },
+ "spitfire": {
+  "id": "spitfire",
+  "name": "Spitfire",
+  "de": "Spitfire",
+  "epoch": 11,
+  "available_all": false,
+  "weapon": "F",
+  "role": "air",
+  "cost": {
+   "iron": 90,
+   "gold": 90
+  },
+  "attack": 28,
+  "hp": 455,
+  "range": 8.0,
+  "speed": 9.8,
+  "vision": 12.0,
+  "pop": 2,
+  "build_time": 55.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fights aircraft and ground targets; fuel is limited",
+  "last_epoch": 11,
+  "trained_at": [
+   "airport"
+  ],
+  "flight_time": 100
+ },
+ "p_51": {
+  "id": "p_51",
+  "name": "P-51",
+  "de": "P-51",
+  "epoch": 11,
+  "available_all": false,
+  "weapon": "F",
+  "role": "air",
+  "cost": {
+   "iron": 90,
+   "gold": 90
+  },
+  "attack": 30,
+  "hp": 480,
+  "range": 8.0,
+  "speed": 9.8,
+  "vision": 12.0,
+  "pop": 2,
+  "build_time": 55.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fights aircraft and ground targets; fuel is limited",
+  "last_epoch": 11,
+  "trained_at": [
+   "airport"
+  ],
+  "flight_time": 145
+ },
+ "he_111": {
+  "id": "he_111",
+  "name": "HE 111",
+  "de": "He 111",
+  "epoch": 11,
+  "available_all": false,
+  "weapon": "B",
+  "role": "air",
+  "cost": {
+   "iron": 200,
+   "gold": 200
+  },
+  "attack": 115,
+  "hp": 1055,
+  "range": 8.0,
+  "speed": 9.8,
+  "vision": 12.0,
+  "pop": 3,
+  "build_time": 95.0,
+  "splash_radius": 6.0,
+  "splash_friendly": 0.5,
+  "special": "Bombs ground targets, defenceless against fighters",
+  "last_epoch": 11,
+  "trained_at": [
+   "airport"
+  ],
+  "flight_time": 135
+ },
+ "b_17": {
+  "id": "b_17",
+  "name": "B-17",
+  "de": "B-17",
+  "epoch": 11,
+  "available_all": false,
+  "weapon": "B",
+  "role": "air",
+  "cost": {
+   "iron": 210,
+   "gold": 210
+  },
+  "attack": 130,
+  "hp": 1295,
+  "range": 8.0,
+  "speed": 9.8,
+  "vision": 12.0,
+  "pop": 3,
+  "build_time": 95.0,
+  "splash_radius": 6.0,
+  "splash_friendly": 0.5,
+  "special": "Bombs ground targets, defenceless against fighters",
+  "last_epoch": 12,
+  "trained_at": [
+   "airport"
+  ],
+  "flight_time": 145
+ },
+ "typhoon": {
+  "id": "typhoon",
+  "name": "Typhoon",
+  "de": "Typhoon",
+  "epoch": 11,
+  "available_all": false,
+  "weapon": "F/B",
+  "role": "air",
+  "cost": {
+   "iron": 90,
+   "gold": 90
+  },
+  "attack": 38,
+  "hp": 480,
+  "range": 8.0,
+  "speed": 9.8,
+  "vision": 12.0,
+  "pop": 2,
+  "build_time": 55.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fighter with heavy weapons for ground targets; fuel is limited",
+  "last_epoch": 11,
+  "trained_at": [
+   "airport"
+  ],
+  "flight_time": 105
+ },
+ "b_29": {
+  "id": "b_29",
+  "name": "B-29",
+  "de": "B-29",
+  "epoch": 11,
+  "available_all": false,
+  "weapon": "AB",
+  "role": "air",
+  "cost": {
+   "iron": 565,
+   "gold": 845
+  },
+  "attack": 2415,
+  "hp": 530,
+  "range": 8.0,
+  "speed": 9.8,
+  "vision": 12.0,
+  "pop": 4,
+  "build_time": 180.0,
+  "splash_radius": 18.0,
+  "splash_friendly": 0.5,
+  "special": "Drops an atomic bomb with devastating effect over a wide area",
+  "last_epoch": 11,
+  "trained_at": [
+   "airport"
+  ],
+  "flight_time": 165
+ },
+ "corsair": {
+  "id": "corsair",
+  "name": "Corsair",
+  "de": "Corsair",
+  "epoch": 11,
+  "available_all": false,
+  "weapon": "F/B",
+  "role": "air",
+  "cost": {
+   "iron": 90,
+   "gold": 90
+  },
+  "attack": 24,
+  "hp": 455,
+  "range": 8.0,
+  "speed": 9.8,
+  "vision": 12.0,
+  "pop": 1,
+  "build_time": 40.0,
+  "splash_radius": 2.5,
+  "splash_friendly": 0.5,
+  "special": "Can take off from aircraft carriers",
+  "trained_at": [],
+  "last_epoch": 11,
+  "flight_time": 125
+ },
+ "f_117": {
+  "id": "f_117",
+  "name": "F-117",
+  "de": "F-117",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "F/B",
+  "role": "air",
+  "cost": {
+   "iron": 115,
+   "gold": 115
+  },
+  "attack": 175,
+  "hp": 655,
+  "range": 8.0,
+  "speed": 9.8,
+  "vision": 12.0,
+  "pop": 3,
+  "build_time": 75.0,
+  "splash_radius": 3.0,
+  "splash_friendly": 0.5,
+  "special": "Bombs ground targets, defenceless against fighters",
+  "last_epoch": 13,
+  "trained_at": [
+   "airport"
+  ],
+  "flight_time": 125
+ },
+ "f_15": {
+  "id": "f_15",
+  "name": "F-15",
+  "de": "F-15",
+  "epoch": 12,
+  "available_all": false,
+  "weapon": "F",
+  "role": "air",
+  "cost": {
+   "iron": 115,
+   "gold": 115
+  },
+  "attack": 180,
+  "hp": 660,
+  "range": 11.0,
+  "speed": 9.8,
+  "vision": 12.0,
+  "pop": 2,
+  "build_time": 55.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fights aircraft and ground targets; fuel is limited",
+  "last_epoch": 12,
+  "trained_at": [
+   "airport"
+  ],
+  "flight_time": 135
+ },
+ "b_2": {
+  "id": "b_2",
+  "name": "B-2",
+  "de": "B-2",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "B",
+  "role": "air",
+  "cost": {
+   "iron": 220,
+   "gold": 220
+  },
+  "attack": 185,
+  "hp": 1380,
+  "range": 8.0,
+  "speed": 9.8,
+  "vision": 12.0,
+  "pop": 3,
+  "build_time": 95.0,
+  "splash_radius": 7.0,
+  "splash_friendly": 0.5,
+  "special": "Bombs ground targets, defenceless against fighters",
+  "last_epoch": 13,
+  "trained_at": [
+   "airport"
+  ],
+  "flight_time": 175
+ },
+ "b_52": {
+  "id": "b_52",
+  "name": "B-52",
+  "de": "B-52",
+  "epoch": 12,
+  "available_all": false,
+  "weapon": "AB",
+  "role": "air",
+  "cost": {
+   "iron": 575,
+   "gold": 865
+  },
+  "attack": 2710,
+  "hp": 575,
+  "range": 8.0,
+  "speed": 9.8,
+  "vision": 12.0,
+  "pop": 4,
+  "build_time": 180.0,
+  "splash_radius": 18.0,
+  "splash_friendly": 0.5,
+  "special": "Drops an atomic bomb with devastating effect over a wide area",
+  "last_epoch": 12,
+  "trained_at": [
+   "airport"
+  ],
+  "flight_time": 180
+ },
+ "a_10": {
+  "id": "a_10",
+  "name": "A-10",
+  "de": "A-10",
+  "epoch": 12,
+  "available_all": false,
+  "weapon": "F/B",
+  "role": "air",
+  "cost": {
+   "iron": 115,
+   "gold": 115
+  },
+  "attack": 120,
+  "hp": 835,
+  "range": 8.0,
+  "speed": 9.8,
+  "vision": 12.0,
+  "pop": 2,
+  "build_time": 55.0,
+  "splash_radius": 2.0,
+  "splash_friendly": 0.5,
+  "special": "Fighter with heavy weapons for ground targets; fuel is limited",
+  "last_epoch": 12,
+  "trained_at": [
+   "airport"
+  ],
+  "flight_time": 140
+ },
+ "f_14": {
+  "id": "f_14",
+  "name": "F-14",
+  "de": "F-14",
+  "epoch": 12,
+  "available_all": false,
+  "weapon": "F/B",
+  "role": "air",
+  "cost": {
+   "iron": 110,
+   "gold": 110
+  },
+  "attack": 115,
+  "hp": 605,
+  "range": 11.0,
+  "speed": 9.8,
+  "vision": 12.0,
+  "pop": 1,
+  "build_time": 40.0,
+  "splash_radius": 2.5,
+  "splash_friendly": 0.5,
+  "special": "Can take off from aircraft carriers",
+  "trained_at": [],
+  "last_epoch": 12,
+  "flight_time": 130
+ },
+ "helicopter_transport": {
+  "id": "helicopter_transport",
+  "name": "Helicopter Transport",
+  "de": "Helicopter Transport",
+  "epoch": 12,
+  "available_all": false,
+  "weapon": "H",
+  "role": "air",
+  "cost": {
+   "iron": 105,
+   "gold": 105
+  },
+  "attack": 0,
+  "hp": 545,
+  "range": 8.0,
+  "speed": 6.6,
+  "vision": 12.0,
+  "pop": 2,
+  "build_time": 65.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Flies up to 5 units anywhere",
+  "last_epoch": 12,
+  "trained_at": [
+   "airport"
+  ]
+ },
+ "helicopter_gunship": {
+  "id": "helicopter_gunship",
+  "name": "Helicopter Gunship",
+  "de": "Helicopter Gunship",
+  "epoch": 12,
+  "available_all": false,
+  "weapon": "H",
+  "role": "air",
+  "cost": {
+   "iron": 110,
+   "gold": 110
+  },
+  "attack": 39,
+  "hp": 490,
+  "range": 10.0,
+  "speed": 9.4,
+  "vision": 12.0,
+  "pop": 2,
+  "build_time": 65.0,
+  "splash_radius": 2.0,
+  "splash_friendly": 0.5,
+  "special": "Attack helicopter: stays in the air without refuelling",
+  "last_epoch": 13,
+  "trained_at": [
+   "airport"
+  ]
+ },
+ "helicopter_at": {
+  "id": "helicopter_at",
+  "name": "Helicopter AT",
+  "de": "Helicopter AT",
+  "epoch": 12,
+  "available_all": false,
+  "weapon": "H",
+  "role": "air",
+  "cost": {
+   "iron": 125,
+   "gold": 125
+  },
+  "attack": 70,
+  "hp": 690,
+  "range": 12.0,
+  "speed": 9.4,
+  "vision": 12.0,
+  "pop": 2,
+  "build_time": 65.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Attack helicopter: stays in the air without refuelling",
+  "last_epoch": 12,
+  "trained_at": [
+   "airport"
+  ]
+ },
+ "sea_king": {
+  "id": "sea_king",
+  "name": "Sea King",
+  "de": "Sea King",
+  "epoch": 12,
+  "available_all": false,
+  "weapon": "H",
+  "role": "air",
+  "cost": {
+   "iron": 130,
+   "gold": 130
+  },
+  "attack": 155,
+  "hp": 345,
+  "range": 10.0,
+  "speed": 7.0,
+  "vision": 12.0,
+  "pop": 2,
+  "build_time": 65.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Finds and fights submarines from the air",
+  "last_epoch": 13,
+  "trained_at": [
+   "airport",
+   "naval_yard"
+  ]
+ },
+ "multirole_fighter": {
+  "id": "multirole_fighter",
+  "name": "Multirole Fighter",
+  "de": "Mehrzweckjäger",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "F/B",
+  "role": "air",
+  "cost": {
+   "iron": 120,
+   "gold": 120
+  },
+  "attack": 205,
+  "hp": 690,
+  "range": 11.0,
+  "speed": 9.8,
+  "vision": 12.0,
+  "pop": 2,
+  "build_time": 55.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fighter with heavy weapons for ground targets; fuel is limited",
+  "last_epoch": 13,
+  "trained_at": [
+   "airport"
+  ],
+  "flight_time": 140
+ },
+ "supersonic_fighter": {
+  "id": "supersonic_fighter",
+  "name": "Supersonic Fighter",
+  "de": "Überschalljäger",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "F",
+  "role": "air",
+  "cost": {
+   "iron": 125,
+   "gold": 125
+  },
+  "attack": 245,
+  "hp": 760,
+  "range": 12.0,
+  "speed": 9.8,
+  "vision": 12.0,
+  "pop": 2,
+  "build_time": 55.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fights aircraft and ground targets; fuel is limited",
+  "last_epoch": 13,
+  "trained_at": [
+   "airport"
+  ],
+  "flight_time": 140
+ },
+ "stealth_bomber": {
+  "id": "stealth_bomber",
+  "name": "Stealth Bomber",
+  "de": "Tarnbomber",
+  "epoch": 14,
+  "available_all": false,
+  "weapon": "B",
+  "role": "air",
+  "cost": {
+   "iron": 235,
+   "gold": 235
+  },
+  "attack": 230,
+  "hp": 1660,
+  "range": 8.0,
+  "speed": 9.8,
+  "vision": 12.0,
+  "pop": 3,
+  "build_time": 95.0,
+  "splash_radius": 7.0,
+  "splash_friendly": 0.5,
+  "special": "Bombs ground targets, defenceless against fighters",
+  "last_epoch": 15,
+  "trained_at": [
+   "airport"
+  ],
+  "flight_time": 180
+ },
+ "heavy_atomic_bomber": {
+  "id": "heavy_atomic_bomber",
+  "name": "Heavy Atomic Bomber",
+  "de": "Schwerer Atombomber",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "AB",
+  "role": "air",
+  "cost": {
+   "iron": 590,
+   "gold": 890
+  },
+  "attack": 3210,
+  "hp": 620,
+  "range": 8.0,
+  "speed": 9.8,
+  "vision": 12.0,
+  "pop": 4,
+  "build_time": 180.0,
+  "splash_radius": 18.0,
+  "splash_friendly": 0.5,
+  "special": "Drops an atomic bomb with devastating effect over a wide area",
+  "last_epoch": 15,
+  "trained_at": [
+   "airport"
+  ],
+  "flight_time": 185
+ },
+ "carrier_fighter": {
+  "id": "carrier_fighter",
+  "name": "Carrier Strike Fighter",
+  "de": "Trägerjagdbomber",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "F/B",
+  "role": "air",
+  "cost": {
+   "iron": 110,
+   "gold": 110
+  },
+  "attack": 130,
+  "hp": 690,
+  "range": 12.0,
+  "speed": 9.8,
+  "vision": 12.0,
+  "pop": 1,
+  "build_time": 40.0,
+  "splash_radius": 2.5,
+  "splash_friendly": 0.5,
+  "special": "Can take off from aircraft carriers",
+  "trained_at": [],
+  "last_epoch": 15,
+  "flight_time": 135
+ },
+ "heavy_transport_helicopter": {
+  "id": "heavy_transport_helicopter",
+  "name": "Heavy Transport Helicopter",
+  "de": "Großraumhubschrauber",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "H",
+  "role": "air",
+  "cost": {
+   "iron": 105,
+   "gold": 105
+  },
+  "attack": 0,
+  "hp": 655,
+  "range": 8.0,
+  "speed": 7.0,
+  "vision": 12.0,
+  "pop": 2,
+  "build_time": 65.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Flies up to 10 units anywhere",
+  "last_epoch": 15,
+  "trained_at": [
+   "airport"
+  ]
+ },
+ "battle_helicopter": {
+  "id": "battle_helicopter",
+  "name": "Battle Helicopter",
+  "de": "Gefechtshubschrauber",
+  "epoch": 14,
+  "available_all": false,
+  "weapon": "H",
+  "role": "air",
+  "cost": {
+   "iron": 125,
+   "gold": 125
+  },
+  "attack": 75,
+  "hp": 665,
+  "range": 11.0,
+  "speed": 9.6,
+  "vision": 12.0,
+  "pop": 2,
+  "build_time": 65.0,
+  "splash_radius": 2.0,
+  "splash_friendly": 0.5,
+  "special": "Attack helicopter: stays in the air without refuelling",
+  "last_epoch": 15,
+  "trained_at": [
+   "airport"
+  ]
+ },
+ "tank_hunter_helicopter": {
+  "id": "tank_hunter_helicopter",
+  "name": "Tank Hunter Helicopter",
+  "de": "Panzerjagdhubschrauber",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "H",
+  "role": "air",
+  "cost": {
+   "iron": 140,
+   "gold": 140
+  },
+  "attack": 105,
+  "hp": 900,
+  "range": 13.0,
+  "speed": 9.4,
+  "vision": 12.0,
+  "pop": 2,
+  "build_time": 65.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Attack helicopter: stays in the air without refuelling",
+  "last_epoch": 15,
+  "trained_at": [
+   "airport"
+  ]
+ },
+ "submarine_hunter_helicopter": {
+  "id": "submarine_hunter_helicopter",
+  "name": "Submarine Hunter Helicopter",
+  "de": "U-Jagd-Hubschrauber",
+  "epoch": 14,
+  "available_all": false,
+  "weapon": "H",
+  "role": "air",
+  "cost": {
+   "iron": 140,
+   "gold": 140
+  },
+  "attack": 230,
+  "hp": 500,
+  "range": 11.0,
+  "speed": 7.4,
+  "vision": 12.0,
+  "pop": 2,
+  "build_time": 65.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Finds and fights submarines from the air",
+  "last_epoch": 15,
+  "trained_at": [
+   "airport",
+   "naval_yard"
+  ]
+ },
+ "plasma_fighter": {
+  "id": "plasma_fighter",
+  "name": "Plasma Strike Fighter",
+  "de": "Plasmajagdbomber",
+  "epoch": 14,
+  "available_all": false,
+  "weapon": "F/B",
+  "role": "air",
+  "cost": {
+   "iron": 125,
+   "gold": 125
+  },
+  "attack": 240,
+  "hp": 870,
+  "range": 12.0,
+  "speed": 9.8,
+  "vision": 12.0,
+  "pop": 2,
+  "build_time": 55.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fighter with heavy weapons for ground targets; fuel is limited",
+  "last_epoch": 15,
+  "trained_at": [
+   "airport"
+  ],
+  "flight_time": 150
+ },
+ "space_fighter": {
+  "id": "space_fighter",
+  "name": "Space Fighter",
+  "de": "Raumjäger",
+  "epoch": 14,
+  "available_all": false,
+  "weapon": "F",
+  "role": "air",
+  "cost": {
+   "iron": 130,
+   "gold": 130
+  },
+  "attack": 310,
+  "hp": 955,
+  "range": 13.0,
+  "speed": 9.8,
+  "vision": 12.0,
+  "pop": 2,
+  "build_time": 55.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fights aircraft and ground targets; fuel is limited",
+  "last_epoch": 15,
+  "trained_at": [
+   "airport"
+  ],
+  "flight_time": 165
+ },
+ "a7v": {
+  "id": "a7v",
+  "name": "A7V",
+  "de": "A7V",
+  "epoch": 10,
+  "available_all": false,
+  "weapon": "AP",
+  "role": "armor",
+  "cost": {
+   "food": 25,
+   "iron": 165,
+   "gold": 45
+  },
+  "attack": 85,
+  "hp": 480,
+  "range": 9.5,
+  "speed": 4.0,
+  "vision": 9.0,
+  "pop": 3,
+  "build_time": 75.0,
+  "splash_radius": 2.5,
+  "splash_friendly": 0.5,
+  "special": "Armour-piercing shells: strong against tanks",
+  "last_epoch": 10,
+  "trained_at": [
+   "factory"
+  ]
+ },
+ "mkv": {
+  "id": "mkv",
+  "name": "MkV",
+  "de": "MkV",
+  "epoch": 10,
+  "available_all": false,
+  "weapon": "HE",
+  "role": "armor",
+  "cost": {
+   "food": 20,
+   "iron": 135,
+   "gold": 40
+  },
+  "attack": 75,
+  "hp": 445,
+  "range": 9.0,
+  "speed": 3.8,
+  "vision": 9.0,
+  "pop": 3,
+  "build_time": 70.0,
+  "splash_radius": 3.0,
+  "splash_friendly": 0.5,
+  "special": "High-explosive shells: strong against soldiers",
+  "last_epoch": 10,
+  "trained_at": [
+   "factory"
+  ]
+ },
+ "halftrack": {
+  "id": "halftrack",
+  "name": "Halftrack",
+  "de": "Halbkettenfahrzeug",
+  "epoch": 10,
+  "available_all": false,
+  "weapon": "AA",
+  "role": "armor",
+  "cost": {
+   "food": 20,
+   "iron": 135,
+   "gold": 40
+  },
+  "attack": 49,
+  "hp": 405,
+  "range": 12.0,
+  "speed": 6.2,
+  "vision": 9.0,
+  "pop": 2,
+  "build_time": 50.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Air defence: strong against aircraft, weak against everything else",
+  "last_epoch": 12,
+  "trained_at": [
+   "factory"
+  ]
+ },
+ "panzer": {
+  "id": "panzer",
+  "name": "Panzer",
+  "de": "Panzer",
+  "epoch": 11,
+  "available_all": false,
+  "weapon": "AP",
+  "role": "armor",
+  "cost": {
+   "food": 25,
+   "iron": 170,
+   "gold": 50
+  },
+  "attack": 105,
+  "hp": 560,
+  "range": 11.0,
+  "speed": 5.9,
+  "vision": 9.0,
+  "pop": 3,
+  "build_time": 72.0,
+  "splash_radius": 2.5,
+  "splash_friendly": 0.5,
+  "special": "Armour-piercing shells: strong against tanks",
+  "last_epoch": 11,
+  "trained_at": [
+   "factory"
+  ]
+ },
+ "sherman": {
+  "id": "sherman",
+  "name": "Sherman",
+  "de": "Sherman",
+  "epoch": 11,
+  "available_all": false,
+  "weapon": "HE",
+  "role": "armor",
+  "cost": {
+   "food": 20,
+   "iron": 135,
+   "gold": 40
+  },
+  "attack": 90,
+  "hp": 475,
+  "range": 10.5,
+  "speed": 6.2,
+  "vision": 9.0,
+  "pop": 3,
+  "build_time": 65.0,
+  "splash_radius": 3.0,
+  "splash_friendly": 0.5,
+  "special": "High-explosive shells: strong against soldiers",
+  "last_epoch": 11,
+  "trained_at": [
+   "factory"
+  ]
+ },
+ "leopard": {
+  "id": "leopard",
+  "name": "Leopard",
+  "de": "Leopard",
+  "epoch": 12,
+  "available_all": false,
+  "weapon": "AP",
+  "role": "armor",
+  "cost": {
+   "food": 25,
+   "iron": 175,
+   "gold": 50
+  },
+  "attack": 115,
+  "hp": 635,
+  "range": 13.0,
+  "speed": 7.2,
+  "vision": 9.0,
+  "pop": 3,
+  "build_time": 75.0,
+  "splash_radius": 2.5,
+  "splash_friendly": 0.5,
+  "special": "Armour-piercing shells: strong against tanks",
+  "last_epoch": 12,
+  "trained_at": [
+   "factory"
+  ]
+ },
+ "m1": {
+  "id": "m1",
+  "name": "M1",
+  "de": "M1",
+  "epoch": 12,
+  "available_all": false,
+  "weapon": "HE",
+  "role": "armor",
+  "cost": {
+   "food": 20,
+   "iron": 150,
+   "gold": 40
+  },
+  "attack": 115,
+  "hp": 660,
+  "range": 13.0,
+  "speed": 7.2,
+  "vision": 9.0,
+  "pop": 3,
+  "build_time": 72.0,
+  "splash_radius": 3.0,
+  "splash_friendly": 0.5,
+  "special": "High-explosive shells: strong against soldiers",
+  "last_epoch": 12,
+  "trained_at": [
+   "factory"
+  ]
+ },
+ "laser_tank": {
+  "id": "laser_tank",
+  "name": "Laser Tank",
+  "de": "Laserpanzer",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "Laser",
+  "role": "armor",
+  "cost": {
+   "food": 20,
+   "iron": 150,
+   "gold": 45
+  },
+  "attack": 140,
+  "hp": 860,
+  "range": 13.5,
+  "speed": 7.4,
+  "vision": 9.0,
+  "pop": 3,
+  "build_time": 75.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Laser cannon: equally strong against every target",
+  "last_epoch": 13,
+  "trained_at": [
+   "factory"
+  ]
+ },
+ "anti_aircraft_tank": {
+  "id": "anti_aircraft_tank",
+  "name": "Anti-Aircraft Tank",
+  "de": "Flakpanzer",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "AA",
+  "role": "siege",
+  "cost": {
+   "iron": 145,
+   "gold": 60
+  },
+  "attack": 95,
+  "hp": 590,
+  "range": 15.0,
+  "speed": 6.6,
+  "vision": 9.5,
+  "pop": 2,
+  "build_time": 55.0,
+  "splash_radius": 4.0,
+  "splash_friendly": 0.5,
+  "special": "Air defence: strong against aircraft, weak against everything else",
+  "last_epoch": 15,
+  "trained_at": [
+   "factory"
+  ]
+ },
+ "heavy_laser_tank": {
+  "id": "heavy_laser_tank",
+  "name": "Heavy Laser Tank",
+  "de": "Schwerer Laserpanzer",
+  "epoch": 14,
+  "available_all": false,
+  "weapon": "Laser",
+  "role": "armor",
+  "cost": {
+   "food": 25,
+   "iron": 165,
+   "gold": 45
+  },
+  "attack": 185,
+  "hp": 1110,
+  "range": 14.0,
+  "speed": 7.0,
+  "vision": 9.0,
+  "pop": 3,
+  "build_time": 80.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Laser cannon: equally strong against every target",
+  "last_epoch": 15,
+  "trained_at": [
+   "factory"
+  ]
+ },
+ "hover_walker": {
+  "id": "hover_walker",
+  "name": "Hover Walker",
+  "de": "Schwebeläufer",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "Combat",
+  "role": "cyber",
+  "cost": {
+   "iron": 190,
+   "gold": 190
+  },
+  "attack": 80,
+  "hp": 1330,
+  "range": 9.0,
+  "speed": 8.0,
+  "vision": 9.5,
+  "pop": 3,
+  "build_time": 85.0,
+  "splash_radius": 2.5,
+  "splash_friendly": 0.5,
+  "special": "Fighting machine: equally strong against every target",
+  "last_epoch": 13,
+  "trained_at": [
+   "cyber_factory"
+  ]
+ },
+ "assault_walker": {
+  "id": "assault_walker",
+  "name": "Assault Walker",
+  "de": "Sturmläufer",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "Combat",
+  "role": "cyber",
+  "cost": {
+   "iron": 190,
+   "gold": 190
+  },
+  "attack": 95,
+  "hp": 980,
+  "range": 10.0,
+  "speed": 7.6,
+  "vision": 9.5,
+  "pop": 3,
+  "build_time": 80.0,
+  "splash_radius": 2.0,
+  "splash_friendly": 0.5,
+  "special": "Light, fast fighting machine",
+  "last_epoch": 13,
+  "trained_at": [
+   "cyber_factory"
+  ]
+ },
+ "amphibious_walker": {
+  "id": "amphibious_walker",
+  "name": "Amphibious Walker",
+  "de": "Tiefenläufer",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "Combat",
+  "role": "cyber",
+  "cost": {
+   "iron": 210,
+   "gold": 210
+  },
+  "attack": 100,
+  "hp": 2100,
+  "range": 11.0,
+  "speed": 6.0,
+  "vision": 9.5,
+  "pop": 4,
+  "build_time": 95.0,
+  "splash_radius": 2.5,
+  "splash_friendly": 0.5,
+  "special": "Heavily armoured fighting machine",
+  "last_epoch": 13,
+  "trained_at": [
+   "cyber_factory"
+  ]
+ },
+ "tank_hunter_walker": {
+  "id": "tank_hunter_walker",
+  "name": "Tank Hunter Walker",
+  "de": "Panzerjagdläufer",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "Combat",
+  "role": "cyber",
+  "cost": {
+   "iron": 205,
+   "gold": 205
+  },
+  "attack": 110,
+  "hp": 1470,
+  "range": 13.0,
+  "speed": 7.0,
+  "vision": 9.5,
+  "pop": 3,
+  "build_time": 85.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fighting machine: equally strong against every target",
+  "last_epoch": 13,
+  "trained_at": [
+   "cyber_factory"
+  ]
+ },
+ "repair_walker": {
+  "id": "repair_walker",
+  "name": "Repair Walker",
+  "de": "Reparaturläufer",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "Ultra",
+  "role": "cyber",
+  "cost": {
+   "iron": 200,
+   "gold": 200
+  },
+  "attack": 60,
+  "hp": 2240,
+  "range": 9.0,
+  "speed": 7.0,
+  "vision": 9.5,
+  "pop": 3,
+  "build_time": 80.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Heavily armoured fighting machine",
+  "last_epoch": 15,
+  "trained_at": [
+   "cyber_factory"
+  ]
+ },
+ "demolition_walker": {
+  "id": "demolition_walker",
+  "name": "Demolition Walker",
+  "de": "Sprengläufer",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "Ultra",
+  "role": "cyber",
+  "cost": {
+   "iron": 200,
+   "gold": 200
+  },
+  "attack": 150,
+  "hp": 980,
+  "range": 5.0,
+  "speed": 6.6,
+  "vision": 9.5,
+  "pop": 3,
+  "build_time": 90.0,
+  "splash_radius": 5.0,
+  "splash_friendly": 0.5,
+  "special": "Causes heavy damage around itself at close range",
+  "last_epoch": 15,
+  "trained_at": [
+   "cyber_factory"
+  ]
+ },
+ "antimatter_walker": {
+  "id": "antimatter_walker",
+  "name": "Antimatter Walker",
+  "de": "Antimaterieläufer",
+  "epoch": 14,
+  "available_all": false,
+  "weapon": "Ultra",
+  "role": "cyber",
+  "cost": {
+   "iron": 195,
+   "gold": 195
+  },
+  "attack": 125,
+  "hp": 1010,
+  "range": 13.0,
+  "speed": 7.0,
+  "vision": 9.5,
+  "pop": 3,
+  "build_time": 90.0,
+  "splash_radius": 3.0,
+  "splash_friendly": 0.5,
+  "special": "Fighting machine that also shoots at aircraft",
+  "last_epoch": 15,
+  "trained_at": [
+   "cyber_factory"
+  ]
+ },
+ "hover_walker_ii": {
+  "id": "hover_walker_ii",
+  "name": "Hover Walker II",
+  "de": "Schwebeläufer II",
+  "epoch": 14,
+  "available_all": false,
+  "weapon": "Combat",
+  "role": "cyber",
+  "cost": {
+   "iron": 200,
+   "gold": 200
+  },
+  "attack": 95,
+  "hp": 1595,
+  "range": 9.5,
+  "speed": 8.2,
+  "vision": 9.5,
+  "pop": 3,
+  "build_time": 85.0,
+  "splash_radius": 2.5,
+  "splash_friendly": 0.5,
+  "special": "Fighting machine: equally strong against every target",
+  "last_epoch": 15,
+  "trained_at": [
+   "cyber_factory"
+  ]
+ },
+ "assault_walker_ii": {
+  "id": "assault_walker_ii",
+  "name": "Assault Walker II",
+  "de": "Sturmläufer II",
+  "epoch": 14,
+  "available_all": false,
+  "weapon": "Combat",
+  "role": "cyber",
+  "cost": {
+   "iron": 195,
+   "gold": 195
+  },
+  "attack": 110,
+  "hp": 1175,
+  "range": 10.5,
+  "speed": 7.8,
+  "vision": 9.5,
+  "pop": 3,
+  "build_time": 80.0,
+  "splash_radius": 2.0,
+  "splash_friendly": 0.5,
+  "special": "Light, fast fighting machine",
+  "last_epoch": 15,
+  "trained_at": [
+   "cyber_factory"
+  ]
+ },
+ "amphibious_walker_ii": {
+  "id": "amphibious_walker_ii",
+  "name": "Amphibious Walker II",
+  "de": "Tiefenläufer II",
+  "epoch": 14,
+  "available_all": false,
+  "weapon": "Combat",
+  "role": "cyber",
+  "cost": {
+   "iron": 220,
+   "gold": 220
+  },
+  "attack": 115,
+  "hp": 2520,
+  "range": 11.5,
+  "speed": 6.2,
+  "vision": 9.5,
+  "pop": 4,
+  "build_time": 95.0,
+  "splash_radius": 2.5,
+  "splash_friendly": 0.5,
+  "special": "Heavily armoured fighting machine",
+  "last_epoch": 15,
+  "trained_at": [
+   "cyber_factory"
+  ]
+ },
+ "tank_hunter_walker_ii": {
+  "id": "tank_hunter_walker_ii",
+  "name": "Tank Hunter Walker II",
+  "de": "Panzerjagdläufer II",
+  "epoch": 14,
+  "available_all": false,
+  "weapon": "Combat",
+  "role": "cyber",
+  "cost": {
+   "iron": 215,
+   "gold": 215
+  },
+  "attack": 135,
+  "hp": 1765,
+  "range": 13.5,
+  "speed": 7.2,
+  "vision": 9.5,
+  "pop": 3,
+  "build_time": 85.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fighting machine: equally strong against every target",
+  "last_epoch": 15,
+  "trained_at": [
+   "cyber_factory"
+  ]
+ },
+ "heavy_battle_walker": {
+  "id": "heavy_battle_walker",
+  "name": "Heavy Battle Walker",
+  "de": "Schwerer Kampfläufer",
+  "epoch": 14,
+  "available_all": false,
+  "weapon": "Combat",
+  "role": "cyber",
+  "cost": {
+   "iron": 255,
+   "gold": 255
+  },
+  "attack": 305,
+  "hp": 2350,
+  "range": 12.0,
+  "speed": 5.4,
+  "vision": 9.5,
+  "pop": 4,
+  "build_time": 100.0,
+  "splash_radius": 4.0,
+  "splash_friendly": 0.5,
+  "special": "Heavily armoured fighting machine",
+  "last_epoch": 15,
+  "trained_at": [
+   "cyber_factory"
+  ]
+ },
+ "time_walker": {
+  "id": "time_walker",
+  "name": "Time Walker",
+  "de": "Zeitläufer",
+  "epoch": 14,
+  "available_all": false,
+  "weapon": "Ultra",
+  "role": "cyber",
+  "cost": {
+   "iron": 205,
+   "gold": 205
+  },
+  "attack": 100,
+  "hp": 1680,
+  "range": 11.0,
+  "speed": 8.0,
+  "vision": 9.5,
+  "pop": 3,
+  "build_time": 85.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fighting machine: equally strong against every target",
+  "last_epoch": 15,
+  "trained_at": [
+   "cyber_factory"
+  ]
+ },
+ "cloaked_walker": {
+  "id": "cloaked_walker",
+  "name": "Cloaked Walker",
+  "de": "Tarnläufer",
+  "epoch": 14,
+  "available_all": false,
+  "weapon": "Ultra",
+  "role": "cyber",
+  "cost": {
+   "iron": 215,
+   "gold": 215
+  },
+  "attack": 110,
+  "hp": 2350,
+  "range": 10.0,
+  "speed": 6.8,
+  "vision": 9.5,
+  "pop": 3,
+  "build_time": 90.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Heavily armoured fighting machine",
+  "last_epoch": 15,
+  "trained_at": [
+   "cyber_factory"
+  ]
+ },
+ "scout_drone": {
+  "id": "scout_drone",
+  "name": "Scout Drone",
+  "de": "Aufklärungsdrohne",
+  "epoch": 12,
+  "available_all": false,
+  "weapon": "",
+  "role": "air",
+  "cost": {
+   "iron": 25,
+   "gold": 35
+  },
+  "attack": 0,
+  "hp": 90,
+  "range": 0.0,
+  "speed": 11.0,
+  "vision": 20.0,
+  "pop": 1,
+  "build_time": 18.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Scouts from the air; the battery is limited",
+  "last_epoch": 15,
+  "trained_at": [
+   "drone_station"
+  ],
+  "battery": 150.0
+ },
+ "kamikaze_drone": {
+  "id": "kamikaze_drone",
+  "name": "Kamikaze Drone",
+  "de": "Kamikazedrohne",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "AT",
+  "role": "air",
+  "cost": {
+   "iron": 55,
+   "gold": 55
+  },
+  "attack": 280,
+  "hp": 110,
+  "range": 1.0,
+  "speed": 12.0,
+  "vision": 11.0,
+  "pop": 1,
+  "build_time": 24.0,
+  "splash_radius": 2.5,
+  "splash_friendly": 0.5,
+  "special": "Dives into its target and is destroyed; strong against vehicles",
+  "last_epoch": 15,
+  "trained_at": [
+   "drone_station"
+  ],
+  "battery": 60.0
+ },
+ "interceptor_drone": {
+  "id": "interceptor_drone",
+  "name": "Interceptor Drone",
+  "de": "Abfangdrohne",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "AA",
+  "role": "air",
+  "cost": {
+   "iron": 45,
+   "gold": 65
+  },
+  "attack": 40,
+  "hp": 150,
+  "range": 9.0,
+  "speed": 13.0,
+  "vision": 14.0,
+  "pop": 1,
+  "build_time": 24.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Hunts drones; the battery is limited",
+  "last_epoch": 15,
+  "trained_at": [
+   "drone_station"
+  ],
+  "battery": 90.0
+ },
+ "jammer": {
+  "id": "jammer",
+  "name": "Jammer",
+  "de": "Störsender",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "",
+  "role": "siege",
+  "cost": {
+   "iron": 120,
+   "gold": 80
+  },
+  "attack": 0,
+  "hp": 420,
+  "range": 0.0,
+  "speed": 4.5,
+  "vision": 12.0,
+  "pop": 1,
+  "build_time": 40.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Disrupts enemy drones nearby",
+  "last_epoch": 15,
+  "trained_at": [
+   "drone_station"
+  ]
+ },
+ "attack_drone": {
+  "id": "attack_drone",
+  "name": "Attack Drone",
+  "de": "Angriffsdrohne",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "AT",
+  "role": "air",
+  "cost": {
+   "iron": 80,
+   "gold": 120
+  },
+  "attack": 70,
+  "hp": 260,
+  "range": 9.0,
+  "speed": 9.5,
+  "vision": 12.0,
+  "pop": 1,
+  "build_time": 34.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Fires rockets at vehicles; the battery is limited",
+  "last_epoch": 15,
+  "trained_at": [
+   "drone_station"
+  ],
+  "battery": 110.0
+ },
+ "swarm_drone": {
+  "id": "swarm_drone",
+  "name": "Drone Swarm",
+  "de": "Drohnenschwarm",
+  "epoch": 14,
+  "available_all": false,
+  "weapon": "HE",
+  "role": "air",
+  "cost": {
+   "iron": 90,
+   "gold": 135
+  },
+  "attack": 75,
+  "hp": 420,
+  "range": 5.0,
+  "speed": 10.5,
+  "vision": 12.0,
+  "pop": 1,
+  "build_time": 40.0,
+  "splash_radius": 2.0,
+  "splash_friendly": 0.0,
+  "special": "Seven small drones against soldiers; the battery is limited",
+  "last_epoch": 15,
+  "trained_at": [
+   "drone_station"
+  ],
+  "battery": 80.0
+ }
+}

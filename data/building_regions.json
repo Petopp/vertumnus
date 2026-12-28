@@ -1,0 +1,22 @@
+{
+  "europe": {
+    "title": "Gemäßigtes Europa",
+    "civs": ["great_britain", "france", "germany", "ukraine", "european_union"]
+  },
+  "mediterranean": {
+    "title": "Mittelmeerraum",
+    "civs": ["rome", "classical_greece", "spain", "ottoman_empire"]
+  },
+  "central_asia": {
+    "title": "Zentralasien",
+    "civs": ["mongols"]
+  },
+  "east_asia": {
+    "title": "Ostasien",
+    "civs": ["china"]
+  },
+  "north_america": {
+    "title": "Nordamerika",
+    "civs": ["united_states"]
+  }
+}

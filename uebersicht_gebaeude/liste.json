@@ -1,0 +1,3104 @@
+[
+	{
+		"gebaeude": [
+			{
+				"bilder": [
+					"bld_settlement_01",
+					"mediterranean__bld_settlement_01",
+					"central_asia__bld_settlement_01",
+					"east_asia__bld_settlement_01",
+					"north_america__bld_settlement_01"
+				],
+				"name": "Siedlung",
+				"stufe": 1,
+				"typ": "settlement"
+			},
+			{
+				"bilder": [
+					"bld_house_01",
+					"mediterranean__bld_house_01",
+					"central_asia__bld_house_01",
+					"east_asia__bld_house_01",
+					"north_america__bld_house_01"
+				],
+				"name": "Haus",
+				"stufe": 1,
+				"typ": "house"
+			},
+			{
+				"bilder": [
+					"bld_temple_01",
+					"mediterranean__bld_temple_01",
+					"central_asia__bld_temple_01",
+					"east_asia__bld_temple_01",
+					"north_america__bld_temple_01"
+				],
+				"name": "Tempel",
+				"stufe": 1,
+				"typ": "temple"
+			},
+			{
+				"bilder": [
+					"bld_barracks_01",
+					"mediterranean__bld_barracks_01",
+					"central_asia__bld_barracks_01",
+					"east_asia__bld_barracks_01",
+					"north_america__bld_barracks_01"
+				],
+				"name": "Kaserne",
+				"stufe": 1,
+				"typ": "barracks"
+			}
+		],
+		"name": "Altsteinzeit",
+		"nummer": 1
+	},
+	{
+		"gebaeude": [
+			{
+				"bilder": [
+					"bld_settlement_02",
+					"mediterranean__bld_settlement_02",
+					"central_asia__bld_settlement_02",
+					"east_asia__bld_settlement_02",
+					"north_america__bld_settlement_02"
+				],
+				"name": "Siedlung",
+				"stufe": 2,
+				"typ": "settlement"
+			},
+			{
+				"bilder": [
+					"bld_town_center_02",
+					"mediterranean__bld_town_center_02",
+					"central_asia__bld_town_center_02",
+					"east_asia__bld_town_center_02",
+					"north_america__bld_town_center_02"
+				],
+				"name": "Stadtzentrum",
+				"stufe": 2,
+				"typ": "town_center"
+			},
+			{
+				"bilder": [
+					"bld_house_02",
+					"mediterranean__bld_house_02",
+					"central_asia__bld_house_02",
+					"east_asia__bld_house_02",
+					"north_america__bld_house_02"
+				],
+				"name": "Haus",
+				"stufe": 2,
+				"typ": "house"
+			},
+			{
+				"bilder": [
+					"bld_farm_03",
+					"mediterranean__bld_farm_03",
+					"central_asia__bld_farm_03",
+					"east_asia__bld_farm_03",
+					"north_america__bld_farm_03"
+				],
+				"name": "Bauernhof",
+				"stufe": 2,
+				"typ": "farm"
+			},
+			{
+				"bilder": [
+					"bld_temple_02",
+					"mediterranean__bld_temple_02",
+					"central_asia__bld_temple_02",
+					"east_asia__bld_temple_02",
+					"north_america__bld_temple_02"
+				],
+				"name": "Tempel",
+				"stufe": 2,
+				"typ": "temple"
+			},
+			{
+				"bilder": [
+					"bld_barracks_02",
+					"mediterranean__bld_barracks_02",
+					"central_asia__bld_barracks_02",
+					"east_asia__bld_barracks_02",
+					"north_america__bld_barracks_02"
+				],
+				"name": "Kaserne",
+				"stufe": 2,
+				"typ": "barracks"
+			},
+			{
+				"bilder": [
+					"bld_dock_02",
+					"mediterranean__bld_dock_02",
+					"central_asia__bld_dock_02",
+					"east_asia__bld_dock_02",
+					"north_america__bld_dock_02"
+				],
+				"name": "Hafen",
+				"stufe": 2,
+				"typ": "dock"
+			},
+			{
+				"bilder": [
+					"bld_tower_02",
+					"mediterranean__bld_tower_02",
+					"central_asia__bld_tower_02",
+					"east_asia__bld_tower_02",
+					"north_america__bld_tower_02"
+				],
+				"name": "Turm",
+				"stufe": 2,
+				"typ": "tower"
+			},
+			{
+				"bilder": [
+					"bld_wall_02",
+					"mediterranean__bld_wall_02",
+					"central_asia__bld_wall_02",
+					"east_asia__bld_wall_02",
+					"north_america__bld_wall_02"
+				],
+				"name": "Mauer",
+				"stufe": 2,
+				"typ": "wall"
+			},
+			{
+				"bilder": [
+					"tor_europe_02",
+					"tor_mediterranean_02",
+					"tor_central_asia_02",
+					"tor_east_asia_02",
+					"tor_north_america_02"
+				],
+				"name": "Tor",
+				"stufe": 2,
+				"typ": "gate"
+			},
+			{
+				"bilder": [
+					"bld_archery_range_02",
+					"mediterranean__bld_archery_range_02",
+					"central_asia__bld_archery_range_02",
+					"east_asia__bld_archery_range_02",
+					"north_america__bld_archery_range_02"
+				],
+				"name": "Schießplatz",
+				"stufe": 2,
+				"typ": "archery_range"
+			}
+		],
+		"name": "Jungsteinzeit",
+		"nummer": 2
+	},
+	{
+		"gebaeude": [
+			{
+				"bilder": [
+					"bld_settlement_03",
+					"mediterranean__bld_settlement_03",
+					"central_asia__bld_settlement_03",
+					"east_asia__bld_settlement_03",
+					"north_america__bld_settlement_03"
+				],
+				"name": "Siedlung",
+				"stufe": 3,
+				"typ": "settlement"
+			},
+			{
+				"bilder": [
+					"bld_town_center_03",
+					"mediterranean__bld_town_center_03",
+					"central_asia__bld_town_center_03",
+					"east_asia__bld_town_center_03",
+					"north_america__bld_town_center_03"
+				],
+				"name": "Stadtzentrum",
+				"stufe": 3,
+				"typ": "town_center"
+			},
+			{
+				"bilder": [
+					"bld_house_03",
+					"mediterranean__bld_house_03",
+					"central_asia__bld_house_03",
+					"east_asia__bld_house_03",
+					"north_america__bld_house_03"
+				],
+				"name": "Haus",
+				"stufe": 3,
+				"typ": "house"
+			},
+			{
+				"bilder": [
+					"bld_farm_03",
+					"mediterranean__bld_farm_03",
+					"central_asia__bld_farm_03",
+					"east_asia__bld_farm_03",
+					"north_america__bld_farm_03"
+				],
+				"name": "Bauernhof",
+				"stufe": 2,
+				"typ": "farm"
+			},
+			{
+				"bilder": [
+					"bld_temple_03",
+					"mediterranean__bld_temple_03",
+					"central_asia__bld_temple_03",
+					"east_asia__bld_temple_03",
+					"north_america__bld_temple_03"
+				],
+				"name": "Tempel",
+				"stufe": 3,
+				"typ": "temple"
+			},
+			{
+				"bilder": [
+					"bld_barracks_03",
+					"mediterranean__bld_barracks_03",
+					"central_asia__bld_barracks_03",
+					"east_asia__bld_barracks_03",
+					"north_america__bld_barracks_03"
+				],
+				"name": "Kaserne",
+				"stufe": 3,
+				"typ": "barracks"
+			},
+			{
+				"bilder": [
+					"bld_stable_03",
+					"mediterranean__bld_stable_03",
+					"central_asia__bld_stable_03",
+					"east_asia__bld_stable_03",
+					"north_america__bld_stable_03"
+				],
+				"name": "Stall",
+				"stufe": 3,
+				"typ": "stable"
+			},
+			{
+				"bilder": [
+					"bld_dock_03",
+					"mediterranean__bld_dock_03",
+					"central_asia__bld_dock_03",
+					"east_asia__bld_dock_03",
+					"north_america__bld_dock_03"
+				],
+				"name": "Hafen",
+				"stufe": 3,
+				"typ": "dock"
+			},
+			{
+				"bilder": [
+					"bld_tower_02",
+					"mediterranean__bld_tower_02",
+					"central_asia__bld_tower_02",
+					"east_asia__bld_tower_02",
+					"north_america__bld_tower_02"
+				],
+				"name": "Turm",
+				"stufe": 2,
+				"typ": "tower"
+			},
+			{
+				"bilder": [
+					"bld_wall_02",
+					"mediterranean__bld_wall_02",
+					"central_asia__bld_wall_02",
+					"east_asia__bld_wall_02",
+					"north_america__bld_wall_02"
+				],
+				"name": "Mauer",
+				"stufe": 2,
+				"typ": "wall"
+			},
+			{
+				"bilder": [
+					"tor_europe_02",
+					"tor_mediterranean_02",
+					"tor_central_asia_02",
+					"tor_east_asia_02",
+					"tor_north_america_02"
+				],
+				"name": "Tor",
+				"stufe": 2,
+				"typ": "gate"
+			},
+			{
+				"bilder": [
+					"bld_fortress_03",
+					"mediterranean__bld_fortress_03",
+					"central_asia__bld_fortress_03",
+					"east_asia__bld_fortress_03",
+					"north_america__bld_fortress_03"
+				],
+				"name": "Festung",
+				"stufe": 3,
+				"typ": "fortress"
+			},
+			{
+				"bilder": [
+					"bld_archery_range_03",
+					"mediterranean__bld_archery_range_03",
+					"central_asia__bld_archery_range_03",
+					"east_asia__bld_archery_range_03",
+					"north_america__bld_archery_range_03"
+				],
+				"name": "Schießplatz",
+				"stufe": 3,
+				"typ": "archery_range"
+			}
+		],
+		"name": "Bronzezeit",
+		"nummer": 3
+	},
+	{
+		"gebaeude": [
+			{
+				"bilder": [
+					"bld_settlement_04",
+					"mediterranean__bld_settlement_04",
+					"central_asia__bld_settlement_04",
+					"east_asia__bld_settlement_04",
+					"north_america__bld_settlement_04"
+				],
+				"name": "Siedlung",
+				"stufe": 4,
+				"typ": "settlement"
+			},
+			{
+				"bilder": [
+					"bld_town_center_04",
+					"mediterranean__bld_town_center_04",
+					"central_asia__bld_town_center_04",
+					"east_asia__bld_town_center_04",
+					"north_america__bld_town_center_04"
+				],
+				"name": "Stadtzentrum",
+				"stufe": 4,
+				"typ": "town_center"
+			},
+			{
+				"bilder": [
+					"bld_house_04",
+					"mediterranean__bld_house_04",
+					"central_asia__bld_house_04",
+					"east_asia__bld_house_04",
+					"north_america__bld_house_04"
+				],
+				"name": "Haus",
+				"stufe": 4,
+				"typ": "house"
+			},
+			{
+				"bilder": [
+					"bld_farm_04",
+					"mediterranean__bld_farm_04",
+					"central_asia__bld_farm_04",
+					"east_asia__bld_farm_04",
+					"north_america__bld_farm_04"
+				],
+				"name": "Bauernhof",
+				"stufe": 4,
+				"typ": "farm"
+			},
+			{
+				"bilder": [
+					"bld_temple_04",
+					"mediterranean__bld_temple_04",
+					"central_asia__bld_temple_04",
+					"east_asia__bld_temple_04",
+					"north_america__bld_temple_04"
+				],
+				"name": "Tempel",
+				"stufe": 4,
+				"typ": "temple"
+			},
+			{
+				"bilder": [
+					"bld_university_04",
+					"mediterranean__bld_university_04",
+					"central_asia__bld_university_04",
+					"east_asia__bld_university_04",
+					"north_america__bld_university_04"
+				],
+				"name": "Universität",
+				"stufe": 4,
+				"typ": "university"
+			},
+			{
+				"bilder": [
+					"bld_barracks_04",
+					"mediterranean__bld_barracks_04",
+					"central_asia__bld_barracks_04",
+					"east_asia__bld_barracks_04",
+					"north_america__bld_barracks_04"
+				],
+				"name": "Kaserne",
+				"stufe": 4,
+				"typ": "barracks"
+			},
+			{
+				"bilder": [
+					"bld_stable_04",
+					"mediterranean__bld_stable_04",
+					"central_asia__bld_stable_04",
+					"east_asia__bld_stable_04",
+					"north_america__bld_stable_04"
+				],
+				"name": "Stall",
+				"stufe": 4,
+				"typ": "stable"
+			},
+			{
+				"bilder": [
+					"bld_dock_04",
+					"mediterranean__bld_dock_04",
+					"central_asia__bld_dock_04",
+					"east_asia__bld_dock_04",
+					"north_america__bld_dock_04"
+				],
+				"name": "Hafen",
+				"stufe": 4,
+				"typ": "dock"
+			},
+			{
+				"bilder": [
+					"bld_tower_04",
+					"mediterranean__bld_tower_04",
+					"central_asia__bld_tower_04",
+					"east_asia__bld_tower_04",
+					"north_america__bld_tower_04"
+				],
+				"name": "Turm",
+				"stufe": 4,
+				"typ": "tower"
+			},
+			{
+				"bilder": [
+					"bld_wall_04",
+					"mediterranean__bld_wall_04",
+					"central_asia__bld_wall_04",
+					"east_asia__bld_wall_04",
+					"north_america__bld_wall_04"
+				],
+				"name": "Mauer",
+				"stufe": 4,
+				"typ": "wall"
+			},
+			{
+				"bilder": [
+					"tor_europe_04",
+					"tor_mediterranean_04",
+					"tor_central_asia_04",
+					"tor_east_asia_04",
+					"tor_north_america_04"
+				],
+				"name": "Tor",
+				"stufe": 4,
+				"typ": "gate"
+			},
+			{
+				"bilder": [
+					"bld_fortress_04",
+					"mediterranean__bld_fortress_04",
+					"central_asia__bld_fortress_04",
+					"east_asia__bld_fortress_04",
+					"north_america__bld_fortress_04"
+				],
+				"name": "Festung",
+				"stufe": 4,
+				"typ": "fortress"
+			},
+			{
+				"bilder": [
+					"bld_archery_range_04",
+					"mediterranean__bld_archery_range_04",
+					"central_asia__bld_archery_range_04",
+					"east_asia__bld_archery_range_04",
+					"north_america__bld_archery_range_04"
+				],
+				"name": "Schießplatz",
+				"stufe": 4,
+				"typ": "archery_range"
+			},
+			{
+				"bilder": [
+					"bld_siege_factory_04",
+					"mediterranean__bld_siege_factory_04",
+					"central_asia__bld_siege_factory_04",
+					"east_asia__bld_siege_factory_04",
+					"north_america__bld_siege_factory_04"
+				],
+				"name": "Belagerungswerkstatt",
+				"stufe": 4,
+				"typ": "siege_factory"
+			},
+			{
+				"bilder": [
+					"bld_hospital_04",
+					"mediterranean__bld_hospital_04",
+					"central_asia__bld_hospital_04",
+					"east_asia__bld_hospital_04",
+					"north_america__bld_hospital_04"
+				],
+				"name": "Hospital",
+				"stufe": 4,
+				"typ": "hospital"
+			}
+		],
+		"name": "Antike",
+		"nummer": 4
+	},
+	{
+		"gebaeude": [
+			{
+				"bilder": [
+					"bld_settlement_05",
+					"mediterranean__bld_settlement_05",
+					"central_asia__bld_settlement_05",
+					"east_asia__bld_settlement_05",
+					"north_america__bld_settlement_05"
+				],
+				"name": "Siedlung",
+				"stufe": 5,
+				"typ": "settlement"
+			},
+			{
+				"bilder": [
+					"bld_town_center_05",
+					"mediterranean__bld_town_center_05",
+					"central_asia__bld_town_center_05",
+					"east_asia__bld_town_center_05",
+					"north_america__bld_town_center_05"
+				],
+				"name": "Stadtzentrum",
+				"stufe": 5,
+				"typ": "town_center"
+			},
+			{
+				"bilder": [
+					"bld_house_05",
+					"mediterranean__bld_house_05",
+					"central_asia__bld_house_05",
+					"east_asia__bld_house_05",
+					"north_america__bld_house_05"
+				],
+				"name": "Haus",
+				"stufe": 5,
+				"typ": "house"
+			},
+			{
+				"bilder": [
+					"bld_farm_05",
+					"mediterranean__bld_farm_05",
+					"central_asia__bld_farm_05",
+					"east_asia__bld_farm_05",
+					"north_america__bld_farm_05"
+				],
+				"name": "Bauernhof",
+				"stufe": 5,
+				"typ": "farm"
+			},
+			{
+				"bilder": [
+					"bld_temple_05",
+					"mediterranean__bld_temple_05",
+					"central_asia__bld_temple_05",
+					"east_asia__bld_temple_05",
+					"north_america__bld_temple_05"
+				],
+				"name": "Tempel",
+				"stufe": 5,
+				"typ": "temple"
+			},
+			{
+				"bilder": [
+					"bld_university_05",
+					"mediterranean__bld_university_05",
+					"central_asia__bld_university_05",
+					"east_asia__bld_university_05",
+					"north_america__bld_university_05"
+				],
+				"name": "Universität",
+				"stufe": 5,
+				"typ": "university"
+			},
+			{
+				"bilder": [
+					"bld_barracks_05",
+					"mediterranean__bld_barracks_05",
+					"central_asia__bld_barracks_05",
+					"east_asia__bld_barracks_05",
+					"north_america__bld_barracks_05"
+				],
+				"name": "Kaserne",
+				"stufe": 5,
+				"typ": "barracks"
+			},
+			{
+				"bilder": [
+					"bld_stable_05",
+					"mediterranean__bld_stable_05",
+					"central_asia__bld_stable_05",
+					"east_asia__bld_stable_05",
+					"north_america__bld_stable_05"
+				],
+				"name": "Stall",
+				"stufe": 5,
+				"typ": "stable"
+			},
+			{
+				"bilder": [
+					"bld_dock_05",
+					"mediterranean__bld_dock_05",
+					"central_asia__bld_dock_05",
+					"east_asia__bld_dock_05",
+					"north_america__bld_dock_05"
+				],
+				"name": "Hafen",
+				"stufe": 5,
+				"typ": "dock"
+			},
+			{
+				"bilder": [
+					"bld_tower_04",
+					"mediterranean__bld_tower_04",
+					"central_asia__bld_tower_04",
+					"east_asia__bld_tower_04",
+					"north_america__bld_tower_04"
+				],
+				"name": "Turm",
+				"stufe": 4,
+				"typ": "tower"
+			},
+			{
+				"bilder": [
+					"bld_wall_04",
+					"mediterranean__bld_wall_04",
+					"central_asia__bld_wall_04",
+					"east_asia__bld_wall_04",
+					"north_america__bld_wall_04"
+				],
+				"name": "Mauer",
+				"stufe": 4,
+				"typ": "wall"
+			},
+			{
+				"bilder": [
+					"tor_europe_04",
+					"tor_mediterranean_04",
+					"tor_central_asia_04",
+					"tor_east_asia_04",
+					"tor_north_america_04"
+				],
+				"name": "Tor",
+				"stufe": 4,
+				"typ": "gate"
+			},
+			{
+				"bilder": [
+					"bld_fortress_05",
+					"mediterranean__bld_fortress_05",
+					"central_asia__bld_fortress_05",
+					"east_asia__bld_fortress_05",
+					"north_america__bld_fortress_05"
+				],
+				"name": "Festung",
+				"stufe": 5,
+				"typ": "fortress"
+			},
+			{
+				"bilder": [
+					"bld_archery_range_05",
+					"mediterranean__bld_archery_range_05",
+					"central_asia__bld_archery_range_05",
+					"east_asia__bld_archery_range_05",
+					"north_america__bld_archery_range_05"
+				],
+				"name": "Schießplatz",
+				"stufe": 5,
+				"typ": "archery_range"
+			},
+			{
+				"bilder": [
+					"bld_siege_factory_05",
+					"mediterranean__bld_siege_factory_05",
+					"central_asia__bld_siege_factory_05",
+					"east_asia__bld_siege_factory_05",
+					"north_america__bld_siege_factory_05"
+				],
+				"name": "Belagerungswerkstatt",
+				"stufe": 5,
+				"typ": "siege_factory"
+			},
+			{
+				"bilder": [
+					"bld_hospital_05",
+					"mediterranean__bld_hospital_05",
+					"central_asia__bld_hospital_05",
+					"east_asia__bld_hospital_05",
+					"north_america__bld_hospital_05"
+				],
+				"name": "Hospital",
+				"stufe": 5,
+				"typ": "hospital"
+			}
+		],
+		"name": "Frühmittelalter",
+		"nummer": 5
+	},
+	{
+		"gebaeude": [
+			{
+				"bilder": [
+					"bld_settlement_06",
+					"mediterranean__bld_settlement_06",
+					"central_asia__bld_settlement_06",
+					"east_asia__bld_settlement_06",
+					"north_america__bld_settlement_06"
+				],
+				"name": "Siedlung",
+				"stufe": 6,
+				"typ": "settlement"
+			},
+			{
+				"bilder": [
+					"bld_town_center_06",
+					"mediterranean__bld_town_center_06",
+					"central_asia__bld_town_center_06",
+					"east_asia__bld_town_center_06",
+					"north_america__bld_town_center_06"
+				],
+				"name": "Stadtzentrum",
+				"stufe": 6,
+				"typ": "town_center"
+			},
+			{
+				"bilder": [
+					"bld_capitol_06",
+					"mediterranean__bld_capitol_06",
+					"central_asia__bld_capitol_06",
+					"east_asia__bld_capitol_06",
+					"north_america__bld_capitol_06"
+				],
+				"name": "Hauptstadt",
+				"stufe": 6,
+				"typ": "capitol"
+			},
+			{
+				"bilder": [
+					"bld_house_06",
+					"mediterranean__bld_house_06",
+					"central_asia__bld_house_06",
+					"east_asia__bld_house_06",
+					"north_america__bld_house_06"
+				],
+				"name": "Haus",
+				"stufe": 6,
+				"typ": "house"
+			},
+			{
+				"bilder": [
+					"bld_farm_06",
+					"mediterranean__bld_farm_06",
+					"central_asia__bld_farm_06",
+					"east_asia__bld_farm_06",
+					"north_america__bld_farm_06"
+				],
+				"name": "Bauernhof",
+				"stufe": 6,
+				"typ": "farm"
+			},
+			{
+				"bilder": [
+					"bld_temple_06",
+					"mediterranean__bld_temple_06",
+					"central_asia__bld_temple_06",
+					"east_asia__bld_temple_06",
+					"north_america__bld_temple_06"
+				],
+				"name": "Tempel",
+				"stufe": 6,
+				"typ": "temple"
+			},
+			{
+				"bilder": [
+					"bld_university_06",
+					"mediterranean__bld_university_06",
+					"central_asia__bld_university_06",
+					"east_asia__bld_university_06",
+					"north_america__bld_university_06"
+				],
+				"name": "Universität",
+				"stufe": 6,
+				"typ": "university"
+			},
+			{
+				"bilder": [
+					"bld_barracks_06",
+					"mediterranean__bld_barracks_06",
+					"central_asia__bld_barracks_06",
+					"east_asia__bld_barracks_06",
+					"north_america__bld_barracks_06"
+				],
+				"name": "Kaserne",
+				"stufe": 6,
+				"typ": "barracks"
+			},
+			{
+				"bilder": [
+					"bld_stable_06",
+					"mediterranean__bld_stable_06",
+					"central_asia__bld_stable_06",
+					"east_asia__bld_stable_06",
+					"north_america__bld_stable_06"
+				],
+				"name": "Stall",
+				"stufe": 6,
+				"typ": "stable"
+			},
+			{
+				"bilder": [
+					"bld_dock_06",
+					"mediterranean__bld_dock_06",
+					"central_asia__bld_dock_06",
+					"east_asia__bld_dock_06",
+					"north_america__bld_dock_06"
+				],
+				"name": "Hafen",
+				"stufe": 6,
+				"typ": "dock"
+			},
+			{
+				"bilder": [
+					"bld_tower_06",
+					"mediterranean__bld_tower_06",
+					"central_asia__bld_tower_06",
+					"east_asia__bld_tower_06",
+					"north_america__bld_tower_06"
+				],
+				"name": "Turm",
+				"stufe": 6,
+				"typ": "tower"
+			},
+			{
+				"bilder": [
+					"bld_wall_06",
+					"mediterranean__bld_wall_06",
+					"central_asia__bld_wall_06",
+					"east_asia__bld_wall_06",
+					"north_america__bld_wall_06"
+				],
+				"name": "Mauer",
+				"stufe": 6,
+				"typ": "wall"
+			},
+			{
+				"bilder": [
+					"tor_europe_06",
+					"tor_mediterranean_06",
+					"tor_central_asia_06",
+					"tor_east_asia_06",
+					"tor_north_america_06"
+				],
+				"name": "Tor",
+				"stufe": 6,
+				"typ": "gate"
+			},
+			{
+				"bilder": [
+					"bld_fortress_06",
+					"mediterranean__bld_fortress_06",
+					"central_asia__bld_fortress_06",
+					"east_asia__bld_fortress_06",
+					"north_america__bld_fortress_06"
+				],
+				"name": "Festung",
+				"stufe": 6,
+				"typ": "fortress"
+			},
+			{
+				"bilder": [
+					"bld_archery_range_06",
+					"mediterranean__bld_archery_range_06",
+					"central_asia__bld_archery_range_06",
+					"east_asia__bld_archery_range_06",
+					"north_america__bld_archery_range_06"
+				],
+				"name": "Schießplatz",
+				"stufe": 6,
+				"typ": "archery_range"
+			},
+			{
+				"bilder": [
+					"bld_siege_factory_06",
+					"mediterranean__bld_siege_factory_06",
+					"central_asia__bld_siege_factory_06",
+					"east_asia__bld_siege_factory_06",
+					"north_america__bld_siege_factory_06"
+				],
+				"name": "Belagerungswerkstatt",
+				"stufe": 6,
+				"typ": "siege_factory"
+			},
+			{
+				"bilder": [
+					"bld_hospital_06",
+					"mediterranean__bld_hospital_06",
+					"central_asia__bld_hospital_06",
+					"east_asia__bld_hospital_06",
+					"north_america__bld_hospital_06"
+				],
+				"name": "Hospital",
+				"stufe": 6,
+				"typ": "hospital"
+			}
+		],
+		"name": "Hochmittelalter",
+		"nummer": 6
+	},
+	{
+		"gebaeude": [
+			{
+				"bilder": [
+					"bld_settlement_06",
+					"mediterranean__bld_settlement_06",
+					"central_asia__bld_settlement_06",
+					"east_asia__bld_settlement_06",
+					"north_america__bld_settlement_06"
+				],
+				"name": "Siedlung",
+				"stufe": 6,
+				"typ": "settlement"
+			},
+			{
+				"bilder": [
+					"bld_town_center_06",
+					"mediterranean__bld_town_center_06",
+					"central_asia__bld_town_center_06",
+					"east_asia__bld_town_center_06",
+					"north_america__bld_town_center_06"
+				],
+				"name": "Stadtzentrum",
+				"stufe": 6,
+				"typ": "town_center"
+			},
+			{
+				"bilder": [
+					"bld_capitol_06",
+					"mediterranean__bld_capitol_06",
+					"central_asia__bld_capitol_06",
+					"east_asia__bld_capitol_06",
+					"north_america__bld_capitol_06"
+				],
+				"name": "Hauptstadt",
+				"stufe": 6,
+				"typ": "capitol"
+			},
+			{
+				"bilder": [
+					"bld_house_07",
+					"mediterranean__bld_house_07",
+					"central_asia__bld_house_07",
+					"east_asia__bld_house_07",
+					"north_america__bld_house_07"
+				],
+				"name": "Haus",
+				"stufe": 7,
+				"typ": "house"
+			},
+			{
+				"bilder": [
+					"bld_farm_06",
+					"mediterranean__bld_farm_06",
+					"central_asia__bld_farm_06",
+					"east_asia__bld_farm_06",
+					"north_america__bld_farm_06"
+				],
+				"name": "Bauernhof",
+				"stufe": 6,
+				"typ": "farm"
+			},
+			{
+				"bilder": [
+					"bld_temple_06",
+					"mediterranean__bld_temple_06",
+					"central_asia__bld_temple_06",
+					"east_asia__bld_temple_06",
+					"north_america__bld_temple_06"
+				],
+				"name": "Tempel",
+				"stufe": 6,
+				"typ": "temple"
+			},
+			{
+				"bilder": [
+					"bld_university_06",
+					"mediterranean__bld_university_06",
+					"central_asia__bld_university_06",
+					"east_asia__bld_university_06",
+					"north_america__bld_university_06"
+				],
+				"name": "Universität",
+				"stufe": 6,
+				"typ": "university"
+			},
+			{
+				"bilder": [
+					"bld_barracks_06",
+					"mediterranean__bld_barracks_06",
+					"central_asia__bld_barracks_06",
+					"east_asia__bld_barracks_06",
+					"north_america__bld_barracks_06"
+				],
+				"name": "Kaserne",
+				"stufe": 6,
+				"typ": "barracks"
+			},
+			{
+				"bilder": [
+					"bld_stable_07",
+					"mediterranean__bld_stable_07",
+					"central_asia__bld_stable_07",
+					"east_asia__bld_stable_07",
+					"north_america__bld_stable_07"
+				],
+				"name": "Stall",
+				"stufe": 7,
+				"typ": "stable"
+			},
+			{
+				"bilder": [
+					"bld_dock_06",
+					"mediterranean__bld_dock_06",
+					"central_asia__bld_dock_06",
+					"east_asia__bld_dock_06",
+					"north_america__bld_dock_06"
+				],
+				"name": "Hafen",
+				"stufe": 6,
+				"typ": "dock"
+			},
+			{
+				"bilder": [
+					"bld_tower_06",
+					"mediterranean__bld_tower_06",
+					"central_asia__bld_tower_06",
+					"east_asia__bld_tower_06",
+					"north_america__bld_tower_06"
+				],
+				"name": "Turm",
+				"stufe": 6,
+				"typ": "tower"
+			},
+			{
+				"bilder": [
+					"bld_wall_06",
+					"mediterranean__bld_wall_06",
+					"central_asia__bld_wall_06",
+					"east_asia__bld_wall_06",
+					"north_america__bld_wall_06"
+				],
+				"name": "Mauer",
+				"stufe": 6,
+				"typ": "wall"
+			},
+			{
+				"bilder": [
+					"tor_europe_06",
+					"tor_mediterranean_06",
+					"tor_central_asia_06",
+					"tor_east_asia_06",
+					"tor_north_america_06"
+				],
+				"name": "Tor",
+				"stufe": 6,
+				"typ": "gate"
+			},
+			{
+				"bilder": [
+					"bld_fortress_06",
+					"mediterranean__bld_fortress_06",
+					"central_asia__bld_fortress_06",
+					"east_asia__bld_fortress_06",
+					"north_america__bld_fortress_06"
+				],
+				"name": "Festung",
+				"stufe": 6,
+				"typ": "fortress"
+			},
+			{
+				"bilder": [
+					"bld_archery_range_07",
+					"mediterranean__bld_archery_range_07",
+					"central_asia__bld_archery_range_07",
+					"east_asia__bld_archery_range_07",
+					"north_america__bld_archery_range_07"
+				],
+				"name": "Schießplatz",
+				"stufe": 7,
+				"typ": "archery_range"
+			},
+			{
+				"bilder": [
+					"bld_siege_factory_07",
+					"mediterranean__bld_siege_factory_07",
+					"central_asia__bld_siege_factory_07",
+					"east_asia__bld_siege_factory_07",
+					"north_america__bld_siege_factory_07"
+				],
+				"name": "Belagerungswerkstatt",
+				"stufe": 7,
+				"typ": "siege_factory"
+			},
+			{
+				"bilder": [
+					"bld_hospital_06",
+					"mediterranean__bld_hospital_06",
+					"central_asia__bld_hospital_06",
+					"east_asia__bld_hospital_06",
+					"north_america__bld_hospital_06"
+				],
+				"name": "Hospital",
+				"stufe": 6,
+				"typ": "hospital"
+			}
+		],
+		"name": "Renaissance",
+		"nummer": 7
+	},
+	{
+		"gebaeude": [
+			{
+				"bilder": [
+					"bld_settlement_08",
+					"mediterranean__bld_settlement_08",
+					"central_asia__bld_settlement_08",
+					"east_asia__bld_settlement_08",
+					"north_america__bld_settlement_08"
+				],
+				"name": "Siedlung",
+				"stufe": 8,
+				"typ": "settlement"
+			},
+			{
+				"bilder": [
+					"bld_town_center_08",
+					"mediterranean__bld_town_center_08",
+					"central_asia__bld_town_center_08",
+					"east_asia__bld_town_center_08",
+					"north_america__bld_town_center_08"
+				],
+				"name": "Stadtzentrum",
+				"stufe": 8,
+				"typ": "town_center"
+			},
+			{
+				"bilder": [
+					"bld_capitol_08",
+					"mediterranean__bld_capitol_08",
+					"central_asia__bld_capitol_08",
+					"east_asia__bld_capitol_08",
+					"north_america__bld_capitol_08"
+				],
+				"name": "Hauptstadt",
+				"stufe": 8,
+				"typ": "capitol"
+			},
+			{
+				"bilder": [
+					"bld_house_08",
+					"mediterranean__bld_house_08",
+					"central_asia__bld_house_08",
+					"east_asia__bld_house_08",
+					"north_america__bld_house_08"
+				],
+				"name": "Haus",
+				"stufe": 8,
+				"typ": "house"
+			},
+			{
+				"bilder": [
+					"bld_farm_06",
+					"mediterranean__bld_farm_06",
+					"central_asia__bld_farm_06",
+					"east_asia__bld_farm_06",
+					"north_america__bld_farm_06"
+				],
+				"name": "Bauernhof",
+				"stufe": 6,
+				"typ": "farm"
+			},
+			{
+				"bilder": [
+					"bld_temple_09",
+					"mediterranean__bld_temple_09",
+					"central_asia__bld_temple_09",
+					"east_asia__bld_temple_09",
+					"north_america__bld_temple_09"
+				],
+				"name": "Tempel",
+				"stufe": 8,
+				"typ": "temple"
+			},
+			{
+				"bilder": [
+					"bld_university_08",
+					"mediterranean__bld_university_08",
+					"central_asia__bld_university_08",
+					"east_asia__bld_university_08",
+					"north_america__bld_university_08"
+				],
+				"name": "Universität",
+				"stufe": 8,
+				"typ": "university"
+			},
+			{
+				"bilder": [
+					"bld_barracks_08",
+					"mediterranean__bld_barracks_08",
+					"central_asia__bld_barracks_08",
+					"east_asia__bld_barracks_08",
+					"north_america__bld_barracks_08"
+				],
+				"name": "Kaserne",
+				"stufe": 8,
+				"typ": "barracks"
+			},
+			{
+				"bilder": [
+					"bld_stable_07",
+					"mediterranean__bld_stable_07",
+					"central_asia__bld_stable_07",
+					"east_asia__bld_stable_07",
+					"north_america__bld_stable_07"
+				],
+				"name": "Stall",
+				"stufe": 7,
+				"typ": "stable"
+			},
+			{
+				"bilder": [
+					"bld_dock_08",
+					"mediterranean__bld_dock_08",
+					"central_asia__bld_dock_08",
+					"east_asia__bld_dock_08",
+					"north_america__bld_dock_08"
+				],
+				"name": "Hafen",
+				"stufe": 8,
+				"typ": "dock"
+			},
+			{
+				"bilder": [
+					"bld_tower_08",
+					"mediterranean__bld_tower_08",
+					"central_asia__bld_tower_08",
+					"east_asia__bld_tower_08",
+					"north_america__bld_tower_08"
+				],
+				"name": "Turm",
+				"stufe": 8,
+				"typ": "tower"
+			},
+			{
+				"bilder": [
+					"bld_wall_08",
+					"mediterranean__bld_wall_08",
+					"central_asia__bld_wall_08",
+					"east_asia__bld_wall_08",
+					"north_america__bld_wall_08"
+				],
+				"name": "Mauer",
+				"stufe": 8,
+				"typ": "wall"
+			},
+			{
+				"bilder": [
+					"tor_europe_08",
+					"tor_mediterranean_08",
+					"tor_central_asia_08",
+					"tor_east_asia_08",
+					"tor_north_america_08"
+				],
+				"name": "Tor",
+				"stufe": 8,
+				"typ": "gate"
+			},
+			{
+				"bilder": [
+					"bld_fortress_08",
+					"mediterranean__bld_fortress_08",
+					"central_asia__bld_fortress_08",
+					"east_asia__bld_fortress_08",
+					"north_america__bld_fortress_08"
+				],
+				"name": "Festung",
+				"stufe": 8,
+				"typ": "fortress"
+			},
+			{
+				"bilder": [
+					"bld_siege_factory_07",
+					"mediterranean__bld_siege_factory_07",
+					"central_asia__bld_siege_factory_07",
+					"east_asia__bld_siege_factory_07",
+					"north_america__bld_siege_factory_07"
+				],
+				"name": "Belagerungswerkstatt",
+				"stufe": 7,
+				"typ": "siege_factory"
+			},
+			{
+				"bilder": [
+					"bld_hospital_09",
+					"mediterranean__bld_hospital_09",
+					"central_asia__bld_hospital_09",
+					"east_asia__bld_hospital_09",
+					"north_america__bld_hospital_09"
+				],
+				"name": "Hospital",
+				"stufe": 8,
+				"typ": "hospital"
+			}
+		],
+		"name": "Barock",
+		"nummer": 8
+	},
+	{
+		"gebaeude": [
+			{
+				"bilder": [
+					"bld_settlement_08",
+					"mediterranean__bld_settlement_08",
+					"central_asia__bld_settlement_08",
+					"east_asia__bld_settlement_08",
+					"north_america__bld_settlement_08"
+				],
+				"name": "Siedlung",
+				"stufe": 8,
+				"typ": "settlement"
+			},
+			{
+				"bilder": [
+					"bld_town_center_08",
+					"mediterranean__bld_town_center_08",
+					"central_asia__bld_town_center_08",
+					"east_asia__bld_town_center_08",
+					"north_america__bld_town_center_08"
+				],
+				"name": "Stadtzentrum",
+				"stufe": 8,
+				"typ": "town_center"
+			},
+			{
+				"bilder": [
+					"bld_capitol_08",
+					"mediterranean__bld_capitol_08",
+					"central_asia__bld_capitol_08",
+					"east_asia__bld_capitol_08",
+					"north_america__bld_capitol_08"
+				],
+				"name": "Hauptstadt",
+				"stufe": 8,
+				"typ": "capitol"
+			},
+			{
+				"bilder": [
+					"bld_house_09",
+					"mediterranean__bld_house_09",
+					"central_asia__bld_house_09",
+					"east_asia__bld_house_09",
+					"north_america__bld_house_09"
+				],
+				"name": "Haus",
+				"stufe": 9,
+				"typ": "house"
+			},
+			{
+				"bilder": [
+					"bld_farm_06",
+					"mediterranean__bld_farm_06",
+					"central_asia__bld_farm_06",
+					"east_asia__bld_farm_06",
+					"north_america__bld_farm_06"
+				],
+				"name": "Bauernhof",
+				"stufe": 6,
+				"typ": "farm"
+			},
+			{
+				"bilder": [
+					"bld_temple_09",
+					"mediterranean__bld_temple_09",
+					"central_asia__bld_temple_09",
+					"east_asia__bld_temple_09",
+					"north_america__bld_temple_09"
+				],
+				"name": "Tempel",
+				"stufe": 8,
+				"typ": "temple"
+			},
+			{
+				"bilder": [
+					"bld_university_08",
+					"mediterranean__bld_university_08",
+					"central_asia__bld_university_08",
+					"east_asia__bld_university_08",
+					"north_america__bld_university_08"
+				],
+				"name": "Universität",
+				"stufe": 8,
+				"typ": "university"
+			},
+			{
+				"bilder": [
+					"bld_barracks_08",
+					"mediterranean__bld_barracks_08",
+					"central_asia__bld_barracks_08",
+					"east_asia__bld_barracks_08",
+					"north_america__bld_barracks_08"
+				],
+				"name": "Kaserne",
+				"stufe": 8,
+				"typ": "barracks"
+			},
+			{
+				"bilder": [
+					"bld_stable_07",
+					"mediterranean__bld_stable_07",
+					"central_asia__bld_stable_07",
+					"east_asia__bld_stable_07",
+					"north_america__bld_stable_07"
+				],
+				"name": "Stall",
+				"stufe": 7,
+				"typ": "stable"
+			},
+			{
+				"bilder": [
+					"bld_dock_08",
+					"mediterranean__bld_dock_08",
+					"central_asia__bld_dock_08",
+					"east_asia__bld_dock_08",
+					"north_america__bld_dock_08"
+				],
+				"name": "Hafen",
+				"stufe": 8,
+				"typ": "dock"
+			},
+			{
+				"bilder": [
+					"bld_tower_08",
+					"mediterranean__bld_tower_08",
+					"central_asia__bld_tower_08",
+					"east_asia__bld_tower_08",
+					"north_america__bld_tower_08"
+				],
+				"name": "Turm",
+				"stufe": 8,
+				"typ": "tower"
+			},
+			{
+				"bilder": [
+					"bld_wall_08",
+					"mediterranean__bld_wall_08",
+					"central_asia__bld_wall_08",
+					"east_asia__bld_wall_08",
+					"north_america__bld_wall_08"
+				],
+				"name": "Mauer",
+				"stufe": 8,
+				"typ": "wall"
+			},
+			{
+				"bilder": [
+					"tor_europe_08",
+					"tor_mediterranean_08",
+					"tor_central_asia_08",
+					"tor_east_asia_08",
+					"tor_north_america_08"
+				],
+				"name": "Tor",
+				"stufe": 8,
+				"typ": "gate"
+			},
+			{
+				"bilder": [
+					"bld_fortress_08",
+					"mediterranean__bld_fortress_08",
+					"central_asia__bld_fortress_08",
+					"east_asia__bld_fortress_08",
+					"north_america__bld_fortress_08"
+				],
+				"name": "Festung",
+				"stufe": 8,
+				"typ": "fortress"
+			},
+			{
+				"bilder": [
+					"bld_siege_factory_07",
+					"mediterranean__bld_siege_factory_07",
+					"central_asia__bld_siege_factory_07",
+					"east_asia__bld_siege_factory_07",
+					"north_america__bld_siege_factory_07"
+				],
+				"name": "Belagerungswerkstatt",
+				"stufe": 7,
+				"typ": "siege_factory"
+			},
+			{
+				"bilder": [
+					"bld_hospital_09",
+					"mediterranean__bld_hospital_09",
+					"central_asia__bld_hospital_09",
+					"east_asia__bld_hospital_09",
+					"north_america__bld_hospital_09"
+				],
+				"name": "Hospital",
+				"stufe": 8,
+				"typ": "hospital"
+			}
+		],
+		"name": "Industrialisierung",
+		"nummer": 9
+	},
+	{
+		"gebaeude": [
+			{
+				"bilder": [
+					"bld_settlement_10",
+					"mediterranean__bld_settlement_10",
+					"central_asia__bld_settlement_10",
+					"east_asia__bld_settlement_10",
+					"north_america__bld_settlement_10"
+				],
+				"name": "Siedlung",
+				"stufe": 10,
+				"typ": "settlement"
+			},
+			{
+				"bilder": [
+					"bld_town_center_08",
+					"mediterranean__bld_town_center_08",
+					"central_asia__bld_town_center_08",
+					"east_asia__bld_town_center_08",
+					"north_america__bld_town_center_08"
+				],
+				"name": "Stadtzentrum",
+				"stufe": 8,
+				"typ": "town_center"
+			},
+			{
+				"bilder": [
+					"bld_capitol_10",
+					"mediterranean__bld_capitol_10",
+					"central_asia__bld_capitol_10",
+					"east_asia__bld_capitol_10",
+					"north_america__bld_capitol_10"
+				],
+				"name": "Hauptstadt",
+				"stufe": 10,
+				"typ": "capitol"
+			},
+			{
+				"bilder": [
+					"bld_house_10",
+					"mediterranean__bld_house_10",
+					"central_asia__bld_house_10",
+					"east_asia__bld_house_10",
+					"north_america__bld_house_10"
+				],
+				"name": "Haus",
+				"stufe": 10,
+				"typ": "house"
+			},
+			{
+				"bilder": [
+					"bld_farm_10",
+					"mediterranean__bld_farm_10",
+					"central_asia__bld_farm_10",
+					"east_asia__bld_farm_10",
+					"north_america__bld_farm_10"
+				],
+				"name": "Bauernhof",
+				"stufe": 10,
+				"typ": "farm"
+			},
+			{
+				"bilder": [
+					"bld_temple_09",
+					"mediterranean__bld_temple_09",
+					"central_asia__bld_temple_09",
+					"east_asia__bld_temple_09",
+					"north_america__bld_temple_09"
+				],
+				"name": "Tempel",
+				"stufe": 8,
+				"typ": "temple"
+			},
+			{
+				"bilder": [
+					"bld_university_11",
+					"mediterranean__bld_university_11",
+					"central_asia__bld_university_11",
+					"east_asia__bld_university_11",
+					"north_america__bld_university_11"
+				],
+				"name": "Universität",
+				"stufe": 10,
+				"typ": "university"
+			},
+			{
+				"bilder": [
+					"bld_barracks_10",
+					"mediterranean__bld_barracks_10",
+					"central_asia__bld_barracks_10",
+					"east_asia__bld_barracks_10",
+					"north_america__bld_barracks_10"
+				],
+				"name": "Kaserne",
+				"stufe": 10,
+				"typ": "barracks"
+			},
+			{
+				"bilder": [
+					"bld_dock_10",
+					"mediterranean__bld_dock_10",
+					"central_asia__bld_dock_10",
+					"east_asia__bld_dock_10",
+					"north_america__bld_dock_10"
+				],
+				"name": "Hafen",
+				"stufe": 10,
+				"typ": "dock"
+			},
+			{
+				"bilder": [
+					"bld_naval_yard_10",
+					"mediterranean__bld_naval_yard_10",
+					"central_asia__bld_naval_yard_10",
+					"east_asia__bld_naval_yard_10",
+					"north_america__bld_naval_yard_10"
+				],
+				"name": "Werft",
+				"stufe": 10,
+				"typ": "naval_yard"
+			},
+			{
+				"bilder": [
+					"bld_airport_10",
+					"mediterranean__bld_airport_10",
+					"central_asia__bld_airport_10",
+					"east_asia__bld_airport_10",
+					"north_america__bld_airport_10"
+				],
+				"name": "Flughafen",
+				"stufe": 10,
+				"typ": "airport"
+			},
+			{
+				"bilder": [
+					"bld_factory_10",
+					"mediterranean__bld_factory_10",
+					"central_asia__bld_factory_10",
+					"east_asia__bld_factory_10",
+					"north_america__bld_factory_10"
+				],
+				"name": "Fabrik",
+				"stufe": 10,
+				"typ": "factory"
+			},
+			{
+				"bilder": [
+					"bld_tower_10",
+					"mediterranean__bld_tower_10",
+					"central_asia__bld_tower_10",
+					"east_asia__bld_tower_10",
+					"north_america__bld_tower_10"
+				],
+				"name": "Turm",
+				"stufe": 10,
+				"typ": "tower"
+			},
+			{
+				"bilder": [
+					"bld_wall_10",
+					"mediterranean__bld_wall_10",
+					"central_asia__bld_wall_10",
+					"east_asia__bld_wall_10",
+					"north_america__bld_wall_10"
+				],
+				"name": "Mauer",
+				"stufe": 10,
+				"typ": "wall"
+			},
+			{
+				"bilder": [
+					"tor_europe_10",
+					"tor_mediterranean_10",
+					"tor_central_asia_10",
+					"tor_east_asia_10",
+					"tor_north_america_10"
+				],
+				"name": "Tor",
+				"stufe": 10,
+				"typ": "gate"
+			},
+			{
+				"bilder": [
+					"bld_aa_gun_11",
+					"mediterranean__bld_aa_gun_11",
+					"central_asia__bld_aa_gun_11",
+					"east_asia__bld_aa_gun_11",
+					"north_america__bld_aa_gun_11"
+				],
+				"name": "Flak-Stellung",
+				"stufe": 10,
+				"typ": "aa_gun"
+			},
+			{
+				"bilder": [
+					"bld_fortress_10",
+					"mediterranean__bld_fortress_10",
+					"central_asia__bld_fortress_10",
+					"east_asia__bld_fortress_10",
+					"north_america__bld_fortress_10"
+				],
+				"name": "Festung",
+				"stufe": 10,
+				"typ": "fortress"
+			},
+			{
+				"bilder": [
+					"bld_siege_factory_11",
+					"mediterranean__bld_siege_factory_11",
+					"central_asia__bld_siege_factory_11",
+					"east_asia__bld_siege_factory_11",
+					"north_america__bld_siege_factory_11"
+				],
+				"name": "Belagerungswerkstatt",
+				"stufe": 10,
+				"typ": "siege_factory"
+			},
+			{
+				"bilder": [
+					"bld_hospital_11",
+					"mediterranean__bld_hospital_11",
+					"central_asia__bld_hospital_11",
+					"east_asia__bld_hospital_11",
+					"north_america__bld_hospital_11"
+				],
+				"name": "Hospital",
+				"stufe": 10,
+				"typ": "hospital"
+			}
+		],
+		"name": "Erster Weltkrieg",
+		"nummer": 10
+	},
+	{
+		"gebaeude": [
+			{
+				"bilder": [
+					"bld_settlement_10",
+					"mediterranean__bld_settlement_10",
+					"central_asia__bld_settlement_10",
+					"east_asia__bld_settlement_10",
+					"north_america__bld_settlement_10"
+				],
+				"name": "Siedlung",
+				"stufe": 10,
+				"typ": "settlement"
+			},
+			{
+				"bilder": [
+					"bld_town_center_08",
+					"mediterranean__bld_town_center_08",
+					"central_asia__bld_town_center_08",
+					"east_asia__bld_town_center_08",
+					"north_america__bld_town_center_08"
+				],
+				"name": "Stadtzentrum",
+				"stufe": 8,
+				"typ": "town_center"
+			},
+			{
+				"bilder": [
+					"bld_capitol_10",
+					"mediterranean__bld_capitol_10",
+					"central_asia__bld_capitol_10",
+					"east_asia__bld_capitol_10",
+					"north_america__bld_capitol_10"
+				],
+				"name": "Hauptstadt",
+				"stufe": 10,
+				"typ": "capitol"
+			},
+			{
+				"bilder": [
+					"bld_house_11",
+					"mediterranean__bld_house_11",
+					"central_asia__bld_house_11",
+					"east_asia__bld_house_11",
+					"north_america__bld_house_11"
+				],
+				"name": "Haus",
+				"stufe": 11,
+				"typ": "house"
+			},
+			{
+				"bilder": [
+					"bld_farm_10",
+					"mediterranean__bld_farm_10",
+					"central_asia__bld_farm_10",
+					"east_asia__bld_farm_10",
+					"north_america__bld_farm_10"
+				],
+				"name": "Bauernhof",
+				"stufe": 10,
+				"typ": "farm"
+			},
+			{
+				"bilder": [
+					"bld_temple_09",
+					"mediterranean__bld_temple_09",
+					"central_asia__bld_temple_09",
+					"east_asia__bld_temple_09",
+					"north_america__bld_temple_09"
+				],
+				"name": "Tempel",
+				"stufe": 8,
+				"typ": "temple"
+			},
+			{
+				"bilder": [
+					"bld_university_11",
+					"mediterranean__bld_university_11",
+					"central_asia__bld_university_11",
+					"east_asia__bld_university_11",
+					"north_america__bld_university_11"
+				],
+				"name": "Universität",
+				"stufe": 10,
+				"typ": "university"
+			},
+			{
+				"bilder": [
+					"bld_barracks_10",
+					"mediterranean__bld_barracks_10",
+					"central_asia__bld_barracks_10",
+					"east_asia__bld_barracks_10",
+					"north_america__bld_barracks_10"
+				],
+				"name": "Kaserne",
+				"stufe": 10,
+				"typ": "barracks"
+			},
+			{
+				"bilder": [
+					"bld_dock_10",
+					"mediterranean__bld_dock_10",
+					"central_asia__bld_dock_10",
+					"east_asia__bld_dock_10",
+					"north_america__bld_dock_10"
+				],
+				"name": "Hafen",
+				"stufe": 10,
+				"typ": "dock"
+			},
+			{
+				"bilder": [
+					"bld_naval_yard_10",
+					"mediterranean__bld_naval_yard_10",
+					"central_asia__bld_naval_yard_10",
+					"east_asia__bld_naval_yard_10",
+					"north_america__bld_naval_yard_10"
+				],
+				"name": "Werft",
+				"stufe": 10,
+				"typ": "naval_yard"
+			},
+			{
+				"bilder": [
+					"bld_airport_10",
+					"mediterranean__bld_airport_10",
+					"central_asia__bld_airport_10",
+					"east_asia__bld_airport_10",
+					"north_america__bld_airport_10"
+				],
+				"name": "Flughafen",
+				"stufe": 10,
+				"typ": "airport"
+			},
+			{
+				"bilder": [
+					"bld_factory_10",
+					"mediterranean__bld_factory_10",
+					"central_asia__bld_factory_10",
+					"east_asia__bld_factory_10",
+					"north_america__bld_factory_10"
+				],
+				"name": "Fabrik",
+				"stufe": 10,
+				"typ": "factory"
+			},
+			{
+				"bilder": [
+					"bld_tower_10",
+					"mediterranean__bld_tower_10",
+					"central_asia__bld_tower_10",
+					"east_asia__bld_tower_10",
+					"north_america__bld_tower_10"
+				],
+				"name": "Turm",
+				"stufe": 10,
+				"typ": "tower"
+			},
+			{
+				"bilder": [
+					"bld_wall_10",
+					"mediterranean__bld_wall_10",
+					"central_asia__bld_wall_10",
+					"east_asia__bld_wall_10",
+					"north_america__bld_wall_10"
+				],
+				"name": "Mauer",
+				"stufe": 10,
+				"typ": "wall"
+			},
+			{
+				"bilder": [
+					"tor_europe_10",
+					"tor_mediterranean_10",
+					"tor_central_asia_10",
+					"tor_east_asia_10",
+					"tor_north_america_10"
+				],
+				"name": "Tor",
+				"stufe": 10,
+				"typ": "gate"
+			},
+			{
+				"bilder": [
+					"bld_aa_gun_11",
+					"mediterranean__bld_aa_gun_11",
+					"central_asia__bld_aa_gun_11",
+					"east_asia__bld_aa_gun_11",
+					"north_america__bld_aa_gun_11"
+				],
+				"name": "Flak-Stellung",
+				"stufe": 10,
+				"typ": "aa_gun"
+			},
+			{
+				"bilder": [
+					"bld_fortress_10",
+					"mediterranean__bld_fortress_10",
+					"central_asia__bld_fortress_10",
+					"east_asia__bld_fortress_10",
+					"north_america__bld_fortress_10"
+				],
+				"name": "Festung",
+				"stufe": 10,
+				"typ": "fortress"
+			},
+			{
+				"bilder": [
+					"bld_siege_factory_11",
+					"mediterranean__bld_siege_factory_11",
+					"central_asia__bld_siege_factory_11",
+					"east_asia__bld_siege_factory_11",
+					"north_america__bld_siege_factory_11"
+				],
+				"name": "Belagerungswerkstatt",
+				"stufe": 10,
+				"typ": "siege_factory"
+			},
+			{
+				"bilder": [
+					"bld_hospital_11",
+					"mediterranean__bld_hospital_11",
+					"central_asia__bld_hospital_11",
+					"east_asia__bld_hospital_11",
+					"north_america__bld_hospital_11"
+				],
+				"name": "Hospital",
+				"stufe": 10,
+				"typ": "hospital"
+			}
+		],
+		"name": "Zweiter Weltkrieg",
+		"nummer": 11
+	},
+	{
+		"gebaeude": [
+			{
+				"bilder": [
+					"bld_settlement_12",
+					"mediterranean__bld_settlement_12",
+					"central_asia__bld_settlement_12",
+					"east_asia__bld_settlement_12",
+					"north_america__bld_settlement_12"
+				],
+				"name": "Siedlung",
+				"stufe": 12,
+				"typ": "settlement"
+			},
+			{
+				"bilder": [
+					"bld_town_center_12",
+					"mediterranean__bld_town_center_12",
+					"central_asia__bld_town_center_12",
+					"east_asia__bld_town_center_12",
+					"north_america__bld_town_center_12"
+				],
+				"name": "Stadtzentrum",
+				"stufe": 12,
+				"typ": "town_center"
+			},
+			{
+				"bilder": [
+					"bld_capitol_12",
+					"mediterranean__bld_capitol_12",
+					"central_asia__bld_capitol_12",
+					"east_asia__bld_capitol_12",
+					"north_america__bld_capitol_12"
+				],
+				"name": "Hauptstadt",
+				"stufe": 12,
+				"typ": "capitol"
+			},
+			{
+				"bilder": [
+					"bld_house_12",
+					"mediterranean__bld_house_12",
+					"central_asia__bld_house_12",
+					"east_asia__bld_house_12",
+					"north_america__bld_house_12"
+				],
+				"name": "Haus",
+				"stufe": 12,
+				"typ": "house"
+			},
+			{
+				"bilder": [
+					"bld_farm_10",
+					"mediterranean__bld_farm_10",
+					"central_asia__bld_farm_10",
+					"east_asia__bld_farm_10",
+					"north_america__bld_farm_10"
+				],
+				"name": "Bauernhof",
+				"stufe": 10,
+				"typ": "farm"
+			},
+			{
+				"bilder": [
+					"bld_temple_09",
+					"mediterranean__bld_temple_09",
+					"central_asia__bld_temple_09",
+					"east_asia__bld_temple_09",
+					"north_america__bld_temple_09"
+				],
+				"name": "Tempel",
+				"stufe": 8,
+				"typ": "temple"
+			},
+			{
+				"bilder": [
+					"bld_university_11",
+					"mediterranean__bld_university_11",
+					"central_asia__bld_university_11",
+					"east_asia__bld_university_11",
+					"north_america__bld_university_11"
+				],
+				"name": "Universität",
+				"stufe": 10,
+				"typ": "university"
+			},
+			{
+				"bilder": [
+					"bld_barracks_12",
+					"mediterranean__bld_barracks_12",
+					"central_asia__bld_barracks_12",
+					"east_asia__bld_barracks_12",
+					"north_america__bld_barracks_12"
+				],
+				"name": "Kaserne",
+				"stufe": 12,
+				"typ": "barracks"
+			},
+			{
+				"bilder": [
+					"bld_dock_10",
+					"mediterranean__bld_dock_10",
+					"central_asia__bld_dock_10",
+					"east_asia__bld_dock_10",
+					"north_america__bld_dock_10"
+				],
+				"name": "Hafen",
+				"stufe": 10,
+				"typ": "dock"
+			},
+			{
+				"bilder": [
+					"bld_naval_yard_10",
+					"mediterranean__bld_naval_yard_10",
+					"central_asia__bld_naval_yard_10",
+					"east_asia__bld_naval_yard_10",
+					"north_america__bld_naval_yard_10"
+				],
+				"name": "Werft",
+				"stufe": 10,
+				"typ": "naval_yard"
+			},
+			{
+				"bilder": [
+					"bld_airport_12",
+					"mediterranean__bld_airport_12",
+					"central_asia__bld_airport_12",
+					"east_asia__bld_airport_12",
+					"north_america__bld_airport_12"
+				],
+				"name": "Flughafen",
+				"stufe": 12,
+				"typ": "airport"
+			},
+			{
+				"bilder": [
+					"bld_factory_12",
+					"mediterranean__bld_factory_12",
+					"central_asia__bld_factory_12",
+					"east_asia__bld_factory_12",
+					"north_america__bld_factory_12"
+				],
+				"name": "Fabrik",
+				"stufe": 12,
+				"typ": "factory"
+			},
+			{
+				"bilder": [
+					"bld_tower_10",
+					"mediterranean__bld_tower_10",
+					"central_asia__bld_tower_10",
+					"east_asia__bld_tower_10",
+					"north_america__bld_tower_10"
+				],
+				"name": "Turm",
+				"stufe": 10,
+				"typ": "tower"
+			},
+			{
+				"bilder": [
+					"bld_wall_10",
+					"mediterranean__bld_wall_10",
+					"central_asia__bld_wall_10",
+					"east_asia__bld_wall_10",
+					"north_america__bld_wall_10"
+				],
+				"name": "Mauer",
+				"stufe": 10,
+				"typ": "wall"
+			},
+			{
+				"bilder": [
+					"tor_europe_10",
+					"tor_mediterranean_10",
+					"tor_central_asia_10",
+					"tor_east_asia_10",
+					"tor_north_america_10"
+				],
+				"name": "Tor",
+				"stufe": 10,
+				"typ": "gate"
+			},
+			{
+				"bilder": [
+					"bld_aa_gun_11",
+					"mediterranean__bld_aa_gun_11",
+					"central_asia__bld_aa_gun_11",
+					"east_asia__bld_aa_gun_11",
+					"north_america__bld_aa_gun_11"
+				],
+				"name": "Flak-Stellung",
+				"stufe": 10,
+				"typ": "aa_gun"
+			},
+			{
+				"bilder": [
+					"bld_fortress_12",
+					"mediterranean__bld_fortress_12",
+					"central_asia__bld_fortress_12",
+					"east_asia__bld_fortress_12",
+					"north_america__bld_fortress_12"
+				],
+				"name": "Festung",
+				"stufe": 12,
+				"typ": "fortress"
+			},
+			{
+				"bilder": [
+					"bld_siege_factory_11",
+					"mediterranean__bld_siege_factory_11",
+					"central_asia__bld_siege_factory_11",
+					"east_asia__bld_siege_factory_11",
+					"north_america__bld_siege_factory_11"
+				],
+				"name": "Belagerungswerkstatt",
+				"stufe": 10,
+				"typ": "siege_factory"
+			},
+			{
+				"bilder": [
+					"bld_hospital_11",
+					"mediterranean__bld_hospital_11",
+					"central_asia__bld_hospital_11",
+					"east_asia__bld_hospital_11",
+					"north_america__bld_hospital_11"
+				],
+				"name": "Hospital",
+				"stufe": 10,
+				"typ": "hospital"
+			},
+			{
+				"bilder": [
+					"bld_drone_station_12",
+					"mediterranean__bld_drone_station_12",
+					"central_asia__bld_drone_station_12",
+					"east_asia__bld_drone_station_12",
+					"north_america__bld_drone_station_12"
+				],
+				"name": "Drohnenstation",
+				"stufe": 12,
+				"typ": "drone_station"
+			}
+		],
+		"name": "Kalter Krieg",
+		"nummer": 12
+	},
+	{
+		"gebaeude": [
+			{
+				"bilder": [
+					"bld_settlement_12",
+					"mediterranean__bld_settlement_12",
+					"central_asia__bld_settlement_12",
+					"east_asia__bld_settlement_12",
+					"north_america__bld_settlement_12"
+				],
+				"name": "Siedlung",
+				"stufe": 12,
+				"typ": "settlement"
+			},
+			{
+				"bilder": [
+					"bld_town_center_12",
+					"mediterranean__bld_town_center_12",
+					"central_asia__bld_town_center_12",
+					"east_asia__bld_town_center_12",
+					"north_america__bld_town_center_12"
+				],
+				"name": "Stadtzentrum",
+				"stufe": 12,
+				"typ": "town_center"
+			},
+			{
+				"bilder": [
+					"bld_capitol_12",
+					"mediterranean__bld_capitol_12",
+					"central_asia__bld_capitol_12",
+					"east_asia__bld_capitol_12",
+					"north_america__bld_capitol_12"
+				],
+				"name": "Hauptstadt",
+				"stufe": 12,
+				"typ": "capitol"
+			},
+			{
+				"bilder": [
+					"bld_house_12",
+					"mediterranean__bld_house_12",
+					"central_asia__bld_house_12",
+					"east_asia__bld_house_12",
+					"north_america__bld_house_12"
+				],
+				"name": "Haus",
+				"stufe": 12,
+				"typ": "house"
+			},
+			{
+				"bilder": [
+					"bld_farm_10",
+					"mediterranean__bld_farm_10",
+					"central_asia__bld_farm_10",
+					"east_asia__bld_farm_10",
+					"north_america__bld_farm_10"
+				],
+				"name": "Bauernhof",
+				"stufe": 10,
+				"typ": "farm"
+			},
+			{
+				"bilder": [
+					"bld_temple_09",
+					"mediterranean__bld_temple_09",
+					"central_asia__bld_temple_09",
+					"east_asia__bld_temple_09",
+					"north_america__bld_temple_09"
+				],
+				"name": "Tempel",
+				"stufe": 8,
+				"typ": "temple"
+			},
+			{
+				"bilder": [
+					"bld_university_11",
+					"mediterranean__bld_university_11",
+					"central_asia__bld_university_11",
+					"east_asia__bld_university_11",
+					"north_america__bld_university_11"
+				],
+				"name": "Universität",
+				"stufe": 10,
+				"typ": "university"
+			},
+			{
+				"bilder": [
+					"bld_barracks_12",
+					"mediterranean__bld_barracks_12",
+					"central_asia__bld_barracks_12",
+					"east_asia__bld_barracks_12",
+					"north_america__bld_barracks_12"
+				],
+				"name": "Kaserne",
+				"stufe": 12,
+				"typ": "barracks"
+			},
+			{
+				"bilder": [
+					"bld_dock_10",
+					"mediterranean__bld_dock_10",
+					"central_asia__bld_dock_10",
+					"east_asia__bld_dock_10",
+					"north_america__bld_dock_10"
+				],
+				"name": "Hafen",
+				"stufe": 10,
+				"typ": "dock"
+			},
+			{
+				"bilder": [
+					"bld_naval_yard_10",
+					"mediterranean__bld_naval_yard_10",
+					"central_asia__bld_naval_yard_10",
+					"east_asia__bld_naval_yard_10",
+					"north_america__bld_naval_yard_10"
+				],
+				"name": "Werft",
+				"stufe": 10,
+				"typ": "naval_yard"
+			},
+			{
+				"bilder": [
+					"bld_airport_12",
+					"mediterranean__bld_airport_12",
+					"central_asia__bld_airport_12",
+					"east_asia__bld_airport_12",
+					"north_america__bld_airport_12"
+				],
+				"name": "Flughafen",
+				"stufe": 12,
+				"typ": "airport"
+			},
+			{
+				"bilder": [
+					"bld_factory_12",
+					"mediterranean__bld_factory_12",
+					"central_asia__bld_factory_12",
+					"east_asia__bld_factory_12",
+					"north_america__bld_factory_12"
+				],
+				"name": "Fabrik",
+				"stufe": 12,
+				"typ": "factory"
+			},
+			{
+				"bilder": [
+					"bld_cyber_factory_11",
+					"mediterranean__bld_cyber_factory_11",
+					"central_asia__bld_cyber_factory_11",
+					"east_asia__bld_cyber_factory_11",
+					"north_america__bld_cyber_factory_11"
+				],
+				"name": "Cyber-Fabrik",
+				"stufe": 13,
+				"typ": "cyber_factory"
+			},
+			{
+				"bilder": [
+					"bld_tower_10",
+					"mediterranean__bld_tower_10",
+					"central_asia__bld_tower_10",
+					"east_asia__bld_tower_10",
+					"north_america__bld_tower_10"
+				],
+				"name": "Turm",
+				"stufe": 10,
+				"typ": "tower"
+			},
+			{
+				"bilder": [
+					"bld_wall_10",
+					"mediterranean__bld_wall_10",
+					"central_asia__bld_wall_10",
+					"east_asia__bld_wall_10",
+					"north_america__bld_wall_10"
+				],
+				"name": "Mauer",
+				"stufe": 10,
+				"typ": "wall"
+			},
+			{
+				"bilder": [
+					"tor_europe_10",
+					"tor_mediterranean_10",
+					"tor_central_asia_10",
+					"tor_east_asia_10",
+					"tor_north_america_10"
+				],
+				"name": "Tor",
+				"stufe": 10,
+				"typ": "gate"
+			},
+			{
+				"bilder": [
+					"bld_aa_gun_13",
+					"mediterranean__bld_aa_gun_13",
+					"central_asia__bld_aa_gun_13",
+					"east_asia__bld_aa_gun_13",
+					"north_america__bld_aa_gun_13"
+				],
+				"name": "Flak-Stellung",
+				"stufe": 13,
+				"typ": "aa_gun"
+			},
+			{
+				"bilder": [
+					"bld_fortress_12",
+					"mediterranean__bld_fortress_12",
+					"central_asia__bld_fortress_12",
+					"east_asia__bld_fortress_12",
+					"north_america__bld_fortress_12"
+				],
+				"name": "Festung",
+				"stufe": 12,
+				"typ": "fortress"
+			},
+			{
+				"bilder": [
+					"bld_siege_factory_11",
+					"mediterranean__bld_siege_factory_11",
+					"central_asia__bld_siege_factory_11",
+					"east_asia__bld_siege_factory_11",
+					"north_america__bld_siege_factory_11"
+				],
+				"name": "Belagerungswerkstatt",
+				"stufe": 10,
+				"typ": "siege_factory"
+			},
+			{
+				"bilder": [
+					"bld_hospital_11",
+					"mediterranean__bld_hospital_11",
+					"central_asia__bld_hospital_11",
+					"east_asia__bld_hospital_11",
+					"north_america__bld_hospital_11"
+				],
+				"name": "Hospital",
+				"stufe": 10,
+				"typ": "hospital"
+			},
+			{
+				"bilder": [
+					"bld_drone_station_12",
+					"mediterranean__bld_drone_station_12",
+					"central_asia__bld_drone_station_12",
+					"east_asia__bld_drone_station_12",
+					"north_america__bld_drone_station_12"
+				],
+				"name": "Drohnenstation",
+				"stufe": 12,
+				"typ": "drone_station"
+			}
+		],
+		"name": "Digitalzeit",
+		"nummer": 13
+	},
+	{
+		"gebaeude": [
+			{
+				"bilder": [
+					"bld_settlement_14",
+					"mediterranean__bld_settlement_14",
+					"central_asia__bld_settlement_14",
+					"east_asia__bld_settlement_14",
+					"north_america__bld_settlement_14"
+				],
+				"name": "Siedlung",
+				"stufe": 14,
+				"typ": "settlement"
+			},
+			{
+				"bilder": [
+					"bld_town_center_14",
+					"mediterranean__bld_town_center_14",
+					"central_asia__bld_town_center_14",
+					"east_asia__bld_town_center_14",
+					"north_america__bld_town_center_14"
+				],
+				"name": "Stadtzentrum",
+				"stufe": 14,
+				"typ": "town_center"
+			},
+			{
+				"bilder": [
+					"bld_capitol_14",
+					"mediterranean__bld_capitol_14",
+					"central_asia__bld_capitol_14",
+					"east_asia__bld_capitol_14",
+					"north_america__bld_capitol_14"
+				],
+				"name": "Hauptstadt",
+				"stufe": 14,
+				"typ": "capitol"
+			},
+			{
+				"bilder": [
+					"bld_house_14",
+					"mediterranean__bld_house_14",
+					"central_asia__bld_house_14",
+					"east_asia__bld_house_14",
+					"north_america__bld_house_14"
+				],
+				"name": "Haus",
+				"stufe": 14,
+				"typ": "house"
+			},
+			{
+				"bilder": [
+					"bld_farm_14",
+					"mediterranean__bld_farm_14",
+					"central_asia__bld_farm_14",
+					"east_asia__bld_farm_14",
+					"north_america__bld_farm_14"
+				],
+				"name": "Bauernhof",
+				"stufe": 14,
+				"typ": "farm"
+			},
+			{
+				"bilder": [
+					"bld_temple_14",
+					"mediterranean__bld_temple_14",
+					"central_asia__bld_temple_14",
+					"east_asia__bld_temple_14",
+					"north_america__bld_temple_14"
+				],
+				"name": "Tempel",
+				"stufe": 14,
+				"typ": "temple"
+			},
+			{
+				"bilder": [
+					"bld_university_14",
+					"mediterranean__bld_university_14",
+					"central_asia__bld_university_14",
+					"east_asia__bld_university_14",
+					"north_america__bld_university_14"
+				],
+				"name": "Universität",
+				"stufe": 14,
+				"typ": "university"
+			},
+			{
+				"bilder": [
+					"bld_barracks_14",
+					"mediterranean__bld_barracks_14",
+					"central_asia__bld_barracks_14",
+					"east_asia__bld_barracks_14",
+					"north_america__bld_barracks_14"
+				],
+				"name": "Kaserne",
+				"stufe": 14,
+				"typ": "barracks"
+			},
+			{
+				"bilder": [
+					"bld_dock_14",
+					"mediterranean__bld_dock_14",
+					"central_asia__bld_dock_14",
+					"east_asia__bld_dock_14",
+					"north_america__bld_dock_14"
+				],
+				"name": "Hafen",
+				"stufe": 14,
+				"typ": "dock"
+			},
+			{
+				"bilder": [
+					"bld_naval_yard_14",
+					"mediterranean__bld_naval_yard_14",
+					"central_asia__bld_naval_yard_14",
+					"east_asia__bld_naval_yard_14",
+					"north_america__bld_naval_yard_14"
+				],
+				"name": "Werft",
+				"stufe": 14,
+				"typ": "naval_yard"
+			},
+			{
+				"bilder": [
+					"bld_airport_14",
+					"mediterranean__bld_airport_14",
+					"central_asia__bld_airport_14",
+					"east_asia__bld_airport_14",
+					"north_america__bld_airport_14"
+				],
+				"name": "Flughafen",
+				"stufe": 14,
+				"typ": "airport"
+			},
+			{
+				"bilder": [
+					"bld_factory_14",
+					"mediterranean__bld_factory_14",
+					"central_asia__bld_factory_14",
+					"east_asia__bld_factory_14",
+					"north_america__bld_factory_14"
+				],
+				"name": "Fabrik",
+				"stufe": 14,
+				"typ": "factory"
+			},
+			{
+				"bilder": [
+					"bld_cyber_factory_14",
+					"mediterranean__bld_cyber_factory_14",
+					"central_asia__bld_cyber_factory_14",
+					"east_asia__bld_cyber_factory_14",
+					"north_america__bld_cyber_factory_14"
+				],
+				"name": "Cyber-Fabrik",
+				"stufe": 14,
+				"typ": "cyber_factory"
+			},
+			{
+				"bilder": [
+					"bld_tower_14",
+					"mediterranean__bld_tower_14",
+					"central_asia__bld_tower_14",
+					"east_asia__bld_tower_14",
+					"north_america__bld_tower_14"
+				],
+				"name": "Turm",
+				"stufe": 14,
+				"typ": "tower"
+			},
+			{
+				"bilder": [
+					"bld_wall_14",
+					"mediterranean__bld_wall_14",
+					"central_asia__bld_wall_14",
+					"east_asia__bld_wall_14",
+					"north_america__bld_wall_14"
+				],
+				"name": "Mauer",
+				"stufe": 14,
+				"typ": "wall"
+			},
+			{
+				"bilder": [
+					"tor_europe_14",
+					"tor_mediterranean_14",
+					"tor_central_asia_14",
+					"tor_east_asia_14",
+					"tor_north_america_14"
+				],
+				"name": "Tor",
+				"stufe": 14,
+				"typ": "gate"
+			},
+			{
+				"bilder": [
+					"bld_aa_gun_13",
+					"mediterranean__bld_aa_gun_13",
+					"central_asia__bld_aa_gun_13",
+					"east_asia__bld_aa_gun_13",
+					"north_america__bld_aa_gun_13"
+				],
+				"name": "Flak-Stellung",
+				"stufe": 13,
+				"typ": "aa_gun"
+			},
+			{
+				"bilder": [
+					"bld_fortress_14",
+					"mediterranean__bld_fortress_14",
+					"central_asia__bld_fortress_14",
+					"east_asia__bld_fortress_14",
+					"north_america__bld_fortress_14"
+				],
+				"name": "Festung",
+				"stufe": 14,
+				"typ": "fortress"
+			},
+			{
+				"bilder": [
+					"bld_siege_factory_14",
+					"mediterranean__bld_siege_factory_14",
+					"central_asia__bld_siege_factory_14",
+					"east_asia__bld_siege_factory_14",
+					"north_america__bld_siege_factory_14"
+				],
+				"name": "Belagerungswerkstatt",
+				"stufe": 14,
+				"typ": "siege_factory"
+			},
+			{
+				"bilder": [
+					"bld_hospital_14",
+					"mediterranean__bld_hospital_14",
+					"central_asia__bld_hospital_14",
+					"east_asia__bld_hospital_14",
+					"north_america__bld_hospital_14"
+				],
+				"name": "Hospital",
+				"stufe": 14,
+				"typ": "hospital"
+			},
+			{
+				"bilder": [
+					"bld_drone_station_14",
+					"mediterranean__bld_drone_station_14",
+					"central_asia__bld_drone_station_14",
+					"east_asia__bld_drone_station_14",
+					"north_america__bld_drone_station_14"
+				],
+				"name": "Drohnenstation",
+				"stufe": 14,
+				"typ": "drone_station"
+			},
+			{
+				"bilder": [
+					"bld_laser_defense_14",
+					"mediterranean__bld_laser_defense_14",
+					"central_asia__bld_laser_defense_14",
+					"east_asia__bld_laser_defense_14",
+					"north_america__bld_laser_defense_14"
+				],
+				"name": "Laserabwehr",
+				"stufe": 14,
+				"typ": "laser_defense"
+			}
+		],
+		"name": "Robotikzeit",
+		"nummer": 14
+	},
+	{
+		"gebaeude": [
+			{
+				"bilder": [
+					"bld_settlement_14",
+					"mediterranean__bld_settlement_14",
+					"central_asia__bld_settlement_14",
+					"east_asia__bld_settlement_14",
+					"north_america__bld_settlement_14"
+				],
+				"name": "Siedlung",
+				"stufe": 14,
+				"typ": "settlement"
+			},
+			{
+				"bilder": [
+					"bld_town_center_14",
+					"mediterranean__bld_town_center_14",
+					"central_asia__bld_town_center_14",
+					"east_asia__bld_town_center_14",
+					"north_america__bld_town_center_14"
+				],
+				"name": "Stadtzentrum",
+				"stufe": 14,
+				"typ": "town_center"
+			},
+			{
+				"bilder": [
+					"bld_capitol_14",
+					"mediterranean__bld_capitol_14",
+					"central_asia__bld_capitol_14",
+					"east_asia__bld_capitol_14",
+					"north_america__bld_capitol_14"
+				],
+				"name": "Hauptstadt",
+				"stufe": 14,
+				"typ": "capitol"
+			},
+			{
+				"bilder": [
+					"bld_house_14",
+					"mediterranean__bld_house_14",
+					"central_asia__bld_house_14",
+					"east_asia__bld_house_14",
+					"north_america__bld_house_14"
+				],
+				"name": "Haus",
+				"stufe": 14,
+				"typ": "house"
+			},
+			{
+				"bilder": [
+					"bld_farm_14",
+					"mediterranean__bld_farm_14",
+					"central_asia__bld_farm_14",
+					"east_asia__bld_farm_14",
+					"north_america__bld_farm_14"
+				],
+				"name": "Bauernhof",
+				"stufe": 14,
+				"typ": "farm"
+			},
+			{
+				"bilder": [
+					"bld_temple_14",
+					"mediterranean__bld_temple_14",
+					"central_asia__bld_temple_14",
+					"east_asia__bld_temple_14",
+					"north_america__bld_temple_14"
+				],
+				"name": "Tempel",
+				"stufe": 14,
+				"typ": "temple"
+			},
+			{
+				"bilder": [
+					"bld_university_14",
+					"mediterranean__bld_university_14",
+					"central_asia__bld_university_14",
+					"east_asia__bld_university_14",
+					"north_america__bld_university_14"
+				],
+				"name": "Universität",
+				"stufe": 14,
+				"typ": "university"
+			},
+			{
+				"bilder": [
+					"bld_barracks_14",
+					"mediterranean__bld_barracks_14",
+					"central_asia__bld_barracks_14",
+					"east_asia__bld_barracks_14",
+					"north_america__bld_barracks_14"
+				],
+				"name": "Kaserne",
+				"stufe": 14,
+				"typ": "barracks"
+			},
+			{
+				"bilder": [
+					"bld_dock_14",
+					"mediterranean__bld_dock_14",
+					"central_asia__bld_dock_14",
+					"east_asia__bld_dock_14",
+					"north_america__bld_dock_14"
+				],
+				"name": "Hafen",
+				"stufe": 14,
+				"typ": "dock"
+			},
+			{
+				"bilder": [
+					"bld_naval_yard_14",
+					"mediterranean__bld_naval_yard_14",
+					"central_asia__bld_naval_yard_14",
+					"east_asia__bld_naval_yard_14",
+					"north_america__bld_naval_yard_14"
+				],
+				"name": "Werft",
+				"stufe": 14,
+				"typ": "naval_yard"
+			},
+			{
+				"bilder": [
+					"bld_airport_14",
+					"mediterranean__bld_airport_14",
+					"central_asia__bld_airport_14",
+					"east_asia__bld_airport_14",
+					"north_america__bld_airport_14"
+				],
+				"name": "Flughafen",
+				"stufe": 14,
+				"typ": "airport"
+			},
+			{
+				"bilder": [
+					"bld_factory_14",
+					"mediterranean__bld_factory_14",
+					"central_asia__bld_factory_14",
+					"east_asia__bld_factory_14",
+					"north_america__bld_factory_14"
+				],
+				"name": "Fabrik",
+				"stufe": 14,
+				"typ": "factory"
+			},
+			{
+				"bilder": [
+					"bld_cyber_factory_14",
+					"mediterranean__bld_cyber_factory_14",
+					"central_asia__bld_cyber_factory_14",
+					"east_asia__bld_cyber_factory_14",
+					"north_america__bld_cyber_factory_14"
+				],
+				"name": "Cyber-Fabrik",
+				"stufe": 14,
+				"typ": "cyber_factory"
+			},
+			{
+				"bilder": [
+					"bld_tower_14",
+					"mediterranean__bld_tower_14",
+					"central_asia__bld_tower_14",
+					"east_asia__bld_tower_14",
+					"north_america__bld_tower_14"
+				],
+				"name": "Turm",
+				"stufe": 14,
+				"typ": "tower"
+			},
+			{
+				"bilder": [
+					"bld_wall_14",
+					"mediterranean__bld_wall_14",
+					"central_asia__bld_wall_14",
+					"east_asia__bld_wall_14",
+					"north_america__bld_wall_14"
+				],
+				"name": "Mauer",
+				"stufe": 14,
+				"typ": "wall"
+			},
+			{
+				"bilder": [
+					"tor_europe_14",
+					"tor_mediterranean_14",
+					"tor_central_asia_14",
+					"tor_east_asia_14",
+					"tor_north_america_14"
+				],
+				"name": "Tor",
+				"stufe": 14,
+				"typ": "gate"
+			},
+			{
+				"bilder": [
+					"bld_aa_gun_13",
+					"mediterranean__bld_aa_gun_13",
+					"central_asia__bld_aa_gun_13",
+					"east_asia__bld_aa_gun_13",
+					"north_america__bld_aa_gun_13"
+				],
+				"name": "Flak-Stellung",
+				"stufe": 13,
+				"typ": "aa_gun"
+			},
+			{
+				"bilder": [
+					"bld_fortress_14",
+					"mediterranean__bld_fortress_14",
+					"central_asia__bld_fortress_14",
+					"east_asia__bld_fortress_14",
+					"north_america__bld_fortress_14"
+				],
+				"name": "Festung",
+				"stufe": 14,
+				"typ": "fortress"
+			},
+			{
+				"bilder": [
+					"bld_space_dock_15",
+					"mediterranean__bld_space_dock_15",
+					"central_asia__bld_space_dock_15",
+					"east_asia__bld_space_dock_15",
+					"north_america__bld_space_dock_15"
+				],
+				"name": "Raumdock",
+				"stufe": 15,
+				"typ": "space_dock"
+			},
+			{
+				"bilder": [
+					"bld_space_turret_15",
+					"mediterranean__bld_space_turret_15",
+					"central_asia__bld_space_turret_15",
+					"east_asia__bld_space_turret_15",
+					"north_america__bld_space_turret_15"
+				],
+				"name": "Raumturm",
+				"stufe": 15,
+				"typ": "space_turret"
+			},
+			{
+				"bilder": [
+					"bld_siege_factory_14",
+					"mediterranean__bld_siege_factory_14",
+					"central_asia__bld_siege_factory_14",
+					"east_asia__bld_siege_factory_14",
+					"north_america__bld_siege_factory_14"
+				],
+				"name": "Belagerungswerkstatt",
+				"stufe": 14,
+				"typ": "siege_factory"
+			},
+			{
+				"bilder": [
+					"bld_hospital_14",
+					"mediterranean__bld_hospital_14",
+					"central_asia__bld_hospital_14",
+					"east_asia__bld_hospital_14",
+					"north_america__bld_hospital_14"
+				],
+				"name": "Hospital",
+				"stufe": 14,
+				"typ": "hospital"
+			},
+			{
+				"bilder": [
+					"bld_drone_station_14",
+					"mediterranean__bld_drone_station_14",
+					"central_asia__bld_drone_station_14",
+					"east_asia__bld_drone_station_14",
+					"north_america__bld_drone_station_14"
+				],
+				"name": "Drohnenstation",
+				"stufe": 14,
+				"typ": "drone_station"
+			},
+			{
+				"bilder": [
+					"bld_laser_defense_14",
+					"mediterranean__bld_laser_defense_14",
+					"central_asia__bld_laser_defense_14",
+					"east_asia__bld_laser_defense_14",
+					"north_america__bld_laser_defense_14"
+				],
+				"name": "Laserabwehr",
+				"stufe": 14,
+				"typ": "laser_defense"
+			}
+		],
+		"name": "Raumfahrtzeit",
+		"nummer": 15
+	}
+]

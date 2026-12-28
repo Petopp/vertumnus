@@ -1,0 +1,43 @@
+; Engine configuration file.
+; Godot 4.3+ - plattformneutral (Windows, Linux, macOS)
+
+config_version=5
+
+[application]
+
+config/name="Vertumnus – Reiche im Wandel"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Vertumnus"
+config/description="Lokale, plattformuebergreifende Echtzeitstrategie von der Vorgeschichte bis zur Raumfahrt, gebaut mit Godot 4."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+config/icon="res://assets/ui/icon/icon.png"
+config/macos_native_icon="res://assets/ui/icon/icon.icns"
+config/windows_native_icon="res://assets/ui/icon/icon.ico"
+
+[autoload]
+
+GameData="*res://scripts/game/game_data.gd"
+Loc="*res://scripts/game/loc.gd"
+Settings="*res://scripts/settings.gd"
+AudioManager="*res://scripts/audio/audio_manager.gd"
+Net="*res://scripts/net/network_manager.gd"
+QuitGuard="*res://scripts/quit_guard.gd"
+
+[editor]
+
+; Godot 4.3 kann beim gleichzeitigen Einlesen von Schriften abstuerzen (erster Start nach dem Herunterladen)
+import/use_multiple_threads=false
+
+[display]
+
+window/size/viewport_width=1600
+window/size/viewport_height=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.09, 0.11, 0.13, 1)

@@ -1,0 +1,62 @@
+{
+  "rome": {
+    "id": "rome",
+    "name": "Rome",
+    "de": "Rom"
+  },
+  "classical_greece": {
+    "id": "classical_greece",
+    "name": "Greece",
+    "de": "Griechenland"
+  },
+  "mongols": {
+    "id": "mongols",
+    "name": "Mongols",
+    "de": "Mongolen"
+  },
+  "ottoman_empire": {
+    "id": "ottoman_empire",
+    "name": "Ottoman Empire",
+    "de": "Osmanisches Reich"
+  },
+  "spain": {
+    "id": "spain",
+    "name": "Spain",
+    "de": "Spanien"
+  },
+  "great_britain": {
+    "id": "great_britain",
+    "name": "Great Britain",
+    "de": "Großbritannien"
+  },
+  "france": {
+    "id": "france",
+    "name": "France",
+    "de": "Frankreich"
+  },
+  "germany": {
+    "id": "germany",
+    "name": "Germany",
+    "de": "Deutschland"
+  },
+  "ukraine": {
+    "id": "ukraine",
+    "name": "Ukraine",
+    "de": "Ukraine"
+  },
+  "united_states": {
+    "id": "united_states",
+    "name": "United States",
+    "de": "Vereinigte Staaten"
+  },
+  "china": {
+    "id": "china",
+    "name": "China",
+    "de": "China"
+  },
+  "european_union": {
+    "id": "european_union",
+    "name": "European Union",
+    "de": "Europäische Union"
+  }
+}

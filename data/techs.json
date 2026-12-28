@@ -1,0 +1,1061 @@
+{
+  "hand_axe": {
+    "id": "hand_axe",
+    "name": "Hand Axe",
+    "de": "Faustkeil",
+    "category": "economy",
+    "epoch": 1,
+    "cost": {
+      "food": 50,
+      "wood": 35
+    },
+    "time": 16.0,
+    "requires": [],
+    "effects": {
+      "gather_wood": 0.1
+    },
+    "text": "+10% wood gathering"
+  },
+  "foraging_baskets": {
+    "id": "foraging_baskets",
+    "name": "Foraging Baskets",
+    "de": "Sammelkörbe",
+    "category": "economy",
+    "epoch": 1,
+    "cost": {
+      "food": 50,
+      "wood": 35
+    },
+    "time": 16.0,
+    "requires": [],
+    "effects": {
+      "gather_hunt": 0.12
+    },
+    "text": "+12% hunting and foraging"
+  },
+  "hearth": {
+    "id": "hearth",
+    "name": "Hearth",
+    "de": "Feuerstelle",
+    "category": "economy",
+    "epoch": 1,
+    "cost": {
+      "food": 50,
+      "wood": 35
+    },
+    "time": 16.0,
+    "requires": [],
+    "effects": {
+      "citizen_hp": 0.15
+    },
+    "text": "+15% citizen health"
+  },
+  "ancestor_worship": {
+    "id": "ancestor_worship",
+    "name": "Ancestor Worship",
+    "de": "Ahnenverehrung",
+    "category": "culture",
+    "epoch": 1,
+    "cost": {
+      "food": 50,
+      "stone": 35
+    },
+    "time": 16.0,
+    "requires": [],
+    "effects": {
+      "temple_work": 0.03
+    },
+    "text": "Citizens near temples work 3% faster"
+  },
+  "polished_stone": {
+    "id": "polished_stone",
+    "name": "Polished Stone Tools",
+    "de": "Geschliffene Steinwerkzeuge",
+    "category": "economy",
+    "epoch": 2,
+    "cost": {
+      "food": 70,
+      "wood": 45
+    },
+    "time": 18.0,
+    "requires": [],
+    "effects": {
+      "gather_stone": 0.12
+    },
+    "text": "+12% stone gathering"
+  },
+  "food_storage": {
+    "id": "food_storage",
+    "name": "Food Storage",
+    "de": "Vorratshaltung",
+    "category": "civic",
+    "epoch": 2,
+    "cost": {
+      "food": 70,
+      "wood": 45
+    },
+    "time": 18.0,
+    "requires": [],
+    "effects": {
+      "pop_cap": 3.0
+    },
+    "text": "+3 population limit"
+  },
+  "hafted_weapons": {
+    "id": "hafted_weapons",
+    "name": "Hafted Weapons",
+    "de": "Geschäftete Waffen",
+    "category": "military",
+    "epoch": 2,
+    "cost": {
+      "food": 55,
+      "wood": 55
+    },
+    "time": 18.0,
+    "requires": [],
+    "effects": {
+      "melee_attack": 0.1
+    },
+    "text": "+10% melee attack"
+  },
+  "irrigation": {
+    "id": "irrigation",
+    "name": "Irrigation",
+    "de": "Bewässerung",
+    "category": "economy",
+    "epoch": 3,
+    "cost": {
+      "food": 90,
+      "wood": 60
+    },
+    "time": 20.0,
+    "requires": [],
+    "effects": {
+      "gather_farm": 0.12
+    },
+    "text": "+12% farming"
+  },
+  "copper_smelting": {
+    "id": "copper_smelting",
+    "name": "Copper Smelting",
+    "de": "Kupferschmelze",
+    "category": "economy",
+    "epoch": 3,
+    "cost": {
+      "food": 90,
+      "wood": 60
+    },
+    "time": 20.0,
+    "requires": [],
+    "effects": {
+      "gather_gold": 0.1
+    },
+    "text": "+10% gold gathering"
+  },
+  "wheel": {
+    "id": "wheel",
+    "name": "Wheel",
+    "de": "Rad und Wagen",
+    "category": "civic",
+    "epoch": 3,
+    "cost": {
+      "food": 90,
+      "wood": 60
+    },
+    "time": 20.0,
+    "requires": [],
+    "effects": {
+      "carry": 0.15
+    },
+    "text": "Citizens carry 15% more"
+  },
+  "writing": {
+    "id": "writing",
+    "name": "Writing",
+    "de": "Schrift",
+    "category": "culture",
+    "epoch": 3,
+    "cost": {
+      "food": 45,
+      "stone": 60,
+      "gold": 45
+    },
+    "time": 20.0,
+    "requires": [],
+    "effects": {
+      "epoch_discount": 0.04
+    },
+    "text": "Advancing an epoch costs 4% less"
+  },
+  "bronze_casting": {
+    "id": "bronze_casting",
+    "name": "Bronze Casting",
+    "de": "Bronzeguss",
+    "category": "military",
+    "epoch": 4,
+    "cost": {
+      "food": 55,
+      "iron": 90,
+      "gold": 35
+    },
+    "time": 22.0,
+    "requires": [
+      "hafted_weapons"
+    ],
+    "effects": {
+      "melee_attack": 0.1
+    },
+    "text": "+10% melee attack"
+  },
+  "ox_plough": {
+    "id": "ox_plough",
+    "name": "Ox-Drawn Plough",
+    "de": "Ochsenpflug",
+    "category": "economy",
+    "epoch": 4,
+    "cost": {
+      "food": 105,
+      "wood": 70
+    },
+    "time": 22.0,
+    "requires": [
+      "irrigation"
+    ],
+    "effects": {
+      "gather_farm": 0.1
+    },
+    "text": "+10% farming"
+  },
+  "pulley": {
+    "id": "pulley",
+    "name": "Pulley",
+    "de": "Flaschenzug",
+    "category": "science",
+    "epoch": 4,
+    "cost": {
+      "food": 90,
+      "wood": 90
+    },
+    "time": 22.0,
+    "requires": [],
+    "effects": {
+      "build_speed": 0.12
+    },
+    "text": "+12% construction speed"
+  },
+  "mythology": {
+    "id": "mythology",
+    "name": "Mythology",
+    "de": "Mythologie",
+    "category": "culture",
+    "epoch": 4,
+    "cost": {
+      "food": 55,
+      "stone": 70,
+      "gold": 55
+    },
+    "time": 22.0,
+    "requires": [
+      "ancestor_worship"
+    ],
+    "effects": {
+      "temple_work": 0.03
+    },
+    "text": "Citizens near temples work 3% faster"
+  },
+  "iron_saw": {
+    "id": "iron_saw",
+    "name": "Iron Saw",
+    "de": "Eisensäge",
+    "category": "economy",
+    "epoch": 5,
+    "cost": {
+      "food": 125,
+      "wood": 85
+    },
+    "time": 24.0,
+    "requires": [
+      "hand_axe"
+    ],
+    "effects": {
+      "gather_wood": 0.1
+    },
+    "text": "+10% wood gathering"
+  },
+  "philosophy": {
+    "id": "philosophy",
+    "name": "Philosophy",
+    "de": "Philosophie",
+    "category": "science",
+    "epoch": 5,
+    "cost": {
+      "food": 85,
+      "gold": 125
+    },
+    "time": 24.0,
+    "requires": [],
+    "effects": {
+      "research_speed": 0.1
+    },
+    "text": "+10% research speed"
+  },
+  "mortar_masonry": {
+    "id": "mortar_masonry",
+    "name": "Mortar Masonry",
+    "de": "Mörtelbau",
+    "category": "science",
+    "epoch": 5,
+    "cost": {
+      "food": 85,
+      "gold": 125
+    },
+    "time": 24.0,
+    "requires": [],
+    "effects": {
+      "building_hp": 0.12
+    },
+    "text": "+12% building health"
+  },
+  "herbal_medicine": {
+    "id": "herbal_medicine",
+    "name": "Herbal Medicine",
+    "de": "Kräuterheilkunde",
+    "category": "medicine",
+    "epoch": 5,
+    "cost": {
+      "food": 125,
+      "gold": 85
+    },
+    "time": 24.0,
+    "requires": [],
+    "effects": {
+      "heal": 0.25
+    },
+    "text": "Hospitals heal 25% faster"
+  },
+  "three_field_system": {
+    "id": "three_field_system",
+    "name": "Three-Field System",
+    "de": "Dreifelderwirtschaft",
+    "category": "economy",
+    "epoch": 6,
+    "cost": {
+      "food": 145,
+      "wood": 95
+    },
+    "time": 26.0,
+    "requires": [
+      "ox_plough"
+    ],
+    "effects": {
+      "gather_farm": 0.1
+    },
+    "text": "+10% farming"
+  },
+  "stirrup": {
+    "id": "stirrup",
+    "name": "Stirrup",
+    "de": "Steigbügel",
+    "category": "military",
+    "epoch": 6,
+    "cost": {
+      "food": 75,
+      "iron": 120,
+      "gold": 50
+    },
+    "time": 26.0,
+    "requires": [],
+    "effects": {
+      "cavalry_hp": 0.1
+    },
+    "text": "+10% cavalry health"
+  },
+  "windlass": {
+    "id": "windlass",
+    "name": "Windlass",
+    "de": "Haspelwinde",
+    "category": "economy",
+    "epoch": 6,
+    "cost": {
+      "food": 145,
+      "wood": 95
+    },
+    "time": 26.0,
+    "requires": [
+      "polished_stone"
+    ],
+    "effects": {
+      "gather_stone": 0.12
+    },
+    "text": "+12% stone gathering"
+  },
+  "monasteries": {
+    "id": "monasteries",
+    "name": "Monasteries",
+    "de": "Klöster",
+    "category": "culture",
+    "epoch": 6,
+    "cost": {
+      "food": 75,
+      "stone": 95,
+      "gold": 75
+    },
+    "time": 26.0,
+    "requires": [],
+    "effects": {
+      "temple_radius": 0.25
+    },
+    "text": "+25% temple area"
+  },
+  "printing_press": {
+    "id": "printing_press",
+    "name": "Printing Press",
+    "de": "Buchdruck",
+    "category": "science",
+    "epoch": 7,
+    "cost": {
+      "food": 110,
+      "gold": 165
+    },
+    "time": 28.0,
+    "requires": [
+      "philosophy"
+    ],
+    "effects": {
+      "research_speed": 0.12
+    },
+    "text": "+12% research speed"
+  },
+  "shaft_mining": {
+    "id": "shaft_mining",
+    "name": "Shaft Mining",
+    "de": "Schachtbau",
+    "category": "economy",
+    "epoch": 7,
+    "cost": {
+      "food": 165,
+      "wood": 110
+    },
+    "time": 28.0,
+    "requires": [],
+    "effects": {
+      "gather_iron": 0.12
+    },
+    "text": "+12% iron gathering"
+  },
+  "pharmacy": {
+    "id": "pharmacy",
+    "name": "Pharmacies",
+    "de": "Apotheken",
+    "category": "medicine",
+    "epoch": 7,
+    "cost": {
+      "food": 165,
+      "gold": 110
+    },
+    "time": 28.0,
+    "requires": [
+      "hearth"
+    ],
+    "effects": {
+      "citizen_hp": 0.15
+    },
+    "text": "+15% citizen health"
+  },
+  "great_cathedrals": {
+    "id": "great_cathedrals",
+    "name": "Cathedral Building",
+    "de": "Kathedralenbau",
+    "category": "culture",
+    "epoch": 7,
+    "cost": {
+      "food": 80,
+      "stone": 110,
+      "gold": 80
+    },
+    "time": 28.0,
+    "requires": [
+      "food_storage"
+    ],
+    "effects": {
+      "pop_cap": 5.0
+    },
+    "text": "+5 population limit"
+  },
+  "rifled_barrels": {
+    "id": "rifled_barrels",
+    "name": "Rifled Barrels",
+    "de": "Gezogene Läufe",
+    "category": "military",
+    "epoch": 8,
+    "cost": {
+      "food": 90,
+      "iron": 155,
+      "gold": 60
+    },
+    "time": 30.0,
+    "requires": [],
+    "effects": {
+      "gun_attack": 0.08
+    },
+    "text": "+8% firearm attack"
+  },
+  "trading_houses": {
+    "id": "trading_houses",
+    "name": "Trading Houses",
+    "de": "Handelshäuser",
+    "category": "economy",
+    "epoch": 8,
+    "cost": {
+      "food": 185,
+      "wood": 120
+    },
+    "time": 30.0,
+    "requires": [
+      "copper_smelting"
+    ],
+    "effects": {
+      "gather_gold": 0.12
+    },
+    "text": "+12% gold gathering"
+  },
+  "scientific_method": {
+    "id": "scientific_method",
+    "name": "Scientific Method",
+    "de": "Wissenschaftliche Methode",
+    "category": "science",
+    "epoch": 8,
+    "cost": {
+      "food": 120,
+      "gold": 185
+    },
+    "time": 30.0,
+    "requires": [
+      "printing_press"
+    ],
+    "effects": {
+      "research_speed": 0.1
+    },
+    "text": "+10% research speed"
+  },
+  "dry_dock": {
+    "id": "dry_dock",
+    "name": "Dry Dock",
+    "de": "Trockendock",
+    "category": "science",
+    "epoch": 8,
+    "cost": {
+      "food": 120,
+      "gold": 185
+    },
+    "time": 30.0,
+    "requires": [],
+    "effects": {
+      "ship_hp": 0.1
+    },
+    "text": "+10% ship health"
+  },
+  "steam_engine": {
+    "id": "steam_engine",
+    "name": "Steam Engine",
+    "de": "Dampfmaschine",
+    "category": "economy",
+    "epoch": 9,
+    "cost": {
+      "food": 170,
+      "iron": 100,
+      "gold": 70
+    },
+    "time": 32.0,
+    "requires": [
+      "shaft_mining"
+    ],
+    "effects": {
+      "gather_iron": 0.1,
+      "gather_stone": 0.1
+    },
+    "text": "+10% iron gathering; +10% stone gathering"
+  },
+  "railway": {
+    "id": "railway",
+    "name": "Railway",
+    "de": "Eisenbahn",
+    "category": "civic",
+    "epoch": 9,
+    "cost": {
+      "food": 170,
+      "iron": 100,
+      "gold": 70
+    },
+    "time": 32.0,
+    "requires": [
+      "wheel"
+    ],
+    "effects": {
+      "carry": 0.2
+    },
+    "text": "Citizens carry 20% more"
+  },
+  "vaccination": {
+    "id": "vaccination",
+    "name": "Vaccination",
+    "de": "Impfung",
+    "category": "medicine",
+    "epoch": 9,
+    "cost": {
+      "food": 205,
+      "gold": 135
+    },
+    "time": 32.0,
+    "requires": [
+      "great_cathedrals"
+    ],
+    "effects": {
+      "pop_cap": 5.0
+    },
+    "text": "+5 population limit"
+  },
+  "gas_lighting": {
+    "id": "gas_lighting",
+    "name": "Gas Lighting",
+    "de": "Gasbeleuchtung",
+    "category": "science",
+    "epoch": 9,
+    "cost": {
+      "food": 135,
+      "gold": 205
+    },
+    "time": 32.0,
+    "requires": [],
+    "effects": {
+      "building_los": 1.0
+    },
+    "text": "+1 building sight range"
+  },
+  "assembly_line": {
+    "id": "assembly_line",
+    "name": "Assembly Line",
+    "de": "Fließband",
+    "category": "civic",
+    "epoch": 10,
+    "cost": {
+      "food": 185,
+      "iron": 110,
+      "gold": 75
+    },
+    "time": 34.0,
+    "requires": [
+      "pulley"
+    ],
+    "effects": {
+      "build_speed": 0.12
+    },
+    "text": "+12% construction speed"
+  },
+  "antiseptics": {
+    "id": "antiseptics",
+    "name": "Antiseptics",
+    "de": "Antiseptik",
+    "category": "medicine",
+    "epoch": 10,
+    "cost": {
+      "food": 220,
+      "gold": 150
+    },
+    "time": 34.0,
+    "requires": [
+      "herbal_medicine"
+    ],
+    "effects": {
+      "heal": 0.25
+    },
+    "text": "Hospitals heal 25% faster"
+  },
+  "steel_concrete": {
+    "id": "steel_concrete",
+    "name": "Reinforced Concrete",
+    "de": "Stahlbeton",
+    "category": "science",
+    "epoch": 10,
+    "cost": {
+      "food": 150,
+      "gold": 220
+    },
+    "time": 34.0,
+    "requires": [
+      "mortar_masonry"
+    ],
+    "effects": {
+      "building_hp": 0.12
+    },
+    "text": "+12% building health"
+  },
+  "monument_care": {
+    "id": "monument_care",
+    "name": "Monument Preservation",
+    "de": "Denkmalpflege",
+    "category": "culture",
+    "epoch": 10,
+    "cost": {
+      "food": 110,
+      "stone": 150,
+      "gold": 110
+    },
+    "time": 34.0,
+    "requires": [
+      "mythology"
+    ],
+    "effects": {
+      "temple_work": 0.03
+    },
+    "text": "Citizens near temples work 3% faster"
+  },
+  "motor_saw": {
+    "id": "motor_saw",
+    "name": "Motor Saw",
+    "de": "Motorsäge",
+    "category": "economy",
+    "epoch": 11,
+    "cost": {
+      "food": 200,
+      "iron": 120,
+      "gold": 80
+    },
+    "time": 36.0,
+    "requires": [
+      "iron_saw"
+    ],
+    "effects": {
+      "gather_wood": 0.12
+    },
+    "text": "+12% wood gathering"
+  },
+  "radar": {
+    "id": "radar",
+    "name": "Radar",
+    "de": "Radar",
+    "category": "science",
+    "epoch": 11,
+    "cost": {
+      "food": 160,
+      "gold": 240
+    },
+    "time": 36.0,
+    "requires": [
+      "gas_lighting"
+    ],
+    "effects": {
+      "building_los": 2.0
+    },
+    "text": "+2 building sight range"
+  },
+  "antibiotics": {
+    "id": "antibiotics",
+    "name": "Antibiotics",
+    "de": "Antibiotika",
+    "category": "medicine",
+    "epoch": 11,
+    "cost": {
+      "food": 240,
+      "gold": 160
+    },
+    "time": 36.0,
+    "requires": [
+      "pharmacy"
+    ],
+    "effects": {
+      "citizen_hp": 0.15
+    },
+    "text": "+15% citizen health"
+  },
+  "armor_welding": {
+    "id": "armor_welding",
+    "name": "Welded Armour",
+    "de": "Geschweißte Panzerung",
+    "category": "military",
+    "epoch": 11,
+    "cost": {
+      "food": 120,
+      "iron": 200,
+      "gold": 80
+    },
+    "time": 36.0,
+    "requires": [],
+    "effects": {
+      "armor_hp": 0.08
+    },
+    "text": "+8% tank health"
+  },
+  "crop_protection": {
+    "id": "crop_protection",
+    "name": "Crop Protection",
+    "de": "Pflanzenschutz",
+    "category": "economy",
+    "epoch": 12,
+    "cost": {
+      "food": 215,
+      "iron": 130,
+      "gold": 85
+    },
+    "time": 38.0,
+    "requires": [
+      "three_field_system"
+    ],
+    "effects": {
+      "gather_farm": 0.1
+    },
+    "text": "+10% farming"
+  },
+  "microchip": {
+    "id": "microchip",
+    "name": "Microchip",
+    "de": "Mikrochip",
+    "category": "science",
+    "epoch": 12,
+    "cost": {
+      "food": 175,
+      "gold": 260
+    },
+    "time": 38.0,
+    "requires": [
+      "scientific_method"
+    ],
+    "effects": {
+      "research_speed": 0.12
+    },
+    "text": "+12% research speed"
+  },
+  "jet_engines": {
+    "id": "jet_engines",
+    "name": "Jet Engines",
+    "de": "Strahltriebwerke",
+    "category": "military",
+    "epoch": 12,
+    "cost": {
+      "food": 130,
+      "iron": 215,
+      "gold": 85
+    },
+    "time": 38.0,
+    "requires": [],
+    "effects": {
+      "air_attack": 0.08
+    },
+    "text": "+8% aircraft attack"
+  },
+  "civil_rights": {
+    "id": "civil_rights",
+    "name": "Civil Rights",
+    "de": "Bürgerrechte",
+    "category": "culture",
+    "epoch": 12,
+    "cost": {
+      "food": 130,
+      "stone": 175,
+      "gold": 130
+    },
+    "time": 38.0,
+    "requires": [
+      "vaccination"
+    ],
+    "effects": {
+      "pop_cap": 5.0
+    },
+    "text": "+5 population limit"
+  },
+  "gene_therapy": {
+    "id": "gene_therapy",
+    "name": "Genetic Engineering",
+    "de": "Gentechnik",
+    "category": "medicine",
+    "epoch": 13,
+    "cost": {
+      "food": 280,
+      "gold": 185
+    },
+    "time": 40.0,
+    "requires": [
+      "antibiotics"
+    ],
+    "effects": {
+      "citizen_hp": 0.2
+    },
+    "text": "+20% citizen health"
+  },
+  "vertical_farming": {
+    "id": "vertical_farming",
+    "name": "Vertical Farming",
+    "de": "Hydrokultur",
+    "category": "economy",
+    "epoch": 13,
+    "cost": {
+      "food": 235,
+      "iron": 140,
+      "gold": 95
+    },
+    "time": 40.0,
+    "requires": [
+      "crop_protection"
+    ],
+    "effects": {
+      "gather_farm": 0.12
+    },
+    "text": "+12% farming"
+  },
+  "open_archives": {
+    "id": "open_archives",
+    "name": "Digital Archives",
+    "de": "Digitale Archive",
+    "category": "culture",
+    "epoch": 13,
+    "cost": {
+      "food": 140,
+      "stone": 185,
+      "gold": 140
+    },
+    "time": 40.0,
+    "requires": [
+      "writing"
+    ],
+    "effects": {
+      "epoch_discount": 0.06
+    },
+    "text": "Advancing an epoch costs 6% less"
+  },
+  "machine_learning": {
+    "id": "machine_learning",
+    "name": "Robotics",
+    "de": "Robotik",
+    "category": "civic",
+    "epoch": 13,
+    "cost": {
+      "food": 235,
+      "iron": 140,
+      "gold": 95
+    },
+    "time": 40.0,
+    "requires": [
+      "assembly_line"
+    ],
+    "effects": {
+      "build_speed": 0.12
+    },
+    "text": "+12% construction speed"
+  },
+  "deep_drilling": {
+    "id": "deep_drilling",
+    "name": "Deep Drilling",
+    "de": "Tiefbohrung",
+    "category": "economy",
+    "epoch": 14,
+    "cost": {
+      "food": 250,
+      "iron": 150,
+      "gold": 100
+    },
+    "time": 42.0,
+    "requires": [
+      "steam_engine"
+    ],
+    "effects": {
+      "gather_iron": 0.12,
+      "gather_gold": 0.12
+    },
+    "text": "+12% iron gathering; +12% gold gathering"
+  },
+  "nano_materials": {
+    "id": "nano_materials",
+    "name": "Nanomaterials",
+    "de": "Nanowerkstoffe",
+    "category": "science",
+    "epoch": 14,
+    "cost": {
+      "food": 200,
+      "gold": 300
+    },
+    "time": 42.0,
+    "requires": [
+      "steel_concrete"
+    ],
+    "effects": {
+      "building_hp": 0.15
+    },
+    "text": "+15% building health"
+  },
+  "energy_weapons": {
+    "id": "energy_weapons",
+    "name": "Energy Focusing",
+    "de": "Energiebündelung",
+    "category": "military",
+    "epoch": 14,
+    "cost": {
+      "food": 150,
+      "iron": 250,
+      "gold": 100
+    },
+    "time": 42.0,
+    "requires": [
+      "rifled_barrels"
+    ],
+    "effects": {
+      "gun_attack": 0.08
+    },
+    "text": "+8% firearm attack"
+  },
+  "fusion_power": {
+    "id": "fusion_power",
+    "name": "Fusion Power",
+    "de": "Fusionsenergie",
+    "category": "economy",
+    "epoch": 15,
+    "cost": {
+      "food": 265,
+      "iron": 160,
+      "gold": 105
+    },
+    "time": 44.0,
+    "requires": [],
+    "effects": {
+      "gather_all": 0.08
+    },
+    "text": "+8% gathering of all resources"
+  },
+  "space_medicine": {
+    "id": "space_medicine",
+    "name": "Space Medicine",
+    "de": "Raumfahrtmedizin",
+    "category": "medicine",
+    "epoch": 15,
+    "cost": {
+      "food": 320,
+      "gold": 210
+    },
+    "time": 44.0,
+    "requires": [
+      "antiseptics"
+    ],
+    "effects": {
+      "heal": 0.3
+    },
+    "text": "Hospitals heal 30% faster"
+  },
+  "orbital_sensors": {
+    "id": "orbital_sensors",
+    "name": "Orbital Sensors",
+    "de": "Orbitalsensoren",
+    "category": "science",
+    "epoch": 15,
+    "cost": {
+      "food": 210,
+      "gold": 320
+    },
+    "time": 44.0,
+    "requires": [
+      "radar"
+    ],
+    "effects": {
+      "building_los": 3.0
+    },
+    "text": "+3 building sight range"
+  }
+}

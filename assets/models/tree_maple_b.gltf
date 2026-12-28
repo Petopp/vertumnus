@@ -1,0 +1,182 @@
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "Vertumnus prop generator"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "name": "tree_maple_b",
+   "mesh": 0
+  }
+ ],
+ "meshes": [
+  {
+   "name": "tree_maple_b",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 4,
+     "material": 1
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "bark_light",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 0
+    },
+    "metallicFactor": 0.0,
+    "roughnessFactor": 0.95
+   },
+   "doubleSided": true,
+   "image": "bark_light.png"
+  },
+  {
+   "name": "leaf_green",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 1
+    },
+    "metallicFactor": 0.0,
+    "roughnessFactor": 0.95
+   },
+   "doubleSided": true,
+   "image": "leaf_green.png"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 7788,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 7788,
+   "byteLength": 7788,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 15576,
+   "byteLength": 5192,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 20768,
+   "byteLength": 828,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 21596,
+   "byteLength": 12096,
+   "target": 34963
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "byteOffset": 0,
+   "componentType": 5126,
+   "count": 649,
+   "type": "VEC3",
+   "min": [
+    -0.8680965222499427,
+    0.0,
+    -0.7299003652816431
+   ],
+   "max": [
+    0.9938428963956335,
+    3.5304435814313884,
+    0.8164900846547319
+   ]
+  },
+  {
+   "bufferView": 1,
+   "byteOffset": 0,
+   "componentType": 5126,
+   "count": 649,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "byteOffset": 0,
+   "componentType": 5126,
+   "count": 649,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "byteOffset": 0,
+   "componentType": 5125,
+   "count": 207,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "byteOffset": 0,
+   "componentType": 5125,
+   "count": 3024,
+   "type": "SCALAR"
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "tree_maple_b.bin",
+   "byteLength": 33692
+  }
+ ],
+ "images": [
+  {
+   "uri": "props/bark_light.png"
+  },
+  {
+   "uri": "props/leaf_green.png"
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  },
+  {
+   "sampler": 0,
+   "source": 1
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987,
+   "wrapS": 10497,
+   "wrapT": 10497
+  }
+ ]
+}

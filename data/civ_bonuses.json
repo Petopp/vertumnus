@@ -1,0 +1,360 @@
+{
+ "rome": {
+  "trait": {
+   "carry": 15
+  },
+  "economy": {
+   "farm": 18,
+   "stone": 12
+  },
+  "buildings": {
+   "hp": 20,
+   "build_time": 15
+  },
+  "inf_sword": {
+   "attack": 18,
+   "armor": 12
+  },
+  "siege": {
+   "attack": 15,
+   "hp": 18
+  },
+  "ships_battle": {
+   "hp": 15,
+   "cost": 12
+  },
+  "tanks": {
+   "hp": 15,
+   "armor": 10
+  }
+ },
+ "classical_greece": {
+  "trait": {
+   "research_speed": 12
+  },
+  "economy": {
+   "fish": 18,
+   "gold": 12
+  },
+  "civ": {
+   "pop_cap": 10
+  },
+  "citizens": {
+   "speed": 15
+  },
+  "inf_spear": {
+   "attack": 15,
+   "hp": 18
+  },
+  "ships_galley": {
+   "attack": 18,
+   "speed": 12
+  },
+  "ships_frigate": {
+   "range": 12,
+   "hp": 15
+  },
+  "fighters": {
+   "hp": 15,
+   "build_time": 18
+  }
+ },
+ "mongols": {
+  "trait": {
+   "cavalry_hp": 8
+  },
+  "economy": {
+   "hunt": 22,
+   "wood": 12
+  },
+  "citizens": {
+   "speed": 15,
+   "build_time": 12
+  },
+  "cav_ranged": {
+   "attack": 18,
+   "speed": 15
+  },
+  "cav_sword": {
+   "hp": 15,
+   "build_time": 20
+  },
+  "arch_foot": {
+   "range": 15,
+   "cost": 12
+  },
+  "helicopters": {
+   "attack": 15,
+   "speed": 18
+  }
+ },
+ "ottoman_empire": {
+  "trait": {
+   "temple_radius": 30
+  },
+  "economy": {
+   "stone": 18,
+   "farm": 12
+  },
+  "civ": {
+   "pop_cap": 10
+  },
+  "buildings": {
+   "range": 12
+  },
+  "cav_sword": {
+   "attack": 15,
+   "armor": 12
+  },
+  "siege": {
+   "area": 18,
+   "cost": 12
+  },
+  "field_cannon": {
+   "attack": 18,
+   "range": 12
+  },
+  "inf_ranged": {
+   "hp": 15,
+   "fire_rate": 12
+  }
+ },
+ "spain": {
+  "trait": {
+   "epoch_discount": 5
+  },
+  "economy": {
+   "gold": 18,
+   "iron": 12
+  },
+  "citizens": {
+   "hp": 20,
+   "cost": 12
+  },
+  "inf_spear": {
+   "armor": 15,
+   "cost": 12
+  },
+  "cav_spear": {
+   "attack": 15,
+   "hp": 15
+  },
+  "ships_frigate": {
+   "speed": 15,
+   "hp": 18
+  },
+  "helicopters": {
+   "hp": 18,
+   "cost": 12
+  }
+ },
+ "great_britain": {
+  "trait": {
+   "ship_hp": 8
+  },
+  "economy": {
+   "fish": 18,
+   "wood": 12
+  },
+  "buildings": {
+   "attack": 15,
+   "cost": 10
+  },
+  "arch_foot": {
+   "attack": 15,
+   "range": 15
+  },
+  "ships_battle": {
+   "attack": 18,
+   "range": 12
+  },
+  "ships_frigate": {
+   "attack": 15,
+   "build_time": 18
+  },
+  "fighters": {
+   "attack": 15,
+   "flight_time": 18
+  }
+ },
+ "france": {
+  "trait": {
+   "heal": 40
+  },
+  "economy": {
+   "farm": 18,
+   "iron": 12
+  },
+  "buildings": {
+   "hp": 20,
+   "range": 12
+  },
+  "cav_spear": {
+   "armor": 15,
+   "speed": 15
+  },
+  "field_cannon": {
+   "hp": 18,
+   "fire_rate": 15
+  },
+  "inf_ranged": {
+   "attack": 15,
+   "build_time": 18
+  },
+  "bombers": {
+   "attack": 12,
+   "hp": 15
+  }
+ },
+ "germany": {
+  "trait": {
+   "build_speed": 12
+  },
+  "economy": {
+   "iron": 18,
+   "stone": 12
+  },
+  "citizens": {
+   "build_time": 12
+  },
+  "buildings": {
+   "build_time": 15
+  },
+  "cav_sword": {
+   "armor": 12,
+   "hp": 15
+  },
+  "tanks": {
+   "attack": 18,
+   "armor": 12
+  },
+  "ships_galley": {
+   "attack": 15,
+   "hp": 15
+  },
+  "bombers": {
+   "speed": 15,
+   "flight_time": 18
+  }
+ },
+ "ukraine": {
+  "trait": {
+   "carry": 15
+  },
+  "economy": {
+   "farm": 22,
+   "iron": 12
+  },
+  "citizens": {
+   "hp": 20,
+   "attack": 20
+  },
+  "cav_ranged": {
+   "hp": 18,
+   "cost": 12
+  },
+  "siege": {
+   "range": 12,
+   "fire_rate": 15
+  },
+  "inf_ranged": {
+   "range": 12,
+   "armor": 12
+  },
+  "fighters": {
+   "cost": 12,
+   "build_time": 20
+  }
+ },
+ "united_states": {
+  "trait": {
+   "research_speed": 12
+  },
+  "economy": {
+   "gold": 18,
+   "wood": 12
+  },
+  "civ": {
+   "pop_cap": 10
+  },
+  "citizens": {
+   "build_time": 12
+  },
+  "arch_foot": {
+   "hp": 15,
+   "build_time": 18
+  },
+  "ships_battle": {
+   "hp": 18,
+   "build_time": 18
+  },
+  "bombers": {
+   "attack": 18,
+   "cost": 12
+  },
+  "helicopters": {
+   "attack": 15,
+   "hp": 15
+  }
+ },
+ "china": {
+  "trait": {
+   "temple_work": 4
+  },
+  "economy": {
+   "wood": 18,
+   "farm": 12
+  },
+  "civ": {
+   "pop_cap": 12
+  },
+  "citizens": {
+   "cost": 12
+  },
+  "arch_foot": {
+   "attack": 15,
+   "cost": 12
+  },
+  "field_cannon": {
+   "armor": 12,
+   "cost": 12
+  },
+  "tanks": {
+   "cost": 12,
+   "build_time": 18
+  },
+  "mechs_ultra": {
+   "hp": 18,
+   "build_time": 18
+  }
+ },
+ "european_union": {
+  "trait": {
+   "epoch_discount": 5
+  },
+  "economy": {
+   "gold": 18,
+   "fish": 12
+  },
+  "buildings": {
+   "cost": 12,
+   "build_time": 15
+  },
+  "inf_spear": {
+   "hp": 15,
+   "build_time": 18
+  },
+  "tanks": {
+   "range": 12,
+   "hp": 15
+  },
+  "fighters": {
+   "range": 12,
+   "speed": 15
+  },
+  "mechs_combat": {
+   "attack": 18,
+   "range": 12
+  }
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "greek": {
+  "select": [
+   "greek/civ/civ_male_yes_1.ogg"
+  ],
+  "move": [
+   "greek/civ/civ_male_Imcoming_1.ogg"
+  ],
+  "attack": [
+   "greek/civ/civ_male_attack_10.ogg"
+  ]
+ },
+ "latin": {
+  "select": [
+   "latin/civ/civ_male_hello_1.ogg"
+  ],
+  "move": [
+   "latin/civ/civ_male_walk_1.ogg"
+  ],
+  "attack": [
+   "latin/civ/civ_male_attack_1.ogg"
+  ],
+  "wood": [
+   "latin/civ/civ_male_work_land_1.ogg"
+  ],
+  "food": [
+   "latin/civ/civ_male_work_land_1.ogg"
+  ],
+  "hunt": [
+   "latin/civ/civ_male_hunt_1.ogg"
+  ],
+  "build": [
+   "latin/civ/civ_male_build_1.ogg"
+  ]
+ },
+ "persian": {
+  "select": [
+   "persian/civ/civ_male_hello_1.ogg",
+   "persian/civ/civ_male_hello_2.ogg"
+  ],
+  "move": [
+   "persian/civ/civ_male_I_will_go_1.ogg"
+  ],
+  "attack": [
+   "persian/civ/civ_male_attack_1.ogg"
+  ],
+  "wood": [
+   "persian/civ/civ_male_wood_1.ogg"
+  ],
+  "mine": [
+   "persian/civ/civ_male_mine_1.ogg"
+  ],
+  "food": [
+   "persian/civ/civ_male_gather_1.ogg"
+  ],
+  "hunt": [
+   "persian/civ/civ_male_hunt_1.ogg"
+  ],
+  "build": [
+   "persian/civ/civ_male_build_1.ogg"
+  ]
+ },
+ "napatan": {
+  "move": [
+   "napatan/civ/civ_male_walk_01.ogg",
+   "napatan/civ/civ_male_walk_02.ogg",
+   "napatan/civ/civ_male_walk_03.ogg"
+  ],
+  "attack": [
+   "napatan/civ/civ_male_attack_01.ogg",
+   "napatan/civ/civ_male_attack_02.ogg",
+   "napatan/civ/civ_male_attack_03.ogg",
+   "napatan/civ/civ_male_attack_04.ogg",
+   "napatan/civ/civ_male_attack_05.ogg"
+  ],
+  "wood": [
+   "napatan/civ/civ_male_gather_01.ogg",
+   "napatan/civ/civ_male_gather_02.ogg"
+  ],
+  "mine": [
+   "napatan/civ/civ_male_gather_01.ogg",
+   "napatan/civ/civ_male_gather_02.ogg"
+  ],
+  "food": [
+   "napatan/civ/civ_male_gather_01.ogg",
+   "napatan/civ/civ_male_gather_02.ogg"
+  ],
+  "hunt": [
+   "napatan/civ/civ_male_gather_01.ogg",
+   "napatan/civ/civ_male_gather_02.ogg"
+  ],
+  "build": [
+   "napatan/civ/civ_male_build_01.ogg",
+   "napatan/civ/civ_male_build_02.ogg",
+   "napatan/civ/civ_male_build_03.ogg"
+  ]
+ }
+}

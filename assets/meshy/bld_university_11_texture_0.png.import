@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://7tiq3f1x7qnx"
+path="res://.godot/imported/bld_university_11_texture_0.png-b3962276d65e98ad76ca36d2b08bca8b.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "a464c0c6d4d002b81eb89b6abfd44306"
+}
+
+[deps]
+
+source_file="res://assets/meshy/bld_university_11_texture_0.png"
+dest_files=["res://.godot/imported/bld_university_11_texture_0.png-b3962276d65e98ad76ca36d2b08bca8b.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

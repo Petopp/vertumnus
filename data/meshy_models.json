@@ -1,0 +1,24 @@
+{
+ "aa_gun": {
+  "file": "res://assets/meshy/aa_gun.glb",
+  "last_epoch": 12
+ },
+ "replace": {
+  "bld_house_01": "res://assets/meshy/bld_house_01.glb",
+  "bld_house_03": "res://assets/meshy/bld_house_03.glb",
+  "bld_house_05": "res://assets/meshy/bld_house_05.glb",
+  "bld_house_09": "res://assets/meshy/bld_house_09.glb",
+  "bld_house_10": "res://assets/meshy/bld_house_10.glb",
+  "bld_house_11": "res://assets/meshy/bld_house_11.glb",
+  "bld_temple_14": "res://assets/meshy/bld_temple_14.glb",
+  "bld_university_04": "res://assets/meshy/bld_university_04.glb",
+  "bld_university_06": "res://assets/meshy/bld_university_06.glb",
+  "bld_university_11": "res://assets/meshy/bld_university_11.glb",
+  "bld_dock_04": "res://assets/meshy/bld_dock_04.glb",
+  "bld_factory_10": "res://assets/meshy/bld_factory_10.glb",
+  "bld_factory_12": "res://assets/meshy/bld_factory_12.glb",
+  "bld_siege_factory_11": "res://assets/meshy/bld_siege_factory_11.glb",
+  "bld_granary_04": "res://assets/meshy/bld_granary_04.glb",
+  "bld_granary_06": "res://assets/meshy/bld_granary_06.glb"
+ }
+}

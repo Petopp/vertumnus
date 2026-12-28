@@ -1,0 +1,834 @@
+extends RefCounted
+# Ausgelagert aus world.gd (Version 0.1.5). Zugriff auf den Weltzustand ueber `w`.
+
+var w: GameWorld
+
+const ModelVisualScript := preload("res://scripts/game/model_visual.gd")
+const Tooltips := preload("res://scripts/ui/tooltips.gd")
+const UiSkinScript := preload("res://scripts/ui/ui_skin.gd")
+
+
+func _init(world: GameWorld) -> void:
+	w = world
+
+
+func _missing_text(cost: Dictionary) -> String:
+	var player: Dictionary = w.players.get(w.local_id, {})
+	var parts: Array[String] = []
+	for key in cost.keys():
+		var lack := int(cost[key]) - int(player.get(key, 0))
+		if lack > 0:
+			parts.append("%d %s" % [lack, Loc.t(w.RESOURCE_NAMES.get(key, key))])
+	return "" if parts.is_empty() else Loc.t("Fehlt: ") + ", ".join(parts)
+
+
+func _update_affordability() -> void:
+	"""Unbezahlbare Knoepfe rot abdunkeln und Verbrauch kurz einblenden."""
+	for child in w.buttons_box.find_children("*", "Button", true, false):
+		if not child.has_meta("cost"):
+			continue
+		var lack := _missing_text(child.get_meta("cost"))
+		child.modulate = Color.WHITE if lack == "" else Color(1.0, 0.42, 0.38, 0.8)
+		var base: String = child.get_meta("tip")
+		child.tooltip_text = base if lack == "" else base + "\n" + lack
+	var player: Dictionary = w.players.get(w.local_id, {})
+	var spent: Array[String] = []
+	for key in w.RESOURCE_NAMES:
+		var value := int(player.get(key, 0))
+		if value < int(w.last_resources.get(key, value)):
+			spent.append("-%d %s" % [int(w.last_resources[key]) - value, Loc.t(w.RESOURCE_NAMES[key])])
+		w.last_resources[key] = value
+	if spent.is_empty():
+		return
+	if w.spend_label == null:
+		w.spend_label = Label.new()
+		w.spend_label.add_theme_font_size_override("font_size", 20)
+		w.spend_label.add_theme_color_override("font_color", Color(1.0, 0.45, 0.35))
+		w.spend_label.add_theme_color_override("font_outline_color", Color.BLACK)
+		w.spend_label.add_theme_constant_override("outline_size", 6)
+		w.spend_label.position = Vector2(24, 62)
+		var layer := CanvasLayer.new()
+		layer.layer = 20
+		w.add_child(layer)
+		layer.add_child(w.spend_label)
+	w.spend_label.text = "   ".join(spent)
+	w.spend_label.modulate.a = 1.0
+	if w.spend_tween != null:
+		w.spend_tween.kill()
+	w.spend_tween = w.create_tween()
+	w.spend_tween.tween_interval(1.8)
+	w.spend_tween.tween_property(w.spend_label, "modulate:a", 0.0, 0.7)
+
+
+func _update_idle_button() -> void:
+	var count := 0
+	for entity in w.entities.values():
+		if int(entity.get("owner", -1)) == w.local_id and String(entity.get("role", "")) == "citizen" and String(entity.get("state", "idle")) == "idle":
+			count += 1
+	if w.idle_alert == null:
+		if count == 0:
+			return
+		var panel := w.build_sys._hud_panel(Control.PRESET_BOTTOM_LEFT, Vector2.ZERO)
+		(panel.get_parent() as MarginContainer).add_theme_constant_override("margin_bottom", 206)
+		w.idle_alert = Button.new()
+		w.idle_alert.icon = GameData.icon_for("citizen", "citizen")
+		w.idle_alert.expand_icon = true
+		w.idle_alert.custom_minimum_size = Vector2(120, 46)
+		w.idle_alert.tooltip_text = Loc.t("Untätigen Bürger auswählen (Taste . oder Komma)")
+		w.idle_alert.pressed.connect(func():
+			w._on_idle_worker()
+			w._focus_selection())
+		panel.add_child(w.idle_alert)
+	(w.idle_alert.get_parent() as Control).visible = count > 0
+	w.idle_alert.text = Loc.t("%d frei (.)") % count
+
+
+func _update_site_labels() -> void:
+	for id in w.entity_visuals.keys():
+		var entry: Dictionary = w.entity_visuals[id]
+		var entity: Dictionary = w.entities.get(id, {})
+		if String(entity.get("kind", "")) != "building":
+			continue
+		var progress := float(entity.get("build_progress", 1.0))
+		var scaffold: Node3D = entry.get("scaffold")
+		if progress < 1.0 and scaffold == null and not w._is_barrier(String(entity["type"])):
+			var epoch := int(w.players.get(int(entity["owner"]), {}).get("epoch", 1))
+			var era := "stangen" if epoch <= 5 else ("balken" if epoch <= 9 else "stahl")
+			scaffold = ModelVisualScript.new()
+			scaffold.call("setup", "res://assets/vehicles/geruest_%s.glb" % era, "building", w._scaffold_size(entity), w._player_color(int(entity["owner"])), 0.0)
+			scaffold.position = entity["pos"]
+			w.visual_root.add_child(scaffold)
+			(entry["root"] as Node3D).tree_exiting.connect(scaffold.queue_free)
+			entry["scaffold"] = scaffold
+		elif progress >= 1.0 and scaffold != null:
+			scaffold.queue_free()
+			entry.erase("scaffold")
+		var label: Label3D = entry.get("site_label")
+		if progress >= 1.0:
+			if label != null:
+				label.queue_free()
+				entry.erase("site_label")
+			continue
+		if label == null:
+			label = Label3D.new()
+			label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+			label.no_depth_test = true
+			label.font_size = 64
+			label.pixel_size = 0.012
+			label.outline_size = 16
+			label.position.y = w._footprint_radius(entity) + 1.6
+			(entry["root"] as Node3D).add_child(label)
+			entry["site_label"] = label
+		label.text = "%d %%" % int(progress * 100.0)
+
+
+func _update_queue_row() -> void:
+	"""Auftragsliste des gewaehlten Gebaeudes; Klick bricht einen Auftrag ab."""
+	if w.queue_box == null:
+		return
+	var building_id := _first_selected_building()
+	var building: Dictionary = w.entities.get(building_id, {})
+	var queue: Array = building.get("queue", [])
+	var current := "%d|%s" % [building_id, str(queue)]
+	if current != w.queue_signature:
+		w.queue_signature = current
+		for child in w.queue_box.get_children():
+			w.queue_box.remove_child(child)
+			child.queue_free()
+		for index in range(queue.size()):
+			var unit_type := String(queue[index])
+			var role := String(GameData.units.get(unit_type, {}).get("role", ""))
+			var button := Button.new()
+			button.custom_minimum_size = Vector2(36, 36)
+			button.icon = GameData.icon_for(unit_type, role)
+			if unit_type.begins_with("tech:"):
+				button.icon = GameData.tech_icon(unit_type.substr(5))
+			button.expand_icon = true
+			var title := GameData.tech_name(unit_type.substr(5)) if unit_type.begins_with("tech:") else GameData.unit_name(unit_type)
+			if unit_type == "epoch":
+				var next := int(w.players.get(int(building["owner"]), {}).get("epoch", 1)) + 1
+				title = Loc.t("Aufstieg: ") + GameData.epoch_name(next)
+				button.icon = GameData.button_icon("epoche_%02d" % next)
+				if button.icon == null:
+					button.icon = GameData.icon_for("town_center", "building")
+			button.tooltip_text = Loc.t("%s - Klick bricht ab") % title
+			button.pressed.connect(w._on_cancel_queue.bind(building_id, index))
+			w.queue_box.add_child(button)
+		if not queue.is_empty():
+			var progress := Label.new()
+			progress.name = "Progress"
+			w.queue_box.add_child(progress)
+	var label := w.queue_box.get_node_or_null("Progress") as Label
+	if label != null and not queue.is_empty():
+		var total := maxf(0.1, w.economy_sys._queue_duration(String(queue[0]), int(building.get("owner", w.local_id))))
+		var done := clampf(1.0 - float(building.get("queue_time", total)) / total, 0.0, 1.0)
+		label.text = "%d %%" % int(done * 100.0)
+
+
+func _update_air_markers(building: Dictionary) -> void:
+	"""Je Flugzeugklasse eine beschriftete Markierung, solange der Flughafen gewaehlt ist."""
+	if w.air_markers == null:
+		w.air_markers = Node3D.new()
+		w.add_child(w.air_markers)
+		var colors := {"fighter": Color(0.4, 0.8, 1.0), "bomber": Color(1.0, 0.75, 0.2), "atom": Color(1.0, 0.3, 0.25)}
+		for air_class in w.AIR_CLASSES:
+			var label := Label3D.new()
+			label.name = air_class
+			label.text = "↓ " + Loc.t(w.AIR_CLASS_NAMES[air_class])
+			label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+			label.no_depth_test = true
+			label.font_size = 56
+			label.outline_size = 14
+			label.pixel_size = 0.022
+			label.modulate = colors[air_class]
+			w.air_markers.add_child(label)
+	var points: Dictionary = building.get("air_rally", {}) if w._is_airbase(building) else {}
+	for index in range(w.AIR_CLASSES.size()):
+		var label: Label3D = w.air_markers.get_node(w.AIR_CLASSES[index])
+		label.visible = points.has(w.AIR_CLASSES[index])
+		if label.visible:
+			label.position = points[w.AIR_CLASSES[index]] + Vector3(0.0, 2.0 + index * 1.6, 0.0)
+
+
+func _update_rally_marker() -> void:
+	"""Fahne am Sammelpunkt mit Bodenring und Linie vom Gebaeude; liegt immer sichtbar obenauf."""
+	if w.rally_marker == null:
+		w.rally_marker = Node3D.new()
+		var material := _marker_material(w._player_color(w.local_id))
+		var white := _marker_material(Color(1.0, 0.97, 0.85))
+		var pole_mesh := CylinderMesh.new()
+		pole_mesh.top_radius = 0.12
+		pole_mesh.bottom_radius = 0.12
+		pole_mesh.height = 4.6
+		_marker_part(w.rally_marker, pole_mesh, white, Vector3(0.0, 2.3, 0.0))
+		var flag_mesh := BoxMesh.new()
+		flag_mesh.size = Vector3(1.9, 1.15, 0.12)
+		_marker_part(w.rally_marker, flag_mesh, material, Vector3(1.02, 3.95, 0.0))
+		var ring := TorusMesh.new()
+		ring.inner_radius = 0.95
+		ring.outer_radius = 1.25
+		_marker_part(w.rally_marker, ring, material, Vector3(0.0, 0.2, 0.0))
+		var dot := SphereMesh.new()
+		dot.radius = 0.22
+		dot.height = 0.44
+		dot.radial_segments = 8
+		dot.rings = 4
+		for index in range(w.RALLY_DOTS):
+			_marker_part(w.rally_marker, dot, material, Vector3.ZERO).name = "dot%d" % index
+		w.add_child(w.rally_marker)
+	var building: Dictionary = w.entities.get(_first_selected_building(), {})
+	_update_air_markers(building)
+	w.rally_marker.visible = bool(building.get("rally_set", false)) and building.get("type") != "airport"
+	if not w.rally_marker.visible:
+		return
+	var goal: Vector3 = building["rally"]
+	goal.y = maxf(w._terrain_height(goal.x, goal.z), w.SEA_LEVEL)
+	w.rally_marker.position = goal
+	# Punktlinie vom Gebaeuderand zur Fahne
+	var origin: Vector3 = building["pos"]
+	var way := Vector3(goal.x - origin.x, 0.0, goal.z - origin.z)
+	var skip := w._footprint_radius(building) if String(building.get("kind", "")) == "building" else 4.0
+	var length := way.length() - skip - 1.5
+	for index in range(w.RALLY_DOTS):
+		var dot_node := w.rally_marker.get_node("dot%d" % index) as Node3D
+		var along := skip + 0.6 + float(index) * 2.0
+		dot_node.visible = along - skip < length
+		if dot_node.visible:
+			var spot := origin + way.normalized() * along
+			spot.y = maxf(w._terrain_height(spot.x, spot.z), w.SEA_LEVEL) + 0.35
+			dot_node.position = spot - goal
+
+
+func _marker_material(color: Color) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material.albedo_color = Color(color.r, color.g, color.b, 0.95)
+	# Ueber Gebaeuden und Nebel zeichnen
+	material.no_depth_test = true
+	material.render_priority = 20
+	return material
+
+
+func _marker_part(parent: Node3D, mesh: Mesh, material: Material, at: Vector3) -> MeshInstance3D:
+	var part := MeshInstance3D.new()
+	part.mesh = mesh
+	part.material_override = material
+	part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	part.position = at
+	parent.add_child(part)
+	return part
+
+
+func _update_node_info() -> bool:
+	"""Zeigt Art und Fuellstand des angeklickten Vorkommens."""
+	if w.node_ring == null:
+		w.node_ring = MeshInstance3D.new()
+		var torus := TorusMesh.new()
+		torus.inner_radius = 1.0
+		torus.outer_radius = 1.14
+		w.node_ring.mesh = torus
+		var material := StandardMaterial3D.new()
+		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		material.albedo_color = Color(1.0, 0.95, 0.6)
+		w.node_ring.material_override = material
+		w.add_child(w.node_ring)
+	if not w.selected.is_empty() or not w.nodes.has(w.selected_node):
+		w.node_ring.visible = false
+		return false
+	var node: Dictionary = w.nodes[w.selected_node]
+	w.node_ring.visible = true
+	w.node_ring.position = node["pos"] + Vector3.UP * 0.15
+	var kind := String(node["kind"])
+	var animal_title: String = {"deer": Loc.t("Hirsch"), "elephant": Loc.t("Elefant")}.get(String(node.get("animal", "")), "")
+	if node.has("farm"):
+		return false
+	var title: String = animal_title if animal_title != "" else {"wood": Loc.t("Baum"), "food": Loc.t("Beerenbusch"), "gold": Loc.t("Goldvorkommen"), "stone": Loc.t("Steinvorkommen"), "iron": Loc.t("Eisenvorkommen")}.get(kind, kind)
+	var resource := String(node.get("resource", kind))
+	var workers := 0
+	for entity in w.entities.values():
+		if int(entity.get("gather_node", 0)) == w.selected_node and int(entity.get("owner", -1)) == w.local_id and String(entity.get("state", "")) in ["to_node", "gather", "to_drop"]:
+			workers += 1
+	w.info_icon.texture = null
+	if node.has("dead"):
+		title += Loc.t(" (erlegt)")
+	var stock := "%d / %d" % [int(ceil(float(node["amount"]))), int(node.get("max_amount", node["amount"]))]
+	if w.infinite_resources and not node.has("animal"):
+		stock = "unbegrenzt"
+	w.info_label.text = Loc.t("%s\n%s: %s\nBürger daran: %d") % [title, Loc.t(w.RESOURCE_NAMES.get(resource, resource)), stock, workers]
+	return true
+
+
+func _update_selected_info() -> void:
+	if w.info_label == null:
+		return
+	var info_panel := w.info_label.get_parent().get_parent() as Control
+	info_panel.visible = not w.selected.is_empty() or w.nodes.has(w.selected_node)
+	if _update_node_info():
+		return
+	if w.selected.is_empty():
+		w.info_icon.texture = null
+		w.info_label.text = Loc.t("hud_no_selection")
+		return
+	var id := int(w.selected[0])
+	var entity: Dictionary = w.entities.get(id, {})
+	if entity.is_empty():
+		w.info_icon.texture = null
+		w.info_label.text = Loc.t("hud_no_selection")
+		return
+	var type_id := String(entity.get("type", ""))
+	var kind := String(entity.get("kind", ""))
+	var def := w._def_of(entity)
+	w.info_icon.texture = GameData.icon_for(type_id, String(def.get("role", "")))
+	var name := GameData.building_name(type_id)
+	if kind != "building":
+		name = GameData.unit_name(type_id)
+	var lines: Array = [name]
+	if kind == "building":
+		var progress := float(entity.get("build_progress", 1.0))
+		if progress < 0.999:
+			lines.append(Loc.t("Baustelle: %d %%") % int(progress * 100.0))
+		lines.append(Loc.t("HP: %d / %d") % [int(entity.get("hp", 0)), int(entity.get("max_hp", 0))])
+		if int(def.get("attack", 0)) > 0:
+			lines.append(Loc.t("Angriff: %d") % int(def.get("attack", 0)))
+		if int(def.get("pop_cap", 0)) > 0:
+			lines.append(Loc.t("Bevölkerung: +%d") % w.economy_sys.room_of(type_id, int(entity.get("owner", -1))))
+		var queue: Array = entity.get("queue", [])
+		if not queue.is_empty():
+			lines.append(Loc.t("Warteschlange: %d") % queue.size())
+		if type_id == "airport":
+			lines.append(Loc.t("Flugzeuge im Hangar: %d / %d") % [w.flight_sys._hangared(id).size(), w.AIRPORT_SLOTS])
+		if type_id == w.drone_sys.STATION:
+			lines.append(Loc.t("Drohnen: %d / %d") % [w.drone_sys.count(int(entity.get("owner", -1))), w.drone_sys.limit(int(entity.get("owner", -1)))])
+			lines.append(Loc.t("Landeplätze belegt: %d / %d") % [w.drone_sys.landed_at(id), w.drone_sys.SLOTS])
+	else:
+		lines.append(Loc.t("HP: %d / %d") % [int(entity.get("hp", 0)), int(entity.get("max_hp", 0))])
+		if int(def.get("attack", 0)) > 0:
+			lines.append(Loc.t("Angriff: %d") % int(def.get("attack", 0)))
+		if float(def.get("range", 0.0)) > 2.0:
+			lines.append(Loc.t("Reichweite: %.1f") % float(def.get("range", 0.0)))
+		if float(def.get("splash_radius", 0.0)) > 0.0:
+			lines.append(Loc.t("Flächenschaden: %.1f") % float(def.get("splash_radius", 0.0)))
+		lines.append(Loc.t("Bevölkerung: %d") % int(def.get("pop", 1)))
+		if w._is_plane(entity):
+			lines.append(Loc.t("Treibstoff: %d %%") % int(100.0 * float(entity.get("fuel", 0.0)) / w.flight_sys._flight_time(entity)))
+		if type_id == w.drone_sys.SWARM:
+			lines.append(Loc.t("Drohnen im Schwarm: %d / %d") % [w.drone_sys.swarm_count(entity), w.drone_sys.SWARM_SIZE])
+		if w.drone_sys.is_drone(entity):
+			lines.append(Loc.t("Akku: %d %%") % int(100.0 * float(entity.get("fuel", 0.0)) / w.drone_sys.battery(type_id)))
+			if bool(entity.get("jammed", false)):
+				lines.append(Loc.t("Funk gestört"))
+			elif String(entity.get("air_state", "")) == "return":
+				lines.append(Loc.t("Fliegt zum Laden"))
+			elif w.drone_sys.is_docked(entity) and float(entity.get("fuel", 0.0)) < w.drone_sys.battery(type_id):
+				lines.append(Loc.t("Lädt an der Station"))
+		elif type_id == w.drone_sys.JAMMER:
+			lines.append(Loc.t("Störradius: %d") % int(w.drone_sys.JAM_RADIUS))
+	lines.append(Loc.t("Epoche: %s") % GameData.epoch_name(int(def.get("epoch", 1))))
+	var cost: Dictionary = def.get("cost", {})
+	if not cost.is_empty():
+		lines.append(Loc.t("Kosten: ") + _cost_text(cost))
+	w.info_label.text = "\n".join(lines)
+
+
+func _update_health_bars() -> void:
+	for raw_id in w.entity_visuals.keys():
+		var id := int(raw_id)
+		var entry: Dictionary = w.entity_visuals[id]
+		if not entry.has("health_bg"):
+			continue
+		var entity: Dictionary = w.entities.get(id, {})
+		if entity.is_empty():
+			continue
+		var hp := float(entity.get("hp", 1))
+		var max_hp := maxf(1.0, float(entity.get("max_hp", 1)))
+		var ratio := clampf(hp / max_hp, 0.0, 1.0)
+		var bg: MeshInstance3D = entry["health_bg"]
+		var fg: MeshInstance3D = entry["health_fg"]
+		var material: StandardMaterial3D = entry["health_mat"]
+		var visible_bar := w.selected.has(id) or ratio < 0.999
+		bg.visible = visible_bar
+		fg.visible = visible_bar
+		if visible_bar and entry.get("bar_ratio", -1.0) != ratio:
+			entry["bar_ratio"] = ratio
+			# Breite im Netz selbst kuerzen: so bleibt die Leiste links buendig,
+			# egal wie die Kamera gedreht ist
+			var quad := fg.mesh as QuadMesh
+			var width := 1.15 * maxf(0.02, ratio)
+			quad.size = Vector2(width, quad.size.y)
+			quad.center_offset = Vector3(-(1.15 - width) * 0.5, 0.0, 0.0)
+			material.albedo_color = Color(1.0 - ratio, ratio, 0.12, 1.0)
+
+
+func _update_selection_rings() -> void:
+	for raw_id in w.entity_visuals.keys():
+		var id := int(raw_id)
+		var visual: Dictionary = w.entity_visuals[id]
+		var ring: MeshInstance3D = visual["ring"]
+		ring.visible = w.selected.has(id)
+
+
+func _rebuild_commands(force: bool = false) -> void:
+	_label_duplicate_icons.call_deferred()
+	if w.command_panel != null:
+		w.command_panel.visible = not w.selected.is_empty() or w.build_menu or w.tech_menu or w._clearable(w.selected_node)
+	_update_selected_label()
+	if w.buttons_box == null:
+		return
+	var player: Dictionary = w.players.get(w.local_id, {})
+	var signature := "%s|%d|%d|%d|%s|%s|%s" % [
+		str(w.selected), int(player.get("epoch", 1)),
+		player.get("techs", []).size(), int(player.get("pop", 0)),
+		w.build_mode, str(w.build_menu), str(w.tech_menu),
+	]
+	if w.selected.is_empty() and w._clearable(w.selected_node):
+		signature += "n%d" % w.selected_node
+	for raw_id in w.selected:
+		var carried: Dictionary = w.entities.get(raw_id, {})
+		if w.TRANSPORTS.has(String(carried.get("type", ""))):
+			signature += "c%d" % int(carried.get("cargo_count", carried.get("cargo", []).size()))
+	if not w.selected.is_empty() and w._is_airbase(w.entities.get(w.selected[0], {})):
+		signature += str(_assigned_planes(int(w.selected[0])))
+	if not force and signature == w.menu_signature:
+		return
+	w.menu_signature = signature
+	for child in w.buttons_box.get_children():
+		w.buttons_box.remove_child(child)
+		child.queue_free()
+	w.buttons_box.columns = 10
+
+	if w.build_menu:
+		_add_icon_button(GameData.button_icon("menu_cancel"), Loc.t("hud_cancel") + " (Esc)",
+			w._cancel_menu, 46)
+		for type_id in GameData.buildable_buildings(int(player.get("epoch", 1))):
+			var building: Dictionary = GameData.buildings[type_id]
+			var cost: Dictionary = building.get("cost", {})
+			var hint := GameData.building_name(type_id)
+			if not cost.is_empty():
+				hint += "\n" + Tooltips.cost_text(cost)
+			var button := _add_icon_button(_building_icon(String(type_id)),
+				Tooltips.building_tooltip(String(type_id)), w._on_build_selected.bind(String(type_id)), 46)
+			button.set_meta("hint", hint)
+			button.set_meta("cost", cost)
+			button.set_meta("tip", button.tooltip_text)
+		return
+
+	if w.tech_menu:
+		var building_id := _first_selected_building()
+		if building_id > 0:
+			_add_icon_button(GameData.button_icon("menu_cancel"), Loc.t("hud_back") + " (Esc)",
+				w._close_tech, 46)
+			var building: Dictionary = w.entities[building_id]
+			var available := GameData.techs_for_building(String(building.get("type", "")), int(player.get("epoch", 1)), player.get("techs", []))
+			for tech_id in available:
+				var tech: Dictionary = GameData.techs[tech_id]
+				_add_icon_button(GameData.tech_icon(String(tech_id)),
+					Tooltips.tech_tooltip(String(tech_id)), w._on_research.bind(String(tech_id)), 46)
+				var research_button: Button = w.buttons_box.get_child(w.buttons_box.get_child_count() - 1)
+				research_button.set_meta("cost", tech.get("cost", {}))
+				research_button.set_meta("tip", research_button.tooltip_text)
+		return
+
+	if w.selected.is_empty():
+		if w._clearable(w.selected_node):
+			_add_button(Loc.t("Entfernen (Entf)"), w._order_clear.bind(false)).tooltip_text = Loc.t("Dieses Vorkommen zerstören, um Platz zu schaffen. Der Rohstoff geht verloren.")
+			_add_button(Loc.t("Umkreis räumen (Umschalt+Entf)"), w._order_clear.bind(true)).tooltip_text = Loc.t("Alle gleichartigen Vorkommen im nahen Umkreis zerstören.")
+		return
+
+	var selected_entity: Dictionary = w.entities.get(int(w.selected[0]), {})
+	if selected_entity.is_empty():
+		return
+
+	if String(selected_entity.get("kind", "")) == "building":
+		var building: Dictionary = selected_entity
+		var type_id := String(building.get("type", ""))
+		var trainable := GameData.trains_units(type_id, int(player.get("epoch", 1)), int(player.get("epoch", 1)))
+		# Neueste Epoche zuerst, sonst fallen neue Einheiten aus dem Menue
+		trainable.reverse()
+		if type_id == "airport":
+			_add_airport_panel(int(w.selected[0]), trainable)
+		else:
+			for unit_id in trainable.slice(0, 14):
+				_add_train_button(String(unit_id))
+		if not GameData.buildings.get(type_id, {}).get("research", []).is_empty():
+			var tech_button := _add_icon_button(GameData.icon_for("university", "building"),
+				Loc.t("hud_techs"), w._open_tech, 46)
+			tech_button.set_meta("hint", Loc.t("hud_techs"))
+		if w.CENTER_UPGRADES.has(type_id) and float(building.get("build_progress", 1.0)) >= 1.0:
+			w._add_upgrade_button(type_id)
+		if type_id in ["settlement", "town_center", "capitol"]:
+			var epoch_button := _add_icon_button(GameData.icon_for("town_center", "building"),
+				Loc.t("hud_epoch"), w._on_epoch, 46)
+			epoch_button.set_meta("hint", Loc.t("hud_epoch"))
+	elif w.selected.size() == 1 and String(selected_entity.get("type", "")) in w.CARRIERS:
+		_add_airport_panel(int(w.selected[0]), w.flight_sys._carrier_fighters(int(player.get("epoch", 1))))
+		_add_button(Loc.t("hud_stop"), w._on_stop)
+	else:
+		if w.selected.any(func(id): return String(w.entities.get(id, {}).get("kind", "")) == "unit" and String(w.entities[id].get("role", "")) not in ["citizen", "support", "air"]):
+			var hold_button := _add_button(Loc.t("Halten (G)"), w._on_hold)
+			hold_button.set_meta("hint", "Position halten: nur angreifen, was in Reichweite kommt")
+		var roles := {}
+		for raw_id in w.selected:
+			var entity: Dictionary = w.entities.get(int(raw_id), {})
+			roles[String(entity.get("role", ""))] = true
+		if roles.has("citizen"):
+			var build_button := _add_button(Loc.t("hud_build"), w._open_build, "citizen", "citizen")
+			build_button.tooltip_text = Loc.t("hud_build")
+		for raw_id in w.selected:
+			var kind_of := String(w.entities.get(int(raw_id), {}).get("type", ""))
+			if w._upgrade_target(kind_of, w.local_id) != "":
+				w._add_upgrade_button(kind_of)
+				break
+		if w.selected.any(func(i): return w.TRANSPORTS.has(String(w.entities.get(i, {}).get("type", "")))):
+			var aboard := 0
+			for raw_id in w.selected:
+				aboard += int(w.entities.get(raw_id, {}).get("cargo_count", w.entities.get(raw_id, {}).get("cargo", []).size()))
+			_add_button(Loc.t("Ausladen (%d)") % aboard, w._on_unload)
+		if w.selected.any(func(i): return String(w.entities.get(i, {}).get("type", "")) in w.SUBMARINES):
+			_add_button(Loc.t("Tauchen / Auftauchen"), w._on_dive)
+		var stop_button := _add_button(Loc.t("hud_stop"), w._on_stop, "settlement", "building")
+		Tooltips.action_button(stop_button, "act_stop", Loc.t("hud_stop"))
+
+
+func _add_train_button(unit_id: String) -> void:
+	var unit: Dictionary = GameData.units[unit_id]
+	var cost := w._civ_cost(unit.get("cost", {}), w.local_id, unit_id)
+	var hint := GameData.unit_name(unit_id)
+	if not cost.is_empty():
+		hint += "\n" + Tooltips.cost_text(cost)
+	var button := _add_icon_button(GameData.icon_for(unit_id, String(unit.get("role", ""))),
+		Tooltips.unit_tooltip(unit_id), w._on_train.bind(unit_id), 46)
+	button.set_meta("hint", hint)
+	button.set_meta("cost", cost)
+	button.set_meta("tip", button.tooltip_text)
+
+
+func _assigned_planes(airport_id: int) -> Dictionary:
+	"""Maschinen dieses Flughafens je Typ: {Typ: {"ids": [...], "parked": Anzahl}}."""
+	var result := {}
+	for id in w.entities.keys():
+		var entity: Dictionary = w.entities[id]
+		if int(entity.get("home", 0)) != airport_id or not w._is_plane(entity):
+			continue
+		var type_id := String(entity["type"])
+		if not result.has(type_id):
+			result[type_id] = {"ids": [], "parked": 0}
+		result[type_id]["ids"].append(id)
+		if String(entity.get("air_state", "")) == "hangar":
+			result[type_id]["parked"] += 1
+	return result
+
+
+func _panel_title(box: Container, text: String) -> void:
+	var title := Label.new()
+	title.text = text
+	title.add_theme_font_size_override("font_size", 16)
+	title.add_theme_color_override("font_color", Color(1.0, 0.85, 0.45))
+	box.add_child(title)
+
+
+func _panel_row(box: Container) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 4)
+	row.custom_minimum_size = Vector2(0, 46)
+	box.add_child(row)
+	return row
+
+
+func _select_assigned(ids: Array) -> void:
+	"""Nur eine Maschine waehlen (stehende zuerst); mit Umschalt oder Strg alle dieses Typs."""
+	var alive: Array = ids.filter(func(i): return w.entities.has(i))
+	if alive.is_empty():
+		return
+	if not (Input.is_key_pressed(KEY_SHIFT) or Input.is_key_pressed(KEY_CTRL)):
+		var parked: Array = alive.filter(func(i): return String(w.entities[i].get("air_state", "")) == "hangar")
+		alive = [parked[0] if not parked.is_empty() else alive[0]]
+	w.selected.assign(alive)
+	w._show_message(Loc.t("%d %s ausgewählt: Rechtsklick auf die Karte schickt nur diese los") % [alive.size(), GameData.unit_name(String(w.entities[alive[0]]["type"]))])
+	_rebuild_commands(true)
+
+
+func _add_assigned_button(row: Container, type_id: String, info: Dictionary) -> void:
+	var total: int = info["ids"].size()
+	var tip := Loc.t("%s: %d im Flughafen, %d unterwegs\nKlick: eine auswählen, Umschalt+Klick: alle dieses Typs") % [GameData.unit_name(type_id), info["parked"], total - int(info["parked"])]
+	var ids: Array = info["ids"].duplicate()
+	var button := _add_icon_button(GameData.icon_for(type_id, "air"), tip, _select_assigned.bind(ids), 46)
+	button.reparent(row)
+	button.set_meta("no_caption", true)
+	var count := Label.new()
+	count.text = "%d/%d" % [info["parked"], total]
+	count.add_theme_font_size_override("font_size", 13)
+	count.add_theme_color_override("font_outline_color", Color.BLACK)
+	count.add_theme_constant_override("outline_size", 5)
+	count.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	button.add_child(count)
+	count.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+
+
+func _add_airport_panel(airport_id: int, trainable: Array) -> void:
+	"""Links die zugewiesenen Maschinen mit Sammelpunkten, rechts die Baumoeglichkeiten."""
+	w.buttons_box.columns = 3
+	var owned := VBoxContainer.new()
+	var build := VBoxContainer.new()
+	w.buttons_box.add_child(owned)
+	w.buttons_box.add_child(VSeparator.new())
+	w.buttons_box.add_child(build)
+	var assigned := _assigned_planes(airport_id)
+	if String(w.entities.get(airport_id, {}).get("type", "")) in w.CARRIERS:
+		_panel_title(owned, Loc.t("Auf dem Träger: %d von %d") % [w.flight_sys._based_at(airport_id), w.CARRIER_SLOTS])
+	else:
+		_panel_title(owned, Loc.t("Im Flughafen (da/gesamt)"))
+	_panel_title(build, Loc.t("Bauen"))
+	var flying := func(i): return float(GameData.units[i].get("flight_time", 0.0)) > 0.0
+	var classes: Array = ["fighter"] if String(w.entities.get(airport_id, {}).get("type", "")) in w.CARRIERS else w.AIR_CLASSES
+	for air_class in classes:
+		var left := _panel_row(owned)
+		var goal := _add_button(Loc.t("Ziel %s") % Loc.t(w.AIR_CLASS_NAMES[air_class]), w.flight_sys._start_air_rally.bind(String(air_class)))
+		goal.reparent(left)
+		goal.custom_minimum_size = Vector2(170, 40)
+		for type_id in assigned.keys():
+			if w._air_class(String(type_id)) == air_class:
+				_add_assigned_button(left, String(type_id), assigned[type_id])
+		var right := _panel_row(build)
+		var name_label := Label.new()
+		name_label.text = Loc.t(w.AIR_CLASS_NAMES[air_class])
+		name_label.custom_minimum_size = Vector2(110, 0)
+		right.add_child(name_label)
+		for unit_id in trainable.filter(flying):
+			if w._air_class(String(unit_id)) == air_class:
+				_add_train_button(String(unit_id))
+				w.buttons_box.get_child(w.buttons_box.get_child_count() - 1).reparent(right)
+	var helicopters: Array = trainable.filter(func(i): return not flying.call(i))
+	if not helicopters.is_empty():
+		var right := _panel_row(build)
+		var name_label := Label.new()
+		name_label.text = Loc.t("Hubschrauber")
+		name_label.custom_minimum_size = Vector2(110, 0)
+		right.add_child(name_label)
+		for unit_id in helicopters:
+			_add_train_button(String(unit_id))
+			w.buttons_box.get_child(w.buttons_box.get_child_count() - 1).reparent(right)
+	var actions := _panel_row(owned)
+	for entry in [[Loc.t("Alle starten"), w._on_launch_all], [Loc.t("Ziele löschen"), w.flight_sys._clear_air_rallies]]:
+		var action := _add_button(entry[0], entry[1])
+		action.reparent(actions)
+
+
+func _add_button(text: String, callback: Callable, type_id: String = "", role: String = "") -> Button:
+	var button := Button.new()
+	button.text = text
+	button.custom_minimum_size = Vector2(0, 34)
+	button.add_theme_font_size_override("font_size", 16)
+	if not type_id.is_empty():
+		UiSkinScript.add_icon(button, type_id, role)
+	button.pressed.connect(func():
+		AudioManager.play_ui("click")
+		callback.call()
+	)
+	w.buttons_box.add_child(button)
+	return button
+
+
+func _add_icon_button(icon: Texture2D, tooltip: String, callback: Callable, size: int = 46) -> Button:
+	"""Baumenue-Knopf: nur Symbol, Text im Tooltip."""
+	var button := Button.new()
+	button.custom_minimum_size = Vector2(size, size)
+	button.text = ""
+	button.tooltip_text = tooltip
+	if icon != null:
+		button.icon = icon
+		button.expand_icon = true
+		button.add_theme_constant_override("icon_max_width", size - 8)
+	button.pressed.connect(func():
+		AudioManager.play_ui("click")
+		callback.call()
+	)
+	w.buttons_box.add_child(button)
+	return button
+
+
+func _label_duplicate_icons() -> void:
+	"""Knoepfe mit gleichem Symbol bekommen eine Kurzbeschriftung."""
+	var seen := {}
+	for child in w.buttons_box.find_children("*", "Button", true, false):
+		if child.icon != null and not child.is_queued_for_deletion() and not child.has_meta("no_caption"):
+			if not seen.has(child.icon):
+				seen[child.icon] = []
+			seen[child.icon].append(child)
+	for list in seen.values():
+		if list.size() < 2:
+			continue
+		for button in list:
+			if button.has_node("Caption"):
+				continue
+			var label := Label.new()
+			label.name = "Caption"
+			label.text = String(button.tooltip_text).get_slice("\n", 0).left(7)
+			label.add_theme_font_size_override("font_size", 14)
+			label.add_theme_color_override("font_outline_color", Color.BLACK)
+			label.add_theme_constant_override("outline_size", 5)
+			label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			label.clip_text = true
+			button.add_child(label)
+			label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+
+
+func _building_icon(type_id: String) -> Texture2D:
+	return GameData.icon_for(type_id, "building")
+
+
+func _first_selected_building() -> int:
+	for raw_id in w.selected:
+		var id := int(raw_id)
+		if not w.entities.has(id):
+			continue
+		if String(w.entities[id].get("kind", "")) == "building" or String(w.entities[id].get("type", "")) in w.CARRIERS:
+			return id
+	return 0
+
+
+func _cost_text(cost: Dictionary) -> String:
+	var parts: Array = []
+	for key in w.RESOURCE_KEYS:
+		if cost.has(key):
+			parts.append("%d %s" % [int(cost[key]), Loc.t("res_" + key)])
+	return ", ".join(parts)
+
+
+func _refresh_hud() -> void:
+	_update_group_bar()
+	if w.hud_labels.is_empty():
+		return
+	var local: Dictionary = w.players.get(w.local_id, {})
+	if local.is_empty():
+		local = {
+			"food": 0, "wood": 0, "gold": 0, "stone": 0, "iron": 0,
+			"pop": 0, "pop_cap": 0, "epoch": 1,
+		}
+	AudioManager.play_epoch_music(int(local.get("epoch", 1)))
+	w.hud_labels["food"].text = "%s: %d" % [Loc.t("res_food"), int(local.get("food", 0))]
+	w.hud_labels["wood"].text = "%s: %d" % [Loc.t("res_wood"), int(local.get("wood", 0))]
+	w.hud_labels["gold"].text = "%s: %d" % [Loc.t("res_gold"), int(local.get("gold", 0))]
+	w.hud_labels["stone"].text = "%s: %d" % [Loc.t("res_stone"), int(local.get("stone", 0))]
+	w.hud_labels["iron"].text = "%s: %d" % [Loc.t("res_iron"), int(local.get("iron", 0))]
+	w.hud_labels["pop"].text = "%s: %d/%d" % [Loc.t("res_pop"), int(local.get("pop", 0)), int(local.get("pop_cap", 0))]
+	w.hud_labels["epoch"].text = "%s: %s" % [
+		Loc.t("res_epoch"),
+		GameData.epoch_name(int(local.get("epoch", 1))),
+	]
+	_update_selected_label()
+
+
+func _update_selected_label() -> void:
+	if w.selected_label == null:
+		return
+	if w.selected.is_empty():
+		w.selected_label.text = Loc.t("hud_nothing_selected")
+		return
+	var counts := {}
+	for raw_id in w.selected:
+		var id := int(raw_id)
+		var entity: Dictionary = w.entities.get(id, {})
+		var type_id := String(entity.get("type", ""))
+		if type_id.is_empty():
+			continue
+		counts[type_id] = int(counts.get(type_id, 0)) + 1
+	var parts: Array = []
+	for type_id in counts.keys():
+		var name := GameData.building_name(type_id)
+		if GameData.units.has(type_id):
+			name = GameData.unit_name(type_id)
+		parts.append("%s x%d" % [name, int(counts[type_id])])
+	var player: Dictionary = w.players.get(w.local_id, {})
+	if not player.get("research", {}).is_empty():
+		parts.append(Loc.t("hud_researching"))
+	if float(player.get("advancing", 0.0)) > 0.0:
+		parts.append(Loc.t("hud_advancing"))
+	w.selected_label.text = " · ".join(parts)
+
+
+func _update_group_bar() -> void:
+	"""Links am Rand: je belegte Gruppe 1-0 ein Knopf mit dem Symbol der ersten lebenden Einheit/des Gebaeudes."""
+	if w.group_bar == null:
+		return
+	var entries: Array = []
+	var signature := ""
+	for group in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]:
+		if not w.control_groups.has(group):
+			continue
+		var alive: Array = []
+		for raw_id in w.control_groups[group]:
+			if w.entities.has(int(raw_id)):
+				alive.append(int(raw_id))
+		if alive.is_empty():
+			continue
+		var leader: Dictionary = w.entities[alive[0]]
+		entries.append([group, leader, alive.size()])
+		signature += "%d:%s:%d;" % [group, String(leader.get("type", "")), alive.size()]
+	if signature == w.group_sig:
+		return
+	w.group_sig = signature
+	for child in w.group_bar.get_children():
+		w.group_bar.remove_child(child)
+		child.queue_free()
+	for entry in entries:
+		var group: int = entry[0]
+		var leader: Dictionary = entry[1]
+		var button := Button.new()
+		button.focus_mode = Control.FOCUS_NONE
+		button.custom_minimum_size = Vector2(92, 38)
+		button.text = "%d  x%d" % [group % 10, entry[2]]
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		var role := "building" if String(leader.get("kind", "")) == "building" else String(leader.get("role", ""))
+		var icon := GameData.icon_for(String(leader.get("type", "")), role)
+		if icon != null:
+			button.icon = icon
+			button.expand_icon = true
+			button.add_theme_constant_override("icon_max_width", 30)
+		button.tooltip_text = Loc.t("Gruppe %d: %d Einheiten, Klick wählt aus, zweiter Klick springt hin") % [group % 10, entry[2]]
+		button.pressed.connect(func():
+			AudioManager.play_ui("click")
+			w._recall_group(group))
+		w.group_bar.add_child(button)

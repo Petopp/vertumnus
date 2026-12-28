@@ -1,0 +1,81 @@
+extends Node
+# Prueft die Gruppenleiste am linken Rand (Strg/Opt/Cmd+Zahl, Taste 0, Klick, Flughaefen gemeinsam).
+
+var main: Node
+var world: Node
+var bad := 0
+
+
+func _ready() -> void:
+	if get_tree().root.has_meta("gruppen"):
+		queue_free()
+		return
+	get_tree().root.set_meta("gruppen", true)
+	_start.call_deferred()
+
+
+func _start() -> void:
+	main = get_parent().get_parent()
+	var tree := get_tree()
+	get_parent().remove_child(self)
+	tree.root.add_child(self)
+	_run()
+
+
+func _frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+
+func _check(label: String, ok: bool, extra: String = "") -> void:
+	if not ok:
+		bad += 1
+	print("T ", "ok    " if ok else "FEHLER", " ", label, " ", extra)
+
+
+func _key(code: int, ctrl: bool = false, alt: bool = false) -> void:
+	var press := InputEventKey.new()
+	press.keycode = code
+	press.pressed = true
+	press.ctrl_pressed = ctrl
+	press.alt_pressed = alt
+	world._unhandled_input(press)
+
+
+func _run() -> void:
+	while main.world == null or not main.world.setup_done:
+		await get_tree().process_frame
+	world = main.world
+	for pid in world.players.keys():
+		world.players[pid]["ai"] = false
+	var me: int = world.local_id
+	var units: Array = []
+	for id in world.entities:
+		var e: Dictionary = world.entities[id]
+		if e.get("kind") == "unit" and int(e.get("owner", -1)) == me:
+			units.append(int(id))
+	_check("eigene Einheiten da", units.size() >= 2, str(units.size()))
+	world.selected.assign([units[0], units[1]])
+	_key(KEY_1, true)
+	world.selected.assign([units[1]])
+	_key(KEY_0, false, true)
+	await _frames(2)
+	world._update_group_bar()
+	_check("zwei Gruppenknoepfe", world.group_bar.get_child_count() == 2, str(world.group_bar.get_child_count()))
+	var first: Button = world.group_bar.get_child(0)
+	var second: Button = world.group_bar.get_child(1)
+	_check("Reihenfolge 1 dann 0", first.text.begins_with("1") and second.text.begins_with("0"), first.text + " / " + second.text)
+	_check("Symbol der fuehrenden Einheit", first.icon != null, str(first.icon))
+	world.selected.clear()
+	first.pressed.emit()
+	_check("Klick waehlt Gruppe 1", world.selected.size() == 2, str(world.selected))
+	world.selected.clear()
+	_key(KEY_0)
+	_check("Taste 0 ruft Gruppe 10 ab", world.selected == [units[1]], str(world.selected))
+	# Tod der fuehrenden Einheit: naechste fuehrt
+	world.entities.erase(units[0])
+	world.group_sig = ""
+	world._update_group_bar()
+	_check("Gruppe 1 hat nur noch eine Einheit", world.group_bar.get_child(0).text.ends_with("x1"), world.group_bar.get_child(0).text)
+	print("T Fehler gesamt ", bad)
+	QuitGuard.shutdown()

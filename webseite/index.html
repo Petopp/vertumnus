@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vertumnus – Reiche im Wandel</title>
+<meta name="description" content="Vertumnus ist ein 3D-Echtzeitstrategiespiel: Führe dein Volk durch 15 Epochen, von der Altsteinzeit bis in die Raumfahrtzeit.">
+<meta property="og:title" content="Vertumnus – Reiche im Wandel">
+<meta property="og:description" content="Vertumnus ist ein 3D-Echtzeitstrategiespiel: Führe dein Volk durch 15 Epochen, von der Altsteinzeit bis in die Raumfahrtzeit.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://vertumnus.petop.eu/bilder/vorschau.jpg">
+<meta property="og:url" content="https://vertumnus.petop.eu/">
+<link rel="canonical" href="https://vertumnus.petop.eu/">
+<link rel="alternate" hreflang="de" href="https://vertumnus.petop.eu/">
+<link rel="alternate" hreflang="en" href="https://vertumnus.petop.eu/en/">
+<link rel="alternate" hreflang="fr" href="https://vertumnus.petop.eu/fr/">
+<link rel="alternate" hreflang="es" href="https://vertumnus.petop.eu/es/">
+<link rel="alternate" hreflang="x-default" href="https://vertumnus.petop.eu/en/">
+<meta name="theme-color" content="#14180f">
+<link rel="icon" href="bilder/symbol.png">
+<link rel="preload" href="schrift/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<a class="sprung" href="#epochen">Zum Inhalt</a>
+
+<header class="auftakt">
+  <img class="tal" src="bilder/flusstal.webp" width="1672" height="941" alt="Ein Flusstal im Abendlicht: vorn eine Höhle mit Lagerfeuer, dahinter Tempel, Burg, Renaissancestadt, Fabrik, Hochhäuser und eine Stadt der Zukunft">
+  <nav aria-label="Hauptmenü">
+    <a class="marke" href="./"><img src="bilder/symbol.png" width="40" height="40" alt="">Vertumnus</a>
+    <div class="wege"><a href="#epochen">Epochen</a><a href="#spiel">Das Spiel</a><a href="#mehrspieler">Mehrspieler</a><a href="#download">Download</a></div>
+    <div class="sprachen" role="group" aria-label="Sprache"><a href="./" lang="de" hreflang="de" aria-label="Deutsch" aria-current="page">DE</a><a href="en/" lang="en" hreflang="en" aria-label="English">EN</a><a href="fr/" lang="fr" hreflang="fr" aria-label="Français">FR</a><a href="es/" lang="es" hreflang="es" aria-label="Español">ES</a></div>
+  </nav>
+  <div class="titel">
+    <h1>Vertumnus</h1>
+    <p class="unter">Reiche im Wandel</p>
+    <p>Echtzeitstrategie in 3D. Du beginnst mit ein paar Bürgern am Lagerfeuer und führst dein Volk durch 15 Epochen bis in die Raumfahrtzeit.</p>
+    <p class="knoepfe"><a class="knopf" href="https://github.com/Petopp/vertumnus">Download auf GitHub</a><a class="knopf leise" href="#epochen">Epochen ansehen</a></p>
+  </div>
+</header>
+
+<main>
+<section id="epochen" class="band epochen">
+  <div class="innen">
+    <h2>Sieh deinem Reich beim Wachsen zu</h2>
+    <p class="vorspann">Mit jeder Epoche verändern sich Gebäude, Einheiten und Werkzeuge. Zieh den Regler und wähle ein Volk: So sieht seine Stadt im Spiel aus.</p>
+
+    <div class="regler">
+      <p class="epoche" aria-live="polite"><span id="nummer">6</span><strong id="epochenname">Hochmittelalter</strong></p>
+      <label for="zeit" class="nur-vorlesen">Epoche</label>
+      <input id="zeit" type="range" min="1" max="15" value="6" step="1" aria-valuetext="Epoche 6, Hochmittelalter">
+      <p class="enden" aria-hidden="true"><span>Altsteinzeit</span><span>Raumfahrtzeit</span></p>
+    </div>
+
+    <div class="stadt" id="stadt">
+      <figure><img src="bilder/bau/house_06.jpg" width="400" height="320" alt=""><figcaption>Haus</figcaption></figure>
+      <figure><img src="bilder/bau/capitol_06.jpg" width="400" height="320" alt=""><figcaption>Hauptstadt</figcaption></figure>
+      <figure><img src="bilder/bau/barracks_06.jpg" width="400" height="320" alt=""><figcaption>Kaserne</figcaption></figure>
+    </div>
+    <p class="neu"><b>Neu in dieser Epoche:</b> <span id="neu">Ritter, Langbogenschützen, Trebuchets und Koggen</span></p>
+
+    <div class="voelker" id="voelker" role="group" aria-label="Volk wählen"></div>
+    <p class="volk" id="volk" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="flotte">
+  <div class="band"><div class="innen">
+    <h2>Vom Floß bis zum Superträger</h2>
+    <dl>
+      <div><dt>Einheiten</dt><dd>182</dd></div>
+      <div><dt>Gebäude</dt><dd>26</dd></div>
+      <div><dt>Forschungen</dt><dd>57</dd></div>
+      <div><dt>Völker</dt><dd>12</dd></div>
+    </dl>
+  </div></div>
+  <div class="schiffe"><img src="bilder/schiffe.webp" width="1900" height="1068" loading="lazy" alt="48 Schiffe aus dem Spiel, von Flößen über Galeeren und Segelschiffe bis zu Flugzeugträgern und U-Booten"></div>
+</section>
+
+<section id="spiel" class="band spiel">
+  <div class="innen">
+    <div class="bild"><img src="bilder/see.webp" width="1360" height="700" loading="lazy" alt="Szene aus dem Spiel: Schiffe verschiedener Epochen vor einer Küste"></div>
+    <div class="spalten">
+      <div>
+        <h2>Klassische Strategie, moderne Bedienung</h2>
+        <p>Vertumnus sieht aus wie die großen Strategiespiele um die Jahrtausendwende und steuert sich wie eines von heute.</p>
+        <h3>Wirtschaft</h3>
+        <p>Bürger sammeln Nahrung, Holz, Stein, Gold und Eisen. Damit baust du, forschst du und steigst in die nächste Epoche auf.</p>
+        <h3>Kampf</h3>
+        <p>Zu Land, zu Wasser und in der Luft hat jede Truppe Stärken und Schwächen. Pikeniere halten Ritter auf, gegen Panzer brauchst du anderes.</p>
+        <h3>Gegner</h3>
+        <p>Spiele allein gegen Computergegner oder mit Freunden. Karte, Epochen, Teams und Regeln stellst du selbst ein.</p>
+        <h3>Sprachen</h3>
+        <p>Texte und Einheitenstimmen gibt es auf Deutsch, Englisch, Französisch und Spanisch.</p>
+      </div>
+      <div class="tasten">
+        <h3>Die wichtigsten Griffe</h3>
+        <dl>
+          <div><dt>Ziehen</dt><dd>Mehrere Einheiten auswählen</dd></div>
+          <div><dt>Doppelklick</dt><dd>Alle gleichen Einheiten im Bild</dd></div>
+          <div><dt>Rechtsklick</dt><dd>Bewegen, sammeln, bauen, angreifen</dd></div>
+          <div><dt><kbd>Umschalt</kbd> + Rechtsklick</dt><dd>Wegpunkte aneinanderreihen</dd></div>
+          <div><dt><kbd>A</kbd> + Rechtsklick</dt><dd>Vorrücken und unterwegs angreifen</dd></div>
+          <div><dt><kbd>B</kbd></dt><dd>Baumenü der Bürger</dd></div>
+          <div><dt><kbd>.</kbd></dt><dd>Nächster freier Bürger</dd></div>
+          <div><dt><kbd>Strg</kbd> + <kbd>1</kbd> bis <kbd>9</kbd></dt><dd>Gruppe festlegen</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mehrspieler" class="band mehrspieler">
+  <div class="innen">
+    <h2>Bis zu acht Spieler in einer Partie</h2>
+    <div class="spalten">
+      <div>
+        <h3>Im selben Netz</h3>
+        <p>Einer erstellt das Spiel, die anderen treten mit seiner IP-Adresse bei. Alle brauchen dieselbe Spielversion. Freie Plätze können Computergegner übernehmen.</p>
+      </div>
+      <div>
+        <h3>Über das Internet</h3>
+        <p>Der Gastgeber bekommt einen kurzen Code und schickt ihn seinen Freunden. Vertumnus bringt euch zusammen, ohne Einstellungen am Router.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="band download">
+  <div class="innen">
+    <div>
+      <h2>Vertumnus herunterladen</h2>
+      <p>Das Spiel und alle Neuigkeiten findest du auf GitHub. Dort kannst du auch Fehler melden und Ideen vorschlagen.</p>
+      <p class="knoepfe"><a class="knopf" href="https://github.com/Petopp/vertumnus">Zu Vertumnus auf GitHub</a></p>
+      <p class="adresse">github.com/Petopp/vertumnus</p>
+    </div>
+    <div>
+      <h3>Läuft auf</h3>
+      <p>Windows, macOS und Linux. Entwickelt und getestet wird auf dem Mac, Rückmeldungen zu Windows und Linux helfen deshalb besonders.</p>
+      <h3>Stand</h3>
+      <p>Vertumnus ist in Entwicklung. Spielwerte und Aussehen können sich noch ändern.</p>
+      <h3>Mit KI entstanden</h3>
+      <p>Programmcode, 3D-Modelle, Bilder, Stimmen und Menümusik von Vertumnus sind mit Hilfe von künstlicher Intelligenz entstanden, diese Webseite auch.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="innen">
+    <p>Vertumnus ist der römische Gott des Wandels.</p>
+    <p>Gebaut mit Godot. Einige Figuren und Geräusche stammen aus 0 A.D. (© Wildfire Games, CC BY-SA 3.0, Figuren verändert).</p>
+    <p class="verweise"><a href="https://github.com/Petopp/vertumnus">GitHub</a><a href="https://www.petop.eu/impressum">Impressum</a></p>
+  </div>
+</footer>
+<script type="application/json" id="daten">{"wurzel": "", "epochen": [["Altsteinzeit", "Keulenkämpfer und Steinschleuderer"], ["Jungsteinzeit", "Speerkämpfer, Mauerbrecher, Kriegsflöße, Bauernhöfe und Mauern"], ["Bronzezeit", "Reiter, Bogenschützen, Speerwerfer, Galeeren und Festungen"], ["Antike", "Phalanx, Streitwagen, Kriegselefanten, Katapulte und Trieren"], ["Frühmittelalter", "Wikinger, Kataphrakte, Armbrustschützen und Dromonen"], ["Hochmittelalter", "Ritter, Langbogenschützen, Trebuchets und Koggen"], ["Renaissance", "Arkebusiere, Pikeniere, Kürassiere und Galeonen"], ["Barock", "Musketiere, Bronzekanonen, Fregatten und Linienschiffe"], ["Industrialisierung", "Grenadiere, Dragoner, Dreidecker und Korvetten"], ["Erster Weltkrieg", "Maschinengewehre, erste Panzer, Doppeldecker, U-Boote und Flughäfen"], ["Zweiter Weltkrieg", "Sherman, Spitfire, B-17 und Flugzeugträger"], ["Kalter Krieg", "Leopard, F-15, Kampfhubschrauber und Aufklärungsdrohnen"], ["Digitalzeit", "Tarnkappenflugzeuge, Laserpanzer, Kampfläufer und Angriffsdrohnen"], ["Robotikzeit", "Drohnenschwärme, Raumjäger, Antimaterieläufer und Laserabwehr"], ["Raumfahrtzeit", "Raumdock und Raumturm"]], "regionen": {"": "im Stil Mitteleuropas", "mediterranean__": "im Stil des Mittelmeerraums", "central_asia__": "im Stil Zentralasiens", "east_asia__": "im Stil Ostasiens", "north_america__": "im Stil Nordamerikas"}, "voelker": [["mediterranean__", "Rom", "Schwertkämpfer, Belagerungswaffen und Landwirtschaft"], ["mediterranean__", "Griechenland", "Speerkämpfer, Galeeren und schnelle Forschung"], ["mediterranean__", "Spanien", "Fregatten, Goldabbau und günstigere Epochenaufstiege"], ["mediterranean__", "Osmanisches Reich", "Feldkanonen, Belagerungswaffen und Steinabbau"], ["", "Großbritannien", "Schlachtschiffe, Bogenschützen und Fischfang"], ["", "Frankreich", "schnelle Lanzenreiter, Feldkanonen und robuste Gebäude"], ["", "Deutschland", "Panzer, Eisenabbau und schnelles Bauen"], ["", "Ukraine", "Landwirtschaft, wehrhafte Bürger und weitreichende Schützen"], ["", "Europäische Union", "Kampfläufer, Jagdflugzeuge und günstige Gebäude"], ["central_asia__", "Mongolen", "berittene Schützen, Jagd und schnelle Bürger"], ["east_asia__", "China", "günstige Bogenschützen, Panzer und eine größere Bevölkerung"], ["north_america__", "Vereinigte Staaten", "Bomber, Goldabbau und schnelle Forschung"]], "volk": 4, "epoche": "Epoche", "haus": "Haus", "siedlung": "Siedlung", "zentrum": "Stadtzentrum", "hauptstadt": "Hauptstadt", "kaserne": "Kaserne", "volk_satz": "{volk}: baut {stil}. Stärken: {staerken}."}</script>
+<script src="seite.js"></script>
+</body>
+</html>

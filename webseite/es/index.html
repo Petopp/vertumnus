@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vertumnus – Reinos en transformación</title>
+<meta name="description" content="Vertumnus es un juego de estrategia en tiempo real en 3D: guía a tu pueblo a través de 15 épocas, del Paleolítico a la Era espacial.">
+<meta property="og:title" content="Vertumnus – Reinos en transformación">
+<meta property="og:description" content="Vertumnus es un juego de estrategia en tiempo real en 3D: guía a tu pueblo a través de 15 épocas, del Paleolítico a la Era espacial.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://vertumnus.petop.eu/bilder/vorschau.jpg">
+<meta property="og:url" content="https://vertumnus.petop.eu/es/">
+<link rel="canonical" href="https://vertumnus.petop.eu/es/">
+<link rel="alternate" hreflang="de" href="https://vertumnus.petop.eu/">
+<link rel="alternate" hreflang="en" href="https://vertumnus.petop.eu/en/">
+<link rel="alternate" hreflang="fr" href="https://vertumnus.petop.eu/fr/">
+<link rel="alternate" hreflang="es" href="https://vertumnus.petop.eu/es/">
+<link rel="alternate" hreflang="x-default" href="https://vertumnus.petop.eu/en/">
+<meta name="theme-color" content="#14180f">
+<link rel="icon" href="../bilder/symbol.png">
+<link rel="preload" href="../schrift/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../stil.css">
+</head>
+<body>
+<a class="sprung" href="#epochen">Ir al contenido</a>
+
+<header class="auftakt">
+  <img class="tal" src="../bilder/flusstal.webp" width="1672" height="941" alt="Un valle fluvial al atardecer: delante, una cueva con una hoguera; detrás, un templo, un castillo, una ciudad renacentista, una fábrica, rascacielos y una ciudad del futuro">
+  <nav aria-label="Menú principal">
+    <a class="marke" href="./"><img src="../bilder/symbol.png" width="40" height="40" alt="">Vertumnus</a>
+    <div class="wege"><a href="#epochen">Épocas</a><a href="#spiel">El juego</a><a href="#mehrspieler">Multijugador</a><a href="#download">Descargar</a></div>
+    <div class="sprachen" role="group" aria-label="Idioma"><a href="../" lang="de" hreflang="de" aria-label="Deutsch">DE</a><a href="../en/" lang="en" hreflang="en" aria-label="English">EN</a><a href="../fr/" lang="fr" hreflang="fr" aria-label="Français">FR</a><a href="../es/" lang="es" hreflang="es" aria-label="Español" aria-current="page">ES</a></div>
+  </nav>
+  <div class="titel">
+    <h1>Vertumnus</h1>
+    <p class="unter">Reinos en transformación</p>
+    <p>Estrategia en tiempo real en 3D. Empiezas con unos pocos ciudadanos junto a una hoguera y guías a tu pueblo a través de 15 épocas hasta la Era espacial.</p>
+    <p class="knoepfe"><a class="knopf" href="https://github.com/Petopp/vertumnus">Descargar en GitHub</a><a class="knopf leise" href="#epochen">Ver las épocas</a></p>
+  </div>
+</header>
+
+<main>
+<section id="epochen" class="band epochen">
+  <div class="innen">
+    <h2>Mira crecer tu reino</h2>
+    <p class="vorspann">Los edificios, las unidades y las herramientas cambian con cada época. Mueve el control y elige un pueblo: así se ve su ciudad en el juego.</p>
+
+    <div class="regler">
+      <p class="epoche" aria-live="polite"><span id="nummer">6</span><strong id="epochenname">Plena Edad Media</strong></p>
+      <label for="zeit" class="nur-vorlesen">Época</label>
+      <input id="zeit" type="range" min="1" max="15" value="6" step="1" aria-valuetext="Época 6, Plena Edad Media">
+      <p class="enden" aria-hidden="true"><span>Paleolítico</span><span>Era espacial</span></p>
+    </div>
+
+    <div class="stadt" id="stadt">
+      <figure><img src="../bilder/bau/house_06.jpg" width="400" height="320" alt=""><figcaption>Casa</figcaption></figure>
+      <figure><img src="../bilder/bau/capitol_06.jpg" width="400" height="320" alt=""><figcaption>Capitolio</figcaption></figure>
+      <figure><img src="../bilder/bau/barracks_06.jpg" width="400" height="320" alt=""><figcaption>Cuartel</figcaption></figure>
+    </div>
+    <p class="neu"><b>Novedades de esta época:</b> <span id="neu">caballeros, arqueros de arco largo, trabuquetes y cocas</span></p>
+
+    <div class="voelker" id="voelker" role="group" aria-label="Elegir un pueblo"></div>
+    <p class="volk" id="volk" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="flotte">
+  <div class="band"><div class="innen">
+    <h2>De la balsa al superportaaviones</h2>
+    <dl>
+      <div><dt>Unidades</dt><dd>182</dd></div>
+      <div><dt>Edificios</dt><dd>26</dd></div>
+      <div><dt>Tecnologías</dt><dd>57</dd></div>
+      <div><dt>Pueblos</dt><dd>12</dd></div>
+    </dl>
+  </div></div>
+  <div class="schiffe"><img src="../bilder/schiffe.webp" width="1900" height="1068" loading="lazy" alt="48 barcos del juego, desde balsas, galeras y veleros hasta portaaviones y submarinos"></div>
+</section>
+
+<section id="spiel" class="band spiel">
+  <div class="innen">
+    <div class="bild"><img src="../bilder/see.webp" width="1360" height="700" loading="lazy" alt="Escena del juego: barcos de distintas épocas frente a una costa"></div>
+    <div class="spalten">
+      <div>
+        <h2>Estrategia clásica, control moderno</h2>
+        <p>Vertumnus tiene el aspecto de los grandes juegos de estrategia de principios de los 2000 y se maneja como uno de hoy.</p>
+        <h3>Economía</h3>
+        <p>Los ciudadanos recogen comida, madera, piedra, oro y hierro. Con ello construyes, investigas y avanzas a la época siguiente.</p>
+        <h3>Combate</h3>
+        <p>En tierra, mar y aire, cada unidad tiene puntos fuertes y débiles. Los piqueros frenan a los caballeros; contra los tanques necesitas otra cosa.</p>
+        <h3>Rivales</h3>
+        <p>Juega solo contra el ordenador o con amigos. Tú eliges el mapa, las épocas, los equipos y las reglas.</p>
+        <h3>Idiomas</h3>
+        <p>Los textos y las voces de las unidades están en alemán, inglés, francés y español.</p>
+      </div>
+      <div class="tasten">
+        <h3>Los controles básicos</h3>
+        <dl>
+          <div><dt>Arrastrar</dt><dd>Seleccionar varias unidades</dd></div>
+          <div><dt>Doble clic</dt><dd>Todas las unidades iguales en pantalla</dd></div>
+          <div><dt>Clic derecho</dt><dd>Mover, recoger, construir, atacar</dd></div>
+          <div><dt><kbd>Mayús</kbd> + Clic derecho</dt><dd>Encadenar puntos de ruta</dd></div>
+          <div><dt><kbd>A</kbd> + Clic derecho</dt><dd>Avanzar y atacar por el camino</dd></div>
+          <div><dt><kbd>B</kbd></dt><dd>Menú de construcción de los ciudadanos</dd></div>
+          <div><dt><kbd>.</kbd></dt><dd>Siguiente ciudadano libre</dd></div>
+          <div><dt><kbd>Ctrl</kbd> + <kbd>1</kbd> a <kbd>9</kbd></dt><dd>Asignar un grupo</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mehrspieler" class="band mehrspieler">
+  <div class="innen">
+    <h2>Hasta ocho jugadores por partida</h2>
+    <div class="spalten">
+      <div>
+        <h3>En la misma red</h3>
+        <p>Un jugador crea la partida y los demás se unen con su dirección IP. Todos necesitan la misma versión del juego. El ordenador puede ocupar los puestos libres.</p>
+      </div>
+      <div>
+        <h3>Por Internet</h3>
+        <p>El anfitrión recibe un código corto y se lo envía a sus amigos. Vertumnus os conecta, sin tocar la configuración del router.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="band download">
+  <div class="innen">
+    <div>
+      <h2>Descargar Vertumnus</h2>
+      <p>Encontrarás el juego y todas las novedades en GitHub. Allí también puedes informar de errores y proponer ideas.</p>
+      <p class="knoepfe"><a class="knopf" href="https://github.com/Petopp/vertumnus">Vertumnus en GitHub</a></p>
+      <p class="adresse">github.com/Petopp/vertumnus</p>
+    </div>
+    <div>
+      <h3>Funciona en</h3>
+      <p>Windows, macOS y Linux. Se desarrolla y se prueba en Mac, así que los comentarios sobre Windows y Linux ayudan mucho.</p>
+      <h3>Estado</h3>
+      <p>Vertumnus está en desarrollo. El equilibrio y el aspecto aún pueden cambiar.</p>
+      <h3>Creado con IA</h3>
+      <p>El código, los modelos 3D, las imágenes, las voces y la música del menú de Vertumnus se han creado con ayuda de la inteligencia artificial, igual que esta web.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="innen">
+    <p>Vertumno es el dios romano del cambio.</p>
+    <p>Creado con Godot. Algunos personajes y sonidos proceden de 0 A.D. (© Wildfire Games, CC BY-SA 3.0, personajes modificados).</p>
+    <p class="verweise"><a href="https://github.com/Petopp/vertumnus">GitHub</a><a href="https://www.petop.eu/impressum">Aviso legal</a></p>
+  </div>
+</footer>
+<script type="application/json" id="daten">{"wurzel": "../", "epochen": [["Paleolítico", "garroteros y arrojadores de piedras"], ["Neolítico", "lanceros, rompemuros, balsas de guerra, granjas y murallas"], ["Edad del Bronce", "caballería, arqueros, lanzadores de jabalina, galeras y fortalezas"], ["Antigüedad", "falanges, carros, elefantes de guerra, catapultas y trirremes"], ["Alta Edad Media", "vikingos, catafractos, ballesteros y dromones"], ["Plena Edad Media", "caballeros, arqueros de arco largo, trabuquetes y cocas"], ["Renacimiento", "arcabuceros, piqueros, coraceros y galeones"], ["Barroco", "mosqueteros, cañones de bronce, fragatas y navíos de línea"], ["Industrialización", "granaderos, dragones, navíos de tres puentes y corbetas"], ["Primera Guerra Mundial", "ametralladoras, los primeros tanques, biplanos, submarinos y aeropuertos"], ["Segunda Guerra Mundial", "Sherman, Spitfire, B-17 y portaaviones"], ["Guerra Fría", "Leopard, F-15, helicópteros de combate y drones de reconocimiento"], ["Era digital", "aviones furtivos, tanques láser, andadores de combate y drones de ataque"], ["Era robótica", "enjambres de drones, cazas espaciales, andadores de antimateria y defensa láser"], ["Era espacial", "muelle espacial y torreta espacial"]], "regionen": {"": "al estilo de Europa Central", "mediterranean__": "al estilo mediterráneo", "central_asia__": "al estilo de Asia Central", "east_asia__": "al estilo de Asia Oriental", "north_america__": "al estilo norteamericano"}, "voelker": [["mediterranean__", "Roma", "espadachines, armas de asedio y agricultura"], ["mediterranean__", "Grecia", "lanceros, galeras e investigación rápida"], ["mediterranean__", "España", "fragatas, minería de oro y avances de época más baratos"], ["mediterranean__", "Imperio otomano", "cañones de campaña, armas de asedio y extracción de piedra"], ["", "Gran Bretaña", "acorazados, arqueros y pesca"], ["", "Francia", "lanceros a caballo rápidos, cañones de campaña y edificios resistentes"], ["", "Alemania", "tanques, minería de hierro y construcción rápida"], ["", "Ucrania", "agricultura, ciudadanos combativos y tiradores de largo alcance"], ["", "Unión Europea", "andadores de combate, cazas y edificios baratos"], ["central_asia__", "Mongoles", "arqueros a caballo, caza y ciudadanos rápidos"], ["east_asia__", "China", "arqueros y tanques baratos y mayor población"], ["north_america__", "Estados Unidos", "bombarderos, minería de oro e investigación rápida"]], "volk": 4, "epoche": "Época", "haus": "Casa", "siedlung": "Asentamiento", "zentrum": "Centro urbano", "hauptstadt": "Capitolio", "kaserne": "Cuartel", "volk_satz": "{volk}: construye {stil}. Puntos fuertes: {staerken}."}</script>
+<script src="../seite.js"></script>
+</body>
+</html>

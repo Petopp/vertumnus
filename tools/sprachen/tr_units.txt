@@ -1,0 +1,152 @@
+culverin_cannon||Couleuvrine|Culebrina
+basilisk_cannon||Basilic|Basilisco
+bombard||Bombarde|Bombarda
+bronze_cannon||Canon de bronze|Cañón de bronce
+serpentine_cannon||Serpentine|Serpentina
+57mm_at_gun||Canon antichar de 57 mm|Cañón antitanque de 57 mm
+howitzer_cannon||Obusier|Obús
+artillery||Artillerie|Artillería
+120mm_at_gun||Canon antichar de 120 mm|Cañón antitanque de 120 mm
+stone_thrower||Lance-pierres|Lanzapiedras
+catapult||Catapulte|Catapulta
+ram||Bélier|Ariete
+ballista||Baliste|Balista
+trebuchet||Trébuchet|Trabuquete
+heavy_ram||Bélier lourd|Ariete pesado
+horseman||Cavalier|Jinete
+bronze_cavalry||Cavalerie de bronze|Caballería de bronce
+war_elephant||Éléphant de guerre|Elefante de guerra
+cataphract||Cataphracte|Catafracto
+persian_cavalry||Cavalerie perse|Caballería persa
+knight||Chevalier|Caballero
+cuirassier||Cuirassier|Coracero
+carabineer|Karabinier|Carabinier|Carabinero
+dragoon||Dragon|Dragón
+imperial_cuirassier||Cuirassier impérial|Coracero imperial
+arquebus||Arquebusier|Arcabucero
+musketeer||Mousquetaire|Mosquetero
+halberdier||Hallebardier|Alabardero
+sharpshooter||Tireur d'élite|Tirador de élite
+hand_cannoneer||Canonnier à main|Artillero de mano
+elite_guard||Garde d'élite|Guardia de élite
+grenadier||Grenadier|Granadero
+partisan||Partisan|Partisano
+doughboy||Fantassin|Soldado de infantería
+grenade_launcher||Lance-grenades|Lanzagranadas
+sniper||Franc-tireur|Francotirador
+trench_mortar||Mortier de tranchée|Mortero de trinchera
+machine_gun||Mitrailleuse|Ametralladora
+marine||Fusilier marin|Infante de marina
+bazooka||Bazooka|Bazuca
+flame_thrower||Lance-flammes|Lanzallamas
+stinger_soldier||Soldat Stinger|Soldado Stinger
+heavy_mortar||Mortier lourd|Mortero pesado
+sentinel||Sentinelle|Centinela
+guardian||Gardien|Guardián
+club_man||Homme au gourdin|Garrotero
+rock_thrower||Lanceur de pierres|Arrojador de piedras
+spear_man||Lancier|Lancero
+mace_man|Streitkolbenkämpfer|Massier|Macero
+short_sword|Kurzschwertkämpfer|Épéiste à glaive|Espadachín de espada corta
+phalanx||Phalange|Falange
+barbarian||Barbare|Bárbaro
+viking||Viking|Vikingo
+long_sword||Épéiste à épée longue|Espadachín de espada larga
+pike_man||Piquier|Piquero
+slinger||Frondeur|Hondero
+simple_bowman||Archer simple|Arquero simple
+javelin_thrower||Lanceur de javelot|Lanzador de jabalina
+chariot_archer||Archer sur char|Arquero en carro
+elephant_archer||Archer sur éléphant|Arquero en elefante
+composite_bow||Archer à arc composite|Arquero de arco compuesto
+pilum||Porteur de pilum|Lanzador de pilum
+cross_bow|Armbrustschütze|Arbalétrier|Ballestero
+cavalry_archer||Archer monté|Arquero a caballo
+long_bow||Archer à arc long|Arquero de arco largo
+citizen||Citoyen|Ciudadano
+fishing_raft|Fischerfloß|Radeau de pêche|Balsa de pesca
+transport_raft|Transportfloß|Radeau de transport|Balsa de transporte
+war_raft|Kriegsfloß|Radeau de guerre|Balsa de guerra
+transport_copper|Frachtboot|Barque de charge|Barca de carga
+frigate_copper|Ruderboot|Barque à rames|Bote de remos
+battleship_copper|Großes Kriegsboot|Grande barque de guerre|Gran barca de guerra
+galley_copper|Leichte Galeere|Galère légère|Galera ligera
+fishing_boat_bronze|Fischerboot|Bateau de pêche|Barco de pesca
+frigate_bronze|Bireme|Birème|Birreme
+battleship_bronze|Quinquereme|Quinquérème|Quinquerreme
+galley_bronze|Triere|Trière|Trirreme
+transport_bronze|Frachtsegler|Voilier de charge|Velero de carga
+frigate_byzantine|Wachsegler|Voilier de garde|Velero de guardia
+battleship_byzantine|Große Dromone|Grand dromon|Gran dromón
+galley_byzantine|Dromone|Dromon|Dromón
+frigate_middle|Kogge|Cogue|Coca
+battleship_middle|Karacke|Caraque|Carraca
+galley_middle|Kriegsgaleere|Galère de guerre|Galera de guerra
+frigate_renaissance|Karavelle|Caravelle|Carabela
+galleon_renaissance|Galeone|Galion|Galeón
+fishing_boat_imperial|Fischkutter|Cotre de pêche|Cúter de pesca
+transport_imperial|Handelssegler|Navire marchand|Navío mercante
+frigate_imperial|Fregatte|Frégate|Fragata
+battleship_imperial|Linienschiff|Vaisseau de ligne|Navío de línea
+galleon_imperial|Schwere Galeone|Galion lourd|Galeón pesado
+gunboat_cruiser||Canonnière|Cañonero
+frigate_royal|Schwere Fregatte|Frégate lourde|Fragata pesada
+battleship_royal|Dreidecker|Trois-ponts|Navío de tres puentes
+galleon_royal|Korvette|Corvette|Corbeta
+transport_atomic|Truppentransporter|Transport de troupes|Transporte de tropas
+dardo_cruiser|Dardo-Kreuzer|Croiseur Dardo|Crucero Dardo
+u_boat|U-Boot|Sous-marin U-Boot|Submarino U-Boot
+fishing_boat_trawler|Fischtrawler|Chalutier|Barco arrastrero
+enterprise_carrier|Flugzeugträger Enterprise|Porte-avions Enterprise|Portaaviones Enterprise
+fishing_boat_digital|Fangschiff|Navire-usine|Buque factoría
+helicopter_transport|Transporthubschrauber|Hélicoptère de transport|Helicóptero de transporte
+helicopter_gunship|Kampfhubschrauber|Hélicoptère de combat|Helicóptero de combate
+helicopter_at|Panzerabwehrhubschrauber|Hélicoptère antichar|Helicóptero antitanque
+halftrack||Semi-chenillé|Semioruga
+scout_drone||Drone de reconnaissance|Dron de reconocimiento
+kamikaze_drone||Drone kamikaze|Dron kamikaze
+interceptor_drone||Drone intercepteur|Dron interceptor
+jammer||Brouilleur|Inhibidor
+attack_drone||Drone d’attaque|Dron de ataque
+swarm_drone||Essaim de drones|Enjambre de drones
+wall_breaker|Mauerbrecher|Briseur de murs|Rompemuros
+frigate_world_war|Fregatte (Weltkrieg)|Frégate de la guerre mondiale|Fragata de la guerra mundial
+pulse_at_gun|Impuls-Pak|Canon antichar à impulsion|Cañón antitanque de pulsos
+plasma_at_gun|Plasma-Pak|Canon antichar à plasma|Cañón antitanque de plasma
+siege_howitzer|Belagerungshaubitze|Obusier de siège|Obús de asedio
+heavy_artillery|Schwere Artillerie|Artillerie lourde|Artillería pesada
+heavy_transport_ship|Großtransporter|Grand navire de transport|Gran buque de transporte
+missile_frigate|Lenkwaffenfregatte|Frégate lance-missiles|Fragata lanzamisiles
+capital_ship|Großkampfschiff|Grand navire de guerre|Gran buque de guerra
+air_defense_cruiser|Luftabwehrkreuzer|Croiseur antiaérien|Crucero antiaéreo
+supercarrier|Superträger|Super porte-avions|Superportaaviones
+hunter_submarine|Jagd-U-Boot|Sous-marin de chasse|Submarino cazador
+missile_submarine|Raketen-U-Boot|Sous-marin lance-missiles|Submarino lanzamisiles
+multirole_fighter|Mehrzweckjäger|Chasseur polyvalent|Caza polivalente
+supersonic_fighter|Überschalljäger|Chasseur supersonique|Caza supersónico
+stealth_bomber|Tarnbomber|Bombardier furtif|Bombardero furtivo
+heavy_atomic_bomber|Schwerer Atombomber|Bombardier atomique lourd|Bombardero atómico pesado
+carrier_fighter|Trägerjagdbomber|Chasseur-bombardier embarqué|Cazabombardero embarcado
+heavy_transport_helicopter|Großraumhubschrauber|Hélicoptère lourd de transport|Helicóptero pesado de transporte
+battle_helicopter|Gefechtshubschrauber|Hélicoptère d’assaut|Helicóptero de asalto
+tank_hunter_helicopter|Panzerjagdhubschrauber|Hélicoptère chasseur de chars|Helicóptero cazacarros
+submarine_hunter_helicopter|U-Jagd-Hubschrauber|Hélicoptère anti-sous-marin|Helicóptero antisubmarino
+plasma_fighter|Plasmajagdbomber|Chasseur-bombardier à plasma|Cazabombardero de plasma
+space_fighter|Raumjäger|Chasseur spatial|Caza espacial
+laser_tank|Laserpanzer|Char laser|Tanque láser
+heavy_laser_tank|Schwerer Laserpanzer|Char laser lourd|Tanque láser pesado
+anti_aircraft_tank|Flakpanzer|Char antiaérien|Tanque antiaéreo
+hover_walker|Schwebeläufer|Marcheur volant|Andador volador
+hover_walker_ii|Schwebeläufer II|Marcheur volant II|Andador volador II
+assault_walker|Sturmläufer|Marcheur d’assaut|Andador de asalto
+assault_walker_ii|Sturmläufer II|Marcheur d’assaut II|Andador de asalto II
+amphibious_walker|Tiefenläufer|Marcheur amphibie|Andador anfibio
+amphibious_walker_ii|Tiefenläufer II|Marcheur amphibie II|Andador anfibio II
+tank_hunter_walker|Panzerjagdläufer|Marcheur antichar|Andador antitanque
+tank_hunter_walker_ii|Panzerjagdläufer II|Marcheur antichar II|Andador antitanque II
+repair_walker|Reparaturläufer|Marcheur de réparation|Andador de reparación
+demolition_walker|Sprengläufer|Marcheur explosif|Andador explosivo
+antimatter_walker|Antimaterieläufer|Marcheur à antimatière|Andador de antimateria
+heavy_battle_walker|Schwerer Kampfläufer|Marcheur de combat lourd|Andador de combate pesado
+time_walker|Zeitläufer|Marcheur temporel|Andador temporal
+cloaked_walker|Tarnläufer|Marcheur furtif|Andador sigiloso

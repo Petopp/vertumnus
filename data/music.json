@@ -1,0 +1,80 @@
+[
+ {
+  "name": "stein",
+  "until": 3,
+  "tracks": [
+   "res://assets/music/tribal.mp3",
+   "res://assets/music/epic_at_the_jungle.mp3",
+   "res://assets/music/tribal_hangout.mp3",
+   "res://assets/music/revenge_of_the_jungle.ogg"
+  ]
+ },
+ {
+  "name": "antike",
+  "until": 5,
+  "tracks": [
+   "res://assets/music/the_ancient_legend.mp3",
+   "res://assets/music/hidden_temple.wav",
+   "res://assets/music/ancient_power_of_serpents.mp3",
+   "res://assets/music/predynastic_dawn.mp3",
+   "res://assets/music/gladiator_lament.mp3"
+  ]
+ },
+ {
+  "name": "mittelalter",
+  "until": 6,
+  "tracks": [
+   "res://assets/music/war_theme.ogg",
+   "res://assets/music/shakkar.ogg",
+   "res://assets/music/the_old_tower_inn.mp3",
+   "res://assets/music/the_bards_tale.mp3",
+   "res://assets/music/minstrel_dance.mp3",
+   "res://assets/music/kings_feast.mp3",
+   "res://assets/music/market_day.mp3",
+   "res://assets/music/exploration.mp3",
+   "res://assets/music/medieval_battle.mp3"
+  ]
+ },
+ {
+  "name": "neuzeit",
+  "until": 9,
+  "tracks": [
+   "res://assets/music/harpsichord_flurry.ogg",
+   "res://assets/music/some_militaristic_tune.ogg",
+   "res://assets/music/dowland_complaints.mp3",
+   "res://assets/music/a_sailors_chant.ogg",
+   "res://assets/music/pirates_orchestra.mp3"
+  ]
+ },
+ {
+  "name": "weltkrieg",
+  "until": 11,
+  "tracks": [
+   "res://assets/music/laments_of_the_war.mp3",
+   "res://assets/music/march_of_manganda.wav",
+   "res://assets/music/battle_theme_a.mp3",
+   "res://assets/music/remembrance.mp3"
+  ]
+ },
+ {
+  "name": "moderne",
+  "until": 12,
+  "tracks": [
+   "res://assets/music/call_to_war.wav",
+   "res://assets/music/covert_operations.mp3",
+   "res://assets/music/open_warfare.mp3"
+  ]
+ },
+ {
+  "name": "zukunft",
+  "until": 15,
+  "tracks": [
+   "res://assets/music/claimed_by_the_void.mp3",
+   "res://assets/music/pondering_the_cosmos.mp3",
+   "res://assets/music/approach.mp3",
+   "res://assets/music/out_there.ogg",
+   "res://assets/music/space_city.mp3",
+   "res://assets/music/the_gears_of_progress.ogg"
+  ]
+ }
+]

@@ -1,0 +1,64 @@
+{
+  "epochs": [
+    {
+      "de": "Altsteinzeit",
+      "en": "Old Stone Age"
+    },
+    {
+      "de": "Jungsteinzeit",
+      "en": "New Stone Age"
+    },
+    {
+      "de": "Bronzezeit",
+      "en": "Bronze Age"
+    },
+    {
+      "de": "Antike",
+      "en": "Antiquity"
+    },
+    {
+      "de": "Frühmittelalter",
+      "en": "Early Middle Ages"
+    },
+    {
+      "de": "Hochmittelalter",
+      "en": "High Middle Ages"
+    },
+    {
+      "de": "Renaissance",
+      "en": "Renaissance"
+    },
+    {
+      "de": "Barock",
+      "en": "Baroque Era"
+    },
+    {
+      "de": "Industrialisierung",
+      "en": "Industrialisation"
+    },
+    {
+      "de": "Erster Weltkrieg",
+      "en": "World War I"
+    },
+    {
+      "de": "Zweiter Weltkrieg",
+      "en": "World War II"
+    },
+    {
+      "de": "Kalter Krieg",
+      "en": "Cold War"
+    },
+    {
+      "de": "Digitalzeit",
+      "en": "Digital Era"
+    },
+    {
+      "de": "Robotikzeit",
+      "en": "Robotics Era"
+    },
+    {
+      "de": "Raumfahrtzeit",
+      "en": "Spaceflight Era"
+    }
+  ]
+}

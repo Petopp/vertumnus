@@ -1,0 +1,350 @@
+{
+ "chop": [
+  "resource/lumbering/lumber_tree_01.ogg",
+  "resource/lumbering/lumber_tree_02.ogg",
+  "resource/lumbering/lumber_tree_03.ogg",
+  "resource/lumbering/lumber_tree_04.ogg"
+ ],
+ "mine": [
+  "resource/mining/mine_stone_01.ogg",
+  "resource/mining/mine_stone_02.ogg",
+  "resource/mining/mine_stone_03.ogg",
+  "resource/mining/mine_stone_04.ogg"
+ ],
+ "mine_metal": [
+  "resource/mining/mine_metal_01.ogg",
+  "resource/mining/mine_metal_02.ogg",
+  "resource/mining/mine_metal_03.ogg",
+  "resource/mining/mine_metal_04.ogg"
+ ],
+ "farm": [
+  "resource/foraging/leaves_01.ogg",
+  "resource/foraging/leaves_02.ogg",
+  "resource/foraging/leaves_03.ogg",
+  "resource/foraging/leaves_04.ogg",
+  "resource/gathering/gather_fruit_01.ogg",
+  "resource/gathering/gather_fruit_02.ogg",
+  "resource/gathering/gather_fruit_03.ogg",
+  "resource/gathering/gather_fruit_04.ogg"
+ ],
+ "meat": [
+  "resource/gathering/gather_meat_01.ogg",
+  "resource/gathering/gather_meat_02.ogg",
+  "resource/gathering/gather_meat_03.ogg",
+  "resource/gathering/gather_meat_04.ogg"
+ ],
+ "build": [
+  "resource/construction/con_wood_01.ogg",
+  "resource/construction/con_wood_02.ogg",
+  "resource/construction/con_wood_03.ogg",
+  "resource/construction/con_wood_04.ogg",
+  "resource/construction/con_stone_01.ogg",
+  "resource/construction/con_stone_02.ogg",
+  "resource/construction/con_stone_03.ogg",
+  "resource/construction/con_stone_04.ogg",
+  "resource/construction/con_saw_01.ogg",
+  "resource/construction/con_saw_02.ogg",
+  "resource/construction/con_saw_03.ogg",
+  "resource/construction/con_saw_04.ogg"
+ ],
+ "sword": [
+  "attack/weapon/swordhit_10.ogg",
+  "attack/weapon/swordhit_10a.ogg",
+  "attack/weapon/swordhit_11.ogg",
+  "attack/weapon/swordhit_11a.ogg",
+  "attack/weapon/sword_attack_01.ogg",
+  "attack/weapon/sword_attack_02.ogg",
+  "attack/weapon/sword_attack_03.ogg",
+  "attack/weapon/sword_attack_04.ogg"
+ ],
+ "arrow": [
+  "attack/weapon/bow_attack_01.ogg",
+  "attack/weapon/bow_attack_02.ogg",
+  "attack/weapon/bow_attack_03.ogg",
+  "attack/weapon/bow_attack_04.ogg"
+ ],
+ "hunt": [
+  "attack/weapon/jav_attack_01.ogg",
+  "attack/weapon/jav_attack_02.ogg",
+  "attack/weapon/jav_attack_03.ogg",
+  "attack/weapon/jav_attack_04.ogg",
+  "attack/weapon/spear_attack_01.ogg",
+  "attack/weapon/spear_attack_02.ogg",
+  "attack/weapon/spear_attack_03.ogg",
+  "attack/weapon/spear_attack_04.ogg"
+ ],
+ "death": [
+  "actor/human/death/death_11.ogg",
+  "actor/human/death/death_13.ogg",
+  "actor/human/death/death_14.ogg",
+  "actor/human/death/death_15.ogg",
+  "actor/human/death/male_death_01.ogg",
+  "actor/human/death/male_death_02.ogg",
+  "actor/human/death/male_death_03.ogg",
+  "actor/human/death/male_death_04.ogg"
+ ],
+ "collapse": [
+  "attack/destruction/building_collapse_large_01.ogg",
+  "attack/destruction/building_collapse_large_02.ogg"
+ ],
+ "gate_open": [
+  "actor/gate/stonegate_open_21.ogg",
+  "actor/gate/stonegate_open_22.ogg"
+ ],
+ "gate_close": [
+  "actor/gate/stonegate_close_21.ogg",
+  "actor/gate/stonegate_close_22.ogg"
+ ],
+ "elephant_death": [
+  "actor/fauna/animal/elephant_death1.ogg",
+  "actor/fauna/animal/elephant_death2.ogg"
+ ],
+ "elephant_select": [
+  "actor/fauna/animal/elephant_select1.ogg",
+  "actor/fauna/animal/elephant_select2.ogg"
+ ],
+ "alarm_attack": [
+  "interface/alarm/alarmattackplayer_1.ogg",
+  "interface/alarm/alarmattackcity_1.ogg"
+ ],
+ "alarm_noidle": [
+  "interface/alarm/alarm_no_idle_unit_01.ogg"
+ ],
+ "alarm_invalid": [
+  "interface/alarm/alarm_invalid_building_placement_01.ogg"
+ ],
+ "select_wood": [
+  "interface/select/resource/sel_tree_01.ogg"
+ ],
+ "select_stone": [
+  "interface/select/resource/sel_stone_02.ogg"
+ ],
+ "select_gold": [
+  "interface/select/resource/sel_metal_01.ogg"
+ ],
+ "select_iron": [
+  "interface/select/resource/sel_metal_01.ogg"
+ ],
+ "select_food": [
+  "interface/select/resource/sel_fruit_02.ogg"
+ ],
+ "complete_settlement": [
+  "interface/complete/building/complete_civ_center.ogg"
+ ],
+ "complete_town_center": [
+  "interface/complete/building/complete_civ_center.ogg"
+ ],
+ "complete_capitol": [
+  "interface/complete/building/complete_civ_center.ogg"
+ ],
+ "complete_house": [
+  "interface/complete/building/complete_house.ogg"
+ ],
+ "complete_farm": [
+  "interface/complete/building/complete_field.ogg"
+ ],
+ "complete_temple": [
+  "interface/complete/building/complete_temple.ogg"
+ ],
+ "complete_university": [
+  "interface/complete/building/complete_library.ogg"
+ ],
+ "complete_dock": [
+  "interface/complete/building/complete_dock.ogg"
+ ],
+ "complete_naval_yard": [
+  "interface/complete/building/complete_dock.ogg"
+ ],
+ "complete_barracks": [
+  "interface/complete/building/complete_barracks.ogg"
+ ],
+ "complete_stable": [
+  "interface/complete/building/complete_stable.ogg"
+ ],
+ "complete_airport": [
+  "interface/complete/building/complete_universal.ogg"
+ ],
+ "complete_factory": [
+  "interface/complete/building/complete_forge.ogg"
+ ],
+ "complete_cyber_factory": [
+  "interface/complete/building/complete_universal.ogg"
+ ],
+ "complete_tower": [
+  "interface/complete/building/complete_tower.ogg"
+ ],
+ "complete_wall": [
+  "interface/complete/building/complete_wall.ogg"
+ ],
+ "complete_gate": [
+  "interface/complete/building/complete_gate.ogg"
+ ],
+ "complete_aa_gun": [
+  "interface/complete/building/complete_universal.ogg"
+ ],
+ "complete_fortress": [
+  "interface/complete/building/complete_fortress.ogg"
+ ],
+ "complete_space_dock": [
+  "interface/complete/building/complete_universal.ogg"
+ ],
+ "complete_space_turret": [
+  "interface/complete/building/complete_universal.ogg"
+ ],
+ "click": [
+  "attack/impact/sling_wood_01.ogg",
+  "attack/impact/sling_wood_02.ogg"
+ ],
+ "select": [
+  "interface/select/resource/sel_stone_02.ogg"
+ ],
+ "deposit": [
+  "interface/select/resource/sel_metal_01.ogg"
+ ],
+ "trained": [
+  "interface/alarm/alarmcreatemiltaryfoot_1.ogg"
+ ],
+ "research": [
+  "interface/alarm/alarmresearchtech_1.ogg"
+ ],
+ "epoch": [
+  "interface/alarm/alarmresearchphase_1.ogg"
+ ],
+ "gun": [
+  "attack/weapon/Musket_1.ogg",
+  "attack/weapon/Musket_2.ogg",
+  "attack/weapon/Musket_3.ogg"
+ ],
+ "cannon": [
+  "res://assets/sounds_elevenlabs/cannon_01.wav",
+  "res://assets/sounds_elevenlabs/cannon_02.wav",
+  "res://assets/sounds_elevenlabs/cannon_03.wav"
+ ],
+ "explosion": [
+  "res://assets/sounds_elevenlabs/explosion_01.wav",
+  "res://assets/sounds_elevenlabs/explosion_02.wav",
+  "res://assets/sounds_elevenlabs/explosion_03.wav"
+ ],
+ "complete_archery_range": [
+  "interface/complete/building/complete_range.ogg"
+ ],
+ "complete_siege_factory": [
+  "interface/complete/building/complete_forge.ogg"
+ ],
+ "complete_hospital": [
+  "interface/complete/building/complete_universal.ogg"
+ ],
+ "siege": [
+  "attack/impact/siegeprojectilehit_01.ogg",
+  "attack/impact/siegeprojectilehit_02.ogg",
+  "attack/impact/siegeprojectilehit_03.ogg",
+  "attack/impact/siegeprojectilehit_04.ogg"
+ ],
+ "artillery": [
+  "res://assets/sounds_elevenlabs/artillery_01.wav",
+  "res://assets/sounds_elevenlabs/artillery_02.wav",
+  "res://assets/sounds_elevenlabs/artillery_03.wav"
+ ],
+ "bomb": [
+  "res://assets/sounds_elevenlabs/bomb_01.wav",
+  "res://assets/sounds_elevenlabs/bomb_02.wav",
+  "res://assets/sounds_elevenlabs/bomb_03.wav"
+ ],
+ "flak": [
+  "res://assets/sounds_elevenlabs/flak_01.wav",
+  "res://assets/sounds_elevenlabs/flak_02.wav",
+  "res://assets/sounds_elevenlabs/flak_03.wav"
+ ],
+ "flame": [
+  "res://assets/sounds_elevenlabs/flame_01.wav",
+  "res://assets/sounds_elevenlabs/flame_02.wav",
+  "res://assets/sounds_elevenlabs/flame_03.wav"
+ ],
+ "laser": [
+  "res://assets/sounds_elevenlabs/laser_01.wav",
+  "res://assets/sounds_elevenlabs/laser_02.wav",
+  "res://assets/sounds_elevenlabs/laser_03.wav"
+ ],
+ "machinegun": [
+  "res://assets/sounds_elevenlabs/machinegun_01.wav",
+  "res://assets/sounds_elevenlabs/machinegun_02.wav",
+  "res://assets/sounds_elevenlabs/machinegun_03.wav"
+ ],
+ "mortar": [
+  "res://assets/sounds_elevenlabs/mortar_01.wav",
+  "res://assets/sounds_elevenlabs/mortar_03.wav"
+ ],
+ "nuke": [
+  "res://assets/sounds_elevenlabs/nuke_01.wav",
+  "res://assets/sounds_elevenlabs/nuke_02.wav",
+  "res://assets/sounds_elevenlabs/nuke_03.wav"
+ ],
+ "plasma": [
+  "res://assets/sounds_elevenlabs/plasma_01.wav",
+  "res://assets/sounds_elevenlabs/plasma_02.wav",
+  "res://assets/sounds_elevenlabs/plasma_03.wav"
+ ],
+ "rifle": [
+  "res://assets/sounds_elevenlabs/rifle_01.wav",
+  "res://assets/sounds_elevenlabs/rifle_02.wav",
+  "res://assets/sounds_elevenlabs/rifle_03.wav"
+ ],
+ "rocket": [
+  "res://assets/sounds_elevenlabs/rocket_01.wav",
+  "res://assets/sounds_elevenlabs/rocket_02.wav",
+  "res://assets/sounds_elevenlabs/rocket_03.wav"
+ ],
+ "tank_gun": [
+  "res://assets/sounds_elevenlabs/tank_gun_01.wav",
+  "res://assets/sounds_elevenlabs/tank_gun_02.wav",
+  "res://assets/sounds_elevenlabs/tank_gun_03.wav"
+ ],
+ "torpedo": [
+  "res://assets/sounds_elevenlabs/torpedo_01.wav",
+  "res://assets/sounds_elevenlabs/torpedo_02.wav",
+  "res://assets/sounds_elevenlabs/torpedo_03.wav"
+ ],
+ "complete_drone_station": [
+  "interface/complete/building/complete_universal.ogg"
+ ],
+ "complete_laser_defense": [
+  "interface/complete/building/complete_universal.ogg"
+ ],
+ "drone_fly": [
+  "res://assets/sounds_elevenlabs/drone_fly_01.wav"
+ ],
+ "drone_heavy": [
+  "res://assets/sounds_elevenlabs/drone_heavy_01.wav"
+ ],
+ "drone_swarm": [
+  "res://assets/sounds_elevenlabs/drone_swarm_01.wav"
+ ],
+ "drone_dive": [
+  "res://assets/sounds_elevenlabs/drone_dive_01.wav"
+ ],
+ "drone_start": [
+  "res://assets/sounds_elevenlabs/drone_start_01.wav"
+ ],
+ "drone_jam": [
+  "res://assets/sounds_elevenlabs/drone_jam_01.wav"
+ ],
+ "drone_pop": [
+  "res://assets/sounds_elevenlabs/drone_pop_01.wav"
+ ],
+ "drone_crash": [
+  "res://assets/sounds_elevenlabs/drone_crash_01.wav",
+  "res://assets/sounds_elevenlabs/drone_crash_02.wav"
+ ],
+ "drone_rocket": [
+  "res://assets/sounds_elevenlabs/drone_rocket_01.wav",
+  "res://assets/sounds_elevenlabs/drone_rocket_02.wav"
+ ],
+ "laser_beam": [
+  "res://assets/sounds_elevenlabs/laser_beam_01.wav",
+  "res://assets/sounds_elevenlabs/laser_beam_02.wav"
+ ],
+ "laser_heavy": [
+  "res://assets/sounds_elevenlabs/laser_heavy_01.wav",
+  "res://assets/sounds_elevenlabs/laser_heavy_02.wav"
+ ]
+}

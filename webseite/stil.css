@@ -1,0 +1,114 @@
+@font-face{font-family:Cinzel;src:url(schrift/Cinzel.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Gelasio;src:url(schrift/Gelasio.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:dark;--nacht:#14180f;--wiese:#5c6a47;--gold:#f2c65a;--hell:#fbf6e6;--meer:#3d80ba;--blau:#0c2a86}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nacht);color:var(--hell);font:17px/1.6 Gelasio,Georgia,serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,.unter,.marke,.epoche{font-family:Cinzel,Georgia,serif;line-height:1.1;margin:0}
+h2{font-size:clamp(28px,4vw,46px);font-weight:600;text-wrap:balance}
+h3{font-size:20px;line-height:1.3;margin:26px 0 4px}
+p{margin:0 0 14px;max-width:62ch}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.innen{max-width:1240px;margin:auto}
+.spalten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,88px)}
+.sprung{position:absolute;left:-9999px}.sprung:focus{left:12px;top:12px;z-index:5;background:var(--nacht);padding:12px}
+.nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Auftakt */
+.auftakt{position:relative;min-height:min(100svh,900px);display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
+.tal{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.auftakt::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#14180fb3,#14180f00 130px),radial-gradient(ellipse 65% 85% at 100% 100%,#0d110af2 35%,#0d110a00)}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;padding:14px max(5vw,18px)}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;text-shadow:0 1px 6px #000}
+nav div{display:flex;flex-wrap:wrap;gap:0 24px}
+nav a:hover{text-decoration:underline}
+.wege{margin-left:auto}
+.sprachen a{justify-content:center;min-width:44px}.sprachen a[aria-current]{font-weight:700;color:var(--gold);text-decoration:underline}
+nav .sprachen{gap:0}
+.marke{gap:10px;font-size:20px;font-weight:600}
+.titel{align-self:flex-end;width:min(520px,100%);margin-right:max(5vw,18px);padding-bottom:clamp(32px,6vh,72px)}
+h1{font-size:clamp(42px,6vw,76px);font-weight:600}
+.unter{font-size:clamp(20px,2.4vw,30px);color:var(--gold);margin:4px 0 18px}
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.knopf{display:inline-flex;align-items:center;min-height:50px;padding:10px 24px;background:var(--gold);color:#1d1604;font-weight:700;text-decoration:none;border-radius:4px}
+.knopf:hover{background:#ffdb82}
+.leise{background:#14180f99;color:var(--hell);box-shadow:inset 0 0 0 1px #f2c65a}.leise:hover{background:#14180f}
+
+/* Epochen: Farbe wie der Hintergrund der Gebäudebilder */
+.epochen{background:var(--wiese);padding-top:clamp(40px,4.5vw,60px)}
+.vorspann{margin-top:14px;font-size:19px}
+.epoche{display:flex;align-items:baseline;gap:18px;margin:20px 0 2px;max-width:none;font-size:clamp(23px,4vw,42px)}
+.epoche span{font-size:1.7em;font-weight:700;color:var(--gold);min-width:1.1em;font-variant-numeric:lining-nums}
+.epoche strong{font-weight:600}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#2f3823}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#2f3823}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;background:var(--gold);border:4px solid #2f3823}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--gold);border:4px solid #2f3823}
+.enden{position:relative;z-index:1;pointer-events:none;display:flex;justify-content:space-between;max-width:none;margin:0;font-size:15px}
+.stadt{display:grid;grid-template-columns:1fr 1.45fr 1fr;align-items:end;margin-top:-28px;pointer-events:none}
+figure{margin:0;text-align:center}
+figure img{width:100%}
+figcaption{padding-top:8px;font-size:18px}
+.neu{max-width:none;min-height:3.2em;margin:26px 0 22px;text-align:center;font-size:19px;text-wrap:balance}
+.voelker{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.voelker button{min-height:44px;padding:8px 16px;font:inherit;color:var(--hell);background:#3f4a30;border:0;border-radius:4px;cursor:pointer}
+.voelker button:hover{background:#2f3823}
+.voelker button[aria-pressed=true]{background:var(--hell);color:#232a19;font-weight:700}
+.volk{margin:18px auto 0;text-align:center;min-height:3.2em;text-wrap:balance}
+
+/* Flotte: Farbe wie das Wasser im Bild */
+.flotte{background:var(--meer)}
+.flotte .band{padding-bottom:28px;background:linear-gradient(#123f63,var(--meer))}
+.flotte dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:28px 0 0}
+.flotte dl div{display:flex;flex-direction:column-reverse}
+.flotte dt{font-size:19px;font-weight:700}
+.flotte dd{margin:0;font:600 clamp(40px,7vw,84px)/1 Cinzel,Georgia,serif;font-variant-numeric:lining-nums}
+.schiffe{overflow:hidden}
+.schiffe img{width:max(100%,860px);max-width:none;margin-left:50%;transform:translateX(-50%)}
+
+/* Spiel */
+.spiel{background:#f3ead2;color:#2a2415}
+.spiel .bild{margin-bottom:clamp(28px,5vw,60px)}
+.spiel .bild img{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:6px}
+.spiel h2+p{margin-top:14px;font-size:19px}
+.tasten h3{margin-top:6px}
+.tasten dl{margin:0}
+.tasten dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;padding:12px 0;border-bottom:1px solid #cbbd97}
+.tasten dt{font-weight:700}.tasten dd{margin:0}
+kbd{font:inherit;padding:1px 8px;background:#fffaf0;border:1px solid #a8986d;border-bottom-width:3px;border-radius:4px}
+
+.mehrspieler{background:var(--blau)}
+.mehrspieler .spalten{margin-top:8px}
+.mehrspieler h3{color:var(--gold);font-size:22px}
+
+.download{background:#7d1518}
+.download .innen{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(28px,6vw,88px)}
+.download h2+p{margin-top:16px;font-size:19px}
+.adresse{overflow-wrap:anywhere}
+.download h3:first-child{margin-top:6px}
+
+footer.band{padding-block:36px;font-size:16px}
+footer .innen{display:grid;gap:4px}
+.verweise{display:flex;gap:24px;margin:0}.verweise a{display:inline-flex;align-items:center;min-height:44px}
+
+@media(max-width:1000px){
+  .auftakt::after{background:linear-gradient(#14180fb3,#14180f00 130px),linear-gradient(#0d110a00 35%,#0d110ae6 68%)}
+}
+@media(max-width:760px){
+  .spalten,.download .innen{grid-template-columns:minmax(0,1fr)}
+  .auftakt{min-height:0;display:block;background:#0d110a}
+  .tal{position:static;height:auto;aspect-ratio:1/1;object-position:42% 50%}
+  .auftakt::after{background:linear-gradient(#14180fcc,#14180f00 120px)}
+  nav{position:absolute;inset:0 0 auto}
+  .wege{display:none}
+  nav{column-gap:8px}.marke{font-size:18px}.sprachen a{min-width:36px}
+  .titel{width:auto;margin:0;padding:26px 18px 44px}
+  .stadt{grid-template-columns:1fr 1fr}
+  .stadt figure:nth-child(2){grid-column:1/-1;grid-row:1}
+  .flotte dl{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

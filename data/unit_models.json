@@ -1,0 +1,548 @@
+{
+ "culverin_cannon": [
+  "gun_"
+ ],
+ "basilisk_cannon": [
+  "gun_"
+ ],
+ "bombard": [
+  "gun_"
+ ],
+ "bronze_cannon": [
+  "gun_"
+ ],
+ "serpentine_cannon": [
+  "gun_"
+ ],
+ "57mm_at_gun": [
+  "gun_"
+ ],
+ "howitzer_cannon": [
+  "gun_"
+ ],
+ "artillery": [
+  "gun_"
+ ],
+ "120mm_at_gun": [
+  "gun_"
+ ],
+ "pulse_at_gun": [
+  "gun_"
+ ],
+ "siege_howitzer": [
+  "gun_"
+ ],
+ "heavy_artillery": [
+  "gun_"
+ ],
+ "plasma_at_gun": [
+  "gun_"
+ ],
+ "stone_thrower": [
+  "gun_"
+ ],
+ "catapult": [
+  "gun_"
+ ],
+ "ram": [
+  "gun_"
+ ],
+ "ballista": [
+  "gun_"
+ ],
+ "trebuchet": [
+  "gun_"
+ ],
+ "heavy_ram": [
+  "gun_"
+ ],
+ "horseman": [
+  "men_"
+ ],
+ "bronze_cavalry": [
+  "men_"
+ ],
+ "war_elephant": [
+  "men_"
+ ],
+ "cataphract": [
+  "men_"
+ ],
+ "persian_cavalry": [
+  "men_"
+ ],
+ "knight": [
+  "men_"
+ ],
+ "cuirassier": [
+  "men_"
+ ],
+ "carabineer": [
+  "men_"
+ ],
+ "dragoon": [
+  "men_"
+ ],
+ "imperial_cuirassier": [
+  "men_"
+ ],
+ "arquebus": [
+  "men_"
+ ],
+ "musketeer": [
+  "men_"
+ ],
+ "halberdier": [
+  "men_"
+ ],
+ "sharpshooter": [
+  "men_"
+ ],
+ "hand_cannoneer": [
+  "men_"
+ ],
+ "elite_guard": [
+  "men_"
+ ],
+ "grenadier": [
+  "men_"
+ ],
+ "partisan": [
+  "men_"
+ ],
+ "doughboy": [
+  "men_"
+ ],
+ "grenade_launcher": [
+  "men_"
+ ],
+ "sniper": [
+  "men_"
+ ],
+ "trench_mortar": [
+  "gun_"
+ ],
+ "machine_gun": [
+  "men_"
+ ],
+ "marine": [
+  "men_"
+ ],
+ "bazooka": [
+  "men_"
+ ],
+ "flame_thrower": [
+  "men_"
+ ],
+ "stinger_soldier": [
+  "men_"
+ ],
+ "heavy_mortar": [
+  "men_"
+ ],
+ "sentinel": [
+  "men_"
+ ],
+ "guardian": [
+  "men_"
+ ],
+ "club_man": [
+  "men_"
+ ],
+ "rock_thrower": [
+  "men_"
+ ],
+ "spear_man": [
+  "men_"
+ ],
+ "wall_breaker": [
+  "men_"
+ ],
+ "mace_man": [
+  "men_"
+ ],
+ "short_sword": [
+  "men_"
+ ],
+ "phalanx": [
+  "men_"
+ ],
+ "barbarian": [
+  "men_"
+ ],
+ "viking": [
+  "men_"
+ ],
+ "long_sword": [
+  "men_"
+ ],
+ "pike_man": [
+  "men_"
+ ],
+ "slinger": [
+  "men_"
+ ],
+ "simple_bowman": [
+  "men_"
+ ],
+ "javelin_thrower": [
+  "men_"
+ ],
+ "chariot_archer": [
+  "men_"
+ ],
+ "elephant_archer": [
+  "men_"
+ ],
+ "composite_bow": [
+  "men_"
+ ],
+ "pilum": [
+  "men_"
+ ],
+ "cross_bow": [
+  "men_"
+ ],
+ "cavalry_archer": [
+  "men_"
+ ],
+ "long_bow": [
+  "men_"
+ ],
+ "citizen": [
+  "men_"
+ ],
+ "fishing_raft": [
+  "nav_"
+ ],
+ "transport_raft": [
+  "nav_"
+ ],
+ "war_raft": [
+  "nav_"
+ ],
+ "transport_copper": [
+  "nav_"
+ ],
+ "frigate_copper": [
+  "nav_"
+ ],
+ "battleship_copper": [
+  "nav_"
+ ],
+ "galley_copper": [
+  "nav_"
+ ],
+ "fishing_boat_bronze": [
+  "nav_"
+ ],
+ "frigate_bronze": [
+  "nav_"
+ ],
+ "battleship_bronze": [
+  "nav_"
+ ],
+ "galley_bronze": [
+  "nav_"
+ ],
+ "transport_bronze": [
+  "nav_"
+ ],
+ "frigate_byzantine": [
+  "nav_"
+ ],
+ "battleship_byzantine": [
+  "nav_"
+ ],
+ "galley_byzantine": [
+  "nav_"
+ ],
+ "frigate_middle": [
+  "nav_"
+ ],
+ "battleship_middle": [
+  "nav_"
+ ],
+ "galley_middle": [
+  "nav_"
+ ],
+ "frigate_renaissance": [
+  "nav_"
+ ],
+ "galleon_renaissance": [
+  "nav_"
+ ],
+ "fishing_boat_imperial": [
+  "nav_"
+ ],
+ "transport_imperial": [
+  "nav_"
+ ],
+ "frigate_imperial": [
+  "nav_"
+ ],
+ "battleship_imperial": [
+  "nav_"
+ ],
+ "galleon_imperial": [
+  "nav_"
+ ],
+ "gunboat_cruiser": [
+  "nav_"
+ ],
+ "frigate_royal": [
+  "nav_"
+ ],
+ "battleship_royal": [
+  "nav_"
+ ],
+ "galleon_royal": [
+  "nav_"
+ ],
+ "transport_atomic": [
+  "nav_"
+ ],
+ "good_hope": [
+  "nav_"
+ ],
+ "dreadnought": [
+  "nav_"
+ ],
+ "dardo_cruiser": [
+  "nav_"
+ ],
+ "u_boat": [
+  "nav_"
+ ],
+ "fishing_boat_trawler": [
+  "nav_"
+ ],
+ "frigate_world_war": [
+  "nav_"
+ ],
+ "bismarck": [
+  "nav_"
+ ],
+ "enterprise_carrier": [
+  "nav_"
+ ],
+ "nautilus": [
+  "nav_"
+ ],
+ "trident": [
+  "nav_"
+ ],
+ "fishing_boat_digital": [
+  "nav_"
+ ],
+ "heavy_transport_ship": [
+  "nav_"
+ ],
+ "missile_frigate": [
+  "nav_"
+ ],
+ "capital_ship": [
+  "nav_"
+ ],
+ "air_defense_cruiser": [
+  "nav_"
+ ],
+ "supercarrier": [
+  "nav_"
+ ],
+ "hunter_submarine": [
+  "nav_"
+ ],
+ "missile_submarine": [
+  "nav_"
+ ],
+ "fokker_dr_1": [
+  "air_"
+ ],
+ "sopwith": [
+  "air_"
+ ],
+ "gotha": [
+  "air_"
+ ],
+ "me_109": [
+  "air_"
+ ],
+ "me_262": [
+  "air_"
+ ],
+ "spitfire": [
+  "air_"
+ ],
+ "p_51": [
+  "air_"
+ ],
+ "he_111": [
+  "air_"
+ ],
+ "b_17": [
+  "air_"
+ ],
+ "typhoon": [
+  "air_"
+ ],
+ "b_29": [
+  "air_"
+ ],
+ "corsair": [
+  "air_"
+ ],
+ "f_117": [
+  "air_"
+ ],
+ "f_15": [
+  "air_"
+ ],
+ "b_2": [
+  "air_"
+ ],
+ "b_52": [
+  "air_"
+ ],
+ "a_10": [
+  "air_"
+ ],
+ "f_14": [
+  "air_"
+ ],
+ "helicopter_transport": [
+  "air_"
+ ],
+ "helicopter_gunship": [
+  "air_"
+ ],
+ "helicopter_at": [
+  "air_"
+ ],
+ "sea_king": [
+  "air_"
+ ],
+ "multirole_fighter": [
+  "air_"
+ ],
+ "supersonic_fighter": [
+  "air_"
+ ],
+ "stealth_bomber": [
+  "air_"
+ ],
+ "heavy_atomic_bomber": [
+  "air_"
+ ],
+ "carrier_fighter": [
+  "air_"
+ ],
+ "heavy_transport_helicopter": [
+  "air_"
+ ],
+ "battle_helicopter": [
+  "air_"
+ ],
+ "tank_hunter_helicopter": [
+  "air_"
+ ],
+ "submarine_hunter_helicopter": [
+  "air_"
+ ],
+ "plasma_fighter": [
+  "air_"
+ ],
+ "space_fighter": [
+  "air_"
+ ],
+ "a7v": [
+  "gun_"
+ ],
+ "mkv": [
+  "gun_"
+ ],
+ "halftrack": [
+  "gun_"
+ ],
+ "panzer": [
+  "gun_"
+ ],
+ "sherman": [
+  "gun_"
+ ],
+ "leopard": [
+  "gun_"
+ ],
+ "m1": [
+  "gun_"
+ ],
+ "laser_tank": [
+  "gun_"
+ ],
+ "anti_aircraft_tank": [
+  "gun_"
+ ],
+ "heavy_laser_tank": [
+  "gun_"
+ ],
+ "hover_walker": [
+  "gun_"
+ ],
+ "assault_walker": [
+  "gun_"
+ ],
+ "amphibious_walker": [
+  "gun_"
+ ],
+ "tank_hunter_walker": [
+  "gun_"
+ ],
+ "repair_walker": [
+  "gun_"
+ ],
+ "demolition_walker": [
+  "gun_"
+ ],
+ "antimatter_walker": [
+  "gun_"
+ ],
+ "hover_walker_ii": [
+  "gun_"
+ ],
+ "assault_walker_ii": [
+  "gun_"
+ ],
+ "amphibious_walker_ii": [
+  "gun_"
+ ],
+ "tank_hunter_walker_ii": [
+  "gun_"
+ ],
+ "heavy_battle_walker": [
+  "gun_"
+ ],
+ "time_walker": [
+  "gun_"
+ ],
+ "cloaked_walker": [
+  "gun_"
+ ],
+ "scout_drone": [
+  "air_"
+ ],
+ "kamikaze_drone": [
+  "air_"
+ ],
+ "interceptor_drone": [
+  "air_"
+ ],
+ "jammer": [
+  "gun_"
+ ],
+ "attack_drone": [
+  "air_"
+ ],
+ "swarm_drone": [
+  "air_"
+ ]
+}

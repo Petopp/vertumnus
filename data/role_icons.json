@@ -1,0 +1,11 @@
+{
+ "citizen": "citizen.png",
+ "infantry": "clubman.png",
+ "ranged": "simplearcher.png",
+ "cavalry": "horseman.png",
+ "siege": "catapult.png",
+ "armor": "m1.png",
+ "air": "spitfire.png",
+ "naval": "frigate_03.png",
+ "cyber": "repair_walker.png"
+}

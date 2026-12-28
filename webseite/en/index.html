@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vertumnus – Realms in Transition</title>
+<meta name="description" content="Vertumnus is a 3D real-time strategy game: lead your people through 15 epochs, from the Old Stone Age to the Spaceflight Era.">
+<meta property="og:title" content="Vertumnus – Realms in Transition">
+<meta property="og:description" content="Vertumnus is a 3D real-time strategy game: lead your people through 15 epochs, from the Old Stone Age to the Spaceflight Era.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://vertumnus.petop.eu/bilder/vorschau.jpg">
+<meta property="og:url" content="https://vertumnus.petop.eu/en/">
+<link rel="canonical" href="https://vertumnus.petop.eu/en/">
+<link rel="alternate" hreflang="de" href="https://vertumnus.petop.eu/">
+<link rel="alternate" hreflang="en" href="https://vertumnus.petop.eu/en/">
+<link rel="alternate" hreflang="fr" href="https://vertumnus.petop.eu/fr/">
+<link rel="alternate" hreflang="es" href="https://vertumnus.petop.eu/es/">
+<link rel="alternate" hreflang="x-default" href="https://vertumnus.petop.eu/en/">
+<meta name="theme-color" content="#14180f">
+<link rel="icon" href="../bilder/symbol.png">
+<link rel="preload" href="../schrift/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../stil.css">
+</head>
+<body>
+<a class="sprung" href="#epochen">Skip to content</a>
+
+<header class="auftakt">
+  <img class="tal" src="../bilder/flusstal.webp" width="1672" height="941" alt="A river valley in evening light: a cave with a campfire in front, then a temple, a castle, a Renaissance town, a factory, skyscrapers and a city of the future">
+  <nav aria-label="Main menu">
+    <a class="marke" href="./"><img src="../bilder/symbol.png" width="40" height="40" alt="">Vertumnus</a>
+    <div class="wege"><a href="#epochen">Epochs</a><a href="#spiel">The game</a><a href="#mehrspieler">Multiplayer</a><a href="#download">Download</a></div>
+    <div class="sprachen" role="group" aria-label="Language"><a href="../" lang="de" hreflang="de" aria-label="Deutsch">DE</a><a href="../en/" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a><a href="../fr/" lang="fr" hreflang="fr" aria-label="Français">FR</a><a href="../es/" lang="es" hreflang="es" aria-label="Español">ES</a></div>
+  </nav>
+  <div class="titel">
+    <h1>Vertumnus</h1>
+    <p class="unter">Realms in Transition</p>
+    <p>Real-time strategy in 3D. You start with a few citizens around a campfire and lead your people through 15 epochs to the Spaceflight Era.</p>
+    <p class="knoepfe"><a class="knopf" href="https://github.com/Petopp/vertumnus">Download on GitHub</a><a class="knopf leise" href="#epochen">See the epochs</a></p>
+  </div>
+</header>
+
+<main>
+<section id="epochen" class="band epochen">
+  <div class="innen">
+    <h2>Watch your realm grow</h2>
+    <p class="vorspann">Buildings, units and tools change with every epoch. Drag the slider and pick a people: this is how their city looks in the game.</p>
+
+    <div class="regler">
+      <p class="epoche" aria-live="polite"><span id="nummer">6</span><strong id="epochenname">High Middle Ages</strong></p>
+      <label for="zeit" class="nur-vorlesen">Epoch</label>
+      <input id="zeit" type="range" min="1" max="15" value="6" step="1" aria-valuetext="Epoch 6, High Middle Ages">
+      <p class="enden" aria-hidden="true"><span>Old Stone Age</span><span>Spaceflight Era</span></p>
+    </div>
+
+    <div class="stadt" id="stadt">
+      <figure><img src="../bilder/bau/house_06.jpg" width="400" height="320" alt=""><figcaption>House</figcaption></figure>
+      <figure><img src="../bilder/bau/capitol_06.jpg" width="400" height="320" alt=""><figcaption>Capitol</figcaption></figure>
+      <figure><img src="../bilder/bau/barracks_06.jpg" width="400" height="320" alt=""><figcaption>Barracks</figcaption></figure>
+    </div>
+    <p class="neu"><b>New in this epoch:</b> <span id="neu">knights, longbowmen, trebuchets and cogs</span></p>
+
+    <div class="voelker" id="voelker" role="group" aria-label="Choose a people"></div>
+    <p class="volk" id="volk" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="flotte">
+  <div class="band"><div class="innen">
+    <h2>From raft to supercarrier</h2>
+    <dl>
+      <div><dt>Units</dt><dd>182</dd></div>
+      <div><dt>Buildings</dt><dd>26</dd></div>
+      <div><dt>Technologies</dt><dd>57</dd></div>
+      <div><dt>Peoples</dt><dd>12</dd></div>
+    </dl>
+  </div></div>
+  <div class="schiffe"><img src="../bilder/schiffe.webp" width="1900" height="1068" loading="lazy" alt="48 ships from the game, from rafts, galleys and sailing ships to aircraft carriers and submarines"></div>
+</section>
+
+<section id="spiel" class="band spiel">
+  <div class="innen">
+    <div class="bild"><img src="../bilder/see.webp" width="1360" height="700" loading="lazy" alt="Scene from the game: ships of different epochs off a coast"></div>
+    <div class="spalten">
+      <div>
+        <h2>Classic strategy, modern controls</h2>
+        <p>Vertumnus looks like the great strategy games of the turn of the millennium and plays like one of today.</p>
+        <h3>Economy</h3>
+        <p>Citizens gather food, wood, stone, gold and iron. You use them to build, research and advance to the next epoch.</p>
+        <h3>Combat</h3>
+        <p>On land, at sea and in the air, every unit has strengths and weaknesses. Pikemen stop knights, but tanks call for something else.</p>
+        <h3>Opponents</h3>
+        <p>Play alone against computer opponents or with friends. You choose the map, epochs, teams and rules.</p>
+        <h3>Languages</h3>
+        <p>Text and unit voices are available in German, English, French and Spanish.</p>
+      </div>
+      <div class="tasten">
+        <h3>The key controls</h3>
+        <dl>
+          <div><dt>Drag</dt><dd>Select several units</dd></div>
+          <div><dt>Double-click</dt><dd>All units of that type on screen</dd></div>
+          <div><dt>Right-click</dt><dd>Move, gather, build, attack</dd></div>
+          <div><dt><kbd>Shift</kbd> + Right-click</dt><dd>Queue waypoints</dd></div>
+          <div><dt><kbd>A</kbd> + Right-click</dt><dd>Advance and attack along the way</dd></div>
+          <div><dt><kbd>B</kbd></dt><dd>Citizens’ build menu</dd></div>
+          <div><dt><kbd>.</kbd></dt><dd>Next idle citizen</dd></div>
+          <div><dt><kbd>Ctrl</kbd> + <kbd>1</kbd> to <kbd>9</kbd></dt><dd>Assign a group</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mehrspieler" class="band mehrspieler">
+  <div class="innen">
+    <h2>Up to eight players in one match</h2>
+    <div class="spalten">
+      <div>
+        <h3>On the same network</h3>
+        <p>One player creates the game, the others join with that player’s IP address. Everyone needs the same game version. Computer opponents can fill empty slots.</p>
+      </div>
+      <div>
+        <h3>Over the internet</h3>
+        <p>The host gets a short code and sends it to friends. Vertumnus connects you, with no router settings to change.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="band download">
+  <div class="innen">
+    <div>
+      <h2>Download Vertumnus</h2>
+      <p>You will find the game and all the news on GitHub. You can also report bugs and suggest ideas there.</p>
+      <p class="knoepfe"><a class="knopf" href="https://github.com/Petopp/vertumnus">Vertumnus on GitHub</a></p>
+      <p class="adresse">github.com/Petopp/vertumnus</p>
+    </div>
+    <div>
+      <h3>Runs on</h3>
+      <p>Windows, macOS and Linux. Development and testing happen on a Mac, so feedback on Windows and Linux is especially helpful.</p>
+      <h3>Status</h3>
+      <p>Vertumnus is in development. Game balance and looks may still change.</p>
+      <h3>Made with AI</h3>
+      <p>The code, 3D models, images, voices and menu music of Vertumnus were created with the help of artificial intelligence, and so was this website.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="innen">
+    <p>Vertumnus is the Roman god of change.</p>
+    <p>Built with Godot. Some characters and sounds come from 0 A.D. (© Wildfire Games, CC BY-SA 3.0, characters modified).</p>
+    <p class="verweise"><a href="https://github.com/Petopp/vertumnus">GitHub</a><a href="https://www.petop.eu/impressum">Legal notice</a></p>
+  </div>
+</footer>
+<script type="application/json" id="daten">{"wurzel": "../", "epochen": [["Old Stone Age", "club men and rock throwers"], ["New Stone Age", "spearmen, wall breakers, war rafts, farms and walls"], ["Bronze Age", "cavalry, archers, javelin throwers, galleys and fortresses"], ["Antiquity", "phalanxes, chariots, war elephants, catapults and triremes"], ["Early Middle Ages", "Vikings, cataphracts, crossbowmen and dromons"], ["High Middle Ages", "knights, longbowmen, trebuchets and cogs"], ["Renaissance", "arquebusiers, pikemen, cuirassiers and galleons"], ["Baroque Era", "musketeers, bronze cannons, frigates and ships of the line"], ["Industrialisation", "grenadiers, dragoons, three-deckers and corvettes"], ["World War I", "machine guns, the first tanks, biplanes, submarines and airports"], ["World War II", "Sherman, Spitfire, B-17 and aircraft carriers"], ["Cold War", "Leopard, F-15, gunships and scout drones"], ["Digital Era", "stealth aircraft, laser tanks, combat walkers and attack drones"], ["Robotics Era", "drone swarms, space fighters, antimatter walkers and laser defense"], ["Spaceflight Era", "space dock and space turret"]], "regionen": {"": "in the Central European style", "mediterranean__": "in the Mediterranean style", "central_asia__": "in the Central Asian style", "east_asia__": "in the East Asian style", "north_america__": "in the North American style"}, "voelker": [["mediterranean__", "Rome", "swordsmen, siege weapons and farming"], ["mediterranean__", "Greece", "spearmen, galleys and fast research"], ["mediterranean__", "Spain", "frigates, gold mining and cheaper epoch advances"], ["mediterranean__", "Ottoman Empire", "field cannons, siege weapons and stone quarrying"], ["", "Great Britain", "battleships, archers and fishing"], ["", "France", "fast lancers, field cannons and sturdy buildings"], ["", "Germany", "tanks, iron mining and fast construction"], ["", "Ukraine", "farming, tough citizens and long-range riflemen"], ["", "European Union", "combat walkers, fighter planes and cheap buildings"], ["central_asia__", "Mongols", "mounted archers, hunting and fast citizens"], ["east_asia__", "China", "cheap archers, cheap tanks and a larger population"], ["north_america__", "United States", "bombers, gold mining and fast research"]], "volk": 4, "epoche": "Epoch", "haus": "House", "siedlung": "Settlement", "zentrum": "Town Center", "hauptstadt": "Capitol", "kaserne": "Barracks", "volk_satz": "{volk}: builds {stil}. Strengths: {staerken}."}</script>
+<script src="../seite.js"></script>
+</body>
+</html>
