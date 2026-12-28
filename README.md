@@ -6,13 +6,44 @@ Spielbar allein gegen Computergegner, im lokalen Netz oder per Code über das In
 
 ## Starten
 
-Voraussetzung ist Godot **4.3** (Standard-Fassung). `project.godot` öffnen und **F5** drücken, oder auf dem Mac:
+### Fertiges Paket
+
+Unter [Releases](https://github.com/Petopp/vertumnus/releases) herunterladen und entpacken. Für Windows und Mac liegt Godot schon bei.
+
+| System | So geht es |
+| --- | --- |
+| Windows | `Spiel starten (Windows).bat` doppelklicken |
+| Mac | `Spiel starten (Mac).command` doppelklicken; beim ersten Mal ggf. Rechtsklick und „Öffnen“ |
+| Linux | [Godot 4.3 für Linux](https://godotengine.org/download/archive/4.3-stable/) (Standard, x86_64) nach `godot/linux/` entpacken, dann im Paketordner `./spiel_starten_linux.sh` ausführen |
+
+### Aus dem Quellcode
+
+Voraussetzung ist [Godot **4.3**](https://godotengine.org/download/archive/4.3-stable/) in der Standard-Fassung (nicht .NET). In Godot auf „Importieren“ gehen,
+`project.godot` auswählen und **F5** drücken. Oder im Projektordner über die Kommandozeile:
+
+**Windows** (Eingabeaufforderung, Pfad zur heruntergeladenen Datei anpassen)
+
+```bat
+"C:\Godot\Godot_v4.3-stable_win64.exe" --path .
+```
+
+**Linux**
+
+```bash
+chmod +x ~/Godot/Godot_v4.3-stable_linux.x86_64
+~/Godot/Godot_v4.3-stable_linux.x86_64 --path .
+```
+
+**Mac**
 
 ```bash
 /Applications/Godot.app/Contents/MacOS/Godot --path .
 ```
 
-Beim ersten Start importiert Godot alle Dateien; das dauert einige Minuten.
+Beim ersten Mal muss Godot alle Dateien importieren; das dauert einige Minuten. Startet man über die Kommandozeile, vorher einmal denselben Befehl
+mit `--import` am Ende ausführen.
+
+Entwickelt und geprüft wird auf dem Mac. Unter Windows und Linux ist diese Fassung noch nicht ausprobiert.
 
 **Hauptmenü**
 
