@@ -77,11 +77,13 @@ func _is_fishing_boat(entity: Dictionary) -> bool:
 	return String(entity.get("role", "")) == "naval" and String(entity.get("type", "")).contains("fishing")
 
 
-func _nearest_fish(from: Vector3, limit: float) -> int:
+func _nearest_fish(entity: Dictionary, limit: float) -> int:
+	var from: Vector3 = entity["pos"]
 	var best := 0
 	var best_distance := limit
 	for id in w.fish_ids.keys():
-		if w.nodes.has(id) and float(w.nodes[id]["amount"]) > 0.0 and from.distance_to(w.nodes[id]["pos"]) < best_distance:
+		if w.nodes.has(id) and float(w.nodes[id]["amount"]) > 0.0 and from.distance_to(w.nodes[id]["pos"]) < best_distance \
+				and w.navigation.same_water(from, w.nodes[id]["pos"], _clearance(entity)):
 			best_distance = from.distance_to(w.nodes[id]["pos"])
 			best = id
 	return best
@@ -98,7 +100,7 @@ func _simulate_fishing(id: int, entity: Dictionary, delta: float) -> void:
 	var node_id := int(entity.get("gather_node", 0))
 	if String(entity["state"]) == "fish":
 		if not w.nodes.has(node_id):
-			var next := _nearest_fish(entity["pos"], 90.0)
+			var next := _nearest_fish(entity, 90.0)
 			if next > 0:
 				_start_fishing(entity, next)
 			elif float(entity.get("carry", 0.0)) > 0.0:
@@ -107,8 +109,13 @@ func _simulate_fishing(id: int, entity: Dictionary, delta: float) -> void:
 				entity["state"] = "idle"
 			return
 		if entity["pos"].distance_to(w.nodes[node_id]["pos"]) > _ship_length(String(entity["type"])) * 0.5 + 4.0:
-			w.move_sys._move_entity(id, entity, entity["target"], delta, 3.0)
-			return
+			# Naeher geht es nicht heran: vom Ufer aus reicht das Netz noch etwas weiter, sonst ist der Schwarm unerreichbar
+			if not w.move_sys._move_entity(id, entity, entity["target"], delta, 3.0):
+				return
+			if entity["pos"].distance_to(w.nodes[node_id]["pos"]) > _ship_length(String(entity["type"])) * 0.5 + 14.0:
+				entity["state"] = "idle"
+				entity["gather_node"] = 0
+				return
 		var node: Dictionary = w.nodes[node_id]
 		var take := minf(delta * 3.5 * (1.0 + CivBonus.value(w._civ_of(int(entity["owner"])), "economy", "fish")), float(node["amount"]))
 		if not w.infinite_resources:
@@ -130,7 +137,7 @@ func _simulate_fishing(id: int, entity: Dictionary, delta: float) -> void:
 	if w.players.has(owner):
 		w.players[owner]["food"] = int(w.players[owner].get("food", 0)) + int(entity.get("carry", 0.0))
 	entity["carry"] = 0.0
-	var next := node_id if w.nodes.has(node_id) else _nearest_fish(entity["pos"], 90.0)
+	var next := node_id if w.nodes.has(node_id) else _nearest_fish(entity, 90.0)
 	if next > 0:
 		_start_fishing(entity, next)
 	else:
@@ -155,7 +162,7 @@ func _return_catch(entity: Dictionary) -> void:
 		return
 	entity["state"] = "fish_return"
 	entity["harbor"] = best
-	entity["target"] = w.navigation.nearest_water(w._nearest_water(w.entities[best]["pos"]), _clearance(entity))
+	entity["target"] = w.navigation.nearest_water(w.entities[best]["pos"], _clearance(entity), entity["pos"])
 	w.move_sys._start_path(entity, entity["target"])
 
 
@@ -177,7 +184,7 @@ func _boarding_spot(ship: Dictionary, from: Vector3) -> Vector3:
 func _meeting_point(ship: Dictionary, near: Vector3) -> Vector3:
 	if _is_air_transport(ship):
 		return Vector3(near.x, w._terrain_height(near.x, near.z), near.z)
-	return w.navigation.nearest_water(near, _clearance(ship))
+	return w.navigation.nearest_water(near, _clearance(ship), ship["pos"])
 
 
 func _can_board(entity: Dictionary) -> bool:
@@ -360,7 +367,7 @@ func _apply_unload(owner: int, ids: Array, point: Variant) -> void:
 				normal = Vector3.RIGHT
 			var lane := ((berth + 1) / 2) * (1 if berth % 2 else -1)
 			coast += Vector3(-normal.z, 0, normal.x) * lane * (_ship_length(ship.type) + 1.0)
-			ship["target"] = _meeting_point(ship, point) if _is_air_transport(ship) else w.navigation.nearest_water(coast, _clearance(ship))
+			ship["target"] = _meeting_point(ship, point) if _is_air_transport(ship) else w.navigation.nearest_water(coast, _clearance(ship), ship["pos"])
 			berth += 1
 			ship["unload_on_arrival"] = true
 			w.move_sys._start_path(ship, ship["target"])
@@ -428,7 +435,7 @@ func _move_ship(id: int, entity: Dictionary, target: Vector3, delta: float, stop
 	# Ziel zu nah am Land: an der naechsten Stelle mit genug Platz halten
 	if entity.get("reach_for") != target:
 		entity["reach_for"] = target
-		entity["reach_at"] = w.navigation.nearest_water(target, _clearance(entity))
+		entity["reach_at"] = w.navigation.nearest_water(target, _clearance(entity), pos)
 	var reachable: Vector3 = entity["reach_at"]
 	if reachable != target:
 		rest = Vector2(reachable.x - pos.x, reachable.z - pos.z).length()

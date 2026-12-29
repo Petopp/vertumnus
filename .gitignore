@@ -28,6 +28,7 @@
 !/tools/auslagern.py
 !/tools/auslagern_015.sh
 !/tools/buerger_kleidung.py
+!/tools/bodenrauschen.py
 !/tools/build_foliage_textures.py
 !/tools/building_textures.py
 !/tools/drohnen_*.py
@@ -38,6 +39,7 @@
 !/tools/own_*.py
 !/tools/paket_bauen.py
 !/tools/prepare_meshy.py
+!/tools/schiffssymbole.gd
 !/tools/ship_textures.py
 !/tools/spielwerte.py
 !/tools/terrain_textures.py

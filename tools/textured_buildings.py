@@ -700,7 +700,7 @@ def write(path, model, texture):
         model.parts = {name: [(spin(p, k), spin(n, 1.0), uv, color) for p, n, uv, color in part] for name, part in model.parts.items()}
     corners = [v[0] for part in model.parts.values() for v in part]
     cx, cz = (0.0, 0.0) if not model.centered else ((min(p[k] for p in corners) + max(p[k] for p in corners)) / 2 for k in (0, 2))
-    blob, views, accessors, primitives, materials = bytearray(), [], [], [], []
+    blob, views, accessors, materials = bytearray(), [], [], []
 
     def store(rows, kind, code, target, bounds=False):
         while len(blob) % 4:
@@ -715,24 +715,31 @@ def write(path, model, texture):
         accessors.append(item)
         return len(accessors) - 1
 
-    total = 0
-    for name, vertices in model.parts.items():
-        if not vertices:
-            continue
-        index, order, unique = {}, [], []
-        for p, n, uv, color in vertices:
-            v = ((round(p[0] - cx, 4), round(p[1], 4), round(p[2] - cz, 4)), tuple(round(c, 3) for c in n), tuple(round(c, 5) for c in uv), tuple(round(c, 3) for c in color))
-            if v not in index:
-                index[v] = len(unique)
-                unique.append(v)
-            order.append(index[v])
-        total += len(order) // 3
-        materials.append({"name": name, "pbrMetallicRoughness": {"baseColorTexture": {"index": 0}, "metallicFactor": 0.0, "roughnessFactor": 0.92}})
-        primitives.append({"attributes": {"POSITION": store([v[0] for v in unique], "VEC3", "f", 34962, True), "NORMAL": store([v[1] for v in unique], "VEC3", "f", 34962),
-                                          "TEXCOORD_0": store([v[2] for v in unique], "VEC2", "f", 34962), "COLOR_0": store([v[3] for v in unique], "VEC3", "f", 34962)},
-                           "indices": store([(i,) for i in order], "SCALAR", "I" if len(unique) > 65535 else "H", 34963), "material": len(materials) - 1})
+    total, meshes, nodes = 0, [], []
+    # Zusaetzliche bewegliche Teile (Ruder der Schiffe): eigener Knoten mit eigenem Ursprung
+    for title, at, parts in [(path.stem, (0.0, 0.0, 0.0), model.parts)] + list(getattr(model, "extra", [])):
+        primitives = []
+        for name, vertices in parts.items():
+            if not vertices:
+                continue
+            index, order, unique = {}, [], []
+            for p, n, uv, color in vertices:
+                v = ((round(p[0] - cx - at[0], 4), round(p[1] - at[1], 4), round(p[2] - cz - at[2], 4)), tuple(round(c, 3) for c in n), tuple(round(c, 5) for c in uv), tuple(round(c, 3) for c in color))
+                if v not in index:
+                    index[v] = len(unique)
+                    unique.append(v)
+                order.append(index[v])
+            total += len(order) // 3
+            materials.append({"name": name, "pbrMetallicRoughness": {"baseColorTexture": {"index": 0}, "metallicFactor": 0.0, "roughnessFactor": 0.92}})
+            primitives.append({"attributes": {"POSITION": store([v[0] for v in unique], "VEC3", "f", 34962, True), "NORMAL": store([v[1] for v in unique], "VEC3", "f", 34962),
+                                              "TEXCOORD_0": store([v[2] for v in unique], "VEC2", "f", 34962), "COLOR_0": store([v[3] for v in unique], "VEC3", "f", 34962)},
+                               "indices": store([(i,) for i in order], "SCALAR", "I" if len(unique) > 65535 else "H", 34963), "material": len(materials) - 1})
+        nodes.append({"mesh": len(meshes), "name": title, **({"translation": [round(c, 5) for c in at]} if any(at) else {})})
+        meshes.append({"primitives": primitives})
+    if len(nodes) > 1:
+        nodes[0]["children"] = list(range(1, len(nodes)))
     document = {"asset": {"version": "2.0", "generator": "Vertumnus tools/textured_buildings.py"}, "scene": 0, "scenes": [{"nodes": [0]}],
-                "nodes": [{"mesh": 0, "name": path.stem}], "meshes": [{"primitives": primitives}], "materials": materials,
+                "nodes": nodes, "meshes": meshes, "materials": materials,
                 "textures": [{"source": 0, "sampler": 0}], "images": [{"uri": texture}], "samplers": [{"magFilter": 9729, "minFilter": 9987}],
                 "accessors": accessors, "bufferViews": views, "buffers": [{"byteLength": len(blob)}]}
     while len(blob) % 4:

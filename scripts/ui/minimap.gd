@@ -5,6 +5,9 @@ var cells := 48
 # Gelaendefarben einmal berechnen, nicht bei jedem Neuzeichnen
 var ground := PackedColorArray()
 var ground_points := PackedVector3Array()
+# Untergrund als ein kleines Bild statt 2304 einzelner Kaestchen, die in jedem Bild neu gezeichnet wuerden
+var ground_image: Image
+var ground_texture: ImageTexture
 
 
 func setup(world_node: Node) -> void:
@@ -20,7 +23,6 @@ func _draw() -> void:
 		return
 	var map_size: float = world.MAP_SIZE
 	var fog_on := bool(world.fog_enabled)
-	var step := size / float(cells)
 	if ground.size() != cells * cells:
 		ground.resize(cells * cells)
 		ground_points.resize(cells * cells)
@@ -36,6 +38,10 @@ func _draw() -> void:
 					shade = Color(0.24, 0.31, 0.16)
 				ground[z * cells + x] = shade
 				ground_points[z * cells + x] = Vector3(wx, 0.0, wz)
+	if ground_image == null:
+		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		ground_image = Image.create(cells, cells, false, Image.FORMAT_RGB8)
+		ground_texture = ImageTexture.create_from_image(ground_image)
 	for z in range(cells):
 		for x in range(cells):
 			var color := ground[z * cells + x]
@@ -45,7 +51,9 @@ func _draw() -> void:
 					color = color.darkened(0.80)
 				elif world.fog.is_cell_visible(point):
 					color = color.lightened(0.12)
-			draw_rect(Rect2(Vector2(x * step.x, z * step.y), step + Vector2(1, 1)), color, true)
+			ground_image.set_pixel(x, z, color)
+	ground_texture.update(ground_image)
+	draw_texture_rect(ground_texture, rect, false)
 
 	var skip := maxi(1, roundi(3.0 * world.map_scale * world.map_scale))
 	for raw_id in world.nodes.keys():

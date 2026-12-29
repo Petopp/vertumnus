@@ -26,6 +26,9 @@ var snap_sys = preload("res://scripts/net/snapshot_system.gd").new(self)
 # Ausgelagerte Spielsysteme (Version 0.1.5)
 var move_sys = preload("res://scripts/game/movement/movement_system.gd").new(self)
 
+# Selbststaendiges Erkunden (Taste K)
+var scout_sys = preload("res://scripts/game/movement/scout_system.gd").new(self)
+
 # Ausgelagerte Spielsysteme (Version 0.1.5)
 var view_sys = preload("res://scripts/game/view/visibility_system.gd").new(self)
 
@@ -91,6 +94,7 @@ var visual_root: Node3D
 const TerrainPadsScript := preload("res://scripts/game/terrain_pads.gd")
 # Diese stehen im Wasser oder laufen dem Gelaende nach und ebnen nichts ein
 const UNLEVELED := ["wall", "gate", "dock", "naval_yard"]
+const HARBORS := ["dock", "naval_yard"]
 var terrain_pads = TerrainPadsScript.new()
 const BuildingPlateScript := preload("res://scripts/game/building_plate.gd")
 var terrain_node: MeshInstance3D = null
@@ -99,6 +103,8 @@ var terrain_dirty: Array[Rect2] = []
 var entity_visuals: Dictionary = {}
 var node_visuals: Dictionary = {}
 var scenery_props: Array[Node3D] = []
+# Gemeinsames Zeichnen der Naturobjekte (view/nature_batch.gd)
+var nature_batch: Node3D = null
 var removed_nodes: Dictionary = {}
 var ghost: MeshInstance3D
 var ghost_model: Node3D
@@ -204,6 +210,7 @@ var queue_signature := ""
 var rally_marker: Node3D
 const RALLY_DOTS := 40
 var sun_light: DirectionalLight3D
+var sky_environment: Environment
 var fog_enabled := true
 var camera_base_position := Vector3(0.0, 36.0, 32.0)
 var shake_time := 0.0
@@ -841,6 +848,7 @@ func _update_camera(delta: float) -> void:
 	camera_rig.position.z = clampf(camera_rig.position.z, -limit, limit)
 	camera_rig.position.y = _terrain_height(camera_rig.position.x, camera_rig.position.z)
 	camera.position = camera_base_position
+	view_sys._apply_detail()
 	if shake_time > 0.0:
 		shake_time = maxf(0.0, shake_time - delta)
 		var factor := clampf(shake_time / maxf(0.001, shake_duration), 0.0, 1.0)
@@ -917,6 +925,8 @@ func _update_ghost() -> void:
 		var snapped_tower := _tower_snap(point, turn)
 		point = snapped_tower[0]
 		turn = snapped_tower[1]
+	elif build_mode in HARBORS:
+		turn = _harbor_yaw(point)
 	point.y = build_sys._level_height(build_mode, point, _extent(build_mode, turn))
 	ghost.visible = true
 	ghost.rotation.y = turn
@@ -984,7 +994,7 @@ func _update_ghost_panel(type_id: String, mouse: Vector2, building: Dictionary) 
 	var cost: Dictionary = building.get("cost", {})
 	if not cost.is_empty():
 		text += "\n" + Tooltips.cost_text(cost)
-	if not type_id in ["wall", "gate"]:
+	if not type_id in ["wall", "gate"] + HARBORS:
 		text += Loc.t("\nR: drehen")
 	ghost_label.text = text
 	ghost_panel.tooltip_text = Tooltips.building_tooltip(type_id)
@@ -1146,7 +1156,12 @@ func _pick_entity(screen_pos: Vector2, own_only: bool) -> int:
 		var root: Node3D = entity_visuals[id]["root"]
 		if entity.is_empty() or not root.visible or (own_only and not _can_select(entity)):
 			continue
+		# Hinter der Kamera liefert die Umrechnung unsinnige Bildpunkte: solche Einheiten fingen Klicks von weit weg ab
+		if camera.is_position_behind(root.position + camera.global_transform.basis.z * 2.0):
+			continue
 		var base := camera.unproject_position(root.position)
+		# Fangbereiche in Metern statt festen Bildpunkten, sonst sind sie bei weiter Ansicht viel zu gross
+		var metre := base.distance_to(camera.unproject_position(root.position + camera.global_transform.basis.x))
 		var lift = entity_visuals[id]["root"].get("altitude")
 		var middle := camera.unproject_position(root.position + Vector3.UP * (2.0 + (float(lift) if lift != null else 0.0)))
 		if String(entity.get("role", "")) == "naval":
@@ -1156,7 +1171,7 @@ func _pick_entity(screen_pos: Vector2, own_only: bool) -> int:
 			var stern := camera.unproject_position(root.position - along + Vector3.UP * 1.5)
 			var bow := camera.unproject_position(root.position + along + Vector3.UP * 1.5)
 			var beam := camera.unproject_position(root.position + camera.global_transform.basis.x * length * 0.14)
-			var width := maxf(30.0, base.distance_to(beam))
+			var width := maxf(14.0, base.distance_to(beam))
 			var hull := Geometry2D.get_closest_point_to_segment(screen_pos, stern, bow).distance_to(screen_pos) / width
 			if hull < best_unit_distance:
 				best_unit_distance = hull
@@ -1164,24 +1179,24 @@ func _pick_entity(screen_pos: Vector2, own_only: bool) -> int:
 		elif String(entity.get("role", "")) == "air":
 			# Dort klickbar, wo man die Maschine sieht (oben), zusaetzlich am Schatten
 			var body := camera.unproject_position(_seen_at(id))
-			var over := body.distance_to(screen_pos) / 52.0 * (1.5 if _is_plane(entity) else 0.8)
+			var over := body.distance_to(screen_pos) / clampf(metre * 3.5, 20.0, 60.0) * (1.5 if _is_plane(entity) else 0.8)
 			# Der Schatten eines Flugzeugs darf keine Klicks auf den Boden abfangen
-			var shadow := 1e9 if _is_plane(entity) else base.distance_to(screen_pos) / 28.0
+			var shadow := 1e9 if _is_plane(entity) else base.distance_to(screen_pos) / clampf(metre * 1.5, 12.0, 28.0)
 			var score := minf(over, shadow)
 			if score < best_unit_distance:
 				best_unit_distance = score
 				best_unit = id
 		elif String(entity.get("kind", "")) == "unit":
 			var distance := Geometry2D.get_closest_point_to_segment(screen_pos, base, middle).distance_to(screen_pos)
-			# Fangbereich waechst mit der Groesse auf dem Bildschirm
-			var score := distance / maxf(28.0, base.distance_to(middle) * 0.45)
+			# So breit wie die Figur bzw. das Fahrzeug, mit etwas Spielraum
+			var score := distance / maxf(12.0, metre * maxf(0.9, move_sys._body_radius(entity) + 0.4))
 			if score < best_unit_distance:
 				best_unit_distance = score
 				best_unit = id
 		else:
 			var radius := _footprint_radius(entity)
 			var side: Vector3 = camera.global_transform.basis.x * radius
-			var reach := maxf(24.0, base.distance_to(camera.unproject_position(root.position + side)))
+			var reach := maxf(14.0, base.distance_to(camera.unproject_position(root.position + side)))
 			var top := camera.unproject_position(root.position + Vector3.UP * radius)
 			var score := Geometry2D.get_closest_point_to_segment(screen_pos, base, top).distance_to(screen_pos) / reach
 			if score < best_building_score:
@@ -1217,6 +1232,8 @@ func _click_select(screen_pos: Vector2, additive: bool) -> void:
 				continue
 			if not _can_select(entity):
 				continue
+			if camera.is_position_behind(entity["pos"]):
+				continue
 			var sp := camera.unproject_position(entity["pos"] + Vector3.UP)
 			if not screen_rect.has_point(sp):
 				continue
@@ -1239,6 +1256,7 @@ func _click_select(screen_pos: Vector2, additive: bool) -> void:
 func _box_select(rect: Rect2, additive: bool) -> void:
 	if not additive:
 		selected.clear()
+	var before := selected.duplicate()
 	for raw_id in entity_visuals.keys():
 		var id := int(raw_id)
 		var entity: Dictionary = entities.get(id, {})
@@ -1246,7 +1264,7 @@ func _box_select(rect: Rect2, additive: bool) -> void:
 			continue
 		var visual: Dictionary = entity_visuals[id]
 		var root: Node3D = visual["root"]
-		if not root.visible:
+		if not root.visible or camera.is_position_behind(root.position):
 			continue
 		var sp := camera.unproject_position(_seen_at(int(id)) if String(entities.get(id, {}).get("role", "")) == "air" else root.position + Vector3.UP)
 		if rect.has_point(sp) and not selected.has(id):
@@ -1255,7 +1273,16 @@ func _box_select(rect: Rect2, additive: bool) -> void:
 	if not units.is_empty():
 		var grounded := units.filter(func(id): return not _is_plane(entities[id]))
 		selected.assign(grounded if not grounded.is_empty() else units)
+	# Liegen Buerger und Militaer im Rahmen, zaehlt nur das Militaer; mit Umschalt bleibt bereits Gewaehltes erhalten
+	var fresh := selected.filter(func(id): return not before.has(id))
+	if fresh.any(func(id): return _is_military(entities.get(id, {}))):
+		selected.assign(selected.filter(func(id): return before.has(id) or _is_military(entities.get(id, {}))))
 	hud_sys._rebuild_commands(true)
+
+
+func _is_military(entity: Dictionary) -> bool:
+	"""Alles ausser Buergern, Fischerbooten und Gebaeuden."""
+	return String(entity.get("kind", "")) == "unit" and String(entity.get("role", "")) != "citizen" and not naval_sys._is_fishing_boat(entity)
 
 
 func _can_select(entity: Dictionary) -> bool:
@@ -1279,7 +1306,10 @@ func _context_order(screen_pos: Vector2, queue_waypoint: bool = false, attack_mo
 	# Nur Gebaeude gewaehlt: Rechtsklick setzt den Sammelpunkt
 	if selected.all(func(id): return String(entities.get(id, {}).get("kind", "")) == "building"):
 		var point := _ground_point(screen_pos)
-		var resource_id := _node_at(screen_pos)
+		var resource_id := _node_at(screen_pos, true)
+		var harbors: bool = selected.all(func(id): return String(entities[id].get("type", "")) in HARBORS)
+		if resource_id >= 0 and (harbors and String(nodes[resource_id].get("kind", "")) != "fish"):
+			resource_id = -1
 		if resource_id >= 0:
 			point = nodes[resource_id]["pos"]
 		for raw_id in selected:
@@ -1292,7 +1322,8 @@ func _context_order(screen_pos: Vector2, queue_waypoint: bool = false, attack_mo
 	# Auf ein eigenes Transportschiff klicken: einsteigen
 	var ship_under := _entity_at(screen_pos)
 	var escort_target: Dictionary = entities.get(ship_under, {})
-	if not attack_move and escort_target.get("owner") == local_id and escort_target.get("role") == "naval":
+	# Begleitschutz nur beim Klick auf den Rumpf selbst, nicht schon auf das Wasser daneben
+	if not attack_move and escort_target.get("owner") == local_id and escort_target.get("role") == "naval" and _on_hull(ship_under, screen_pos):
 		var guards := selected.filter(func(i): return i != ship_under and entities.get(i, {}).get("role") == "naval" and entities[i].attack > 0)
 		if not guards.is_empty():
 			if Net.is_host:
@@ -1331,7 +1362,12 @@ func _context_order(screen_pos: Vector2, queue_waypoint: bool = false, attack_mo
 			_order_attack(selected.duplicate(), target_entity)
 			return
 		if int(entity.get("owner", -1)) != local_id:
-			return
+			# Kann niemand angreifen (Verbuendeter, Fischerboot gewaehlt): einfach dorthin fahren oder gehen
+			target_entity = -1
+	var site := _site_at(screen_pos) if not attack_move and not _selected_citizens().is_empty() else -1
+	if site >= 0:
+		# Baustelle geht vor: davor stehende Bauarbeiter oder Baeume fangen den Klick nicht mehr ab
+		target_entity = site
 	if target_entity >= 0 and not attack_move:
 		var own: Dictionary = entities.get(target_entity, {})
 		var helpers := _selected_citizens()
@@ -1362,10 +1398,17 @@ func _context_order(screen_pos: Vector2, queue_waypoint: bool = false, attack_mo
 			_request_land.rpc_id(1, selected.duplicate(), target_entity)
 		_show_message(Loc.t("Landeanflug"))
 		return
-	var node_id := _node_at(screen_pos)
-	if node_id >= 0 and not attack_move and not selected.all(func(i): return _is_plane(entities.get(i, {}))):
-		_order_gather(selected.duplicate(), node_id)
-		return
+	var node_id := _node_at(screen_pos, true)
+	if node_id >= 0 and not attack_move:
+		# Nur wer hier wirklich sammeln kann, bekommt den Sammelbefehl; alle anderen gehen einfach hin
+		var fish: bool = String(nodes[node_id].get("kind", "")) == "fish"
+		var workers := selected.filter(func(i): return naval_sys._is_fishing_boat(entities.get(i, {})) if fish else String(entities.get(i, {}).get("role", "")) == "citizen")
+		if not workers.is_empty():
+			var others := selected.filter(func(i): return not workers.has(i))
+			if not others.is_empty():
+				_order_move(others, _ground_point(screen_pos), queue_waypoint)
+			_order_gather(workers, node_id)
+			return
 	if attack_move:
 		_order_attack_move(selected.duplicate(), _ground_point(screen_pos))
 	else:
@@ -1376,19 +1419,50 @@ func _entity_at(screen_pos: Vector2) -> int:
 	return _pick_entity(screen_pos, false)
 
 
-func _node_at(screen_pos: Vector2) -> int:
+func _on_hull(id: int, screen_pos: Vector2) -> bool:
+	"""Trifft der Klick das Schiff selbst (und nicht nur das Wasser in der Naehe)?"""
+	var ship: Dictionary = entities.get(id, {})
+	if ship.is_empty() or not entity_visuals.has(id):
+		return false
+	var root: Node3D = entity_visuals[id]["root"]
+	var offset := _ground_point(screen_pos) - root.position
+	var along := Vector3(sin(root.rotation.y), 0.0, cos(root.rotation.y))
+	var length := naval_sys._ship_length(String(ship.get("type", "")))
+	return absf(offset.dot(along)) < length * 0.5 + 1.0 and absf(offset.dot(Vector3(along.z, 0.0, -along.x))) < length * 0.2 + 1.5
+
+
+func _site_at(screen_pos: Vector2) -> int:
+	"""Eigene Baustelle (oder beschaedigtes Gebaeude) unter dem Mauszeiger, auch wenn jemand davorsteht."""
+	var point := _ground_point(screen_pos)
+	for raw_id in entities:
+		var building: Dictionary = entities[raw_id]
+		if String(building.get("kind", "")) != "building" or int(building.get("owner", -1)) != local_id or not _needs_work(building):
+			continue
+		var half := _extent(String(building["type"]), float(building.get("yaw", 0.0)))
+		if absf(point.x - building["pos"].x) <= half.x + 0.4 and absf(point.z - building["pos"].z) <= half.y + 0.4:
+			return int(raw_id)
+	return -1
+
+
+func _node_at(screen_pos: Vector2, exact: bool = false) -> int:
+	"""Vorkommen unter dem Mauszeiger. exact: fuer Befehle muss es wirklich getroffen sein, daneben ist freie Flaeche."""
 	var result := -1
 	var best := 1.0
 	for raw_id in node_visuals.keys():
 		var id := int(raw_id)
 		var root: Node3D = node_visuals[id]["root"]
-		if not root.visible:
+		if not root.visible or camera.is_position_behind(root.position + camera.global_transform.basis.z * 2.0):
 			continue
-		var height := 3.5 if String(nodes.get(id, {}).get("kind", "")) == "wood" else 1.4
+		var kind := String(nodes.get(id, {}).get("kind", ""))
+		var height := 3.5 if kind == "wood" else 1.4
 		var base := camera.unproject_position(root.position)
 		var top := camera.unproject_position(root.position + Vector3.UP * height)
 		var closest := Geometry2D.get_closest_point_to_segment(screen_pos, base, top)
 		var reach := maxf(28.0, base.distance_to(top) * 0.35)
+		if exact:
+			# So breit wie das Vorkommen auf dem Bildschirm, in Metern gerechnet
+			var wide := 2.4 if kind == "fish" else (0.9 if kind == "wood" else 1.4)
+			reach = maxf(12.0, base.distance_to(camera.unproject_position(root.position + camera.global_transform.basis.x * wide)))
 		var score := closest.distance_to(screen_pos) / reach
 		if score < best:
 			best = score
@@ -1824,6 +1898,8 @@ func _is_barrier(type_id: String) -> bool:
 
 func _placement_problem(type_id: String, point: Vector3, yaw: float = 0.0, owner: int = -1) -> String:
 	"""Leerer Text = Bauplatz ist frei."""
+	if type_id in HARBORS:
+		yaw = _harbor_yaw(point)
 	var half := _extent(type_id, yaw)
 	if absf(point.x) + half.x > MAP_SIZE * 0.5 or absf(point.z) + half.y > MAP_SIZE * 0.5:
 		return Loc.t("Ausserhalb der Karte")
@@ -1879,6 +1955,27 @@ func _placement_problem(type_id: String, point: Vector3, yaw: float = 0.0, owner
 	return ""
 
 
+func _harbor_yaw(point: Vector3) -> float:
+	"""Haefen oeffnen sich immer zum Wasser: Richtung, in der ringsum am meisten offenes Wasser liegt."""
+	var pull := Vector2.ZERO
+	var best := Vector2(0.0, 1.0)
+	var most := -1.0
+	for k in 24:
+		var direction := Vector2.from_angle(TAU * k / 24.0)
+		var wet := 0.0
+		for reach in [5.0, 8.0, 11.0, 15.0, 20.0, 26.0]:
+			if _terrain_height(point.x + direction.x * reach, point.z + direction.y * reach) < SEA_LEVEL - 0.4:
+				wet += 1.0
+		pull += direction * wet
+		if wet > most:
+			most = wet
+			best = direction
+	# Wasser auf gegenueberliegenden Seiten hebt sich auf: dann zaehlt die nasseste Richtung
+	if pull.length() > 3.0:
+		best = pull
+	return snappedf(atan2(best.x, best.y), PI / 12.0)
+
+
 func _shore_problem(point: Vector3, half: Vector2, owner: int) -> String:
 	"""Ein Hafen braucht Boden unter dem Landende, und die eigenen Buerger muessen dorthin laufen koennen."""
 	var land := 0
@@ -1918,7 +2015,7 @@ func _shore_spots(point: Vector3, half: Vector2, regions: Dictionary) -> Array:
 
 
 func _hotkey(key: int, ctrl: bool) -> bool:
-	if key == KEY_R and not build_mode.is_empty() and not build_mode in ["wall", "gate"]:
+	if key == KEY_R and not build_mode.is_empty() and not build_mode in ["wall", "gate"] + HARBORS:
 		build_yaw = wrapf(build_yaw + (-PI * 0.5 if Input.is_key_pressed(KEY_SHIFT) else PI * 0.5), -PI, PI)
 		return true
 	if key == KEY_B and not _selected_citizens().is_empty():
@@ -1932,6 +2029,8 @@ func _hotkey(key: int, ctrl: bool) -> bool:
 		_on_upgrade()
 	elif key == KEY_G and not selected.is_empty():
 		_on_hold()
+	elif key == KEY_K and not selected.is_empty():
+		_on_explore()
 	elif key == KEY_F5:
 		_save_game()
 	elif key == KEY_BACKSPACE:
@@ -2040,6 +2139,32 @@ func _apply_hold(owner: int, ids: Array) -> void:
 func _request_hold(ids: Array) -> void:
 	if Net.is_host:
 		_apply_hold(Net.pid_of(multiplayer.get_remote_sender_id()), ids)
+
+
+func _on_explore() -> void:
+	"""Auswahl erkundet die Karte selbststaendig, bis ein anderer Befehl kommt oder alles gesehen ist."""
+	var ids: Array = selected.filter(func(id): return scout_sys.can_explore(entities.get(id, {})) and int(entities[id].get("owner", -1)) == local_id)
+	if ids.is_empty():
+		return
+	if Net.is_host:
+		_apply_explore(local_id, ids)
+	else:
+		_request_explore.rpc_id(1, ids)
+	_play_order_sound(ids, "move")
+	_show_message(Loc.t("Einheiten erkunden die Karte"))
+
+
+func _apply_explore(owner: int, ids: Array) -> void:
+	for raw_id in ids:
+		var entity: Dictionary = entities.get(int(raw_id), {})
+		if int(entity.get("owner", -1)) == owner and scout_sys.can_explore(entity):
+			scout_sys.start(entity)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _request_explore(ids: Array) -> void:
+	if Net.is_host:
+		_apply_explore(Net.pid_of(multiplayer.get_remote_sender_id()), ids)
 
 
 func _select_army() -> void:
@@ -2296,7 +2421,7 @@ func _toggle_pause_menu() -> void:
 		button.pressed.connect(entry[1])
 		column.add_child(button)
 	var keys := Label.new()
-	keys.text = Loc.t("B Bauen · R Gebäude drehen · F Angriffsbewegung · X Stopp · G Position halten\nH Haupthaus · . freier Bürger · Rücktaste zum Angriff · Rechtsklick auf die Karte: Befehl\nF2 Armee · Leertaste zur Auswahl · Entf auflösen · Umschalt mehrfach bauen\nMittlere Maustaste Karte ziehen · Strg/Opt+Zahl Gruppe")
+	keys.text = Loc.t("B Bauen · R Gebäude drehen · F Angriffsbewegung · X Stopp · G Position halten · K Erkunden\nH Haupthaus · . freier Bürger · Rücktaste zum Angriff · Rechtsklick auf die Karte: Befehl\nF2 Armee · Leertaste zur Auswahl · Entf auflösen · Umschalt mehrfach bauen\nMittlere Maustaste Karte ziehen · Strg/Opt+Zahl Gruppe")
 	keys.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(keys)
 
@@ -2644,6 +2769,8 @@ func _try_place_building(position: Vector3) -> void:
 		var snapped_tower := _tower_snap(position, yaw)
 		position = snapped_tower[0]
 		yaw = snapped_tower[1]
+	elif type_id in HARBORS:
+		yaw = _harbor_yaw(position)
 	var problem := _placement_problem(type_id, position, yaw)
 	if problem != "":
 		_show_message(problem)
@@ -2678,6 +2805,8 @@ func _place_building(owner: int, type_id: String, position: Vector3, builders: A
 			_show_message(Loc.t("msg_epoch_locked"))
 		return false
 	var cost := _civ_cost(building.get("cost", {}), owner, type_id)
+	if type_id in HARBORS:
+		yaw = _harbor_yaw(position)
 	if _placement_problem(type_id, position, yaw, owner) != "":
 		return false
 	if not economy_sys._can_afford(owner, cost):
@@ -2859,7 +2988,7 @@ func _create_unit(type_id: String, owner: int, position: Vector3) -> int:
 	next_entity_id += 1
 	var pos := Vector3(position.x, _terrain_height(position.x, position.z), position.z)
 	if String(def.get("role", "")) == "naval":
-		pos = navigation.nearest_water(_nearest_water(pos), naval_sys._ship_length(type_id) * 0.5 + 1.0)
+		pos = navigation.launch_water(_nearest_water(pos), naval_sys._ship_length(type_id) * 0.5 + 1.0)
 		pos.y = SEA_LEVEL
 	var hp := int(def.get("hp", 100))
 	entities[id] = {
@@ -3325,6 +3454,7 @@ func _simulate(delta: float) -> void:
 	match_time += delta
 	_build_seek_grid()
 	drone_sys.begin()
+	scout_sys.tick(delta)
 	for entity in entities.values():
 		if entity["type"] in ["jammer", "drone_station"]:
 			drone_sys.note(entity)
@@ -3565,6 +3695,8 @@ func _simulate_unit(id: int, entity: Dictionary, delta: float) -> void:
 				var next_point: Vector3 = entity["patrol_a"] if direction > 0 else entity["patrol_b"]
 				entity["target"] = next_point
 				move_sys._start_path(entity, next_point)
+		"explore":
+			scout_sys.step(id, entity, delta)
 		"to_node":
 			var node_id := int(entity.get("gather_node", 0))
 			if not nodes.has(node_id):
@@ -3610,7 +3742,7 @@ func _simulate_building(id: int, entity: Dictionary, delta: float, dead: Array) 
 				var side: Vector3 = (helper["pos"] - entity["pos"]).normalized()
 				effect_sys._spawn_effect("dust", entity["pos"] + side * _footprint_radius(entity), 1.0)
 				if int(entity["owner"]) == local_id:
-					AudioManager.play_3d("build", entity["pos"], -12.0)
+					_work_sound("build", entity["pos"], -12.0)
 			if float(entity.get("build_progress", 1.0)) >= 1.0:
 				# Reparatur: in der halben Bauzeit von 0 auf voll
 				entity["repair"] = float(entity.get("repair", 0.0)) + float(entity["max_hp"]) * delta * power / (build_time * 0.5)
@@ -4530,7 +4662,7 @@ func _show_message(text: String) -> void:
 
 func _apply_visual_settings() -> void:
 	if sun_light != null:
-		sun_light.shadow_enabled = bool(Settings.get_value("shadows"))
+		view_sys._apply_detail()
 	fog_enabled = bool(Settings.get_value("fog_of_war"))
 	if fog != null:
 		fog.visible = fog_enabled
@@ -4564,6 +4696,12 @@ func _def_of(entity: Dictionary) -> Dictionary:
 	if String(entity.get("kind", "")) == "building":
 		return GameData.buildings.get(String(entity.get("type", "")), {})
 	return GameData.units.get(String(entity.get("type", "")), {})
+
+
+func _work_sound(event: String, position: Vector3, volume_db: float) -> void:
+	"""Abbau, Ablegen und Bauen hoert man nur, wenn die Stelle gerade im Bild ist."""
+	if camera != null and camera.is_position_in_frustum(position + Vector3.UP):
+		AudioManager.play_3d(event, position, volume_db)
 
 
 func _vision_of(entity: Dictionary) -> float:

@@ -525,7 +525,7 @@
     },
     "hp": 3000,
     "attack": 40,
-    "range": 12.0,
+    "range": 14.0,
     "vision": 32.0,
     "pop_cap": 0,
     "build_time": 40.0,
@@ -536,9 +536,9 @@
       "military"
     ],
     "size": [
-      8.0,
-      6.4,
-      8.0
+      12.0,
+      9.6,
+      12.0
     ],
     "last_epoch": 15
   },

@@ -331,7 +331,14 @@ def boat(m, x, y, z, long=1.3):
 
 
 def oars(m, hull, t0, t1, count, f=0.72, reach=1.15, tint=1.05):
+    """Ruder je Seite als eigener Knoten (OarsL1, OarsR1, ...) mit Ursprung an der Bordwand: model_visual.gd bewegt sie."""
+    if not hasattr(m, "extra"):
+        m.extra = []
+    body, row = m.parts, len(m.extra) // 2 + 1
+    middle = hull.point((t0 + t1) / 2, f, 1)
     for s in (-1, 1):
+        m.parts = {"Bauwerk": [], "PlayerCloth": []}
+        m.extra.append(["Oars%s%d" % ("L" if s < 0 else "R", row), (s * middle[0], middle[1], 0.0), m.parts])
         for i in range(count):
             t = t0 + (t1 - t0) * i / max(1, count - 1)
             p = hull.point(t, f, s)
@@ -341,6 +348,7 @@ def oars(m, hull, t0, t1, count, f=0.72, reach=1.15, tint=1.05):
             a = tuple(blade[k] - d[k] * 0.32 for k in range(3))
             m.prism([(a[0] + u, a[1] + v, a[2] + w) for u, v, w in ((0, 0.015, -.06), (0, 0.015, .06), (0, -.015, .06), (0, -.015, -.06))]
                     + [(blade[0] + u, blade[1] + v, blade[2] + w) for u, v, w in ((0, 0.015, -.07), (0, 0.015, .07), (0, -.015, .07), (0, -.015, -.07))], 4, "plaster", (0.74, 0.55, 0.34), ())
+    m.parts = body
 
 
 def curl(m, z, y, way, h=1.1, r=0.1, tint=1.0, cell="beam"):
@@ -725,6 +733,8 @@ def write(name, model):
     low, high = min(p[2] for p in points), max(p[2] for p in points)
     k, mid = 10.0 / (high - low), (low + high) / 2
     model.parts = {part: [((p[0] * k, p[1] * k, (p[2] - mid) * k), n, uv, color) for p, n, uv, color in rows] for part, rows in model.parts.items()}
+    model.extra = [(node, (at[0] * k, at[1] * k, at[2] * k), {part: [((p[0] * k, p[1] * k, (p[2] - mid) * k), n, uv, color) for p, n, uv, color in rows] for part, rows in parts.items()})
+                   for node, at, parts in getattr(model, "extra", [])]
     model.centered = False
     kit.write(FOLDER / (name + ".glb"), model, "textures/schiffe.png")
 

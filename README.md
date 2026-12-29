@@ -66,6 +66,7 @@ Entwickelt und geprüft wird auf dem Mac. Unter Windows und Linux ist diese Fass
 | F oder A + Rechtsklick | Angriffsbewegung |
 | Rechtsklick auf die Übersichtskarte | Auswahl dorthin schicken |
 | G / X / P | Position halten / Stopp / Patrouille |
+| K | Karte selbstständig erkunden |
 | U | ausgewählte Einheiten aufrüsten |
 | B | Baumenü (Bürger ausgewählt) |
 | R (Umschalt + R) | Gebäude vor dem Bauen drehen (andersherum) |

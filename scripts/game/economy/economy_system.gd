@@ -158,7 +158,7 @@ func _gather_resource(id: int, entity: Dictionary, delta: float) -> void:
 			event = "meat" if node.has("animal") else "farm"
 		if node.has("animal") and not node.has("dead"):
 			event = "hunt"
-		AudioManager.play_3d(event, node["pos"], -6.0)
+		w._work_sound(event, node["pos"], -6.0)
 	entity["work_time"] = float(entity.get("work_time", 0.0)) - delta
 	if float(entity["work_time"]) <= 0.0:
 		entity["work_time"] = 1.25
@@ -168,7 +168,7 @@ func _gather_resource(id: int, entity: Dictionary, delta: float) -> void:
 			if int(node["wounds"]) >= (8 if node["animal"] == "elephant" else 3):
 				node["dead"] = true
 				if node["animal"] == "elephant":
-					AudioManager.play_3d("elephant_death", node["pos"], -2.0)
+					w._work_sound("elephant_death", node["pos"], -2.0)
 			entity["swing"] = int(entity.get("swing", 0)) + 1
 			w.combat_sys._spawn_projectile(entity["pos"], node["pos"], 0.4, "ARROW")
 			if w.multiplayer.multiplayer_peer != null:
@@ -234,7 +234,7 @@ func _deposit(entity: Dictionary) -> void:
 	if w.players.has(owner) and not resource.is_empty() and amount > 0:
 		w.players[owner][resource] = int(w.players[owner].get(resource, 0)) + amount
 		if owner == w.local_id:
-			AudioManager.play_3d("deposit", entity["pos"], -5.0)
+			w._work_sound("deposit", entity["pos"], -5.0)
 	entity["carry"] = 0.0
 	entity["carry_type"] = ""
 	var node_id := int(entity.get("gather_node", 0))
@@ -474,6 +474,10 @@ func _spawn_from(building: Dictionary, unit_type: String) -> void:
 	var direction := Vector3(rally.x - origin.x, 0.0, rally.z - origin.z).normalized()
 	if direction == Vector3.ZERO:
 		direction = Vector3.RIGHT
+	if String(building.get("type", "")) in w.HARBORS:
+		# Schiffe laufen vorn aus dem Hafen aus, egal wo der Sammelpunkt liegt
+		var front := w._harbor_yaw(origin)
+		direction = Vector3(sin(front), 0.0, cos(front))
 	var owner := int(building["owner"])
 	var id := w._create_unit(unit_type, owner, origin + direction * (w._footprint_radius(building) + 1.2))
 	if id > 0 and w._is_plane(w.entities[id]):
@@ -487,7 +491,7 @@ func _spawn_from(building: Dictionary, unit_type: String) -> void:
 	if id <= 0 or not bool(building.get("rally_set", false)):
 		return
 	var resource_id := int(building.get("rally_node", -1))
-	if w.nodes.has(resource_id) and String(w.entities[id].get("role", "")) == "citizen":
+	if w.nodes.has(resource_id) and (String(w.entities[id].get("role", "")) == "citizen" or (w.naval_sys._is_fishing_boat(w.entities[id]) and String(w.nodes[resource_id].get("kind", "")) == "fish")):
 		w._apply_gather(owner, [id], resource_id)
 	else:
 		w._apply_move(owner, [id], rally)

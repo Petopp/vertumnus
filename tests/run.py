@@ -21,6 +21,7 @@
     python3 tests/run.py menue [erst groessen lan]   Hauptmenue mit Maus- und Tastenereignissen im Fenster
     python3 tests/run.py mp [zwei 2v2 ...]   Mehrspieler-Faelle mit mehreren Fenstern (t_mp.gd)
     python3 tests/run.py leistung 1.0:continental   Bildrate mit grosser Flotte (mit Fenster)
+    python3 tests/run.py bildrate         Bildrate im Vollbild, Teile einzeln abgeschaltet; BILD_ZOOM=1: alle Zoomstufen mit Heer
     python3 tests/run.py langlauf         sechs Computer, 30 Spielminuten, Messwerte bei 0/5/10/20/30 min
     python3 tests/run.py phase15          Regressionstests Mehrspieler-Phase 1.5 (Teams, Schaden, Sieg, Spielstaende, Stabilitaet)
     python3 tests/run.py skripte rpc      alle Skripte laden / Netzwerkaufrufe gegen ihre Parameter pruefen
@@ -487,6 +488,13 @@ PROFILE_CALLS = ["_simulate", "_broadcast_snapshot", "_simulate_ai", "_simulate_
 def profile(godot: str) -> int:
     """Zeitmessung der grossen Teilschritte im sichtbaren Fenster (nur in der Testkopie, t_profil.gd)."""
     copy = prepare("profil", "t_profil", godot, "world")
+    _instrument(copy)
+    out = run([godot, "--path", str(copy), "--resolution", "1600x900", "--position", "40,40", "--", "--skirmish-test"], 600)
+    return report("profil", out)
+
+
+def _instrument(copy: Path) -> None:
+    """Zeitmessung um die grossen Teilschritte von world.gd der Testkopie (world.prof)."""
     world = copy / "scripts" / "game" / "world.gd"
     lines = read(world).split("\n")
     out, counter = [], 0
@@ -527,8 +535,14 @@ def profile(godot: str) -> int:
         text = text.replace("extends Node3D\n", "extends Node3D\nvar prof := {}\n", 1)
     world.write_text(text, encoding="utf-8")
     print("Zeitmessstellen:", counter)
-    out = run([godot, "--path", str(copy), "--resolution", "1600x900", "--position", "40,40", "--", "--skirmish-test"], 600)
-    return report("profil", out)
+
+
+def frame_rate(godot: str) -> int:
+    """Bildrate im Vollbild, Teile einzeln abgeschaltet (t_bildrate.gd); belegt rund eine Minute den Bildschirm."""
+    copy = prepare("profil", "t_bildrate", godot, "world")
+    if os.environ.get("BILD_PROFIL") == "1":
+        _instrument(copy)
+    return report("bildrate", run([godot, "--path", str(copy), "--", "--skirmish-test"], 180))
 
 
 def flight(godot: str) -> int:
@@ -859,6 +873,8 @@ def main() -> None:
                 bad += lan(godot, LAN)
             elif name == "matrix":
                 bad += matrix(godot)
+            elif name == "bildrate":
+                bad += frame_rate(godot)
             elif name == "profil":
                 bad += profile(godot)
             elif name == "flug":

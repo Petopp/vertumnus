@@ -491,15 +491,17 @@ func _rebuild_commands(force: bool = false) -> void:
 			for unit_id in trainable.slice(0, 14):
 				_add_train_button(String(unit_id))
 		if not GameData.buildings.get(type_id, {}).get("research", []).is_empty():
-			var tech_button := _add_icon_button(GameData.icon_for("university", "building"),
+			var tech_button := _add_icon_button(GameData.button_icon("act_research"),
 				Loc.t("hud_techs"), w._open_tech, 46)
 			tech_button.set_meta("hint", Loc.t("hud_techs"))
 		if w.CENTER_UPGRADES.has(type_id) and float(building.get("build_progress", 1.0)) >= 1.0:
 			w._add_upgrade_button(type_id)
-		if type_id in ["settlement", "town_center", "capitol"]:
-			var epoch_button := _add_icon_button(GameData.icon_for("town_center", "building"),
-				Loc.t("hud_epoch"), w._on_epoch, 46)
-			epoch_button.set_meta("hint", Loc.t("hud_epoch"))
+		var next_epoch := int(player.get("epoch", 1)) + 1
+		if type_id in ["settlement", "town_center", "capitol"] and GameData.button_icon("epoche_%02d" % next_epoch) != null:
+			# Das Zeichen der naechsten Epoche (roemische Zahl) statt eines Gebaeudes
+			var epoch_text := "%s: %s" % [Loc.t("hud_epoch"), GameData.epoch_name(next_epoch)]
+			var epoch_button := _add_icon_button(GameData.button_icon("epoche_%02d" % next_epoch), epoch_text, w._on_epoch, 46)
+			epoch_button.set_meta("hint", epoch_text)
 	elif w.selected.size() == 1 and String(selected_entity.get("type", "")) in w.CARRIERS:
 		_add_airport_panel(int(w.selected[0]), w.flight_sys._carrier_fighters(int(player.get("epoch", 1))))
 		_add_button(Loc.t("hud_stop"), w._on_stop)
@@ -507,6 +509,9 @@ func _rebuild_commands(force: bool = false) -> void:
 		if w.selected.any(func(id): return String(w.entities.get(id, {}).get("kind", "")) == "unit" and String(w.entities[id].get("role", "")) not in ["citizen", "support", "air"]):
 			var hold_button := _add_button(Loc.t("Halten (G)"), w._on_hold)
 			hold_button.set_meta("hint", "Position halten: nur angreifen, was in Reichweite kommt")
+		if w.selected.any(func(id): return w.scout_sys.can_explore(w.entities.get(id, {}))):
+			var explore_button := _add_button(Loc.t("Erkunden (K)"), w._on_explore)
+			explore_button.set_meta("hint", Loc.t("Erkundet selbstständig unbekanntes Gebiet, bis ein anderer Befehl kommt"))
 		var roles := {}
 		for raw_id in w.selected:
 			var entity: Dictionary = w.entities.get(int(raw_id), {})

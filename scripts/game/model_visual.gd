@@ -47,6 +47,11 @@ var hover_sway := 0.22
 var floating := false
 var dive := 0.0
 var dive_goal := 0.0
+# Ruder der Galeeren: [Knoten, Seite (-1/1), Versatz im Takt]
+var oars: Array = []
+var oar_time := 0.0
+var oar_power := 0.0
+const OAR_RATE := 3.0
 
 const UNIT_SCALE := 1.85
 const MAX_LENGTH := 7.5
@@ -152,6 +157,9 @@ func setup(path: String, kind_value: String, target_size: float, color: Color, t
 		_split_turret(path.get_file().get_basename())
 	_tint_meshes()
 	_find_rotors()
+	for node in model_root.find_children("Oars*", "MeshInstance3D", true, false):
+		var row := int(String(node.name).right(1))
+		oars.append([node, -1.0 if String(node.name).begins_with("OarsL") else 1.0, 0.35 * float(row - 1)])
 	if path.contains("/meshy/") or path.begins_with("res://assets/ships/kenney/"):
 		_add_owner_flag()
 	if kind in ["unit", "vehicle"]:
@@ -169,6 +177,21 @@ func setup(path: String, kind_value: String, target_size: float, color: Color, t
 			animation_name = animation_names[0]
 			animation_player.play(animation_name)
 	base_y = model_root.position.y
+
+
+func _row(delta: float, moving: bool) -> void:
+	"""Ruderschlag: im Wasser nach hinten durchziehen, angehoben wieder nach vorn. Eine Scherung ab der Bordwand
+	schwenkt alle Ruder einer Seite gemeinsam, ohne dass jedes ein eigener Knoten sein muss."""
+	if not moving and oar_power <= 0.0:
+		return
+	oar_power = move_toward(oar_power, 1.0 if moving else 0.0, delta * 1.5)
+	oar_time += delta * OAR_RATE
+	for oar in oars:
+		var beat: float = oar_time - oar[2]
+		var sweep := sin(beat) * 0.42 * oar_power
+		var lift := maxf(-0.04, -cos(beat) * 0.34) * oar_power
+		# Der Bug zeigt im Modell nach -Z: nach hinten heisst +Z
+		(oar[0] as Node3D).basis = Basis(Vector3(1.0, lift * oar[1], sweep * oar[1]), Vector3.UP, Vector3.BACK)
 
 
 func _find_rotors() -> void:
@@ -216,13 +239,32 @@ func _add_owner_flag() -> void:
 		model_root.add_child(piece)
 
 
+static func _lighten_nature(mesh: Mesh) -> void:
+	"""Einmal je Modell: Aufwand weglassen, den man aus der Spielhoehe nicht sieht (feines Relief, durchsichtige Staemme)."""
+	if mesh.has_meta("lightened"):
+		return
+	mesh.set_meta("lightened", true)
+	for surface in mesh.get_surface_count():
+		var material := mesh.surface_get_material(surface) as BaseMaterial3D
+		if material == null:
+			continue
+		material.normal_enabled = false
+		material.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
+		if material.albedo_texture != null and "Bark" in material.albedo_texture.resource_path:
+			material.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
+
+
 func _setup_nature_materials() -> void:
 	# Materialien bleiben geteilt; nur Erzbrocken bekommen eine eigene Farbe.
 	for node in model_root.find_children("*", "MeshInstance3D", true, false):
 		var mesh_instance := node as MeshInstance3D
 		# Ferne Baeume nicht zeichnen (grosse Karte)
+		mesh_instance.set_meta("nature", true)
 		mesh_instance.visibility_range_end = 230.0
+		_lighten_nature(mesh_instance.mesh)
 		if base_scale.y * mesh_instance.mesh.get_aabb().size.y < 1.0:
+			# Gras und Blumen sind weiter weg nur noch einzelne Punkte
+			mesh_instance.visibility_range_end = 100.0
 			mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if owner_color == Color.WHITE:
 			continue
@@ -532,6 +574,8 @@ func animate(delta: float, state: String, moving: bool, gather_type: String) -> 
 		model_root.position.y = base_y - dive + sin(anim_time * 1.4 + phase) * 0.07
 		model_root.rotation.z = sin(anim_time * 0.9 + phase) * 0.025
 		model_root.rotation.x = sin(anim_time * 1.1 + phase) * 0.012
+		if not oars.is_empty():
+			_row(delta, moving)
 		return
 	if hover and model_root != null:
 		model_root.position.y = base_y + hover_shift + sin(anim_time * 2.3) * hover_sway

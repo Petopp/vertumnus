@@ -239,6 +239,9 @@ const WATER_CELL := 4.0
 const CLEARANCES := [5.0, 11.0, 20.0, 29.0]
 
 var waters: Array[AStarGrid2D] = []
+# Je Raster: Nummer des zusammenhaengenden Gewaessers jeder Zelle (0 = nicht befahrbar) und dessen Groesse in Zellen
+var water_labels: Array[PackedInt32Array] = []
+var water_sizes: Array[PackedInt32Array] = []
 var water_extent := 280.0
 var water_cells := 0
 
@@ -266,6 +269,8 @@ func setup_water(extent: float, height_of: Callable, water_level: float) -> void
 						best = minf(best, gap[nz * water_cells + nx] + (WATER_CELL if offset.x == 0 or offset.y == 0 else WATER_CELL * 1.414))
 				gap[z * water_cells + x] = best
 	waters.clear()
+	water_labels.clear()
+	water_sizes.clear()
 	for clearance in CLEARANCES:
 		var grid_for := AStarGrid2D.new()
 		grid_for.region = Rect2i(0, 0, water_cells, water_cells)
@@ -277,13 +282,41 @@ func setup_water(extent: float, height_of: Callable, water_level: float) -> void
 				if gap[z * water_cells + x] < clearance:
 					grid_for.set_point_solid(Vector2i(x, z), true)
 		waters.append(grid_for)
+		_label_waters(gap, clearance)
 
 
-func _grid_for(clearance: float) -> AStarGrid2D:
+func _label_waters(gap: PackedFloat32Array, clearance: float) -> void:
+	"""Zusammenhaengende Gewaesser nummerieren: ein Schiff im See kommt nicht ins Meer."""
+	var labels := PackedInt32Array()
+	labels.resize(water_cells * water_cells)
+	var sizes := PackedInt32Array([0])
+	var stack := PackedInt32Array()
+	for start in labels.size():
+		if labels[start] != 0 or gap[start] < clearance:
+			continue
+		var label := sizes.size()
+		var count := 0
+		labels[start] = label
+		stack.append(start)
+		while not stack.is_empty():
+			var at := stack[stack.size() - 1]
+			stack.resize(stack.size() - 1)
+			count += 1
+			var column := at % water_cells
+			for next in [at - 1 if column > 0 else -1, at + 1 if column < water_cells - 1 else -1, at - water_cells, at + water_cells]:
+				if next >= 0 and next < labels.size() and labels[next] == 0 and gap[next] >= clearance:
+					labels[next] = label
+					stack.append(next)
+		sizes.append(count)
+	water_labels.append(labels)
+	water_sizes.append(sizes)
+
+
+func _grid_index(clearance: float) -> int:
 	for index in range(CLEARANCES.size()):
 		if clearance <= CLEARANCES[index]:
-			return waters[index]
-	return waters[waters.size() - 1]
+			return index
+	return waters.size() - 1
 
 
 func _water_cell(point: Vector3) -> Vector2i:
@@ -295,33 +328,78 @@ func _water_world(cell: Vector2i) -> Vector3:
 	return Vector3(-water_extent + (cell.x + 0.5) * WATER_CELL, 0.0, -water_extent + (cell.y + 0.5) * WATER_CELL)
 
 
-func _open_water(map: AStarGrid2D, cell: Vector2i) -> Vector2i:
-	if not map.is_point_solid(cell):
-		return cell
-	for radius in range(1, 45):
+func _open_water(index: int, cell: Vector2i, wanted: int = 0, roomy: int = 0) -> Vector2i:
+	"""Naechste befahrbare Zelle. wanted: nur in diesem Gewaesser; roomy: nur Gewaesser mit mindestens so vielen Zellen."""
+	var labels := water_labels[index]
+	var sizes := water_sizes[index]
+	for radius in range(0, water_cells if wanted > 0 else 45):
 		var best := Vector2i(-1, -1)
-		var best_distance := 1e9
-		for dz in range(-radius, radius + 1):
-			for dx in range(-radius, radius + 1):
-				var probe := cell + Vector2i(dx, dz)
-				if (absi(dx) == radius or absi(dz) == radius) and map.region.has_point(probe) and not map.is_point_solid(probe):
-					var distance := float(dx * dx + dz * dz)
-					if distance < best_distance:
-						best_distance = distance
-						best = probe
+		var best_distance := 1 << 30
+		for step in range(-radius, radius + 1):
+			for offset in ([Vector2i(step, -radius), Vector2i(step, radius), Vector2i(-radius, step), Vector2i(radius, step)] if radius > 0 else [Vector2i.ZERO]):
+				var probe: Vector2i = cell + offset
+				if probe.x < 0 or probe.y < 0 or probe.x >= water_cells or probe.y >= water_cells:
+					continue
+				var label := labels[probe.y * water_cells + probe.x]
+				if label == 0 or (wanted > 0 and label != wanted) or sizes[label] < roomy:
+					continue
+				var distance: int = offset.length_squared()
+				if distance < best_distance:
+					best_distance = distance
+					best = probe
 		if best.x >= 0:
 			return best
 	return Vector2i(-1, -1)
 
 
-func nearest_water(from: Vector3, clearance: float) -> Vector3:
-	"""Naechste Stelle mit genug Platz fuer einen Rumpf."""
+func _water_at(index: int, point: Vector3) -> int:
+	"""Gewaesser, in dem ein Schiff an dieser Stelle faehrt."""
+	var cell := _open_water(index, _water_cell(point))
+	return 0 if cell.x < 0 else water_labels[index][cell.y * water_cells + cell.x]
+
+
+func water_near(point: Vector3, clearance: float) -> int:
+	"""Nummer des Gewaessers, in dem ein Schiff dieser Groesse hier faehrt."""
+	return 0 if waters.is_empty() else _water_at(_grid_index(clearance), point)
+
+
+func water_at(point: Vector3, clearance: float) -> int:
+	"""Gewaesser genau an dieser Stelle; -1 = hier passt das Schiff nicht hin."""
+	if waters.is_empty():
+		return 0
+	var cell := _water_cell(point)
+	var label := water_labels[_grid_index(clearance)][cell.y * water_cells + cell.x]
+	return label if label > 0 else -1
+
+
+func same_water(a: Vector3, b: Vector3, clearance: float) -> bool:
+	if waters.is_empty():
+		return true
+	var index := _grid_index(clearance)
+	return _water_at(index, a) == _water_at(index, b)
+
+
+func nearest_water(from: Vector3, clearance: float, ship: Vector3 = Vector3.INF) -> Vector3:
+	"""Naechste Stelle mit genug Platz fuer einen Rumpf; mit ship nur dort, wo ein Schiff von da aus hinkommt."""
 	if waters.is_empty():
 		return from
-	var cell := _open_water(_grid_for(clearance), _water_cell(from))
+	var index := _grid_index(clearance)
+	var cell := _open_water(index, _water_cell(from), 0 if ship == Vector3.INF else _water_at(index, ship))
 	if cell.x < 0:
 		return from
 	return from if cell == _water_cell(from) else _water_world(cell)
+
+
+# Kleinere Gewaesser (rund 25 x 25 Meter) sind fuer neue Schiffe nur eine Notloesung
+const ROOMY_WATER := 40
+
+
+func launch_water(from: Vector3, clearance: float) -> Vector3:
+	"""Wo ein neues Schiff ins Wasser kommt: moeglichst nicht in einem Tuempel, aus dem es nie herauskommt."""
+	if waters.is_empty():
+		return from
+	var cell := _open_water(_grid_index(clearance), _water_cell(from), 0, ROOMY_WATER)
+	return nearest_water(from, clearance) if cell.x < 0 else (from if cell == _water_cell(from) else _water_world(cell))
 
 
 func _water_line_clear(map: AStarGrid2D, a: Vector3, b: Vector3) -> bool:
@@ -333,14 +411,17 @@ func _water_line_clear(map: AStarGrid2D, a: Vector3, b: Vector3) -> bool:
 
 
 func find_water_path(from: Vector3, to: Vector3, clearance: float) -> Array[Vector3]:
-	"""Geglaetteter Seeweg; Ziele zu nah am Land enden an der naechsten passenden Stelle."""
+	"""Geglaetteter Seeweg; Ziele zu nah am Land oder in einem anderen Gewaesser enden an der naechsten erreichbaren Stelle."""
 	var result: Array[Vector3] = []
 	if waters.is_empty():
 		return result
-	var map := _grid_for(clearance)
-	var start := _open_water(map, _water_cell(from))
-	var goal := _open_water(map, _water_cell(to))
-	if start.x < 0 or goal.x < 0:
+	var grid_index := _grid_index(clearance)
+	var map := waters[grid_index]
+	var start := _open_water(grid_index, _water_cell(from))
+	if start.x < 0:
+		return result
+	var goal := _open_water(grid_index, _water_cell(to), water_labels[grid_index][start.y * water_cells + start.x])
+	if goal.x < 0:
 		return result
 	var points: Array[Vector3] = []
 	for cell in map.get_id_path(start, goal):

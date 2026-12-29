@@ -7,6 +7,7 @@ const UiSkin := preload("res://scripts/ui/ui_skin.gd")
 var language_option: OptionButton
 var fullscreen_check: CheckButton
 var resolution_option: OptionButton
+var render_option: OptionButton
 var vsync_check: CheckButton
 var fps_spin: SpinBox
 var shadows_check: CheckButton
@@ -110,6 +111,13 @@ func _build() -> void:
 			resolution_option.add_item(resolution)
 	resolution_option.item_selected.connect(_on_resolution)
 	_add_row(graphics_grid, Loc.t("options_resolution"), resolution_option)
+
+	render_option = OptionButton.new()
+	for scale_value in Settings.RENDER_SCALES:
+		render_option.add_item("%d %%" % roundi(float(scale_value) * 100.0))
+	render_option.item_selected.connect(_on_render_scale)
+	render_option.tooltip_text = Loc.t("Kleinere Werte laufen flüssiger, die 3D-Welt wird etwas weicher. Schrift und Knöpfe bleiben scharf.")
+	_add_row(graphics_grid, Loc.t("3D-Auflösung"), render_option)
 
 	vsync_check = CheckButton.new()
 	vsync_check.toggled.connect(_on_vsync)
@@ -254,6 +262,7 @@ func _refresh_controls() -> void:
 	if bool(Settings.get_value("fullscreen")):
 		resolution_index = 0
 	resolution_option.select(maxi(0, resolution_index))
+	render_option.select(maxi(0, Settings.RENDER_SCALES.find(float(Settings.get_value("render_scale")))))
 	vsync_check.set_pressed_no_signal(bool(Settings.get_value("vsync")))
 	fps_spin.set_value_no_signal(int(Settings.get_value("max_fps")))
 	shadows_check.set_pressed_no_signal(bool(Settings.get_value("shadows")))
@@ -290,6 +299,11 @@ func _on_resolution(index: int) -> void:
 			Settings.set_value("fullscreen", false)
 		Settings.apply_graphics()
 		_refresh_controls()
+
+
+func _on_render_scale(index: int) -> void:
+	Settings.set_value("render_scale", Settings.RENDER_SCALES[index])
+	Settings.apply_graphics()
 
 
 func _on_vsync(enabled: bool) -> void:

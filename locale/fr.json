@@ -130,7 +130,7 @@
  "Ausgeladen": "Débarqué",
  "Ausladen (%d)": "Débarquer (%d)",
  "Ausserhalb der Karte": "Hors de la carte",
- "B Bauen · R Gebäude drehen · F Angriffsbewegung · X Stopp · G Position halten\nH Haupthaus · . freier Bürger · Rücktaste zum Angriff · Rechtsklick auf die Karte: Befehl\nF2 Armee · Leertaste zur Auswahl · Entf auflösen · Umschalt mehrfach bauen\nMittlere Maustaste Karte ziehen · Strg/Opt+Zahl Gruppe": "B construire · R tourner le bâtiment · F attaque en marche · X stop · G tenir la position\nH bâtiment principal · . citoyen inactif · Retour arrière vers l'attaque · clic droit sur la carte : ordre\nF2 armée · Espace vers la sélection · Suppr dissoudre · Maj construire plusieurs\nBouton central déplacer la carte · Ctrl/Opt+chiffre groupe",
+ "B Bauen · R Gebäude drehen · F Angriffsbewegung · X Stopp · G Position halten · K Erkunden\nH Haupthaus · . freier Bürger · Rücktaste zum Angriff · Rechtsklick auf die Karte: Befehl\nF2 Armee · Leertaste zur Auswahl · Entf auflösen · Umschalt mehrfach bauen\nMittlere Maustaste Karte ziehen · Strg/Opt+Zahl Gruppe": "B construire · R tourner le bâtiment · F attaque en marche · X stop · G tenir la position · K explorer\nH bâtiment principal · . citoyen inactif · Retour arrière vers l'attaque · clic droit sur la carte : ordre\nF2 armée · Espace vers la sélection · Suppr dissoudre · Maj construire plusieurs\nBouton central déplacer la carte · Ctrl/Opt+chiffre groupe",
  "Bauen": "Construire",
  "Baum": "Arbre",
  "Baustelle: %d %%": "Chantier : %d %%",
@@ -640,5 +640,11 @@
  "Code kopiert.": "Code copié.",
  "Mitspieler wählen „Mit Code beitreten“ und geben diesen Code ein.": "Les autres joueurs choisissent « Rejoindre avec un code » et saisissent ce code.",
  "Mit dem Vermittler %s kam keine sichere Verbindung zustande. Bitte prüfe die Adresse und die Uhrzeit dieses Rechners.": "Aucune connexion sécurisée au serveur relais %s n’a pu être établie. Vérifie l’adresse et l’heure de cet ordinateur.",
- "(direkt verbunden: %d von %d)": "(connexion directe : %d sur %d)"
+ "(direkt verbunden: %d von %d)": "(connexion directe : %d sur %d)",
+ "Einheiten erkunden die Karte": "Les unités explorent la carte",
+ "Alles Erreichbare ist erkundet": "Tout ce qui est accessible a été exploré",
+ "Erkunden (K)": "Explorer (K)",
+ "Erkundet selbstständig unbekanntes Gebiet, bis ein anderer Befehl kommt": "Explore seul les zones inconnues jusqu'au prochain ordre",
+ "3D-Auflösung": "Résolution 3D",
+ "Kleinere Werte laufen flüssiger, die 3D-Welt wird etwas weicher. Schrift und Knöpfe bleiben scharf.": "Les valeurs basses sont plus fluides ; le monde 3D devient un peu plus doux. Textes et boutons restent nets."
 }

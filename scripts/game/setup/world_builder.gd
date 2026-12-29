@@ -3,6 +3,7 @@ extends RefCounted
 
 var w: GameWorld
 
+const NatureBatchScript := preload("res://scripts/game/view/nature_batch.gd")
 const MinimapScript := preload("res://scripts/ui/minimap.gd")
 const ModelVisualScript := preload("res://scripts/game/model_visual.gd")
 const NatureAssets := preload("res://scripts/game/nature_assets.gd")
@@ -36,12 +37,16 @@ func _build_environment() -> void:
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	environment.ambient_light_energy = 0.9
 	env_node.environment = environment
+	w.sky_environment = environment
 	w.add_child(env_node)
 
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-55, -35, 0)
 	sun.light_energy = 1.25
 	sun.shadow_enabled = true
+	# Die Kamera ist nie naeher als 24 Meter am Boden: die ueblichen Schattenstufen bis 20 Meter blieben immer leer
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	sun.directional_shadow_split_1 = 0.5
 	w.sun_light = sun
 	w.add_child(sun)
 
@@ -51,6 +56,9 @@ func _build_environment() -> void:
 	w.visual_root = Node3D.new()
 	w.visual_root.name = "Visuals"
 	w.add_child(w.visual_root)
+	w.nature_batch = NatureBatchScript.new()
+	w.nature_batch.name = "NatureBatch"
+	w.add_child(w.nature_batch)
 
 
 func _build_terrain() -> void:
@@ -107,6 +115,7 @@ func _build_terrain() -> void:
 	material.set_shader_parameter("rock_texture", load("res://assets/terrain/fels.png"))
 	material.set_shader_parameter("sand_texture", load("res://assets/terrain/sand.png"))
 	material.set_shader_parameter("detail_texture", load("res://assets/terrain/bewuchs.png"))
+	material.set_shader_parameter("noise_texture", load("res://assets/terrain/rauschen.png"))
 	material.set_shader_parameter("uv_scale", 0.14)
 	material.set_shader_parameter("sea_level", w.SEA_LEVEL)
 
@@ -114,6 +123,7 @@ func _build_terrain() -> void:
 	terrain.name = "Terrain"
 	terrain.mesh = mesh
 	terrain.material_override = material
+	terrain.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	w.add_child(terrain)
 	w.terrain_node = terrain
 	w.terrain_arrays = arrays
@@ -211,6 +221,7 @@ func _settle_on_ground(area: Rect2) -> void:
 		node["pos"] = spot
 		if w.node_visuals.has(id):
 			(w.node_visuals[id]["root"] as Node3D).position.y += lift
+			w.nature_batch.touch(w.node_visuals[id]["root"])
 	var inner := area.grow(-(TerrainPadsScript.BLEND + TerrainPadsScript.APRON - 0.6))
 	for prop in w.scenery_props:
 		if not is_instance_valid(prop):
@@ -632,6 +643,8 @@ func _add_berries(bush: Node3D) -> void:
 		berries.set_instance_transform(index, Transform3D(Basis(), direction * Vector3(0.85, 1.0, 0.85) + Vector3(0.0, 0.35, 0.0)))
 	var instance := MultiMeshInstance3D.new()
 	instance.multimesh = berries
+	instance.visibility_range_end = 130.0
+	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	bush.add_child(instance)
 
 
@@ -745,6 +758,7 @@ func _build_scenery() -> void:
 				w.visual_root.add_child(visual)
 				w.scenery_props.append(visual)
 				w.view_sys._fog_register(visual)
+				w.nature_batch.adopt(visual)
 			placed += 1
 
 
@@ -803,6 +817,7 @@ func _create_node_visual(id: int, node: Dictionary) -> void:
 	_build_node_visual(id, node)
 	if w.node_visuals.has(id):
 		w.view_sys._fog_register(w.node_visuals[id]["root"])
+		w.nature_batch.adopt(w.node_visuals[id]["root"])
 
 
 func _build_node_visual(id: int, node: Dictionary) -> void:
@@ -1073,7 +1088,7 @@ func _setup_navy_scenario() -> void:
 			for shift in [0.0, 8.0, -8.0, 16.0, -16.0]:
 				var spot: Vector3 = shore - out * float(back) * 0.5 + side * (float(places[type_id]) + shift)
 				if not done and w._placement_problem(type_id, spot) == "":
-					w._create_building(type_id, w.local_id, spot, true)
+					w._create_building(type_id, w.local_id, spot, true, w._harbor_yaw(spot))
 					done = true
 	var fleet := ["fishing_boat_trawler", "transport_atomic", "frigate_world_war", "dreadnought", "bismarck", "enterprise_carrier", "u_boat", "u_boat"]
 	for index in range(fleet.size()):

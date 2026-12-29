@@ -1,5 +1,23 @@
 # Änderungsprotokoll
 
+## Rückmeldungen aus dem Spiel (28.12.2026, für Version 0.5)
+
+- Schiffe folgen Befehlen zuverlässig: Ziele in einem anderen Gewässer enden an der nächsten erreichbaren Stelle, Klicks neben Bäumen oder Fischen gehen nicht mehr verloren.
+- Neue Schiffe laufen nicht mehr in kleine Tümpel aus.
+- Häfen und Werften richten sich von selbst zum Wasser aus; ihr Sammelpunkt darf im Wasser liegen, Fischerboote fischen dort gleich los.
+- Bürger sammeln nur noch, wenn das Vorkommen wirklich angeklickt ist. Eine Baustelle unter der Maus geht immer vor.
+- Rahmenauswahl: Sind Militär und Bürger im Rahmen, wird nur das Militär gewählt.
+- Klick auf freie Fläche wählt keine Einheit in der Nähe oder hinter der Kamera mehr aus.
+- Neu: „Erkunden (K)“ – Einheiten decken die Karte selbstständig auf.
+- Abbau-, Ablege- und Baugeräusche sind nur zu hören, wenn die Stelle im Bild ist.
+- Echtes Vollbild: Die Maus bleibt im Spiel, auf dem Mac erscheinen Menüleiste und Dock nicht mehr.
+- Neue Option „3D-Auflösung“ (100, 75, 67, 50 %): weniger Rechenarbeit für die Grafik, Schrift und Knöpfe bleiben scharf.
+- Festungen sind anderthalbmal so groß (12 × 12 statt 8 × 8 Meter) und wirken neben Türmen nicht mehr klein.
+- Deutlich flüssiger, vor allem weit herausgezoomt und bei hoher Auflösung. Details richten sich nach der Entfernung: Ferne Bäume werden als Bild gezeichnet,
+  Gras und Blumen kommen beim Heranzoomen dazu.
+- Epochenaufstieg zeigt die Zahl der nächsten Epoche, Forschung einen Glaskolben, 39 Schiffe haben ein eigenes Symbol.
+- Galeeren rudern, wenn sie fahren.
+
 ## Mehrspieler über das Internet (28.12.2026, Version 0.4)
 
 - „Internetspiel erstellen“ zeigt einen Code zum Weitergeben, „Mit Code beitreten“ führt in dieselbe Lobby. Am Router ist nichts einzustellen.

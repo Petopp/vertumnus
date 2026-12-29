@@ -46,6 +46,27 @@ func _reveal_props() -> void:
 	w.fog.newly.clear()
 
 
+# Ab hier liegt der Boden ausserhalb der Schattenreichweite (100 Meter): Schatten waeren berechnet, aber unsichtbar
+const SHADOW_HEIGHT := 78.0
+
+
+func _apply_detail() -> void:
+	"""Schatten nach Zoomstufe; Baeume und Gras regelt view/nature_batch.gd nach Entfernung."""
+	var height := w.camera_base_position.y
+	var wanted := bool(Settings.get_value("shadows"))
+	var shadows := wanted and height < SHADOW_HEIGHT
+	# Nicht shadow_enabled umschalten: Godot rechnet Licht ohne Schatten anders, das Bild wuerde beim Zoomen heller oder dunkler
+	if w.sun_light.shadow_enabled != wanted:
+		w.sun_light.shadow_enabled = wanted
+		if w.nature_batch != null:
+			w.nature_batch.retake()
+	var reach := 100.0 if shadows else 1.0
+	if w.sun_light.directional_shadow_max_distance != reach:
+		w.sun_light.directional_shadow_max_distance = reach
+	if w.nature_batch != null:
+		w.nature_batch.set_shadows(shadows)
+
+
 func _near_camera(position: Vector3) -> bool:
 	var reach := w.camera_base_position.y * 1.8 + 30.0
 	var away := position - w.camera_rig.position
