@@ -81,13 +81,25 @@ const DUTIES := {
 	"house": "Wohnraum: 5 Plätze, 7 ab Epoche 6, 10 ab Epoche 10. Bestehende Häuser wachsen mit.",
 	"temple": "Bürger im Umkreis arbeiten 10 % schneller, der Epochenaufstieg kostet 5 % weniger. Mehrere Tempel zählen einmal.",
 	"hospital": "Heilt Bürger, Fußsoldaten und Reiter im Umkreis.",
+	"lumber_camp": "Bis zu drei Bürger fällen hier Bäume im Umkreis und pflanzen nach. Kurze Wege: Holz wird direkt abgeliefert.",
+	"sawmill": "Bis zu zwei Bürger sägen aus Holz Bretter. Bretter braucht man für größere Gebäude, Schiffe und Belagerungswaffen.",
+	"mine": "Bis zu vier Bürger fördern Eisen, Gold, Kohle oder Stein. Nur am Fuß eines Berges baubar. Ohne offenes Vorkommen geht es langsamer.",
+	"pit": "Bis zu vier Bürger holen Bodenschätze herauf. Überall baubar, fördert aber nur, wo etwas im Boden liegt. Der Geologe findet solche Stellen.",
+	"charcoal_kiln": "Bis zu zwei Bürger machen aus Holz Kohle.",
+	"smelter": "Bis zu drei Bürger schmelzen Eisen mit Kohle zu Metall. Metall braucht man ab Epoche 5 für Einheiten, ab Epoche 10 auch für Gebäude.",
+	"armory": "Bis zu zwei Bürger schmieden aus Metall und Kohle Waffen. Neue Soldaten nehmen sie von selbst mit und werden stärker.",
+	"brickworks": "Bis zu zwei Bürger graben Lehm und brennen ihn mit Kohle zu Ziegeln. Neue Gebäude und Mauern halten damit mehr aus.",
+	"oil_pump": "Bis zu zwei Bürger fördern Öl. Überall baubar, fördert aber nur, wo Öl im Boden liegt. Der Geologe findet es.",
+	"oil_rig": "Fördert Öl aus dem Meer, ganz ohne Arbeiter. Das Suchschiff findet die Stellen, Öltanker bringen das Öl an Land.",
+	"refinery": "Bis zu drei Bürger machen aus Öl Treibstoff. Ohne Öl geht es auch mit Kohle. Flugzeuge, Panzer und moderne Schiffe brauchen Treibstoff.",
+	"warehouse": "Bürger liefern hier alles ab, was sie sammeln. Karren und Lastwagen fahren zum nächsten Lagerhaus oder Zentrum. Nah an weit entfernte Vorkommen bauen.",
 	"university": "Alle Forschungen laufen 15 % schneller. Mehrere Universitäten zählen einmal.",
 }
 
 
 # Einheitengruppen in der Reihenfolge der Anzeige
 const GROUPS := {
-	"citizen": "Bürger", "infantry": "Fußsoldaten", "ranged": "Fernkämpfer", "cavalry": "Reiter", "siege": "Belagerungswaffen",
+	"citizen": "Bürger", "support": "Geologen", "infantry": "Fußsoldaten", "ranged": "Fernkämpfer", "cavalry": "Reiter", "siege": "Belagerungswaffen",
 	"armor": "Panzer", "cyber": "Kampfroboter", "naval": "Schiffe", "air": "Flugzeuge",
 }
 
@@ -107,6 +119,12 @@ static func _trained_groups(building_id: String) -> Array[String]:
 		if roles.has(role):
 			names.append(Loc.t(GROUPS[role]))
 	return names
+
+
+static func workers_needed(building_id: String) -> int:
+	"""Arbeitsplaetze eines Betriebs, bei allen anderen Gebaeuden 0."""
+	var shops: Dictionary = load("res://scripts/game/economy/workshop_system.gd").TYPES
+	return int(shops.get(building_id, {}).get("workers", 0))
 
 
 static func building_tooltip(building_id: String) -> String:
@@ -141,6 +159,8 @@ static func building_tooltip(building_id: String) -> String:
 		for field in research:
 			fields.append(Loc.name_of("category", String(field), String(field)))
 		lines.append(Loc.t("Forschung: %s") % ", ".join(fields))
+	if workers_needed(building_id) > 0:
+		lines.append(Loc.t("Braucht Arbeiter: %d") % workers_needed(building_id))
 	if DUTIES.has(building_id):
 		# Je Satz eine Zeile, sonst wird der Hinweis breiter als der halbe Bildschirm
 		lines.append(Loc.t(DUTIES[building_id]).replace(". ", ".\n"))

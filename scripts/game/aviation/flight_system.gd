@@ -485,7 +485,15 @@ func _animate_flight(delta: float) -> void:
 			w.drone_sys.animate(id, entity, delta)
 			continue
 		var figure: Node3D = w.entity_visuals[id].get("visual")
-		if figure == null or not figure.has_method("set_flight") or not w._is_plane(entity):
+		if figure == null or not figure.has_method("set_flight"):
+			continue
+		var place: Vector3 = (w.entity_visuals[id]["root"] as Node3D).position
+		var lift := w._air_lift(place.x, place.z)
+		if not w._is_plane(entity):
+			# Hubschrauber halten ihre Hoehe ueber dem Berg
+			w.entity_visuals[id]["lift"] = lift
+			if lift > 0.0 or float(figure.get("hover_shift")) != 0.0:
+				figure.set("hover_shift", lift)
 			continue
 		var mode := String(entity.get("air_state", "fly"))
 		var entry: Dictionary = w.entity_visuals[id]
@@ -517,16 +525,21 @@ func _animate_flight(delta: float) -> void:
 		next = move_toward(current, next, 11.0 * delta)
 		entry["height"] = next
 		# Nase folgt weich der Steig- oder Sinkrate
-		var slope := clampf((next - current) / maxf(0.001, delta) * -0.06, -0.3, 0.22)
+		lift *= clampf(next / w.CRUISE_HEIGHT, 0.0, 1.0)
+		entry["lift"] = lift
+		var ridge: float = lift + (w.map_shape.relief(place.x, place.z) if w.map_shape != null else 0.0)
+		var climb: float = next - current + ridge - float(entry.get("ridge", ridge))
+		entry["ridge"] = ridge
+		var slope := clampf(climb / maxf(0.001, delta) * -0.06, -0.3, 0.22)
 		var pitch := lerpf(float(entry.get("pitch", 0.0)), slope, minf(1.0, delta * 3.0))
 		entry["pitch"] = pitch
 		var turn := float(entity.get("turn_now", 0.0))
 		var bank_goal := 0.0 if mode in ["takeoff", "hangar"] else clampf(-turn / _turn_rate(entity) * 0.42, -0.5, 0.5)
 		var bank := lerpf(float(entry.get("bank", 0.0)), bank_goal, minf(1.0, delta * 3.0))
 		entry["bank"] = bank
-		figure.call("set_flight", next, pitch, bank)
+		figure.call("set_flight", next + lift, pitch, bank)
 		var health_bar: Node3D = entry["health_root"]
-		health_bar.position.y = 2.5 + next
+		health_bar.position.y = 2.5 + next + lift
 		w.effect_sys._damage_trail(entry, mode != "hangar" and float(entity["hp"]) < float(entity["max_hp"]) * 0.45)
 		w.view_sys._apply_visibility(id, entity)
 

@@ -160,6 +160,7 @@ func _animate_visuals(delta: float) -> void:
 					body.position = body.position.lerp(goal, 1.0 / float(w.crowd_stride))
 				else:
 					body.position = goal
+			var at_work: Dictionary = w.workshop_view.pose(id, entity, entry, delta)
 			if body.process_mode == Node.PROCESS_MODE_DISABLED or (w.crowd_stride > 1 and entity.get("role") not in ["air", "naval"] and not w.camera.is_position_in_frustum(body.position)):
 				continue
 			var step := delta
@@ -197,8 +198,14 @@ func _animate_visuals(delta: float) -> void:
 					yaw = atan2(dir.x, dir.z) - body.rotation.y
 				turret.rotation.y = rotate_toward(turret.rotation.y, yaw, step * 2.8)
 			if turret == null and not moving and String(entity.get("role", "")) != "naval":
-				w._face_task(body, entity, state)
-			visual.call("animate", step, state, moving, String(entity.get("gather_type", "")))
+				if at_work.is_empty():
+					w._face_task(body, entity, state)
+			if entity["type"] == "geologist" and visual.has_node("Gepaeck"):
+				visual.get_node("Gepaeck").visible = state != "survey"
+			if at_work.is_empty():
+				visual.call("animate", step, state, moving, String(entity.get("gather_type", "")))
+			else:
+				visual.call("animate", step, at_work["state"], at_work["moving"], at_work["task"])
 			# Engine-Animation kostet je Figur etwa 0,1 ms: bei Massen nur jede n-te Runde
 			w.anim_calls += 1
 			visual.call("advance_animation", step, w.anim_slices)

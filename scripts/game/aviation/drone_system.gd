@@ -343,7 +343,8 @@ func _dive(id: int, entity: Dictionary, delta: float) -> void:
 # --- Darstellung (auch beim Mitspieler) ---
 
 func height(entity: Dictionary) -> float:
-	return float(w.entity_visuals.get(int(entity.get("id", 0)), {}).get("height", 0.3 if is_docked(entity) else FLY_HEIGHT))
+	var entry: Dictionary = w.entity_visuals.get(int(entity.get("id", 0)), {})
+	return float(entry.get("height", 0.3 if is_docked(entity) else FLY_HEIGHT)) + float(entry.get("lift", 0.0))
 
 
 func animate(id: int, entity: Dictionary, delta: float) -> void:
@@ -367,6 +368,8 @@ func animate(id: int, entity: Dictionary, delta: float) -> void:
 	var current: float = entry.get("height", 0.3 if mode == "docked" else FLY_HEIGHT)
 	var next := move_toward(current, goal, rate * delta)
 	entry["height"] = next
+	entry["lift"] = w._air_lift(root.position.x, root.position.z) * clampf(next / FLY_HEIGHT, 0.0, 1.0)
+	next += float(entry["lift"])
 	figure.set("hover_shift", next - FLY_HEIGHT)
 	figure.set("hover_sway", 0.0 if mode == "docked" and next < 0.2 else 0.22)
 	(entry["health_root"] as Node3D).position.y = 1.8 + next

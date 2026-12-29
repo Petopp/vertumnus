@@ -122,6 +122,9 @@ func _update_site_labels() -> void:
 		label.text = "%d %%" % int(progress * 100.0)
 
 
+const GOODS_FROM := {"planks": 3, "coal": 2, "metal": 5, "weapons": 5, "bricks": 3, "oil": 9, "fuel": 9}
+
+
 func _update_queue_row() -> void:
 	"""Auftragsliste des gewaehlten Gebaeudes; Klick bricht einen Auftrag ab."""
 	if w.queue_box == null:
@@ -283,7 +286,12 @@ func _update_node_info() -> bool:
 	var animal_title: String = {"deer": Loc.t("Hirsch"), "elephant": Loc.t("Elefant")}.get(String(node.get("animal", "")), "")
 	if node.has("farm"):
 		return false
-	var title: String = animal_title if animal_title != "" else {"wood": Loc.t("Baum"), "food": Loc.t("Beerenbusch"), "gold": Loc.t("Goldvorkommen"), "stone": Loc.t("Steinvorkommen"), "iron": Loc.t("Eisenvorkommen")}.get(kind, kind)
+	if kind == "sign":
+		var ore: String = Loc.t(w.RESOURCE_NAMES[node["ore"]])
+		w.info_icon.texture = null
+		w.info_label.text = Loc.t("Bodenschatz: %s\nMenge: %d\nHier lohnt sich eine Grube") % [ore, int(ceil(float(node["amount"])))]
+		return true
+	var title: String = animal_title if animal_title != "" else {"wood": Loc.t("Baum"), "food": Loc.t("Beerenbusch"), "gold": Loc.t("Goldvorkommen"), "stone": Loc.t("Steinvorkommen"), "iron": Loc.t("Eisenvorkommen"), "coal": Loc.t("Kohlevorkommen")}.get(kind, kind)
 	var resource := String(node.get("resource", kind))
 	var workers := 0
 	for entity in w.entities.values():
@@ -336,6 +344,13 @@ func _update_selected_info() -> void:
 		var queue: Array = entity.get("queue", [])
 		if not queue.is_empty():
 			lines.append(Loc.t("Warteschlange: %d") % queue.size())
+		if w.workshop_sys.is_workshop(entity) and progress >= 0.999:
+			lines.append_array(w.workshop_sys.info_lines(entity))
+		if bool(entity.get("brick", false)):
+			lines.append(Loc.t("Aus Ziegeln gebaut: +25 % Leben"))
+		if type_id == "oil_rig" and progress >= 0.999:
+			lines.append(Loc.t("Im Tank: %d / %d Öl") % [int(entity.get("store", 0.0)), int(w.oil_sys.STORE)])
+			lines.append(Loc.t("Öltanker holen es ab, noch %d übrig") % int(entity.get("left", 0)) if int(entity.get("left", 0)) > 0 else Loc.t("Hier liegt kein Öl, es gibt nichts zu fördern"))
 		if type_id == "airport":
 			lines.append(Loc.t("Flugzeuge im Hangar: %d / %d") % [w.flight_sys._hangared(id).size(), w.AIRPORT_SLOTS])
 		if type_id == w.drone_sys.STATION:
@@ -354,6 +369,12 @@ func _update_selected_info() -> void:
 			lines.append(Loc.t("Treibstoff: %d %%") % int(100.0 * float(entity.get("fuel", 0.0)) / w.flight_sys._flight_time(entity)))
 		if type_id == w.drone_sys.SWARM:
 			lines.append(Loc.t("Drohnen im Schwarm: %d / %d") % [w.drone_sys.swarm_count(entity), w.drone_sys.SWARM_SIZE])
+		if bool(entity.get("armed", false)):
+			lines.append(Loc.t("Gut bewaffnet: +15 % Angriff, +10 % Leben"))
+		if type_id == "oil_tanker":
+			lines.append(Loc.t("Ladung: %d / %d Öl") % [int(entity.get("carry", 0.0)), int(w.oil_sys.LOAD)])
+		if type_id in ["geologist", "survey_ship"]:
+			lines.append(Loc.t("Untersucht den Boden …") if String(entity.get("state", "")) == "survey" else Loc.t("Sucht dort, wo er stehen bleibt"))
 		if w.drone_sys.is_drone(entity):
 			lines.append(Loc.t("Akku: %d %%") % int(100.0 * float(entity.get("fuel", 0.0)) / w.drone_sys.battery(type_id)))
 			if bool(entity.get("jammed", false)):
@@ -494,6 +515,11 @@ func _rebuild_commands(force: bool = false) -> void:
 			var tech_button := _add_icon_button(GameData.button_icon("act_research"),
 				Loc.t("hud_techs"), w._open_tech, 46)
 			tech_button.set_meta("hint", Loc.t("hud_techs"))
+		if w.workshop_sys.is_workshop(building) and float(building.get("build_progress", 1.0)) >= 1.0:
+			_add_button(Loc.t("Nachpflanzen an/aus") if type_id == "lumber_camp" else Loc.t("Anhalten/Weiter"), w._on_workshop)
+			if type_id == "mine":
+				var ore_button := _add_button(Loc.t("Rohstoff wechseln"), w._on_ore)
+				ore_button.set_meta("hint", Loc.t("Eisen, Gold, Kohle oder Stein fördern"))
 		if w.CENTER_UPGRADES.has(type_id) and float(building.get("build_progress", 1.0)) >= 1.0:
 			w._add_upgrade_button(type_id)
 		var next_epoch := int(player.get("epoch", 1)) + 1
@@ -749,21 +775,36 @@ func _refresh_hud() -> void:
 	var local: Dictionary = w.players.get(w.local_id, {})
 	if local.is_empty():
 		local = {
-			"food": 0, "wood": 0, "gold": 0, "stone": 0, "iron": 0,
+			"food": 0, "wood": 0, "planks": 0, "gold": 0, "stone": 0, "iron": 0, "coal": 0, "metal": 0, "weapons": 0, "bricks": 0, "oil": 0, "fuel": 0,
 			"pop": 0, "pop_cap": 0, "epoch": 1,
 		}
 	AudioManager.play_epoch_music(int(local.get("epoch", 1)))
-	w.hud_labels["food"].text = "%s: %d" % [Loc.t("res_food"), int(local.get("food", 0))]
-	w.hud_labels["wood"].text = "%s: %d" % [Loc.t("res_wood"), int(local.get("wood", 0))]
-	w.hud_labels["gold"].text = "%s: %d" % [Loc.t("res_gold"), int(local.get("gold", 0))]
-	w.hud_labels["stone"].text = "%s: %d" % [Loc.t("res_stone"), int(local.get("stone", 0))]
-	w.hud_labels["iron"].text = "%s: %d" % [Loc.t("res_iron"), int(local.get("iron", 0))]
+	# Waren erscheinen erst mit ihrer Epoche; mit vielen Waren oder schmalem Fenster nur Symbol und Zahl
+	var shown: Array = w.RESOURCE_KEYS.filter(func(key): return int(local.get("epoch", 1)) >= int(GOODS_FROM.get(key, 1)) or int(local.get(key, 0)) > 0)
+	var texts := {}
+	for key in shown:
+		texts[key] = "%s: %d" % [Loc.t("res_" + key), int(local.get(key, 0))]
 	w.hud_labels["pop"].text = "%s: %d/%d" % [Loc.t("res_pop"), int(local.get("pop", 0)), int(local.get("pop_cap", 0))]
 	w.hud_labels["epoch"].text = "%s: %s" % [
 		Loc.t("res_epoch"),
 		GameData.epoch_name(int(local.get("epoch", 1))),
 	]
+	var named := _bar_width(texts) <= w.get_viewport().get_visible_rect().size.x
+	for key in w.RESOURCE_KEYS:
+		w.hud_labels[key].get_parent().visible = key in shown
+		w.hud_labels[key].text = String(texts[key]) if named and key in shown else str(int(local.get(key, 0)))
 	_update_selected_label()
+
+
+func _bar_width(texts: Dictionary) -> float:
+	"""Breite der oberen Leiste, wenn alle Waren mit Namen dastehen."""
+	var label: Label = w.hud_labels["pop"]
+	var font := label.get_theme_font("font")
+	var size := label.get_theme_font_size("font_size")
+	var width: float = 28.0 + 24.0 + 18.0 * 3 + w.hud_options_button.get_combined_minimum_size().x
+	for text in texts.values() + [label.text, w.hud_labels["epoch"].text]:
+		width += font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x + 48.0
+	return width
 
 
 func _update_selected_label() -> void:

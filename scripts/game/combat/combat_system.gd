@@ -44,7 +44,9 @@ func _attack_state(id: int, entity: Dictionary, delta: float) -> void:
 	# Wer schon kaempft, laeuft nicht wegen jedes Schubsers wieder los
 	if bool(entity.get("engaged", false)):
 		strike += 0.7
-	entity["engaged"] = distance <= strike
+	# Steht ein Berg dazwischen, muss der Angreifer erst herumgehen
+	var hidden: bool = distance <= strike and w._mountain_between(entity, target)
+	entity["engaged"] = distance <= strike and not hidden
 	if entity["engaged"]:
 		entity["path"] = []
 		if float(entity.get("attack_cd", 0.0)) <= 0.0:
@@ -58,9 +60,14 @@ func _attack_state(id: int, entity: Dictionary, delta: float) -> void:
 			elif entity.get("role") == "siege" and not melee:
 				flight = maxf(0.85, distance / 15.0)
 			w.pending_hits.append({"time": w.WINDUP + flight, "release": w.WINDUP, "flight": flight, "attacker": id, "target": target_id, "shot": not melee})
-	elif bool(entity.get("hold", false)):
+	elif bool(entity.get("hold", false)) or (hidden and entity.get("role") == "naval"):
 		entity["state"] = "idle"
 		entity["target_id"] = 0
+	elif hidden:
+		if (entity.get("path", []) as Array).is_empty() and float(entity.get("replan", 0.0)) <= 0.0:
+			entity["replan"] = 1.0
+			w.move_sys._start_path(entity, target["pos"])
+		w.move_sys._move_entity(id, entity, target["pos"], delta, body + contact + 0.5)
 	else:
 		# Mehrere Angreifer verteilen sich um das Ziel
 		var away: Vector3 = entity["pos"] - target["pos"]
@@ -98,9 +105,9 @@ func _combat_position(entity: Dictionary) -> Vector3:
 	if String(entity.get("role", "")) == "air":
 		var visual: Dictionary = w.entity_visuals.get(int(entity["id"]), {})
 		if w._is_plane(entity):
-			position.y += float(visual.get("height", w.CRUISE_HEIGHT + float(entity.get("combat_lift", 0.0))))
+			position.y += float(visual.get("height", w.CRUISE_HEIGHT + float(entity.get("combat_lift", 0.0)))) + float(visual.get("lift", 0.0))
 		else:
-			position.y += w.drone_sys.height(entity) if w.drone_sys.is_drone(entity) else w.HELICOPTER_HEIGHT
+			position.y += w.drone_sys.height(entity) if w.drone_sys.is_drone(entity) else w.HELICOPTER_HEIGHT + float(visual.get("lift", 0.0))
 	else:
 		position.y += 1.0
 	return position
@@ -444,7 +451,7 @@ func _find_enemy(entity: Dictionary, max_range: float, dead: Array, units_only: 
 		var score := distance + (6.0 if String(other.get("kind", "")) == "building" else 0.0)
 		if other.get("role") == "air" and not rifle:
 			score -= max_range + 7.0
-		if score < best_distance:
+		if score < best_distance and not w._mountain_between(entity, other):
 			best_distance = score
 			best = id
 	return best

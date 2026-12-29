@@ -144,8 +144,8 @@ func _simulate_fishing(id: int, entity: Dictionary, delta: float) -> void:
 		entity["state"] = "idle"
 
 
-func _return_catch(entity: Dictionary) -> void:
-	"""Zum naechsten eigenen Hafen oder zur Werft fahren."""
+func _home_harbor(entity: Dictionary) -> int:
+	"""Naechster eigener Hafen oder Werft, sonst 0."""
 	var best := 0
 	var best_distance := 1.0e9
 	for id in w.entities.keys():
@@ -155,6 +155,12 @@ func _return_catch(entity: Dictionary) -> void:
 			if distance < best_distance:
 				best_distance = distance
 				best = id
+	return best
+
+
+func _return_catch(entity: Dictionary) -> void:
+	"""Zum naechsten eigenen Hafen oder zur Werft fahren."""
+	var best := _home_harbor(entity)
 	if best == 0:
 		entity["state"] = "idle"
 		if int(entity["owner"]) == w.local_id:

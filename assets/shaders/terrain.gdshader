@@ -61,7 +61,13 @@ void fragment() {
 
 	// Fels an steilen Hängen
 	float rock_mix = smoothstep(0.22, 0.60, slope);
-	color = mix(color, rock, rock_mix);
+	// Hoch am Berg auch auf flacheren Stellen, damit keine Wiese auf dem Gipfel liegt
+	rock_mix = max(rock_mix, smoothstep(12.5, 16.0, height));
+	color = mix(color, rock * mix(vec3(1.0), vec3(0.80, 0.74, 0.66), smoothstep(3.0, 9.0, height)), rock_mix);
+
+	// Schnee mit unregelmaessiger Grenze, an sehr steilen Stellen schaut der Fels heraus
+	float snow = smoothstep(17.0, 19.5, height + (close_up - 0.5) * 7.0) * (1.0 - 0.55 * smoothstep(0.85, 1.0, slope));
+	color = mix(color, vec3(0.70, 0.74, 0.80) * (0.85 + 0.3 * close_up), snow);
 
 	// Strand nur unmittelbar an der Küste
 	float sand_mix = (1.0 - smoothstep(0.0, 0.16, inland)) * (1.0 - smoothstep(0.25, 0.55, slope));

@@ -75,6 +75,23 @@ func _entity_snapshot(entity: Dictionary) -> Dictionary:
 		info["r"] = entity.get("rally", entity["pos"])
 		info["rs"] = bool(entity.get("rally_set", false))
 		info["ar"] = entity.get("air_rally", {})
+	if int(entity.get("farm_node", 0)) > 0:
+		info["fn"] = int(entity["farm_node"])
+	if int(entity.get("workers", 0)) > 0:
+		info["wk"] = int(entity["workers"])
+	if bool(entity.get("paused", false)):
+		info["ps"] = true
+	if String(entity.get("type", "")) in ["mine", "pit", "oil_pump", "oil_rig"]:
+		info["or"] = String(entity.get("ore", ""))
+		info["lf"] = int(entity.get("left", 0))
+	if String(entity.get("type", "")) == "oil_rig":
+		info["st"] = int(entity.get("store", 0.0))
+	elif String(entity.get("type", "")) == "oil_tanker":
+		info["st"] = int(entity.get("carry", 0.0))
+	if bool(entity.get("armed", false)):
+		info["am"] = true
+	if bool(entity.get("brick", false)):
+		info["br"] = true
 	return info
 
 
@@ -121,6 +138,16 @@ func _apply_snapshot_part(snap: Dictionary, gen: int = 0) -> void:
 		entity["submerged"] = bool(info.get("sm", false))
 		entity["cargo_count"] = int(info.get("cg", 0))
 		entity["home"] = int(info.get("hm", 0))
+		entity["farm_node"] = int(info.get("fn", 0))
+		entity["workers"] = int(info.get("wk", 0))
+		entity["paused"] = bool(info.get("ps", false))
+		if info.has("or"):
+			entity["ore"] = info["or"]
+			entity["left"] = info["lf"]
+		if info.has("st"):
+			entity["store" if String(entity["type"]) == "oil_rig" else "carry"] = info["st"]
+		entity["armed"] = bool(info.get("am", false))
+		entity["brick"] = bool(info.get("br", false))
 		if info.has("ar"):
 			entity["air_rally"] = info["ar"]
 		entity["air_time"] = float(info.get("at", 0.0))

@@ -212,6 +212,9 @@
  "citizen": [
   "men_"
  ],
+ "geologist": [
+  "men_"
+ ],
  "fishing_raft": [
   "nav_"
  ],
@@ -300,6 +303,12 @@
   "nav_"
  ],
  "transport_atomic": [
+  "nav_"
+ ],
+ "survey_ship": [
+  "nav_"
+ ],
+ "oil_tanker": [
   "nav_"
  ],
  "good_hope": [

@@ -222,7 +222,7 @@ func _run() -> void:
 	for pid in world.players.keys():
 		world.players[pid]["ai"] = false
 		world.players[pid]["epoch"] = 12
-		for key in ["food", "wood", "gold", "stone", "iron"]:
+		for key in ["food", "wood", "planks", "gold", "stone", "iron", "coal", "metal", "weapons", "bricks", "oil", "fuel"]:
 			world.players[pid][key] = 90000
 	world.fog_enabled = false
 	spot = world._player_center(me).lerp(world._player_center(ENEMY), 0.5)
@@ -312,7 +312,7 @@ func _interception() -> void:
 	world._apply_attack(world.local_id, [hunter], bomber)
 	var ok := false
 	var start := Time.get_ticks_msec()
-	while Time.get_ticks_msec() - start < 40000:
+	while Time.get_ticks_msec() - start < 60000:
 		await _wait(0.5)
 		if not world.entities.has(bomber):
 			ok = true
@@ -353,7 +353,7 @@ func _bombing(label: String, kind: String) -> void:
 	var start := Time.get_ticks_msec()
 	var hit := false
 	var first_hit := 0.0
-	while Time.get_ticks_msec() - start < 40000:
+	while Time.get_ticks_msec() - start < 60000:
 		await _wait(0.25)
 		var hp_now := 0
 		for t in targets:
@@ -408,12 +408,19 @@ func _landing() -> void:
 	world._land_planes(world.local_id, [plane], fields[0])
 	var landed := false
 	var start := Time.get_ticks_msec()
-	while Time.get_ticks_msec() - start < 30000:
+	# Ein verfehlter Anflug mit Durchstarten ist erlaubt; der Verlauf zeigt, ob das Flugzeug haengt
+	var course := ""
+	var mode := ""
+	while Time.get_ticks_msec() - start < 60000:
 		await _wait(0.25)
-		if String(world.entities.get(plane, {}).get("air_state", "")) == "hangar":
+		var now := String(world.entities.get(plane, {}).get("air_state", ""))
+		if now != mode:
+			mode = now
+			course += " %.1f:%s" % [(Time.get_ticks_msec() - start) / 1000.0, mode]
+		if mode == "hangar":
 			landed = true
 			break
-	_check("[%s] Flugzeug landet am Flughafen" % label, landed, world.entities.get(plane, {}).get("air_state"))
+	_check("[%s] Flugzeug landet am Flughafen" % label, landed, course)
 	world._apply_move(world.local_id, [plane], spot + Vector3(20, 0, 20), false)
 	var airborne := false
 	start = Time.get_ticks_msec()

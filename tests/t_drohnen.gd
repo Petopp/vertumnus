@@ -66,7 +66,7 @@ func _run() -> void:
 	world = main.world
 	for pid in world.players.keys():
 		world.players[pid]["ai"] = false
-		for key in ["food", "wood", "gold", "iron", "stone"]:
+		for key in ["food", "wood", "planks", "gold", "iron", "stone", "coal", "metal", "weapons", "bricks", "oil", "fuel"]:
 			world.players[pid][key] = 50000
 	var me: int = world.local_id
 	var ids: Array = world._sorted_player_ids()

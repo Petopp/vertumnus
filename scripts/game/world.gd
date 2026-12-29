@@ -28,9 +28,16 @@ var move_sys = preload("res://scripts/game/movement/movement_system.gd").new(sel
 
 # Selbststaendiges Erkunden (Taste K)
 var scout_sys = preload("res://scripts/game/movement/scout_system.gd").new(self)
+var geology_sys = preload("res://scripts/game/economy/geology_system.gd").new(self)
+var oil_sys = preload("res://scripts/game/economy/oil_system.gd").new(self)
+var workshop_sys = preload("res://scripts/game/economy/workshop_system.gd").new(self)
+var carrier_view = preload("res://scripts/game/view/carrier_view.gd").new(self)
+var model_preload = preload("res://scripts/game/view/model_preload.gd").new(self)
+var workshop_view = preload("res://scripts/game/view/workshop_view.gd").new(self)
 
 # Ausgelagerte Spielsysteme (Version 0.1.5)
 var view_sys = preload("res://scripts/game/view/visibility_system.gd").new(self)
+var outline_sys = preload("res://scripts/game/view/outline_system.gd").new(self)
 
 # Ausgelagerte Spielsysteme (Version 0.1.5)
 var build_sys = preload("res://scripts/game/setup/world_builder.gd").new(self)
@@ -61,7 +68,7 @@ var COAST_END := 196.0
 const SEA_LEVEL := -1.6
 const SNAPSHOT_INTERVAL := 0.1
 const FOG_INTERVAL := 0.25
-const RESOURCE_KEYS := ["food", "wood", "gold", "stone", "iron"]
+const RESOURCE_KEYS := ["food", "wood", "planks", "gold", "stone", "iron", "coal", "metal", "weapons", "bricks", "oil", "fuel"]
 
 const PLAYER_COLORS := [
 	Color(0.95, 0.25, 0.25),
@@ -95,6 +102,8 @@ const TerrainPadsScript := preload("res://scripts/game/terrain_pads.gd")
 # Diese stehen im Wasser oder laufen dem Gelaende nach und ebnen nichts ein
 const UNLEVELED := ["wall", "gate", "dock", "naval_yard"]
 const HARBORS := ["dock", "naval_yard"]
+## Drehen sich beim Bauen von selbst: Haefen zum Wasser, das Bergwerk mit dem Ruecken zum Berg
+const SELF_TURNING := ["dock", "naval_yard", "mine"]
 var terrain_pads = TerrainPadsScript.new()
 const BuildingPlateScript := preload("res://scripts/game/building_plate.gd")
 var terrain_node: MeshInstance3D = null
@@ -168,6 +177,12 @@ var message_label: Label
 var message_timer := 0.0
 var minimap: Control
 var minimap_timer := 0.0
+var fog_step := 0
+# In jedem Rechenschritt neu: Baustelle -> Bauende, und Vorkommen, an denen jemand sammelt
+var building_crews := {}
+var hunted := {}
+# [Gebaeude, Epoche, Volk] -> Modelldatei
+var model_paths := {}
 var info_icon: TextureRect
 var info_label: Label
 var queue_box: GridContainer
@@ -213,6 +228,7 @@ var sun_light: DirectionalLight3D
 var sky_environment: Environment
 var fog_enabled := true
 var camera_base_position := Vector3(0.0, 36.0, 32.0)
+var camera_lift := 0.0
 var shake_time := 0.0
 var shake_duration := 0.0
 var shake_strength := 0.0
@@ -316,7 +332,7 @@ func setup(cfg: Dictionary) -> void:
 	wetness_noise.fractal_octaves = 2
 	if int(config.get("shape", 1)) >= 2:
 		map_shape = MapShapeScript.new()
-		map_shape.setup(String(config.get("map", "continental")), int(config.get("seed", 123456)), MAP_SIZE, config.get("starts", []))
+		map_shape.setup(String(config.get("map", "continental")), int(config.get("seed", 123456)), MAP_SIZE, config.get("starts", []), int(config.get("shape", 1)))
 		map_shape.build_cache()
 		COAST_END = map_shape.sea_edge
 		COAST_START = COAST_END - 36.0
@@ -324,23 +340,24 @@ func setup(cfg: Dictionary) -> void:
 	if not await _progress(0.05, Loc.t("Gelände wird geformt …")):
 		return
 	build_sys._build_environment()
-	if not await _progress(0.25, Loc.t("Oberfläche wird aufgebaut …")):
+	if not await _progress(0.2, Loc.t("Oberfläche wird aufgebaut …")):
 		return
 	build_sys._build_camera()
 	build_sys._build_selection_overlay()
 	build_sys._build_hud()
 	build_sys._build_ghost()
 
-	if not await _progress(0.35, Loc.t("Wege werden berechnet …")):
+	if not await _progress(0.3, Loc.t("Wege werden berechnet …")):
 		return
 	navigation = NavigationScript.new()
-	navigation.setup(MAP_SIZE * 0.55, Callable(self, "_terrain_height"), SEA_LEVEL)
+	navigation.setup(MAP_SIZE * 0.55, Callable(self, "_terrain_height"), SEA_LEVEL, Callable(self, "_too_steep"))
 	navigation.setup_water(MAP_SIZE * 0.64, Callable(self, "_terrain_height"), SEA_LEVEL)
 
 	fog = FogScript.new()
 	fog.name = "FogOfWar"
 	add_child(fog)
 	fog.setup(TERRAIN_EXTENT, Callable(self, "_terrain_height"))
+	fog.setup_mountains(map_shape)
 
 	AudioManager.play_epoch_music(int(config.get("start_epoch", 1)))
 	# Dauerhafte Umgebungsgeraeusche (dayambient) abgeschaltet: stoeren; die Angriffswarnung ist ein eigener Ton
@@ -350,25 +367,28 @@ func setup(cfg: Dictionary) -> void:
 		Settings.changed.connect(_apply_visual_settings)
 	_apply_visual_settings()
 
-	if not await _progress(0.5, Loc.t("Rohstoffe werden verteilt …")):
+	if not await _progress(0.4, Loc.t("Rohstoffe werden verteilt …")):
 		return
 	if Net.is_host:
 		build_sys._build_resource_nodes()
 		build_sys._spawn_initial()
 		_build_ai_state()
-	if not await _progress(0.65, Loc.t("Landschaft wächst …")):
+	if not await _progress(0.48, Loc.t("Landschaft wächst …")):
 		return
 	build_sys._build_scenery()
-	if not await _progress(0.8, Loc.t("Wälder wachsen …")):
+	if not await _progress(0.56, Loc.t("Wälder wachsen …")):
 		return
 	if Net.is_host:
 		build_sys._build_forests()
-	if not await _progress(0.95, Loc.t("Letzte Handgriffe …")):
+		geology_sys.scatter(_spawn_points())
+	if not await _progress(0.63, Loc.t("Letzte Handgriffe …")):
 		return
 	build_sys._build_fish()
 	if Net.is_host and not Net.pending_load.is_empty():
 		SaveGame.apply(self, Net.pending_load)
 		Net.pending_load = {}
+	if not await model_preload.fill(Callable(self, "_progress"), 0.66):
+		return
 	if not Net.is_host:
 		_request_full_state_later()
 
@@ -415,7 +435,7 @@ func setup(cfg: Dictionary) -> void:
 
 # Mindestabstand zwischen Vorkommen, damit Platz fuer Mauern und Gebaeude bleibt
 const MINERAL_GAP := 13.0
-const MINERALS := ["gold", "stone", "iron"]
+const MINERALS := ["gold", "stone", "iron", "coal"]
 
 
 const SCENERY_GROUPS := [
@@ -442,8 +462,6 @@ const SCENERY_GROUPS := [
 	{"model": "prop_rocks", "count": 12, "scale": 1.6, "wet": 0.25, "dry": 0.9, "cluster": 2},
 	# Mineralvorkommen als Landschaftsdetails
 	{"model": "node_stone", "count": 16, "scale": 1.3, "wet": 0.15, "dry": 1.0, "cluster": 2},
-	{"model": "node_iron", "count": 10, "scale": 1.2, "wet": 0.1, "dry": 1.0, "cluster": 1},
-	{"model": "node_gold", "count": 7, "scale": 1.1, "wet": 0.2, "dry": 0.95, "cluster": 1},
 	{"model": "prop_grass", "count": 22, "scale": 1.3, "wet": 0.4, "dry": 1.0, "cluster": 4},
 	{"model": "prop_crabgrass", "count": 16, "scale": 1.2, "wet": 0.3, "dry": 1.0, "cluster": 3},
 	{"model": "prop_cattails", "count": 10, "scale": 1.2, "wet": 1.0, "dry": 0.05, "cluster": 3},
@@ -462,6 +480,7 @@ const MAP_TYPES := {
 	"forest": {"per_player": 4, "neutral": 90},
 	"mediterranean": {"per_player": 3, "neutral": 40},
 	"highlands": {"per_player": 3, "neutral": 42},
+	"mountains": {"per_player": 3, "neutral": 44},
 	"large_islands": {"per_player": 3, "neutral": 30},
 	"small_islands": {"per_player": 3, "neutral": 30},
 	"tournament_islands": {"per_player": 3, "neutral": 18},
@@ -496,7 +515,7 @@ func _nodes_near(x: float, z: float, radius: float) -> Array:
 func _create_node_visual(id: int, node: Dictionary) -> void:
 	build_sys._create_node_visual(id, node)
 
-const START_STOCK := {"food": 350, "wood": 350, "gold": 250, "stone": 250, "iron": 150}
+const START_STOCK := {"food": 350, "wood": 350, "gold": 250, "stone": 250, "iron": 150, "planks": 0, "coal": 0, "metal": 0, "weapons": 0, "bricks": 0, "oil": 0, "fuel": 0}
 
 
 func _start_epoch() -> int:
@@ -541,9 +560,18 @@ func _build_ai_state() -> void:
 		}
 
 
+func _exit_tree() -> void:
+	model_preload.finish()
+
+
 func _process(delta: float) -> void:
 	_update_camera(delta)
 	_update_ghost()
+	model_preload.tick(delta)
+	if not paused and not net_paused:
+		workshop_sys.grow(delta)
+		carrier_view.update(delta)
+		workshop_view.update(delta)
 
 	if Net.is_host:
 		if start_delay > 0.0:
@@ -572,9 +600,14 @@ func _process(delta: float) -> void:
 			# Geteilte Sicht: man sieht alles, was man selbst oder ein Verbuendeter sieht
 			fog.update_visibility(Teams.allies_of(players, local_id, true) if players.has(local_id) else [local_id], entities, Callable(self, "_vision_of"))
 			fog.refresh()
-			view_sys._update_entity_visibility()
-			view_sys._reveal_props()
-			view_sys._update_animal_visibility()
+			fog_step = 2
+		elif fog_step > 0:
+			# Auf mehrere Bilder verteilt, damit keines davon ruckelt
+			fog_step -= 1
+			if fog_step == 1:
+				view_sys._update_entity_visibility()
+			else:
+				view_sys._update_animal_visibility()
 		view_sys._reveal_props()
 	else:
 		for raw_id in entity_visuals.keys():
@@ -591,6 +624,7 @@ func _process(delta: float) -> void:
 	if frame_count % crowd_stride == 0:
 		hud_sys._update_selection_rings()
 	bar_frame = (bar_frame + 1) % (3 * crowd_stride)
+	outline_sys.tick(delta)
 	if bar_frame == 0:
 		hud_sys._update_health_bars()
 	hud_sys._rebuild_commands()
@@ -601,7 +635,8 @@ func _process(delta: float) -> void:
 	hud_sys._update_selected_info()
 	hud_sys._update_queue_row()
 	hud_sys._update_affordability()
-	hud_sys._update_site_labels()
+	if frame_count % 4 == 0:
+		hud_sys._update_site_labels()
 	hud_sys._update_idle_button()
 	hud_timer -= delta
 	if hud_timer <= 0.0:
@@ -846,13 +881,53 @@ func _update_camera(delta: float) -> void:
 	var limit := COAST_END + 36.0
 	camera_rig.position.x = clampf(camera_rig.position.x, -limit, limit)
 	camera_rig.position.z = clampf(camera_rig.position.z, -limit, limit)
-	camera_rig.position.y = _terrain_height(camera_rig.position.x, camera_rig.position.z)
+	_lift_camera(delta)
 	camera.position = camera_base_position
 	view_sys._apply_detail()
 	if shake_time > 0.0:
 		shake_time = maxf(0.0, shake_time - delta)
 		var factor := clampf(shake_time / maxf(0.001, shake_duration), 0.0, 1.0)
 		camera.position += Vector3(randf_range(-1.0, 1.0), randf_range(-0.7, 0.7), 0.0) * shake_strength * factor
+
+
+func _lift_camera(delta: float) -> void:
+	"""Ueber Bergen nicht mithuepfen, aber nie im Berg stecken."""
+	var spot := camera_rig.position
+	var ground := _terrain_height(spot.x, spot.z)
+	if map_shape == null or map_shape.massifs.is_empty():
+		camera_rig.position.y = ground
+		return
+	ground -= map_shape.relief(spot.x, spot.z)
+	var eye := spot + camera_base_position.rotated(Vector3.UP, camera_rig.rotation.y)
+	# Auch der Hang direkt vor der Kamera soll nicht ins Bild ragen
+	var top := maxf(map_shape.air_floor(eye.x, eye.z), map_shape.air_floor(lerpf(eye.x, spot.x, 0.35), lerpf(eye.z, spot.z, 0.35)))
+	var wanted := maxf(0.0, top + 9.0 - camera_base_position.y)
+	camera_lift = lerpf(camera_lift, wanted, minf(1.0, delta * 5.0))
+	camera_rig.position.y = ground + camera_lift
+
+
+func _too_steep(x: float, z: float) -> bool:
+	"""Am Berg: weder begehbar noch bebaubar."""
+	return map_shape != null and map_shape.too_steep(x, z)
+
+
+func _mountain_between(one: Dictionary, other: Dictionary) -> bool:
+	"""Berge versperren am Boden Schuss und Sicht. Was fliegt, ist darueber."""
+	if map_shape == null or map_shape.massifs.is_empty():
+		return false
+	for entity in [one, other]:
+		if String(entity.get("role", "")) == "air" and not drone_sys.is_docked(entity):
+			return false
+	return map_shape.blocks_line(_eye_of(one), _eye_of(other))
+
+
+func _eye_of(entity: Dictionary) -> Vector3:
+	return entity["pos"] + Vector3.UP * (4.0 if String(entity.get("kind", "")) == "building" else 1.8)
+
+
+func _air_lift(x: float, z: float) -> float:
+	"""Zusaetzliche Hoehe, mit der Flugzeuge weich ueber Berge steigen."""
+	return map_shape.air_floor(x, z) - map_shape.relief(x, z) if map_shape != null and not map_shape.massifs.is_empty() else 0.0
 
 
 func _request_full_state_later() -> void:
@@ -925,8 +1000,8 @@ func _update_ghost() -> void:
 		var snapped_tower := _tower_snap(point, turn)
 		point = snapped_tower[0]
 		turn = snapped_tower[1]
-	elif build_mode in HARBORS:
-		turn = _harbor_yaw(point)
+	elif build_mode in SELF_TURNING:
+		turn = _natural_yaw(build_mode, point)
 	point.y = build_sys._level_height(build_mode, point, _extent(build_mode, turn))
 	ghost.visible = true
 	ghost.rotation.y = turn
@@ -994,7 +1069,9 @@ func _update_ghost_panel(type_id: String, mouse: Vector2, building: Dictionary) 
 	var cost: Dictionary = building.get("cost", {})
 	if not cost.is_empty():
 		text += "\n" + Tooltips.cost_text(cost)
-	if not type_id in ["wall", "gate"] + HARBORS:
+	if Tooltips.workers_needed(type_id) > 0:
+		text += "\n" + Loc.t("Braucht Arbeiter: %d") % Tooltips.workers_needed(type_id)
+	if not type_id in ["wall", "gate"] + SELF_TURNING:
 		text += Loc.t("\nR: drehen")
 	ghost_label.text = text
 	ghost_panel.tooltip_text = Tooltips.building_tooltip(type_id)
@@ -1282,7 +1359,7 @@ func _box_select(rect: Rect2, additive: bool) -> void:
 
 func _is_military(entity: Dictionary) -> bool:
 	"""Alles ausser Buergern, Fischerbooten und Gebaeuden."""
-	return String(entity.get("kind", "")) == "unit" and String(entity.get("role", "")) != "citizen" and not naval_sys._is_fishing_boat(entity)
+	return String(entity.get("kind", "")) == "unit" and String(entity.get("role", "")) != "citizen" and not naval_sys._is_fishing_boat(entity) and String(entity.get("type", "")) not in ["geologist", "survey_ship", "oil_tanker"]
 
 
 func _can_select(entity: Dictionary) -> bool:
@@ -1399,7 +1476,7 @@ func _context_order(screen_pos: Vector2, queue_waypoint: bool = false, attack_mo
 		_show_message(Loc.t("Landeanflug"))
 		return
 	var node_id := _node_at(screen_pos, true)
-	if node_id >= 0 and not attack_move:
+	if node_id >= 0 and not attack_move and String(nodes[node_id].get("kind", "")) != "sign":
 		# Nur wer hier wirklich sammeln kann, bekommt den Sammelbefehl; alle anderen gehen einfach hin
 		var fish: bool = String(nodes[node_id].get("kind", "")) == "fish"
 		var workers := selected.filter(func(i): return naval_sys._is_fishing_boat(entities.get(i, {})) if fish else String(entities.get(i, {}).get("role", "")) == "citizen")
@@ -1670,6 +1747,7 @@ func _apply_move(owner: int, ids: Array, target: Vector3, queue_waypoint: bool =
 			waypoints.append(slots[index])
 			entity["waypoints"] = waypoints
 			continue
+		entity.erase("halt")
 		entity["state"] = "move"
 		entity["target"] = slots[index]
 		entity["target_id"] = 0
@@ -1739,10 +1817,12 @@ func _apply_patrol(owner: int, ids: Array, destination: Vector3) -> void:
 
 
 func _apply_gather(owner: int, ids: Array, node_id: int) -> void:
-	if not nodes.has(node_id):
+	if not nodes.has(node_id) or String(nodes[node_id].get("kind", "")) == "sign":
 		return
 	var node_position: Vector3 = nodes[node_id]["pos"]
 	var units: Array = []
+	if nodes[node_id].has("workshop"):
+		ids = workshop_sys.hire(owner, ids, node_id)
 	for raw_id in ids:
 		var id := int(raw_id)
 		if not entities.has(id):
@@ -1767,6 +1847,7 @@ func _apply_gather(owner: int, ids: Array, node_id: int) -> void:
 		spot.y = _terrain_height(spot.x, spot.z)
 		entity["state"] = "to_node"
 		entity["gather_node"] = node_id
+		workshop_sys.assign(entity, node_id)
 		entity["gather_type"] = String(nodes[node_id].get("resource", "wood"))
 		entity["target"] = spot
 		entity["target_id"] = 0
@@ -1898,8 +1979,8 @@ func _is_barrier(type_id: String) -> bool:
 
 func _placement_problem(type_id: String, point: Vector3, yaw: float = 0.0, owner: int = -1) -> String:
 	"""Leerer Text = Bauplatz ist frei."""
-	if type_id in HARBORS:
-		yaw = _harbor_yaw(point)
+	if type_id in SELF_TURNING:
+		yaw = _natural_yaw(type_id, point)
 	var half := _extent(type_id, yaw)
 	if absf(point.x) + half.x > MAP_SIZE * 0.5 or absf(point.z) + half.y > MAP_SIZE * 0.5:
 		return Loc.t("Ausserhalb der Karte")
@@ -1927,11 +2008,16 @@ func _placement_problem(type_id: String, point: Vector3, yaw: float = 0.0, owner
 		var shore := _shore_problem(point, half, owner if owner >= 0 else local_id)
 		if shore != "":
 			return shore
+	elif type_id == "oil_rig":
+		if high > SEA_LEVEL - 0.4:
+			return Loc.t("Nur im offenen Wasser baubar")
 	else:
 		if low < SEA_LEVEL + 0.2:
 			return Loc.t("Nicht im Wasser baubar")
-		if high - low > 2.5:
+		if high - low > 2.5 or _too_steep(point.x, point.z):
 			return Loc.t("Gelaende zu steil")
+		if type_id == "mine" and (map_shape == null or not map_shape.at_foot(point.x, point.z)):
+			return Loc.t("Nur am Fuß eines Berges baubar")
 	for entity in entities.values():
 		if String(entity.get("kind", "")) != "building":
 			continue
@@ -1947,12 +2033,24 @@ func _placement_problem(type_id: String, point: Vector3, yaw: float = 0.0, owner
 			return Loc.t("Hier steht schon ein Gebaeude")
 	for node_id in _nodes_near(point.x, point.z, maxf(half.x, half.y) + 1.0):
 		var node: Dictionary = nodes[node_id]
-		if node.has("farm") or String(node.get("kind", "")) == "fish":
+		if node.has("farm") or String(node.get("kind", "")) in ["fish", "sign"]:
 			continue
 		var spot: Vector3 = node["pos"]
 		if absf(spot.x - point.x) < half.x + 0.3 and absf(spot.z - point.z) < half.y + 0.3:
 			return Loc.t("Rohstoff oder Baum im Weg")
 	return ""
+
+
+func _natural_yaw(type_id: String, point: Vector3) -> float:
+	if type_id != "mine":
+		return _harbor_yaw(point)
+	var uphill := Vector2.ZERO
+	if map_shape != null:
+		for k in 24:
+			var direction := Vector2.from_angle(TAU * k / 24.0)
+			for reach in [5.0, 8.0, 12.0, 16.0]:
+				uphill += direction * minf(6.0, map_shape.relief(point.x + direction.x * reach, point.z + direction.y * reach))
+	return snappedf(atan2(-uphill.x, -uphill.y), PI / 12.0) if uphill.length() > 0.5 else 0.0
 
 
 func _harbor_yaw(point: Vector3) -> float:
@@ -2015,7 +2113,7 @@ func _shore_spots(point: Vector3, half: Vector2, regions: Dictionary) -> Array:
 
 
 func _hotkey(key: int, ctrl: bool) -> bool:
-	if key == KEY_R and not build_mode.is_empty() and not build_mode in ["wall", "gate"] + HARBORS:
+	if key == KEY_R and not build_mode.is_empty() and not build_mode in ["wall", "gate"] + SELF_TURNING:
 		build_yaw = wrapf(build_yaw + (-PI * 0.5 if Input.is_key_pressed(KEY_SHIFT) else PI * 0.5), -PI, PI)
 		return true
 	if key == KEY_B and not _selected_citizens().is_empty():
@@ -2189,7 +2287,7 @@ const CLEAR_RADIUS := 8.0
 func _clearable(node_id: int) -> bool:
 	"""Baeume, Straeucher und Erz duerfen zerstoert werden; Tiere, Fische und Aecker nicht."""
 	var node: Dictionary = nodes.get(node_id, {})
-	return not node.is_empty() and String(node.get("kind", "")) in ["wood", "food", "gold", "stone", "iron"] and not node.has("animal") and not node.has("farm")
+	return not node.is_empty() and String(node.get("kind", "")) in ["wood", "food", "gold", "stone", "iron", "coal"] and not node.has("animal") and not node.has("farm")
 
 
 func _clear_problem(pid: int, point: Vector3) -> String:
@@ -2625,8 +2723,8 @@ var save_path := ""
 var save_name := ""
 const MapShapeScript := preload("res://scripts/game/map_shape.gd")
 const AiPlayerScript := preload("res://scripts/game/ai_player.gd")
-# Einzelstueck ohne Nachfolger: wird nicht aufgewertet, der Computergegner bildet es nicht aus
-const NO_SUCCESSOR := ["wall_breaker"]
+# Einzelstuecke ohne Nachfolger: werden nicht aufgewertet, der Computergegner bildet sie nicht aus
+const NO_SUCCESSOR := ["wall_breaker", "survey_ship", "oil_tanker"]
 
 
 func _upgrade_target(unit_type: String, owner: int) -> String:
@@ -2769,8 +2867,8 @@ func _try_place_building(position: Vector3) -> void:
 		var snapped_tower := _tower_snap(position, yaw)
 		position = snapped_tower[0]
 		yaw = snapped_tower[1]
-	elif type_id in HARBORS:
-		yaw = _harbor_yaw(position)
+	elif type_id in SELF_TURNING:
+		yaw = _natural_yaw(type_id, position)
 	var problem := _placement_problem(type_id, position, yaw)
 	if problem != "":
 		_show_message(problem)
@@ -2805,8 +2903,8 @@ func _place_building(owner: int, type_id: String, position: Vector3, builders: A
 			_show_message(Loc.t("msg_epoch_locked"))
 		return false
 	var cost := _civ_cost(building.get("cost", {}), owner, type_id)
-	if type_id in HARBORS:
-		yaw = _harbor_yaw(position)
+	if type_id in SELF_TURNING:
+		yaw = _natural_yaw(type_id, position)
 	if _placement_problem(type_id, position, yaw, owner) != "":
 		return false
 	if not economy_sys._can_afford(owner, cost):
@@ -2823,14 +2921,19 @@ func _place_building(owner: int, type_id: String, position: Vector3, builders: A
 			if String(other.get("type", "")) == "wall" and int(other.get("owner", -1)) == owner and Vector2(other["pos"].x - point.x, other["pos"].z - point.z).length() < covered:
 				_remove_building_quietly(int(other_id))
 	var building_id := _create_building(type_id, owner, point, false, yaw, stretch)
-	if builders.is_empty():
+	economy_sys.brick_up(entities[building_id])
+	if type_id == "oil_rig":
+		# Stellt sich auf dem Meer selbst auf (oil_system.gd)
+		builders = []
+	elif builders.is_empty():
 		var nearest := _find_citizen(owner, point)
 		if nearest > 0:
 			builders = [nearest]
 	if queued:
 		# Wer schon baut, nimmt sich die neue Baustelle danach vor
 		builders = builders.filter(func(id): return String(entities.get(int(id), {}).get("state", "")) not in ["build", "to_build"])
-	_apply_build_order(owner, builders, building_id)
+	if type_id != "oil_rig":
+		_apply_build_order(owner, builders, building_id)
 	if owner == local_id:
 		_show_message(Loc.t("msg_placed") % GameData.building_name(type_id))
 		AudioManager.play_3d("build", point, -3.0)
@@ -2848,7 +2951,7 @@ func _needs_work(building: Dictionary) -> bool:
 func _apply_build_order(owner: int, ids: Array, building_id: int) -> void:
 	"""Buerger zum Bauen oder Reparieren schicken, rund um das Gebaeude verteilt."""
 	var building: Dictionary = entities.get(building_id, {})
-	if building.is_empty() or int(building.get("owner", -1)) != owner or not _needs_work(building):
+	if building.is_empty() or int(building.get("owner", -1)) != owner or not _needs_work(building) or String(building["type"]) == "oil_rig":
 		return
 	var center: Vector3 = building["pos"]
 	for raw_id in ids:
@@ -2867,7 +2970,13 @@ func _apply_build_order(owner: int, ids: Array, building_id: int) -> void:
 			if not shore.is_empty():
 				var from: Vector3 = entity["pos"]
 				shore.sort_custom(func(a, b): return a.distance_squared_to(from) < b.distance_squared_to(from))
-				spot = shore[rng.randi() % mini(4, shore.size())]
+				# Der Hafen selbst kann ein Stueck Ufer abschneiden: nur Stellen nehmen, zu denen ein Weg fuehrt
+				var first := rng.randi() % mini(4, shore.size())
+				spot = shore[first]
+				for choice in [first] + range(shore.size()):
+					if navigation.reaches(from, shore[choice]):
+						spot = shore[choice]
+						break
 		spot.y = _terrain_height(spot.x, spot.z)
 		entity["state"] = "to_build"
 		entity["target_id"] = building_id
@@ -2907,8 +3016,8 @@ func _builders_at(building_id: int, building: Dictionary) -> Array:
 	if String(building.get("type", "")) in ["dock", "naval_yard"]:
 		reach = _footprint_radius(building) + 5.5
 	var result: Array = []
-	for id in entities.keys():
-		var entity: Dictionary = entities[id]
+	for id in building_crews.get(building_id, []):
+		var entity: Dictionary = entities.get(id, {})
 		if String(entity.get("state", "")) == "build" and int(entity.get("target_id", 0)) == building_id and entity["pos"].distance_to(building["pos"]) < reach:
 			result.append(id)
 	return result
@@ -2931,7 +3040,8 @@ func _find_citizen(owner: int, position: Vector3) -> int:
 
 
 func _civ_of(owner: int) -> String:
-	return String(players.get(owner, {}).get("civ", ""))
+	# Vor dem ersten Stand vom Gastgeber gilt die Lobby
+	return String(players.get(owner, config.get("peers", {}).get(owner, {})).get("civ", ""))
 
 
 func _civ_group(type_id: String) -> String:
@@ -3034,6 +3144,7 @@ func _open_farm(building: Dictionary) -> void:
 	nodes[node_id]["amount"] = 1000000
 	nodes[node_id]["max_amount"] = 1000000
 	building["farm_node"] = node_id
+	workshop_sys.announce(node_id)
 
 
 func _add_field(visual: Node3D, owner: int) -> void:
@@ -3137,6 +3248,8 @@ func _create_building(type_id: String, owner: int, position: Vector3, complete: 
 			_block_barrier(entities[id], true)
 		elif type_id != "farm":
 			navigation.set_blocked_rect(pos, _extent(type_id, yaw) * 2.0, true)
+	if complete and workshop_sys.is_workshop(entities[id]):
+		workshop_sys.open(entities[id])
 	if complete and players.has(owner):
 		players[owner]["pop_cap"] = int(players[owner].get("pop_cap", 0)) + economy_sys.room_of(type_id, owner)
 	return id
@@ -3186,6 +3299,10 @@ func _add_foundation(id: int, position: Vector3, size_x: float, size_z: float, t
 		visual_entry["foundation"] = plate
 
 
+## Einheiten mit dem Aussehen der Buerger je Epoche
+const LIKE_CITIZENS := ["citizen", "geologist"]
+
+
 func _citizen_look(owner: int, id: int) -> String:
 	"""Kleidung passt zum Zeitalter des Besitzers; Frau oder Mann folgt aus der Nummer, bei allen Mitspielern gleich."""
 	return ModelVisualScript.citizen_look(int(players.get(owner, {}).get("epoch", 1)), ModelVisualScript.is_woman("citizen", id))
@@ -3219,23 +3336,30 @@ func _vehicle_length(type_id: String, source: String) -> float:
 	return 5.2
 
 
-func _building_model(type_id: String, owner: int) -> String:
+func _building_model(type_id: String, owner: int, epoch_wanted: int = 0) -> String:
 	if type_id == "gate":
 		return GameData.model_path_for(GameData.building_model_source(type_id, _gate_epoch(owner)), _civ_of(owner))
 	# Das Modell richtet sich nach der erreichten Epoche und dem Volk des Besitzers.
 	var epochs: Array = GameData.building_models.get(type_id, [])
 	if epochs.is_empty():
 		return "res://assets/models/%s.gltf" % type_id
-	var current := int(players.get(owner, {}).get("epoch", 1))
+	var current := epoch_wanted if epoch_wanted > 0 else int(players.get(owner, {}).get("epoch", 1))
+	var key := [type_id, current, _civ_of(owner)]
+	var known: Variant = model_paths.get(key)
+	if known != null:
+		return known
 	var best := int(epochs[0])
 	for epoch in epochs:
 		if int(epoch) <= current:
 			best = int(epoch)
-	return GameData.model_path_for(GameData.building_model_source(type_id, best), _civ_of(owner))
+	var path := GameData.model_path_for(GameData.building_model_source(type_id, best), _civ_of(owner))
+	model_paths[key] = path
+	return path
 
 
 func _refresh_building_models() -> void:
-	"""Nach einem Epochenaufstieg wechseln die Gebaeude ihr Aussehen."""
+	"""Nach einem Epochenaufstieg wechseln die Gebaeude ihr Aussehen, nach und nach statt alle in einem Bild."""
+	var began := Time.get_ticks_usec()
 	for id in entity_visuals.keys():
 		var entry: Dictionary = entity_visuals[id]
 		var entity: Dictionary = entities.get(id, {})
@@ -3245,9 +3369,17 @@ func _refresh_building_models() -> void:
 		var same_look: bool = not entry.has("look") or entry["look"] == _citizen_look(int(entity["owner"]), id)
 		if same_type and same_look and (not entry.has("model_path") or _building_model(String(entity["type"]), int(entity["owner"])) == entry["model_path"]):
 			continue
+		# Erst wechseln, wenn das neue Modell im Hintergrund geladen ist
+		if same_type and not same_look and not model_preload.citizen_ready(_citizen_look(int(entity["owner"]), id)):
+			continue
+		if same_type and same_look:
+			if not model_preload.can_show(_building_model(String(entity["type"]), int(entity["owner"]))):
+				continue
 		(entry["root"] as Node3D).queue_free()
 		entity_visuals.erase(id)
 		_create_entity_visual(id, entity)
+		if Time.get_ticks_usec() - began > 8000:
+			return
 
 
 func _create_entity_visual(id: int, entity: Dictionary) -> void:
@@ -3277,7 +3409,7 @@ func _create_entity_visual(id: int, entity: Dictionary) -> void:
 	else:
 		var unit_def: Dictionary = GameData.units.get(type_id, {})
 		model_path = ModelVisualScript.unit_model(type_id, ModelVisualScript.is_woman(type_id, id))
-		var look := _citizen_look(owner, id) if type_id == "citizen" else ""
+		var look := _citizen_look(owner, id) if type_id in LIKE_CITIZENS else ""
 		if look != "" and ResourceLoader.exists("res://assets/models/%s.gltf" % look):
 			model_path = "res://assets/models/%s.gltf" % look
 		if ResourceLoader.exists(model_path):
@@ -3318,7 +3450,12 @@ func _create_entity_visual(id: int, entity: Dictionary) -> void:
 			visual.call("setup", type_id, unit_def, _player_color(owner))
 		visual_root.add_child(visual)
 		visual.position = entity.get("pos", Vector3.ZERO)
-		if type_id == "citizen" and visual.has_method("add_variant"):
+		if type_id == "geologist":
+			var pack := ModelVisualScript.new()
+			pack.setup("res://assets/vehicles/gepaeck_geologe.glb", "cargo", 10.0, _player_color(owner), 0.0)
+			pack.name = "Gepaeck"
+			visual.add_child(pack)
+		if type_id in LIKE_CITIZENS and visual.has_method("add_variant"):
 			for task in ModelVisualScript.CITIZEN_TASKS:
 				visual.call("add_variant", task, "res://assets/models/%s_%s.gltf" % [look if look != "" else "citizen", task])
 
@@ -3384,7 +3521,7 @@ func _create_entity_visual(id: int, entity: Dictionary) -> void:
 		"health_root": bar_root, "health_bg": bg, "health_fg": fg, "health_mat": fg_mat,
 	}
 	entity_visuals[id]["type"] = type_id
-	if type_id == "citizen":
+	if type_id in LIKE_CITIZENS:
 		entity_visuals[id]["look"] = _citizen_look(owner, id)
 	if type_id == "farm" and kind == "building":
 		# Scheune klein in die Ecke, davor der Acker
@@ -3412,8 +3549,20 @@ func _create_entity_visual(id: int, entity: Dictionary) -> void:
 
 func _build_seek_grid() -> void:
 	seek_grid.clear()
+	building_crews.clear()
+	hunted.clear()
 	for id in entities:
 		var entity: Dictionary = entities[id]
+		# Gleich mit merken, wer wo baut oder sammelt: sonst sucht jede Baustelle in jedem Bild alle Einheiten ab
+		match entity.get("state", ""):
+			"build":
+				var site := int(entity.get("target_id", 0))
+				if building_crews.has(site):
+					building_crews[site].append(id)
+				else:
+					building_crews[site] = [id]
+			"to_node", "gather":
+				hunted[int(entity.get("gather_node", 0))] = true
 		var pos: Vector3 = entity["pos"]
 		var cell := Vector2i(floori(pos.x / SEEK_CELL), floori(pos.z / SEEK_CELL))
 		if not seek_grid.has(cell):
@@ -3491,6 +3640,9 @@ func _simulate(delta: float) -> void:
 		move_sys._separate_units(delta)
 	move_sys._wander_animals(delta)
 	economy_sys.support(delta)
+	geology_sys.step(delta)
+	oil_sys.step(delta)
+	workshop_sys.step(delta)
 	if diag != null:
 		diag.measure("Bewegung", Time.get_ticks_usec() - t_diag)
 		t_diag = Time.get_ticks_usec()
@@ -3498,7 +3650,7 @@ func _simulate(delta: float) -> void:
 		_simulate_player(int(pid), delta)
 		if not bool(players[pid].get("ai", false)):
 			continue
-		_simulate_ai(int(pid), delta)
+		_simulate_ai(int(pid), delta, true)
 	if diag != null:
 		diag.measure("KI", Time.get_ticks_usec() - t_diag)
 	_collect_dead(dead)
@@ -3658,7 +3810,11 @@ func _simulate_unit(id: int, entity: Dictionary, delta: float) -> void:
 		"fish", "fish_return":
 			naval_sys._simulate_fishing(id, entity, delta)
 		"idle":
-			if String(entity.get("role", "")) not in ["citizen", "support"] and _scan_due(id, entity, delta):
+			if geology_sys.is_geologist(entity):
+				geology_sys.rest(entity)
+			elif oil_sys.is_tanker(entity):
+				oil_sys.rest(entity, delta)
+			elif String(entity.get("role", "")) not in ["citizen", "support"] and _scan_due(id, entity, delta):
 				combat_sys._auto_attack(id, entity)
 		"move":
 			if move_sys._move_entity(id, entity, entity["target"], delta, 0.4):
@@ -3696,20 +3852,31 @@ func _simulate_unit(id: int, entity: Dictionary, delta: float) -> void:
 				entity["target"] = next_point
 				move_sys._start_path(entity, next_point)
 		"explore":
-			scout_sys.step(id, entity, delta)
+			if not geology_sys.is_geologist(entity) or not geology_sys.on_the_way(entity):
+				scout_sys.step(id, entity, delta)
+		"survey":
+			geology_sys.survey(entity, delta)
+		"haul", "haul_home":
+			oil_sys.haul(id, entity, delta)
 		"to_node":
 			var node_id := int(entity.get("gather_node", 0))
 			if not nodes.has(node_id):
 				economy_sys._continue_gathering(id, entity)
 				return
 			var node: Dictionary = nodes[node_id]
-			var work_distance := 5.5 if node.has("animal") and not node.has("dead") else 2.0
+			var work_distance := 5.5 if node.has("animal") and not node.has("dead") else (2.6 if node.has("workshop") else 2.0)
 			var close_enough: bool = Vector2(entity["pos"].x - node["pos"].x, entity["pos"].z - node["pos"].z).length() <= work_distance
 			if close_enough or move_sys._move_entity(id, entity, node["pos"], delta, work_distance):
 				entity["path"] = []
 				entity["state"] = "gather"
 		"gather":
-			economy_sys._gather_resource(id, entity, delta)
+			# Zehnmal je Sekunde genuegt; die vergangene Zeit wird mitgezaehlt
+			var worked := float(entity.get("worked", 0.0)) + delta
+			if worked < 0.1:
+				entity["worked"] = worked
+			else:
+				entity["worked"] = 0.0
+				economy_sys._gather_resource(id, entity, worked)
 		"to_drop":
 			if move_sys._move_entity(id, entity, entity["target"], delta, 3.0):
 				economy_sys._deposit(entity)
@@ -3761,6 +3928,8 @@ func _simulate_building(id: int, entity: Dictionary, delta: float, dead: Array) 
 						move_sys._evict_units(entity)
 					elif String(entity["type"]) == "farm":
 						_open_farm(entity)
+					elif workshop_sys.is_workshop(entity):
+						workshop_sys.open(entity)
 					economy_sys._recalc_player(int(entity["owner"]))
 					if int(entity["owner"]) == local_id:
 						_show_message(Loc.t("msg_completed") % GameData.building_name(String(entity["type"])))
@@ -3794,10 +3963,10 @@ func _simulate_player(pid: int, delta: float) -> void:
 		return
 
 
-func _simulate_ai(pid: int, delta: float) -> void:
+func _simulate_ai(pid: int, delta: float, spread: bool = false) -> void:
 	if ai_player == null:
 		ai_player = AiPlayerScript.new(self)
-	ai_player.step(pid, delta)
+	ai_player.step(pid, delta, spread)
 
 
 # Uebergang fuer Aufrufer ausserhalb der Welt (tests/t_phase15.gd)
@@ -4111,7 +4280,7 @@ func _nearest_node(position: Vector3) -> int:
 	var best := -1
 	var best_distance := 1.0e9
 	for id in nodes.keys():
-		if String(nodes[id].get("kind", "")) == "fish":
+		if String(nodes[id].get("kind", "")) in ["fish", "sign"] or nodes[id].has("workshop"):
 			continue
 		var node: Dictionary = nodes[id]
 		if float(node.get("amount", 0.0)) <= 0.0:
@@ -4261,6 +4430,9 @@ func _apply_stop(owner: int, ids: Array) -> void:
 		entity["state"] = "idle"
 		entity["target_id"] = 0
 		entity["gather_node"] = 0
+		# Ein angehaltener Geologe faengt nicht gleich wieder an
+		entity["surveyed"] = entity["pos"]
+		entity["halt"] = true
 		if _is_plane(entity):
 			_clear_wing(entity)
 			entity["rally_patrol"] = false
@@ -4306,7 +4478,14 @@ func _request_full_state() -> void:
 				break
 		_player_out_rpc.rpc_id(sender, pid, fights, players[pid])
 	if net_paused:
-		_net_pause_rpc.rpc_id(sender, true, Loc.t("Partie vom Gastgeber angehalten."))
+		_net_pause_rpc.rpc_id(sender, true, pause_label.text)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _client_ready_rpc() -> void:
+	"""Mitspieler: Der ganze Stand ist uebernommen. Nach einem Wiedereinstieg geht die Partie dann weiter."""
+	if Net.is_host and takeover != null:
+		takeover.ready(Net.pid_of(multiplayer.get_remote_sender_id()))
 
 
 @rpc("authority", "call_remote", "reliable")
@@ -4333,6 +4512,11 @@ func _send_full_state(full_nodes: Dictionary, full_entities: Dictionary, full_pl
 	hud_sys._refresh_hud()
 	hud_sys._rebuild_commands(true)
 	full_state_msec = Time.get_ticks_msec()
+	# Erst fertig melden, wenn auch das erste Bild steht
+	for frame in 2:
+		await get_tree().process_frame
+	if Net.in_lan() and multiplayer.get_peers().has(1):
+		_client_ready_rpc.rpc_id(1)
 
 
 # Gast: Zeitpunkt (ms seit Programmstart), an dem der vollstaendige Zustand uebernommen wurde (Messung/Diagnose)
@@ -4425,6 +4609,43 @@ func _sync_player(pid: int, data: Dictionary, gen: int = 0) -> void:
 var sync_player_gen := {}
 
 
+@rpc("authority", "call_remote", "reliable")
+func _sync_new_node(id: int, node: Dictionary) -> void:
+	"""Gast: waehrend der Partie entstandenes Vorkommen (Hof, Betrieb, gepflanzter Baum)."""
+	if not setup_done or nodes.has(id) or removed_nodes.has(id):
+		return
+	nodes[id] = node
+	build_sys._create_node_visual(id, node)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _request_workshop(id: int) -> void:
+	if Net.is_host:
+		workshop_sys.toggle(Net.pid_of(multiplayer.get_remote_sender_id()), id)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _request_ore(id: int) -> void:
+	if Net.is_host:
+		workshop_sys.change_ore(Net.pid_of(multiplayer.get_remote_sender_id()), id)
+
+
+func _on_ore() -> void:
+	for id in selected:
+		if Net.is_host:
+			workshop_sys.change_ore(local_id, int(id))
+		else:
+			_request_ore.rpc_id(1, int(id))
+
+
+func _on_workshop() -> void:
+	for id in selected:
+		if Net.is_host:
+			workshop_sys.toggle(local_id, int(id))
+		else:
+			_request_workshop.rpc_id(1, int(id))
+
+
 @rpc("authority", "call_remote", "unreliable")
 func _sync_nodes(amounts: Dictionary) -> void:
 	if not setup_done:
@@ -4445,7 +4666,7 @@ func _in_fog(point: Vector3) -> bool:
 	return fog_enabled and fog != null and not fog.is_cell_visible(point)
 
 
-const RESOURCE_NAMES := {"food": "Nahrung", "wood": "Holz", "gold": "Gold", "stone": "Stein", "iron": "Eisen"}
+const RESOURCE_NAMES := {"food": "Nahrung", "wood": "Holz", "planks": "Bretter", "gold": "Gold", "stone": "Stein", "iron": "Eisen", "coal": "Kohle", "metal": "Metall", "weapons": "Waffen", "bricks": "Ziegel", "oil": "Öl", "fuel": "Treibstoff"}
 
 
 # Uebergang fuer Aufrufer ausserhalb der Welt (tests/t_stress.gd)
@@ -4653,6 +4874,24 @@ func _apply_net_pause(on: bool, reason: String) -> void:
 		pause_label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.4))
 		layer.add_child(pause_label)
 	pause_label.text = (reason if reason != "" else Loc.t("Partie angehalten.")) if on else ""
+
+
+func _tell(pid: int, text: String, parts: Array = []) -> void:
+	"""Gastgeber: Hinweis an einen Spieler, bei jedem in seiner Sprache."""
+	if pid == local_id:
+		_notice(text, parts)
+	elif multiplayer.multiplayer_peer != null and Net.peer_of(pid) in world_clients:
+		_notice.rpc_id(Net.peer_of(pid), text, parts)
+
+
+@rpc("authority", "call_remote", "reliable")
+func _notice(text: String, parts: Array) -> void:
+	if not setup_done:
+		return
+	var words: Array = parts.map(func(part): return Loc.t(String(part)))
+	if words.size() > 1 and text.count("%s") == 1:
+		words = [", ".join(PackedStringArray(words))]
+	_show_message(Loc.t(text) if words.is_empty() else Loc.t(text) % words)
 
 
 func _show_message(text: String) -> void:

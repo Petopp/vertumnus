@@ -8,8 +8,9 @@
   "weapon": "FW",
   "role": "siege",
   "cost": {
-   "wood": 70,
-   "iron": 205,
+   "wood": 35,
+   "planks": 35,
+   "metal": 205,
    "gold": 70
   },
   "attack": 80,
@@ -36,8 +37,9 @@
   "weapon": "SW",
   "role": "siege",
   "cost": {
-   "wood": 80,
-   "iron": 235,
+   "wood": 40,
+   "planks": 40,
+   "metal": 235,
    "gold": 80
   },
   "attack": 145,
@@ -64,8 +66,9 @@
   "weapon": "SW",
   "role": "siege",
   "cost": {
-   "wood": 70,
-   "iron": 205,
+   "wood": 35,
+   "planks": 35,
+   "metal": 205,
    "gold": 70
   },
   "attack": 105,
@@ -92,8 +95,9 @@
   "weapon": "FW",
   "role": "siege",
   "cost": {
-   "wood": 70,
-   "iron": 205,
+   "wood": 35,
+   "planks": 35,
+   "metal": 205,
    "gold": 70
   },
   "attack": 80,
@@ -120,8 +124,9 @@
   "weapon": "SW",
   "role": "siege",
   "cost": {
-   "wood": 85,
-   "iron": 250,
+   "wood": 45,
+   "planks": 40,
+   "metal": 250,
    "gold": 85
   },
   "attack": 195,
@@ -148,7 +153,7 @@
   "weapon": "AT",
   "role": "siege",
   "cost": {
-   "iron": 95,
+   "metal": 95,
    "gold": 40
   },
   "attack": 56,
@@ -175,7 +180,7 @@
   "weapon": "SW",
   "role": "siege",
   "cost": {
-   "iron": 310,
+   "metal": 310,
    "gold": 130
   },
   "attack": 235,
@@ -202,7 +207,7 @@
   "weapon": "FW",
   "role": "siege",
   "cost": {
-   "iron": 265,
+   "metal": 265,
    "gold": 115
   },
   "attack": 160,
@@ -229,7 +234,7 @@
   "weapon": "AT",
   "role": "siege",
   "cost": {
-   "iron": 100,
+   "metal": 100,
    "gold": 45
   },
   "attack": 70,
@@ -256,7 +261,7 @@
   "weapon": "AT",
   "role": "siege",
   "cost": {
-   "iron": 100,
+   "metal": 100,
    "gold": 45
   },
   "attack": 75,
@@ -283,7 +288,7 @@
   "weapon": "SW",
   "role": "siege",
   "cost": {
-   "iron": 350,
+   "metal": 350,
    "gold": 150
   },
   "attack": 405,
@@ -310,7 +315,7 @@
   "weapon": "FW",
   "role": "siege",
   "cost": {
-   "iron": 300,
+   "metal": 300,
    "gold": 130
   },
   "attack": 245,
@@ -337,7 +342,7 @@
   "weapon": "AT",
   "role": "siege",
   "cost": {
-   "iron": 105,
+   "metal": 105,
    "gold": 45
   },
   "attack": 90,
@@ -364,7 +369,8 @@
   "weapon": "FW",
   "role": "siege",
   "cost": {
-   "wood": 190,
+   "wood": 95,
+   "planks": 95,
    "stone": 125
   },
   "attack": 65,
@@ -391,7 +397,8 @@
   "weapon": "SW",
   "role": "siege",
   "cost": {
-   "wood": 210,
+   "wood": 105,
+   "planks": 105,
    "stone": 90
   },
   "attack": 80,
@@ -418,7 +425,8 @@
   "weapon": "SW",
   "role": "siege",
   "cost": {
-   "wood": 135,
+   "wood": 65,
+   "planks": 70,
    "iron": 15
   },
   "attack": 105,
@@ -445,7 +453,8 @@
   "weapon": "FW",
   "role": "siege",
   "cost": {
-   "wood": 180,
+   "wood": 90,
+   "planks": 90,
    "iron": 120
   },
   "attack": 49,
@@ -472,7 +481,8 @@
   "weapon": "SW",
   "role": "siege",
   "cost": {
-   "wood": 225,
+   "wood": 115,
+   "planks": 110,
    "stone": 95
   },
   "attack": 145,
@@ -499,8 +509,9 @@
   "weapon": "SW",
   "role": "siege",
   "cost": {
-   "wood": 115,
-   "iron": 50
+   "wood": 55,
+   "planks": 60,
+   "metal": 50
   },
   "attack": 155,
   "hp": 535,
@@ -610,7 +621,7 @@
   "role": "cavalry",
   "cost": {
    "food": 65,
-   "iron": 40,
+   "metal": 40,
    "gold": 25
   },
   "attack": 26,
@@ -666,7 +677,7 @@
   "role": "cavalry",
   "cost": {
    "food": 70,
-   "iron": 40,
+   "metal": 40,
    "gold": 25
   },
   "attack": 37,
@@ -694,7 +705,7 @@
   "role": "cavalry",
   "cost": {
    "food": 75,
-   "iron": 45,
+   "metal": 45,
    "gold": 30
   },
   "attack": 44,
@@ -722,7 +733,7 @@
   "role": "ranged",
   "cost": {
    "food": 45,
-   "iron": 35,
+   "metal": 35,
    "gold": 10
   },
   "attack": 49,
@@ -750,7 +761,7 @@
   "role": "cavalry",
   "cost": {
    "food": 75,
-   "iron": 30,
+   "metal": 30,
    "gold": 45
   },
   "attack": 60,
@@ -778,7 +789,7 @@
   "role": "cavalry",
   "cost": {
    "food": 80,
-   "iron": 30,
+   "metal": 30,
    "gold": 50
   },
   "attack": 65,
@@ -806,7 +817,7 @@
   "role": "ranged",
   "cost": {
    "food": 40,
-   "iron": 30,
+   "metal": 30,
    "gold": 10
   },
   "attack": 41,
@@ -834,7 +845,7 @@
   "role": "ranged",
   "cost": {
    "food": 40,
-   "iron": 35,
+   "metal": 35,
    "gold": 10
   },
   "attack": 43,
@@ -863,7 +874,7 @@
   "cost": {
    "food": 35,
    "wood": 15,
-   "iron": 20
+   "metal": 20
   },
   "attack": 30,
   "hp": 235,
@@ -890,7 +901,7 @@
   "role": "ranged",
   "cost": {
    "food": 70,
-   "iron": 35,
+   "metal": 35,
    "gold": 70
   },
   "attack": 140,
@@ -918,7 +929,7 @@
   "role": "ranged",
   "cost": {
    "food": 45,
-   "iron": 55,
+   "metal": 55,
    "gold": 10
   },
   "attack": 32,
@@ -946,7 +957,7 @@
   "role": "ranged",
   "cost": {
    "food": 40,
-   "iron": 30,
+   "metal": 30,
    "gold": 30
   },
   "attack": 43,
@@ -974,7 +985,7 @@
   "role": "ranged",
   "cost": {
    "food": 40,
-   "iron": 35,
+   "metal": 35,
    "gold": 10
   },
   "attack": 46,
@@ -1002,7 +1013,7 @@
   "role": "ranged",
   "cost": {
    "food": 40,
-   "iron": 30,
+   "metal": 30,
    "gold": 10
   },
   "attack": 38,
@@ -1030,7 +1041,7 @@
   "role": "ranged",
   "cost": {
    "food": 40,
-   "iron": 35,
+   "metal": 35,
    "gold": 10
   },
   "attack": 46,
@@ -1058,7 +1069,7 @@
   "role": "ranged",
   "cost": {
    "food": 40,
-   "iron": 40,
+   "metal": 40,
    "gold": 20
   },
   "attack": 23,
@@ -1086,7 +1097,7 @@
   "role": "ranged",
   "cost": {
    "food": 70,
-   "iron": 35,
+   "metal": 35,
    "gold": 70
   },
   "attack": 165,
@@ -1112,7 +1123,7 @@
   "role": "siege",
   "cost": {
    "food": 70,
-   "iron": 105
+   "metal": 105
   },
   "attack": 85,
   "hp": 315,
@@ -1139,7 +1150,7 @@
   "role": "ranged",
   "cost": {
    "food": 70,
-   "iron": 85,
+   "metal": 85,
    "gold": 15
   },
   "attack": 70,
@@ -1167,7 +1178,7 @@
   "role": "ranged",
   "cost": {
    "food": 45,
-   "iron": 35,
+   "metal": 35,
    "gold": 10
   },
   "attack": 51,
@@ -1195,7 +1206,7 @@
   "role": "ranged",
   "cost": {
    "food": 40,
-   "iron": 40,
+   "metal": 40,
    "gold": 20
   },
   "attack": 30,
@@ -1223,7 +1234,7 @@
   "role": "infantry",
   "cost": {
    "food": 55,
-   "iron": 55,
+   "metal": 55,
    "gold": 30
   },
   "attack": 33,
@@ -1251,7 +1262,7 @@
   "role": "ranged",
   "cost": {
    "food": 45,
-   "iron": 35,
+   "metal": 35,
    "gold": 35
   },
   "attack": 55,
@@ -1279,7 +1290,7 @@
   "role": "ranged",
   "cost": {
    "food": 70,
-   "iron": 105
+   "metal": 105
   },
   "attack": 110,
   "hp": 405,
@@ -1306,7 +1317,7 @@
   "role": "ranged",
   "cost": {
    "food": 35,
-   "iron": 20,
+   "metal": 20,
    "gold": 35
   },
   "attack": 65,
@@ -1334,7 +1345,7 @@
   "role": "ranged",
   "cost": {
    "food": 40,
-   "iron": 20,
+   "metal": 20,
    "gold": 40
   },
   "attack": 75,
@@ -1553,7 +1564,7 @@
   "role": "infantry",
   "cost": {
    "food": 45,
-   "iron": 30
+   "metal": 30
   },
   "attack": 19,
   "hp": 230,
@@ -1580,7 +1591,7 @@
   "role": "infantry",
   "cost": {
    "food": 45,
-   "iron": 30
+   "metal": 30
   },
   "attack": 21,
   "hp": 230,
@@ -1607,7 +1618,7 @@
   "role": "infantry",
   "cost": {
    "food": 50,
-   "iron": 30
+   "metal": 30
   },
   "attack": 25,
   "hp": 315,
@@ -1635,7 +1646,7 @@
   "cost": {
    "food": 40,
    "wood": 25,
-   "iron": 15
+   "metal": 15
   },
   "attack": 35,
   "hp": 265,
@@ -1855,7 +1866,7 @@
   "cost": {
    "food": 35,
    "wood": 45,
-   "iron": 35
+   "metal": 35
   },
   "attack": 34,
   "hp": 135,
@@ -1954,6 +1965,33 @@
    "town_center"
   ]
  },
+ "geologist": {
+  "id": "geologist",
+  "name": "Geologist",
+  "de": "Geologe",
+  "epoch": 1,
+  "available_all": true,
+  "weapon": "",
+  "role": "support",
+  "cost": {
+   "food": 60
+  },
+  "attack": 0,
+  "hp": 60,
+  "range": 1.5,
+  "speed": 5.0,
+  "vision": 11.0,
+  "pop": 1,
+  "build_time": 20.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Finds gold, iron and coal in the ground",
+  "last_epoch": 15,
+  "trained_at": [
+   "capitol",
+   "town_center"
+  ]
+ },
  "fishing_raft": {
   "id": "fishing_raft",
   "name": "Fishing Raft",
@@ -2042,7 +2080,8 @@
   "weapon": "T",
   "role": "naval",
   "cost": {
-   "wood": 210
+   "wood": 105,
+   "planks": 105
   },
   "attack": 0,
   "hp": 235,
@@ -2068,7 +2107,8 @@
   "weapon": "F",
   "role": "naval",
   "cost": {
-   "wood": 160,
+   "wood": 80,
+   "planks": 80,
    "iron": 40
   },
   "attack": 16,
@@ -2095,7 +2135,8 @@
   "weapon": "B",
   "role": "naval",
   "cost": {
-   "wood": 415,
+   "wood": 205,
+   "planks": 210,
    "iron": 60,
    "gold": 120
   },
@@ -2123,7 +2164,8 @@
   "weapon": "G",
   "role": "naval",
   "cost": {
-   "wood": 165,
+   "wood": 85,
+   "planks": 80,
    "iron": 40
   },
   "attack": 17,
@@ -2150,7 +2192,8 @@
   "weapon": "FB",
   "role": "naval",
   "cost": {
-   "wood": 60
+   "wood": 30,
+   "planks": 30
   },
   "attack": 0,
   "hp": 275,
@@ -2176,7 +2219,8 @@
   "weapon": "F",
   "role": "naval",
   "cost": {
-   "wood": 165,
+   "wood": 85,
+   "planks": 80,
    "iron": 40
   },
   "attack": 19,
@@ -2203,7 +2247,8 @@
   "weapon": "B",
   "role": "naval",
   "cost": {
-   "wood": 440,
+   "wood": 220,
+   "planks": 220,
    "iron": 65,
    "gold": 125
   },
@@ -2231,7 +2276,8 @@
   "weapon": "G",
   "role": "naval",
   "cost": {
-   "wood": 175,
+   "wood": 85,
+   "planks": 90,
    "iron": 45
   },
   "attack": 21,
@@ -2258,7 +2304,8 @@
   "weapon": "T",
   "role": "naval",
   "cost": {
-   "wood": 220
+   "wood": 110,
+   "planks": 110
   },
   "attack": 0,
   "hp": 350,
@@ -2284,8 +2331,9 @@
   "weapon": "F",
   "role": "naval",
   "cost": {
-   "wood": 175,
-   "iron": 45
+   "wood": 85,
+   "planks": 90,
+   "metal": 45
   },
   "attack": 23,
   "hp": 435,
@@ -2311,8 +2359,9 @@
   "weapon": "B",
   "role": "naval",
   "cost": {
-   "wood": 470,
-   "iron": 65,
+   "wood": 235,
+   "planks": 235,
+   "metal": 65,
    "gold": 135
   },
   "attack": 48,
@@ -2339,8 +2388,9 @@
   "weapon": "G",
   "role": "naval",
   "cost": {
-   "wood": 185,
-   "iron": 45
+   "wood": 95,
+   "planks": 90,
+   "metal": 45
   },
   "attack": 25,
   "hp": 530,
@@ -2366,8 +2416,9 @@
   "weapon": "F",
   "role": "naval",
   "cost": {
-   "wood": 190,
-   "iron": 45
+   "wood": 95,
+   "planks": 95,
+   "metal": 45
   },
   "attack": 27,
   "hp": 565,
@@ -2393,8 +2444,9 @@
   "weapon": "B",
   "role": "naval",
   "cost": {
-   "wood": 500,
-   "iron": 70,
+   "wood": 250,
+   "planks": 250,
+   "metal": 70,
    "gold": 140
   },
   "attack": 57,
@@ -2421,8 +2473,9 @@
   "weapon": "G",
   "role": "naval",
   "cost": {
-   "wood": 195,
-   "iron": 50
+   "wood": 95,
+   "planks": 100,
+   "metal": 50
   },
   "attack": 30,
   "hp": 655,
@@ -2448,8 +2501,9 @@
   "weapon": "F",
   "role": "naval",
   "cost": {
-   "wood": 205,
-   "iron": 50
+   "wood": 105,
+   "planks": 100,
+   "metal": 50
   },
   "attack": 37,
   "hp": 700,
@@ -2475,8 +2529,9 @@
   "weapon": "G",
   "role": "naval",
   "cost": {
-   "wood": 205,
-   "iron": 50
+   "wood": 105,
+   "planks": 100,
+   "metal": 50
   },
   "attack": 33,
   "hp": 845,
@@ -2503,7 +2558,7 @@
   "role": "naval",
   "cost": {
    "wood": 50,
-   "iron": 10
+   "metal": 10
   },
   "attack": 0,
   "hp": 395,
@@ -2529,8 +2584,9 @@
   "weapon": "T",
   "role": "naval",
   "cost": {
-   "wood": 185,
-   "iron": 45
+   "wood": 95,
+   "planks": 90,
+   "metal": 45
   },
   "attack": 0,
   "hp": 540,
@@ -2556,8 +2612,9 @@
   "weapon": "F",
   "role": "naval",
   "cost": {
-   "wood": 165,
-   "iron": 80,
+   "wood": 85,
+   "planks": 80,
+   "metal": 80,
    "gold": 25
   },
   "attack": 47,
@@ -2584,8 +2641,9 @@
   "weapon": "B",
   "role": "naval",
   "cost": {
-   "wood": 410,
-   "iron": 245,
+   "wood": 205,
+   "planks": 205,
+   "metal": 245,
    "gold": 165
   },
   "attack": 90,
@@ -2612,8 +2670,9 @@
   "weapon": "G",
   "role": "naval",
   "cost": {
-   "wood": 165,
-   "iron": 80,
+   "wood": 85,
+   "planks": 80,
+   "metal": 80,
    "gold": 25
   },
   "attack": 39,
@@ -2640,8 +2699,9 @@
   "weapon": "C",
   "role": "naval",
   "cost": {
-   "wood": 170,
-   "iron": 85,
+   "wood": 85,
+   "planks": 85,
+   "metal": 85,
    "gold": 30
   },
   "attack": 36,
@@ -2668,8 +2728,9 @@
   "weapon": "F",
   "role": "naval",
   "cost": {
-   "wood": 175,
-   "iron": 85,
+   "wood": 85,
+   "planks": 90,
+   "metal": 85,
    "gold": 30
   },
   "attack": 58,
@@ -2696,8 +2757,9 @@
   "weapon": "B",
   "role": "naval",
   "cost": {
-   "wood": 440,
-   "iron": 265,
+   "wood": 220,
+   "planks": 220,
+   "metal": 265,
    "gold": 175
   },
   "attack": 105,
@@ -2724,8 +2786,9 @@
   "weapon": "G",
   "role": "naval",
   "cost": {
-   "wood": 175,
-   "iron": 85,
+   "wood": 85,
+   "planks": 90,
+   "metal": 85,
    "gold": 30
   },
   "attack": 47,
@@ -2753,7 +2816,8 @@
   "role": "naval",
   "cost": {
    "wood": 75,
-   "iron": 170
+   "metal": 115,
+   "fuel": 55
   },
   "attack": 0,
   "hp": 775,
@@ -2779,8 +2843,9 @@
   "weapon": "F",
   "role": "naval",
   "cost": {
-   "iron": 205,
-   "gold": 85
+   "metal": 135,
+   "gold": 85,
+   "fuel": 70
   },
   "attack": 54,
   "hp": 1330,
@@ -2806,8 +2871,9 @@
   "weapon": "B",
   "role": "naval",
   "cost": {
-   "iron": 650,
-   "gold": 280
+   "metal": 435,
+   "gold": 280,
+   "fuel": 215
   },
   "attack": 125,
   "hp": 3770,
@@ -2833,8 +2899,9 @@
   "weapon": "C",
   "role": "naval",
   "cost": {
-   "iron": 220,
-   "gold": 95
+   "metal": 145,
+   "gold": 95,
+   "fuel": 75
   },
   "attack": 60,
   "hp": 1885,
@@ -2860,8 +2927,9 @@
   "weapon": "S",
   "role": "naval",
   "cost": {
-   "iron": 245,
-   "gold": 105
+   "metal": 165,
+   "gold": 105,
+   "fuel": 80
   },
   "attack": 125,
   "hp": 885,
@@ -2888,7 +2956,7 @@
   "role": "naval",
   "cost": {
    "wood": 20,
-   "iron": 45
+   "metal": 45
   },
   "attack": 0,
   "hp": 690,
@@ -2914,8 +2982,9 @@
   "weapon": "F",
   "role": "naval",
   "cost": {
-   "iron": 215,
-   "gold": 90
+   "metal": 145,
+   "gold": 90,
+   "fuel": 70
   },
   "attack": 70,
   "hp": 1580,
@@ -2941,8 +3010,9 @@
   "weapon": "B",
   "role": "naval",
   "cost": {
-   "iron": 685,
-   "gold": 295
+   "metal": 455,
+   "gold": 295,
+   "fuel": 230
   },
   "attack": 150,
   "hp": 4675,
@@ -2968,8 +3038,9 @@
   "weapon": "AC",
   "role": "naval",
   "cost": {
-   "iron": 435,
-   "gold": 185
+   "metal": 290,
+   "gold": 185,
+   "fuel": 145
   },
   "attack": 0,
   "hp": 6050,
@@ -2995,7 +3066,7 @@
   "weapon": "S",
   "role": "naval",
   "cost": {
-   "iron": 270,
+   "metal": 270,
    "gold": 115
   },
   "attack": 195,
@@ -3022,7 +3093,7 @@
   "weapon": "NS",
   "role": "naval",
   "cost": {
-   "iron": 840,
+   "metal": 840,
    "gold": 360
   },
   "attack": 745,
@@ -3050,7 +3121,7 @@
   "role": "naval",
   "cost": {
    "wood": 20,
-   "iron": 45
+   "metal": 45
   },
   "attack": 0,
   "hp": 950,
@@ -3077,7 +3148,8 @@
   "role": "naval",
   "cost": {
    "wood": 75,
-   "iron": 170
+   "metal": 115,
+   "fuel": 55
   },
   "attack": 0,
   "hp": 950,
@@ -3103,8 +3175,9 @@
   "weapon": "F",
   "role": "naval",
   "cost": {
-   "iron": 240,
-   "gold": 105
+   "metal": 160,
+   "gold": 105,
+   "fuel": 80
   },
   "attack": 115,
   "hp": 2325,
@@ -3130,8 +3203,9 @@
   "weapon": "B",
   "role": "naval",
   "cost": {
-   "iron": 730,
-   "gold": 315
+   "metal": 485,
+   "gold": 315,
+   "fuel": 245
   },
   "attack": 205,
   "hp": 5920,
@@ -3157,8 +3231,9 @@
   "weapon": "C",
   "role": "naval",
   "cost": {
-   "iron": 250,
-   "gold": 105
+   "metal": 165,
+   "gold": 105,
+   "fuel": 85
   },
   "attack": 100,
   "hp": 3170,
@@ -3184,7 +3259,7 @@
   "weapon": "AC",
   "role": "naval",
   "cost": {
-   "iron": 440,
+   "metal": 440,
    "gold": 190
   },
   "attack": 0,
@@ -3211,7 +3286,7 @@
   "weapon": "S",
   "role": "naval",
   "cost": {
-   "iron": 295,
+   "metal": 295,
    "gold": 125
   },
   "attack": 255,
@@ -3238,7 +3313,7 @@
   "weapon": "NS",
   "role": "naval",
   "cost": {
-   "iron": 895,
+   "metal": 895,
    "gold": 385
   },
   "attack": 965,
@@ -3265,8 +3340,9 @@
   "weapon": "F/B",
   "role": "air",
   "cost": {
-   "iron": 85,
-   "gold": 85
+   "metal": 55,
+   "gold": 85,
+   "fuel": 30
   },
   "attack": 19,
   "hp": 320,
@@ -3293,8 +3369,9 @@
   "weapon": "F",
   "role": "air",
   "cost": {
-   "iron": 85,
-   "gold": 85
+   "metal": 55,
+   "gold": 85,
+   "fuel": 30
   },
   "attack": 19,
   "hp": 340,
@@ -3321,8 +3398,9 @@
   "weapon": "B",
   "role": "air",
   "cost": {
-   "iron": 185,
-   "gold": 185
+   "metal": 125,
+   "gold": 185,
+   "fuel": 60
   },
   "attack": 90,
   "hp": 760,
@@ -3349,8 +3427,9 @@
   "weapon": "F/B",
   "role": "air",
   "cost": {
-   "iron": 90,
-   "gold": 90
+   "metal": 60,
+   "gold": 90,
+   "fuel": 30
   },
   "attack": 28,
   "hp": 430,
@@ -3377,8 +3456,9 @@
   "weapon": "F/B",
   "role": "air",
   "cost": {
-   "iron": 90,
-   "gold": 90
+   "metal": 60,
+   "gold": 90,
+   "fuel": 30
   },
   "attack": 34,
   "hp": 505,
@@ -3405,8 +3485,9 @@
   "weapon": "F",
   "role": "air",
   "cost": {
-   "iron": 90,
-   "gold": 90
+   "metal": 60,
+   "gold": 90,
+   "fuel": 30
   },
   "attack": 28,
   "hp": 455,
@@ -3433,8 +3514,9 @@
   "weapon": "F",
   "role": "air",
   "cost": {
-   "iron": 90,
-   "gold": 90
+   "metal": 60,
+   "gold": 90,
+   "fuel": 30
   },
   "attack": 30,
   "hp": 480,
@@ -3461,8 +3543,9 @@
   "weapon": "B",
   "role": "air",
   "cost": {
-   "iron": 200,
-   "gold": 200
+   "metal": 135,
+   "gold": 200,
+   "fuel": 65
   },
   "attack": 115,
   "hp": 1055,
@@ -3489,8 +3572,9 @@
   "weapon": "B",
   "role": "air",
   "cost": {
-   "iron": 210,
-   "gold": 210
+   "metal": 140,
+   "gold": 210,
+   "fuel": 70
   },
   "attack": 130,
   "hp": 1295,
@@ -3517,8 +3601,9 @@
   "weapon": "F/B",
   "role": "air",
   "cost": {
-   "iron": 90,
-   "gold": 90
+   "metal": 60,
+   "gold": 90,
+   "fuel": 30
   },
   "attack": 38,
   "hp": 480,
@@ -3545,8 +3630,9 @@
   "weapon": "AB",
   "role": "air",
   "cost": {
-   "iron": 565,
-   "gold": 845
+   "metal": 375,
+   "gold": 845,
+   "fuel": 190
   },
   "attack": 2415,
   "hp": 530,
@@ -3573,8 +3659,9 @@
   "weapon": "F/B",
   "role": "air",
   "cost": {
-   "iron": 90,
-   "gold": 90
+   "metal": 60,
+   "gold": 90,
+   "fuel": 30
   },
   "attack": 24,
   "hp": 455,
@@ -3599,8 +3686,9 @@
   "weapon": "F/B",
   "role": "air",
   "cost": {
-   "iron": 115,
-   "gold": 115
+   "metal": 75,
+   "gold": 115,
+   "fuel": 40
   },
   "attack": 175,
   "hp": 655,
@@ -3627,8 +3715,9 @@
   "weapon": "F",
   "role": "air",
   "cost": {
-   "iron": 115,
-   "gold": 115
+   "metal": 75,
+   "gold": 115,
+   "fuel": 40
   },
   "attack": 180,
   "hp": 660,
@@ -3655,8 +3744,9 @@
   "weapon": "B",
   "role": "air",
   "cost": {
-   "iron": 220,
-   "gold": 220
+   "metal": 145,
+   "gold": 220,
+   "fuel": 75
   },
   "attack": 185,
   "hp": 1380,
@@ -3683,8 +3773,9 @@
   "weapon": "AB",
   "role": "air",
   "cost": {
-   "iron": 575,
-   "gold": 865
+   "metal": 385,
+   "gold": 865,
+   "fuel": 190
   },
   "attack": 2710,
   "hp": 575,
@@ -3711,8 +3802,9 @@
   "weapon": "F/B",
   "role": "air",
   "cost": {
-   "iron": 115,
-   "gold": 115
+   "metal": 75,
+   "gold": 115,
+   "fuel": 40
   },
   "attack": 120,
   "hp": 835,
@@ -3739,8 +3831,9 @@
   "weapon": "F/B",
   "role": "air",
   "cost": {
-   "iron": 110,
-   "gold": 110
+   "metal": 75,
+   "gold": 110,
+   "fuel": 35
   },
   "attack": 115,
   "hp": 605,
@@ -3765,8 +3858,9 @@
   "weapon": "H",
   "role": "air",
   "cost": {
-   "iron": 105,
-   "gold": 105
+   "metal": 70,
+   "gold": 105,
+   "fuel": 35
   },
   "attack": 0,
   "hp": 545,
@@ -3792,8 +3886,9 @@
   "weapon": "H",
   "role": "air",
   "cost": {
-   "iron": 110,
-   "gold": 110
+   "metal": 75,
+   "gold": 110,
+   "fuel": 35
   },
   "attack": 39,
   "hp": 490,
@@ -3819,8 +3914,9 @@
   "weapon": "H",
   "role": "air",
   "cost": {
-   "iron": 125,
-   "gold": 125
+   "metal": 85,
+   "gold": 125,
+   "fuel": 40
   },
   "attack": 70,
   "hp": 690,
@@ -3846,8 +3942,9 @@
   "weapon": "H",
   "role": "air",
   "cost": {
-   "iron": 130,
-   "gold": 130
+   "metal": 85,
+   "gold": 130,
+   "fuel": 45
   },
   "attack": 155,
   "hp": 345,
@@ -3874,8 +3971,9 @@
   "weapon": "F/B",
   "role": "air",
   "cost": {
-   "iron": 120,
-   "gold": 120
+   "metal": 80,
+   "gold": 120,
+   "fuel": 40
   },
   "attack": 205,
   "hp": 690,
@@ -3902,8 +4000,9 @@
   "weapon": "F",
   "role": "air",
   "cost": {
-   "iron": 125,
-   "gold": 125
+   "metal": 85,
+   "gold": 125,
+   "fuel": 40
   },
   "attack": 245,
   "hp": 760,
@@ -3930,8 +4029,9 @@
   "weapon": "B",
   "role": "air",
   "cost": {
-   "iron": 235,
-   "gold": 235
+   "metal": 155,
+   "gold": 235,
+   "fuel": 80
   },
   "attack": 230,
   "hp": 1660,
@@ -3958,8 +4058,9 @@
   "weapon": "AB",
   "role": "air",
   "cost": {
-   "iron": 590,
-   "gold": 890
+   "metal": 395,
+   "gold": 890,
+   "fuel": 195
   },
   "attack": 3210,
   "hp": 620,
@@ -3986,8 +4087,9 @@
   "weapon": "F/B",
   "role": "air",
   "cost": {
-   "iron": 110,
-   "gold": 110
+   "metal": 75,
+   "gold": 110,
+   "fuel": 35
   },
   "attack": 130,
   "hp": 690,
@@ -4012,8 +4114,9 @@
   "weapon": "H",
   "role": "air",
   "cost": {
-   "iron": 105,
-   "gold": 105
+   "metal": 70,
+   "gold": 105,
+   "fuel": 35
   },
   "attack": 0,
   "hp": 655,
@@ -4039,8 +4142,9 @@
   "weapon": "H",
   "role": "air",
   "cost": {
-   "iron": 125,
-   "gold": 125
+   "metal": 85,
+   "gold": 125,
+   "fuel": 40
   },
   "attack": 75,
   "hp": 665,
@@ -4066,8 +4170,9 @@
   "weapon": "H",
   "role": "air",
   "cost": {
-   "iron": 140,
-   "gold": 140
+   "metal": 95,
+   "gold": 140,
+   "fuel": 45
   },
   "attack": 105,
   "hp": 900,
@@ -4093,8 +4198,9 @@
   "weapon": "H",
   "role": "air",
   "cost": {
-   "iron": 140,
-   "gold": 140
+   "metal": 95,
+   "gold": 140,
+   "fuel": 45
   },
   "attack": 230,
   "hp": 500,
@@ -4121,8 +4227,9 @@
   "weapon": "F/B",
   "role": "air",
   "cost": {
-   "iron": 125,
-   "gold": 125
+   "metal": 85,
+   "gold": 125,
+   "fuel": 40
   },
   "attack": 240,
   "hp": 870,
@@ -4149,8 +4256,9 @@
   "weapon": "F",
   "role": "air",
   "cost": {
-   "iron": 130,
-   "gold": 130
+   "metal": 85,
+   "gold": 130,
+   "fuel": 45
   },
   "attack": 310,
   "hp": 955,
@@ -4178,8 +4286,9 @@
   "role": "armor",
   "cost": {
    "food": 25,
-   "iron": 165,
-   "gold": 45
+   "metal": 110,
+   "gold": 45,
+   "fuel": 55
   },
   "attack": 85,
   "hp": 480,
@@ -4206,8 +4315,9 @@
   "role": "armor",
   "cost": {
    "food": 20,
-   "iron": 135,
-   "gold": 40
+   "metal": 90,
+   "gold": 40,
+   "fuel": 45
   },
   "attack": 75,
   "hp": 445,
@@ -4234,8 +4344,9 @@
   "role": "armor",
   "cost": {
    "food": 20,
-   "iron": 135,
-   "gold": 40
+   "metal": 90,
+   "gold": 40,
+   "fuel": 45
   },
   "attack": 49,
   "hp": 405,
@@ -4262,8 +4373,9 @@
   "role": "armor",
   "cost": {
    "food": 25,
-   "iron": 170,
-   "gold": 50
+   "metal": 115,
+   "gold": 50,
+   "fuel": 55
   },
   "attack": 105,
   "hp": 560,
@@ -4290,8 +4402,9 @@
   "role": "armor",
   "cost": {
    "food": 20,
-   "iron": 135,
-   "gold": 40
+   "metal": 90,
+   "gold": 40,
+   "fuel": 45
   },
   "attack": 90,
   "hp": 475,
@@ -4318,8 +4431,9 @@
   "role": "armor",
   "cost": {
    "food": 25,
-   "iron": 175,
-   "gold": 50
+   "metal": 115,
+   "gold": 50,
+   "fuel": 60
   },
   "attack": 115,
   "hp": 635,
@@ -4346,8 +4460,9 @@
   "role": "armor",
   "cost": {
    "food": 20,
-   "iron": 150,
-   "gold": 40
+   "metal": 100,
+   "gold": 40,
+   "fuel": 50
   },
   "attack": 115,
   "hp": 660,
@@ -4374,8 +4489,9 @@
   "role": "armor",
   "cost": {
    "food": 20,
-   "iron": 150,
-   "gold": 45
+   "metal": 100,
+   "gold": 45,
+   "fuel": 50
   },
   "attack": 140,
   "hp": 860,
@@ -4401,7 +4517,7 @@
   "weapon": "AA",
   "role": "siege",
   "cost": {
-   "iron": 145,
+   "metal": 145,
    "gold": 60
   },
   "attack": 95,
@@ -4429,8 +4545,9 @@
   "role": "armor",
   "cost": {
    "food": 25,
-   "iron": 165,
-   "gold": 45
+   "metal": 110,
+   "gold": 45,
+   "fuel": 55
   },
   "attack": 185,
   "hp": 1110,
@@ -4456,7 +4573,7 @@
   "weapon": "Combat",
   "role": "cyber",
   "cost": {
-   "iron": 190,
+   "metal": 190,
    "gold": 190
   },
   "attack": 80,
@@ -4483,7 +4600,7 @@
   "weapon": "Combat",
   "role": "cyber",
   "cost": {
-   "iron": 190,
+   "metal": 190,
    "gold": 190
   },
   "attack": 95,
@@ -4510,7 +4627,7 @@
   "weapon": "Combat",
   "role": "cyber",
   "cost": {
-   "iron": 210,
+   "metal": 210,
    "gold": 210
   },
   "attack": 100,
@@ -4537,7 +4654,7 @@
   "weapon": "Combat",
   "role": "cyber",
   "cost": {
-   "iron": 205,
+   "metal": 205,
    "gold": 205
   },
   "attack": 110,
@@ -4564,7 +4681,7 @@
   "weapon": "Ultra",
   "role": "cyber",
   "cost": {
-   "iron": 200,
+   "metal": 200,
    "gold": 200
   },
   "attack": 60,
@@ -4591,7 +4708,7 @@
   "weapon": "Ultra",
   "role": "cyber",
   "cost": {
-   "iron": 200,
+   "metal": 200,
    "gold": 200
   },
   "attack": 150,
@@ -4618,7 +4735,7 @@
   "weapon": "Ultra",
   "role": "cyber",
   "cost": {
-   "iron": 195,
+   "metal": 195,
    "gold": 195
   },
   "attack": 125,
@@ -4645,7 +4762,7 @@
   "weapon": "Combat",
   "role": "cyber",
   "cost": {
-   "iron": 200,
+   "metal": 200,
    "gold": 200
   },
   "attack": 95,
@@ -4672,7 +4789,7 @@
   "weapon": "Combat",
   "role": "cyber",
   "cost": {
-   "iron": 195,
+   "metal": 195,
    "gold": 195
   },
   "attack": 110,
@@ -4699,7 +4816,7 @@
   "weapon": "Combat",
   "role": "cyber",
   "cost": {
-   "iron": 220,
+   "metal": 220,
    "gold": 220
   },
   "attack": 115,
@@ -4726,7 +4843,7 @@
   "weapon": "Combat",
   "role": "cyber",
   "cost": {
-   "iron": 215,
+   "metal": 215,
    "gold": 215
   },
   "attack": 135,
@@ -4753,7 +4870,7 @@
   "weapon": "Combat",
   "role": "cyber",
   "cost": {
-   "iron": 255,
+   "metal": 255,
    "gold": 255
   },
   "attack": 305,
@@ -4780,7 +4897,7 @@
   "weapon": "Ultra",
   "role": "cyber",
   "cost": {
-   "iron": 205,
+   "metal": 205,
    "gold": 205
   },
   "attack": 100,
@@ -4807,7 +4924,7 @@
   "weapon": "Ultra",
   "role": "cyber",
   "cost": {
-   "iron": 215,
+   "metal": 215,
    "gold": 215
   },
   "attack": 110,
@@ -4834,7 +4951,7 @@
   "weapon": "",
   "role": "air",
   "cost": {
-   "iron": 25,
+   "metal": 25,
    "gold": 35
   },
   "attack": 0,
@@ -4862,7 +4979,7 @@
   "weapon": "AT",
   "role": "air",
   "cost": {
-   "iron": 55,
+   "metal": 55,
    "gold": 55
   },
   "attack": 280,
@@ -4890,7 +5007,7 @@
   "weapon": "AA",
   "role": "air",
   "cost": {
-   "iron": 45,
+   "metal": 45,
    "gold": 65
   },
   "attack": 40,
@@ -4918,7 +5035,7 @@
   "weapon": "",
   "role": "siege",
   "cost": {
-   "iron": 120,
+   "metal": 120,
    "gold": 80
   },
   "attack": 0,
@@ -4945,7 +5062,7 @@
   "weapon": "AT",
   "role": "air",
   "cost": {
-   "iron": 80,
+   "metal": 80,
    "gold": 120
   },
   "attack": 70,
@@ -4973,7 +5090,7 @@
   "weapon": "HE",
   "role": "air",
   "cost": {
-   "iron": 90,
+   "metal": 90,
    "gold": 135
   },
   "attack": 75,
@@ -4991,5 +5108,57 @@
    "drone_station"
   ],
   "battery": 80.0
+ },
+ "survey_ship": {
+  "id": "survey_ship",
+  "name": "Survey Ship",
+  "de": "Suchschiff",
+  "epoch": 10,
+  "available_all": false,
+  "weapon": "",
+  "role": "naval",
+  "cost": {
+   "metal": 90,
+   "gold": 40
+  },
+  "attack": 0,
+  "hp": 620,
+  "range": 0.0,
+  "speed": 6.2,
+  "vision": 14.0,
+  "pop": 1,
+  "build_time": 35.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Finds oil under the sea",
+  "trained_at": [
+   "dock"
+  ]
+ },
+ "oil_tanker": {
+  "id": "oil_tanker",
+  "name": "Oil Tanker",
+  "de": "Öltanker",
+  "epoch": 10,
+  "available_all": false,
+  "weapon": "",
+  "role": "naval",
+  "cost": {
+   "metal": 140,
+   "gold": 20
+  },
+  "attack": 0,
+  "hp": 900,
+  "range": 0.0,
+  "speed": 5.6,
+  "vision": 14.0,
+  "pop": 2,
+  "build_time": 40.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Brings oil from rigs to the harbour by itself",
+  "trained_at": [
+   "dock"
+  ]
  }
 }

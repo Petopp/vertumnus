@@ -97,6 +97,18 @@ farm|Bauernhof|Ferme|Granja
 temple|Tempel|Temple|Templo
 university|Universität|Université|Universidad
 barracks|Kaserne|Caserne|Cuartel
+lumber_camp|Holzfällerhütte|Hutte de bûcheron|Cabaña de leñadores
+sawmill|Sägewerk|Scierie|Aserradero
+pit|Grube|Puits de mine|Pozo minero
+mine|Bergwerk|Mine|Mina
+charcoal_kiln|Köhlerei|Charbonnière|Carbonera
+smelter|Schmelze|Fonderie|Fundición
+warehouse|Lagerhaus|Entrepôt|Almacén
+armory|Waffenschmiede|Armurerie|Armería
+brickworks|Ziegelei|Briqueterie|Ladrillera
+oil_pump|Ölpumpe|Pompe à pétrole|Bomba de petróleo
+refinery|Raffinerie|Raffinerie|Refinería
+oil_rig|Bohrinsel|Plateforme pétrolière|Plataforma petrolífera
 stable|Stall|Écurie|Establo
 dock|Hafen|Port|Puerto
 naval_yard|Werft|Chantier naval|Astillero
@@ -151,6 +163,9 @@ Hospitals heal N% faster|Hospitäler heilen N % schneller|Les hôpitaux soignent
 
 #special english|de|fr|es
 Gathers, builds and repairs|Sammelt, baut und repariert|Récolte, construit et répare|Recolecta, construye y repara
+Finds oil under the sea|Findet Öl unter dem Meer|Trouve du pétrole sous la mer|Encuentra petróleo bajo el mar
+Brings oil from rigs to the harbour by itself|Bringt Öl von Bohrinseln selbstständig in den Hafen|Transporte seul le pétrole des plateformes au port|Lleva solo el petróleo de las plataformas al puerto
+Finds gold, iron and coal in the ground|Findet Gold, Eisen und Kohle im Boden|Trouve or, fer et charbon dans le sol|Encuentra oro, hierro y carbón en el suelo
 Close combat: strong against foot soldiers|Nahkampf: stark gegen Fußsoldaten|Corps à corps : fort contre les fantassins|Cuerpo a cuerpo: fuerte contra la infantería
 Close combat: strong against cavalry|Nahkampf: stark gegen Reiter|Corps à corps : fort contre la cavalerie|Cuerpo a cuerpo: fuerte contra la caballería
 Throws over a short distance|Wirft auf kurze Entfernung|Lance à courte distance|Lanza a corta distancia

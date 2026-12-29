@@ -131,7 +131,7 @@ func _run() -> void:
 		_texts(language)
 	Loc.load_language(before)
 	var me: int = world.local_id
-	for key in ["food", "wood", "gold", "stone", "iron"]:
+	for key in ["food", "wood", "planks", "gold", "stone", "iron", "coal", "metal", "weapons", "bricks", "oil", "fuel"]:
 		world.players[me][key] = 90000
 	# Vollbildwechsel und Fensterwechsel abwarten, sonst geht die erste Mausbewegung verloren
 	get_window().grab_focus()

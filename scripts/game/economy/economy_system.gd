@@ -89,7 +89,48 @@ func tech_factor(entity: Dictionary, stat: String) -> float:
 			key = "gun_attack"
 		elif role in ["infantry", "cavalry"] and weapon in ["Shock", "Pierce"] and float(entity.get("range", 0.0)) <= 2.5:
 			key = "melee_attack"
-	return 1.0 if key.is_empty() else 1.0 + effect(int(entity.get("owner", -1)), key)
+	# Waffen aus der Schmiede und Ziegel bleiben auch nach Forschungen wirksam
+	var extra := 1.0
+	if bool(entity.get("armed", false)):
+		extra = ARMED_HP if stat == "hp" else ARMED_ATTACK
+	elif bool(entity.get("brick", false)) and stat == "hp":
+		extra = BRICK_HP
+	return extra if key.is_empty() else extra * (1.0 + effect(int(entity.get("owner", -1)), key))
+
+
+## Eine Ausruestung je Soldat, wenn genug Waffen da sind; Ziegel je Gebaeude, wenn genug da sind
+const ARMS := 10
+const ARMED_HP := 1.1
+const ARMED_ATTACK := 1.15
+const BRICKS := 20
+const BRICKS_FOR := {"wall": 4, "gate": 8, "tower": 12, "fortress": 40}
+const WITHOUT_BRICKS := ["farm", "oil_rig"]
+const BRICK_HP := 1.25
+
+
+func equip(entity: Dictionary) -> void:
+	"""Neuer Soldat nimmt Waffen aus dem Vorrat mit, wenn welche da sind."""
+	var player: Dictionary = w.players.get(int(entity.get("owner", -1)), {})
+	if String(entity.get("role", "")) not in ["infantry", "ranged", "cavalry"] or int(player.get("weapons", 0)) < ARMS:
+		return
+	player["weapons"] = int(player["weapons"]) - ARMS
+	entity["armed"] = true
+	entity["max_hp"] = int(round(float(entity["max_hp"]) * ARMED_HP))
+	entity["hp"] = int(entity["max_hp"])
+	entity["attack"] = int(round(float(entity["attack"]) * ARMED_ATTACK))
+
+
+func brick_up(entity: Dictionary) -> void:
+	"""Neues Gebaeude aus Ziegeln, wenn genug da sind."""
+	var type_id := String(entity["type"])
+	var player: Dictionary = w.players.get(int(entity.get("owner", -1)), {})
+	var needed := int(BRICKS_FOR.get(type_id, BRICKS))
+	if type_id in WITHOUT_BRICKS or int(player.get("bricks", 0)) < needed:
+		return
+	player["bricks"] = int(player["bricks"]) - needed
+	entity["brick"] = true
+	entity["max_hp"] = int(round(float(entity["max_hp"]) * BRICK_HP))
+	entity["hp"] = int(round(float(entity["hp"]) * BRICK_HP))
 
 
 func _refresh_stats(pid: int) -> void:
@@ -139,6 +180,9 @@ func _gather_resource(id: int, entity: Dictionary, delta: float) -> void:
 		_remove_node(node_id)
 		_continue_gathering(id, entity)
 		return
+	if node.has("workshop"):
+		w.workshop_sys.work(entity, node, delta)
+		return
 	var resource := String(node.get("resource", "food"))
 	var alive := node.has("animal") and not node.has("dead")
 	entity["gather_type"] = "hunt" if alive else resource
@@ -152,7 +196,7 @@ func _gather_resource(id: int, entity: Dictionary, delta: float) -> void:
 		var event := "chop"
 		if resource == "stone":
 			event = "mine"
-		elif resource in ["gold", "iron"]:
+		elif resource in ["gold", "iron", "coal"]:
 			event = "mine_metal"
 		elif resource == "food":
 			event = "meat" if node.has("animal") else "farm"
@@ -185,16 +229,20 @@ func _gather_resource(id: int, entity: Dictionary, delta: float) -> void:
 	var source := resource
 	if resource == "food":
 		source = "farm" if String(node.get("kind", "")) == "farm" else "hunt"
+	elif resource == "coal":
+		source = "iron"  # Forschung und Voelkerbonus wie beim Eisen
 	rate *= 1.0 + effect(owner, "gather_" + source) + effect(owner, "gather_all")
 	rate *= 1.0 + CivBonus.value(w._civ_of(owner), "economy", source)
 	rate *= work_factor(entity)
+	if entity.has("post") and not w.workshop_sys.camp_of(entity).is_empty():
+		rate *= 1.0 + w.workshop_sys.CAMP_BONUS
 	var amount := rate * delta
 	if not w.infinite_resources or node.has("animal"):
 		node["amount"] = maxf(0.0, float(node["amount"]) - amount)
 	entity["carry"] = float(entity.get("carry", 0.0)) + amount
 	entity["carry_type"] = resource
 	if float(entity["carry"]) >= CARRY * (1.0 + effect(owner, "carry")):
-		var drop := _nearest_dropoff(int(entity["owner"]), entity["pos"])
+		var drop := _nearest_dropoff(int(entity["owner"]), entity["pos"], resource)
 		if drop == Vector3.ZERO:
 			return
 		entity["state"] = "to_drop"
@@ -205,14 +253,20 @@ func _gather_resource(id: int, entity: Dictionary, delta: float) -> void:
 
 func _continue_gathering(id: int, entity: Dictionary) -> void:
 	"""Vorkommen erschoepft: beim naechsten gleicher Art weiterarbeiten."""
+	if w.workshop_sys.continue_work(entity):
+		return
 	var resource := String(entity.get("gather_type", ""))
 	if resource == "hunt":
 		resource = "food"
+	elif resource in ["wait", "planks", "metal", "weapons", "bricks", "oil", "fuel", ""]:
+		# Betrieb verschwunden: als Holzfaeller weiterarbeiten
+		resource = "wood"
+		entity["gather_type"] = "wood"
 	var best := -1
 	var best_distance := 18.0
 	for node_id in w.nodes.keys():
 		var node: Dictionary = w.nodes[node_id]
-		if String(node.get("resource", "")) != resource or float(node.get("amount", 0.0)) <= 0.0 or String(node.get("kind", "")) == "fish":
+		if String(node.get("resource", "")) != resource or float(node.get("amount", 0.0)) <= 0.0 or String(node.get("kind", "")) == "fish" or node.has("workshop"):
 			continue
 		var distance: float = entity["pos"].distance_to(node["pos"])
 		if distance < best_distance:
@@ -245,7 +299,10 @@ func _deposit(entity: Dictionary) -> void:
 		_continue_gathering(int(entity["id"]), entity)
 
 
-func _nearest_dropoff(owner: int, position: Vector3) -> Vector3:
+const CENTERS := ["settlement", "town_center", "capitol", "warehouse"]
+
+
+func _nearest_dropoff(owner: int, position: Vector3, resource: String = "") -> Vector3:
 	var best := Vector3.ZERO
 	var best_distance := 1.0e9
 	for id in w.entities.keys():
@@ -256,7 +313,7 @@ func _nearest_dropoff(owner: int, position: Vector3) -> Vector3:
 			continue
 		if float(entity.get("build_progress", 1.0)) < 1.0:
 			continue
-		if String(entity.get("type", "")) not in ["settlement", "town_center", "capitol"]:
+		if String(entity.get("type", "")) not in (CENTERS + (["lumber_camp"] if resource == "wood" else ["mine"] if w.MINERALS.has(resource) else [])):
 			continue
 		var d: float = entity["pos"].distance_to(position)
 		if d < best_distance:
@@ -480,6 +537,8 @@ func _spawn_from(building: Dictionary, unit_type: String) -> void:
 		direction = Vector3(sin(front), 0.0, cos(front))
 	var owner := int(building["owner"])
 	var id := w._create_unit(unit_type, owner, origin + direction * (w._footprint_radius(building) + 1.2))
+	if id > 0:
+		equip(w.entities[id])
 	if id > 0 and w._is_plane(w.entities[id]):
 		var home := int(building["id"]) if w._is_airbase(building) else w.flight_sys._free_airport(owner, origin)
 		if home > 0:

@@ -199,6 +199,8 @@ func _redraw_map() -> void:
 			if h > -1.35:
 				land += 1
 				color = Color(0.72, 0.66, 0.42) if h < -0.4 else Color(0.22, 0.40, 0.16).lerp(Color(0.55, 0.50, 0.34), clampf((h - 2.0) / 7.0, 0.0, 1.0))
+				if h > 8.5:
+					color = Color(0.45, 0.42, 0.38).lerp(Color(0.92, 0.94, 0.97), smoothstep(12.0, 20.0, h))
 			elif h > -1.75:
 				color = Color(0.20, 0.42, 0.58)
 			inside += 1

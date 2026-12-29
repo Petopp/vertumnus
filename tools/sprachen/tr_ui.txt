@@ -29,9 +29,16 @@ difficulty_normal|Normal|Normale|Normal
 difficulty_hard|Hard|Difficile|Difícil
 res_food|Food|Nourriture|Comida
 res_wood|Wood|Bois|Madera
+res_planks|Planks|Planches|Tablas
 res_gold|Gold|Or|Oro
 res_stone|Stone|Pierre|Piedra
 res_iron|Iron|Fer|Hierro
+res_coal|Coal|Charbon|Carbón
+res_metal|Metal|Métal|Metal
+res_weapons|Weapons|Armes|Armas
+res_bricks|Bricks|Briques|Ladrillos
+res_oil|Oil|Pétrole|Petróleo
+res_fuel|Fuel|Carburant|Combustible
 res_pop|Population|Population|Población
 res_epoch|Epoch|Époque|Época
 hud_nothing_selected|Nothing selected|Aucune sélection|Nada seleccionado
@@ -649,3 +656,73 @@ Erkunden (K)|Explore (K)|Explorer (K)|Explorar (K)
 Erkundet selbstständig unbekanntes Gebiet, bis ein anderer Befehl kommt|Explores unknown territory on its own until given another order|Explore seul les zones inconnues jusqu'au prochain ordre|Explora por sí solo el territorio desconocido hasta recibir otra orden
 3D-Auflösung|3D resolution|Résolution 3D|Resolución 3D
 Kleinere Werte laufen flüssiger, die 3D-Welt wird etwas weicher. Schrift und Knöpfe bleiben scharf.|Lower values run more smoothly; the 3D world looks slightly softer. Text and buttons stay sharp.|Les valeurs basses sont plus fluides ; le monde 3D devient un peu plus doux. Textes et boutons restent nets.|Los valores bajos van más fluidos; el mundo 3D se ve algo más suave. El texto y los botones siguen nítidos.
+Bretter|Planks|Planches|Tablas
+Hier sind alle Arbeitsplätze besetzt|All jobs here are taken|Tous les postes sont occupés ici|Aquí todos los puestos están ocupados
+Arbeiter: %d / %d|Workers: %d / %d|Ouvriers : %d / %d|Trabajadores: %d / %d
+Bürger auswählen und rechts anklicken|Select citizens and right-click here|Sélectionnez des citoyens et faites un clic droit ici|Selecciona ciudadanos y haz clic derecho aquí
+Angehalten|Stopped|À l'arrêt|Detenido
+Wartet auf Holz|Waiting for wood|En attente de bois|Esperando madera
+Nachpflanzen: aus|Replanting: off|Replantation : non|Replantar: no
+Nachpflanzen: an|Replanting: on|Replantation : oui|Replantar: sí
+Nachpflanzen an/aus|Replanting on/off|Replantation oui/non|Replantar sí/no
+Anhalten/Weiter|Stop/Resume|Arrêter/Reprendre|Detener/Reanudar
+Bis zu drei Bürger fällen hier Bäume im Umkreis und pflanzen nach. Kurze Wege: Holz wird direkt abgeliefert.|Up to three citizens fell nearby trees and replant them. Short trips: wood is delivered right here.|Jusqu'à trois citoyens abattent les arbres alentour et replantent. Trajets courts : le bois est livré sur place.|Hasta tres ciudadanos talan los árboles cercanos y replantan. Trayectos cortos: la madera se entrega aquí mismo.
+Bis zu zwei Bürger sägen aus Holz Bretter. Bretter braucht man für größere Gebäude, Schiffe und Belagerungswaffen.|Up to two citizens saw wood into planks. Planks are needed for larger buildings, ships and siege weapons.|Jusqu'à deux citoyens scient le bois en planches. Les planches servent aux grands bâtiments, aux navires et aux armes de siège.|Hasta dos ciudadanos sierran madera para hacer tablas. Las tablas se necesitan para edificios grandes, barcos y armas de asedio.
+Gebirge|Mountains|Montagnes|Montañas
+Viel Land, rundherum Küste mit Buchten, dazu einige Seen und Berge.|Plenty of land, coast with bays all around, plus some lakes and mountains.|Beaucoup de terres, une côte découpée tout autour, avec quelques lacs et montagnes.|Mucha tierra, costa con bahías alrededor, además de algunos lagos y montañas.
+Viele Hügel und einzelne Berge, kein Wasser.|Many hills and a few mountains, no water.|Beaucoup de collines et quelques montagnes, pas d'eau.|Muchas colinas y algunas montañas, sin agua.
+Hohe Bergzüge zwischen den Spielern. Nur Pässe führen hindurch, viele Erze liegen am Bergfuß.|High mountain ranges between the players. Only passes lead through, and many ores lie at the foot of the mountains.|De hautes chaînes de montagnes séparent les joueurs. Seuls des cols permettent de passer ; beaucoup de minerais se trouvent au pied des montagnes.|Altas cordilleras separan a los jugadores. Solo se cruza por los pasos y hay muchos minerales al pie de las montañas.
+Kohle|Coal|Charbon|Carbón
+Metall|Metal|Métal|Metal
+Kohlevorkommen|Coal deposit|Gisement de charbon|Yacimiento de carbón
+Geologen|Geologists|Géologues|Geólogos
+Nur am Fuß eines Berges baubar|Can only be built at the foot of a mountain|Constructible seulement au pied d'une montagne|Solo se puede construir al pie de una montaña
+Bodenschatz gefunden: %s|Found in the ground: %s|Trouvé dans le sol : %s|Encontrado en el suelo: %s
+Hier nichts, aber Spuren von %s im %s|Nothing here, but traces of %s to the %s|Rien ici, mais des traces : %s, direction %s|Aquí nada, pero hay rastros de %s hacia el %s
+Hier liegt nichts im Boden|There is nothing in the ground here|Il n'y a rien dans le sol ici|Aquí no hay nada en el suelo
+Norden|north|nord|norte
+Nordosten|northeast|nord-est|noreste
+Osten|east|est|este
+Südosten|southeast|sud-est|sureste
+Süden|south|sud|sur
+Südwesten|southwest|sud-ouest|suroeste
+Westen|west|ouest|oeste
+Nordwesten|northwest|nord-ouest|noroeste
+Bodenschatz: %s\nMenge: %d\nHier lohnt sich eine Grube|In the ground: %s\nAmount: %d\nA pit is worthwhile here|Dans le sol : %s\nQuantité : %d\nUn puits serait rentable ici|En el suelo: %s\nCantidad: %d\nAquí merece la pena un pozo
+Untersucht den Boden …|Surveying the ground …|Examine le sol …|Examina el suelo …
+Sucht dort, wo er stehen bleibt|Searches wherever he stops|Cherche là où il s'arrête|Busca allí donde se detiene
+Wartet auf %s|Waiting for: %s|En attente de : %s|Esperando: %s
+Hier liegt kein Bodenschatz, es gibt nichts zu fördern|Nothing in the ground here, nothing to mine|Rien dans le sol ici, rien à extraire|Aquí no hay nada en el suelo, nada que extraer
+Fördert %s, noch %d übrig|Mining: %s, %d left|Extraction : %s, reste %d|Extrae: %s, quedan %d
+Fördert %s langsam aus dem Fels|Slowly mining from the rock: %s|Extraction lente de la roche : %s|Extrae lentamente de la roca: %s
+Rohstoff wechseln|Change resource|Changer de ressource|Cambiar recurso
+Eisen, Gold, Kohle oder Stein fördern|Mine iron, gold, coal or stone|Extraire du fer, de l'or, du charbon ou de la pierre|Extraer hierro, oro, carbón o piedra
+Bis zu vier Bürger fördern Eisen, Gold, Kohle oder Stein. Nur am Fuß eines Berges baubar. Ohne offenes Vorkommen geht es langsamer.|Up to four citizens mine iron, gold, coal or stone. Can only be built at the foot of a mountain. Slower without an open deposit nearby.|Jusqu'à quatre citoyens extraient fer, or, charbon ou pierre. Constructible seulement au pied d'une montagne. Plus lent sans gisement visible à proximité.|Hasta cuatro ciudadanos extraen hierro, oro, carbón o piedra. Solo se construye al pie de una montaña. Más lento sin un yacimiento visible cerca.
+Bis zu vier Bürger holen Bodenschätze herauf. Überall baubar, fördert aber nur, wo etwas im Boden liegt. Der Geologe findet solche Stellen.|Up to four citizens bring up what lies in the ground. Can be built anywhere, but only yields where there is something below. The geologist finds such places.|Jusqu'à quatre citoyens remontent ce que contient le sol. Constructible partout, mais ne produit que là où il y a quelque chose. Le géologue trouve ces endroits.|Hasta cuatro ciudadanos suben lo que hay en el suelo. Se construye en cualquier sitio, pero solo rinde donde hay algo debajo. El geólogo encuentra esos lugares.
+Bis zu zwei Bürger machen aus Holz Kohle.|Up to two citizens turn wood into coal.|Jusqu'à deux citoyens transforment le bois en charbon.|Hasta dos ciudadanos convierten la madera en carbón.
+Bis zu drei Bürger schmelzen Eisen mit Kohle zu Metall. Metall braucht man ab Epoche 5 für Einheiten, ab Epoche 10 auch für Gebäude.|Up to three citizens smelt iron with coal into metal. Metal is needed for units from epoch 5 and for buildings from epoch 10.|Jusqu'à trois citoyens fondent le fer avec du charbon pour obtenir du métal. Le métal sert aux unités dès l'époque 5, aux bâtiments dès l'époque 10.|Hasta tres ciudadanos funden hierro con carbón para obtener metal. El metal se necesita para unidades desde la época 5 y para edificios desde la época 10.
+Braucht Arbeiter: %d|Workers needed: %d|Ouvriers nécessaires : %d|Trabajadores necesarios: %d
+%d fehlt|%d missing|%d manquant|falta %d
+%d fehlen|%d missing|%d manquants|faltan %d
+Waffen|Weapons|Armes|Armas
+Ziegel|Bricks|Briques|Ladrillos
+Öl|Oil|Pétrole|Petróleo
+Treibstoff|Fuel|Carburant|Combustible
+Bohrinsel ist fertig|Oil rig is ready|La plateforme pétrolière est prête|La plataforma petrolífera está lista
+Unter dem Meer liegt hier nichts|There is nothing under the sea here|Il n'y a rien sous la mer ici|Aquí no hay nada bajo el mar
+Nur im offenen Wasser baubar|Can only be built in open water|Constructible seulement en pleine eau|Solo se puede construir en aguas abiertas
+Hier liegt kein Öl, es gibt nichts zu fördern|No oil here, nothing to pump|Pas de pétrole ici, rien à extraire|Aquí no hay petróleo, nada que extraer
+Gut bewaffnet: +15 % Angriff, +10 % Leben|Well armed: +15% attack, +10% health|Bien armé : +15 % attaque, +10 % vie|Bien armado: +15 % ataque, +10 % vida
+Aus Ziegeln gebaut: +25 % Leben|Built with bricks: +25% health|Construit en briques : +25 % vie|Construido con ladrillos: +25 % vida
+Ladung: %d / %d Öl|Cargo: %d / %d oil|Cargaison : %d / %d pétrole|Carga: %d / %d petróleo
+Im Tank: %d / %d Öl|In the tank: %d / %d oil|Dans la cuve : %d / %d pétrole|En el tanque: %d / %d petróleo
+Öltanker holen es ab, noch %d übrig|Oil tankers collect it, %d left|Les pétroliers viennent le chercher, reste %d|Los petroleros lo recogen, quedan %d
+Bis zu zwei Bürger schmieden aus Metall und Kohle Waffen. Neue Soldaten nehmen sie von selbst mit und werden stärker.|Up to two citizens forge weapons from metal and coal. New soldiers take them along automatically and become stronger.|Jusqu'à deux citoyens forgent des armes avec du métal et du charbon. Les nouveaux soldats les prennent d'eux-mêmes et sont plus forts.|Hasta dos ciudadanos forjan armas con metal y carbón. Los nuevos soldados las toman solos y son más fuertes.
+Bis zu zwei Bürger graben Lehm und brennen ihn mit Kohle zu Ziegeln. Neue Gebäude und Mauern halten damit mehr aus.|Up to two citizens dig clay and fire it into bricks with coal. New buildings and walls withstand more.|Jusqu'à deux citoyens extraient de l'argile et la cuisent en briques avec du charbon. Les nouveaux bâtiments et murs résistent mieux.|Hasta dos ciudadanos extraen arcilla y la cuecen con carbón para hacer ladrillos. Los nuevos edificios y muros aguantan más.
+Bis zu zwei Bürger fördern Öl. Überall baubar, fördert aber nur, wo Öl im Boden liegt. Der Geologe findet es.|Up to two citizens pump oil. Can be built anywhere, but only yields where there is oil in the ground. The geologist finds it.|Jusqu'à deux citoyens extraient du pétrole. Constructible partout, mais ne produit que là où il y en a. Le géologue le trouve.|Hasta dos ciudadanos extraen petróleo. Se construye en cualquier sitio, pero solo rinde donde hay petróleo. El geólogo lo encuentra.
+Fördert Öl aus dem Meer, ganz ohne Arbeiter. Das Suchschiff findet die Stellen, Öltanker bringen das Öl an Land.|Pumps oil from the sea without any workers. The survey ship finds the spots, oil tankers bring the oil ashore.|Extrait du pétrole en mer sans ouvriers. Le navire de prospection trouve les endroits, les pétroliers rapportent le pétrole à terre.|Extrae petróleo del mar sin trabajadores. El buque de prospección encuentra los lugares, los petroleros traen el petróleo a tierra.
+Bis zu drei Bürger machen aus Öl Treibstoff. Ohne Öl geht es auch mit Kohle. Flugzeuge, Panzer und moderne Schiffe brauchen Treibstoff.|Up to three citizens turn oil into fuel. Without oil, coal works too. Aircraft, tanks and modern ships need fuel.|Jusqu'à trois citoyens transforment le pétrole en carburant. Sans pétrole, le charbon convient aussi. Avions, chars et navires modernes ont besoin de carburant.|Hasta tres ciudadanos convierten petróleo en combustible. Sin petróleo también sirve el carbón. Aviones, tanques y barcos modernos necesitan combustible.
+Bürger liefern hier alles ab, was sie sammeln. Karren und Lastwagen fahren zum nächsten Lagerhaus oder Zentrum. Nah an weit entfernte Vorkommen bauen.|Citizens deliver everything they gather here. Carts and lorries drive to the nearest warehouse or town centre. Build it close to distant deposits.|Les citoyens y déposent tout ce qu'ils récoltent. Charrettes et camions vont à l'entrepôt ou au centre le plus proche. À construire près des gisements éloignés.|Los ciudadanos entregan aquí todo lo que recogen. Carros y camiones van al almacén o centro más cercano. Constrúyelo cerca de yacimientos lejanos.
+Partie angehalten: %s ist zurück und lädt noch.|Game paused: %s is back and still loading.|Partie en pause : %s est de retour et charge encore.|Partida en pausa: %s ha vuelto y sigue cargando.
+Ohne Warten weiterspielen|Continue without waiting|Continuer sans attendre|Seguir sin esperar
+Modelle werden geladen …|Loading models …|Chargement des modèles …|Cargando modelos …

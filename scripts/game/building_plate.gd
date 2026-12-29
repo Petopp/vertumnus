@@ -5,7 +5,7 @@ extends RefCounted
 const TOP := 0.12
 const MARGIN := 0.45
 # Ohne Platte: Mauern und Tore folgen dem Gelaende, Haefen stehen im Wasser, Felder sind selbst Boden
-const WITHOUT := ["wall", "gate", "dock", "naval_yard", "farm"]
+const WITHOUT := ["wall", "gate", "dock", "naval_yard", "farm", "oil_rig"]
 
 static var _materials := {}
 

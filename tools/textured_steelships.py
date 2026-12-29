@@ -702,6 +702,53 @@ def heavy_transport_ship(m):
     m.ensign(4.55, 0.8, 0.85, x=-1.3)
 
 
+def survey_ship(m):
+    """Suchschiff: Bohrgeruest mittschiffs, Hubschrauberdeck vorn, viele Antennen."""
+    h = steel_hull(m, 2.7, 0.8, (0.85, 0.36, 0.12), ("grip", (0.45, 0.6, 0.5)), entry=0.4, power=0.6, stern=0.85, bow_rise=0.6, wall=0.2, flare=0.2)
+    y = h.floor(0.5)
+    white = (0.96, 0.97, 0.98)
+    top = block(m, y, 2.7, 2.0, 0.65, 1.9, white, holes=True)
+    top = block(m, top, 2.6, 1.7, 0.55, 1.3, white, glass=0.28)
+    funnel(m, 3.35, top - 0.3, 0.75, 0.17, 0.2, 0.05, white, x=0.4)
+    mast(m, 2.4, top, 1.1, 0.05)
+    radar(m, top + 0.6, 2.35, 0.6, 0.14)
+    for x in (-0.5, 0.5):
+        dome(m, x, top, 2.9, 0.18)
+    lattice(m, y, 0.2, 2.6, 0.75, tint=(0.95, 0.72, 0.15))
+    m.box(0, y + 2.6, 0.2, 0.5, 0.12, 0.5, "plaster", (0.95, 0.72, 0.15), skip=())
+    m.plate(0, h.floor(0.2) + 0.03, -2.7, 1.5, 1.5, "helipad")
+    m.pipe([(0.85, y, -0.9), (0.85, y + 0.9, -0.9), (0.2, y + 1.5, -1.6)], [0.09, 0.08, 0.04], "plaster", (0.95, 0.72, 0.15), 6)
+    railing(m, h, 0.12, 0.92, 14)
+    anchors(m, h, 0.14)
+    m.ensign(4.6, h.floor(1), 0.8)
+
+
+def oil_tanker(m):
+    """Oeltanker: langes flaches Deck mit Rohren und Luken, Aufbau ganz hinten."""
+    h = steel_hull(m, 2.5, 0.62, (0.14, 0.16, 0.2), ("grip", (0.5, 0.2, 0.16)), entry=0.3, power=0.5, stern=0.9, bow_rise=0.35, wall=0.1, flare=0.08)
+    y = h.floor(0.5)
+    white = (0.95, 0.95, 0.92)
+    top = block(m, y, 3.6, 1.95, 0.5, 1.5, white, holes=True)
+    top = block(m, top, 3.45, 1.7, 0.42, 1.05, white, holes=True)
+    top = block(m, top, 3.35, 1.95, 0.34, 0.75, white, glass=0.22)
+    funnel(m, 4.1, y + 0.9, 0.75, 0.2, 0.22, 0.05, (0.2, 0.22, 0.26))
+    mast(m, 3.3, top, 0.7, 0.04)
+    radar(m, top + 0.4, 3.25, 0.5, 0.11)
+    for x, tint in ((-0.16, (0.8, 0.5, 0.15)), (0.0, (0.75, 0.78, 0.8)), (0.16, (0.8, 0.5, 0.15))):
+        m.pipe([(x, y + 0.16, 2.7), (x, y + 0.16, -3.1)], 0.055, "plaster", tint, 6)
+    for z in (-2.4, -1.2, 0.0, 1.2, 2.2):
+        m.box(0, y, z, 0.6, 0.1, 0.1, "steel", (0.6, 0.62, 0.65), skip=())
+        for s in (-1, 1):
+            m.box(s * 0.68, y, z + 0.4, 0.55, 0.1, 0.55, "steel", (0.62, 0.28, 0.22), skip=())
+    m.pipe([(-0.95, y + 0.24, 0.0), (0.95, y + 0.24, 0.0)], 0.06, "plaster", (0.75, 0.78, 0.8), 6)
+    for s in (-1, 1):
+        m.pipe([(s * 0.5, y, -0.35), (s * 0.5, y + 0.85, -0.35), (s * 0.95, y + 1.15, -0.35)], [0.06, 0.05, 0.03], "plaster", (0.95, 0.72, 0.15), 6)
+    mast(m, -3.6, h.floor(0.1), 0.6, 0.04)
+    railing(m, h, 0.08, 0.95, 18)
+    anchors(m, h, 0.12)
+    m.ensign(4.7, h.floor(1), 0.75)
+
+
 def digital_fisher(m):
     """Fischereikatamaran mit Glaskanzel, Netztrommel und Kran."""
     for s in (-1, 1):
@@ -731,5 +778,6 @@ def digital_fisher(m):
 STEEL = {"gunboat_cruiser": gunboat, "good_hope": good_hope, "dreadnought": dreadnought, "dardo_cruiser": lambda m: destroyer(m, "dardo"),
          "frigate_world_war": lambda m: destroyer(m, "warrington"), "bismarck": bismarck, "transport_atomic": transport_atomic, "fishing_boat_trawler": trawler,
          "enterprise_carrier": enterprise, "supercarrier": nexus, "u_boat": u_boat, "capital_ship": capital_ship, "missile_frigate": missile_frigate,
-         "air_defense_cruiser": air_defense_cruiser, "heavy_transport_ship": heavy_transport_ship, "fishing_boat_digital": digital_fisher}
+         "air_defense_cruiser": air_defense_cruiser, "heavy_transport_ship": heavy_transport_ship, "fishing_boat_digital": digital_fisher,
+         "survey_ship": survey_ship, "oil_tanker": oil_tanker}
 STEEL.update({n: (lambda m, n=n: nuclear(m, n)) for n in ("nautilus", "trident", "hunter_submarine", "missile_submarine")})

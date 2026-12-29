@@ -161,7 +161,7 @@ func _damage_trail(entry: Dictionary, damaged: bool) -> void:
 		entry["root"].add_child(smoke)
 		entry["smoke"] = smoke
 	if smoke != null:
-		smoke.position = Vector3(0, float(entry.get("height", w.CRUISE_HEIGHT)), -1.6)
+		smoke.position = Vector3(0, float(entry.get("height", w.CRUISE_HEIGHT)) + float(entry.get("lift", 0.0)), -1.6)
 		smoke.emitting = damaged
 
 
@@ -244,7 +244,7 @@ func _falling_plane(id: int, entity: Dictionary) -> bool:
 	entry["health_root"].hide()
 	_damage_trail(entry, true)
 	var start := body.position
-	var height := float(entry.get("height", w.CRUISE_HEIGHT))
+	var height := float(entry.get("height", w.CRUISE_HEIGHT)) + float(entry.get("lift", 0.0))
 	var end := start + body.basis.z * height * 0.85
 	end.y = maxf(w.SEA_LEVEL, w._terrain_height(end.x, end.z))
 	var fall := body.create_tween()

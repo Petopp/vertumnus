@@ -18,6 +18,9 @@ var army := {}
 var effects_seen := 0
 var seconds := 70.0
 var extra := 0
+# Warenkette beim Gast: 0 warten, 1 Buerger geschickt, 2 Pause angefragt, 3 geprueft
+var trade := 0
+var trade_trees := 0
 
 
 func _ready() -> void:
@@ -200,6 +203,9 @@ func _process(delta: float) -> void:
 	if Net.is_host and not placed and clock > 4.0 and guest != 0:
 		placed = true
 		_place_armies()
+		_place_workshops()
+	if not Net.is_host:
+		_guest_workshops()
 	if not ordered and clock > 8.0:
 		var mine := _own_army()
 		if mine.size() >= 10:
@@ -223,6 +229,65 @@ func _process(delta: float) -> void:
 		QuitGuard.shutdown()
 
 
+func _place_workshops() -> void:
+	"""Gastgeber: Huette und Saegewerk fuer den Gast, dazu ein nachgepflanzter Baum."""
+	for type_id in ["lumber_camp", "sawmill"]:
+		var home: Vector3 = _center(guest)
+		var id := 0
+		for step in 480:
+			var spot := _ground(home + Vector3.LEFT.rotated(Vector3.UP, TAU * step / 16.0) * (14.0 + 3.0 * (step / 16)))
+			# Im dichten Wald wird nicht nachgepflanzt: fuer die Pruefung einen lichten Platz nehmen
+			if type_id == "lumber_camp" and world._nodes_near(spot.x, spot.z, 22.0).filter(func(n): return world.nodes[n]["kind"] == "wood").size() >= 14:
+				continue
+			if world._placement_problem(type_id, spot, 0.0, guest) == "":
+				id = world._create_building(type_id, guest, spot, true)
+				break
+		_say("Gastgeber findet Platz fuer " + type_id, id > 0)
+		if type_id == "lumber_camp" and id > 0:
+			# Der Zufall trifft nicht immer freien Boden: wie im Spiel mehrmals versuchen
+			for attempt in 5:
+				if not world.nodes.values().any(func(n): return n.has("young")):
+					world.workshop_sys._plant(world.entities[id])
+			_say("Gastgeber hat einen Baum gepflanzt", world.nodes.values().any(func(n): return n.has("young")))
+
+
+func _guest_workshop(type_id: String) -> int:
+	for id in world.entities:
+		if int(world.entities[id].get("owner", -1)) == world.local_id and String(world.entities[id].get("type", "")) == type_id:
+			return int(id)
+	return 0
+
+
+func _guest_workshops() -> void:
+	"""Gast: arbeitet mit denselben Befehlen wie ein Spieler am Bildschirm."""
+	var saw := _guest_workshop("sawmill")
+	if saw == 0:
+		return
+	var building: Dictionary = world.entities[saw]
+	if trade == 0 and clock > 9.0:
+		trade = 1
+		trade_trees = world.nodes.values().filter(func(n): return n.has("young")).size()
+		var node_id := int(building.get("farm_node", 0))
+		_say("Gast kennt den Arbeitsplatz", world.nodes.has(node_id), str(node_id))
+		_say("Gast sieht nachgepflanzten Baum", trade_trees > 0, str(trade_trees))
+		var people: Array = world.entities.keys().filter(func(i): return int(world.entities[i].get("owner", -1)) == world.local_id and String(world.entities[i].get("type", "")) == "citizen")
+		world._order_gather(people, node_id)
+	elif trade == 1 and clock > 25.0:
+		trade = 2
+		_say("Gast sieht zwei Arbeiter", int(building.get("workers", 0)) == 2, str(building.get("workers", 0)))
+		_say("Gast bekommt Bretter", int(world.players[world.local_id].get("planks", 0)) > 5000, str(world.players[world.local_id].get("planks", 0)))
+		_say("Gast sieht Traeger", world.carrier_view.carriers.size() > 0, str(world.carrier_view.carriers.size()))
+		world.selected.assign([saw])
+		world._on_workshop()
+	elif trade == 2 and clock > 28.0:
+		trade = 3
+		_say("Gast haelt Saegewerk an", bool(building.get("paused", false)))
+
+
+func _say(label: String, ok: bool, detail: String = "") -> void:
+	print("T ", "ok    " if ok else "FEHLER", " ", label, " ", detail)
+
+
 func _center(pid: int) -> Vector3:
 	return world._player_center(pid)
 
@@ -241,7 +306,7 @@ func _ground(p: Vector3) -> Vector3:
 func _place_armies() -> void:
 	for pid in [1, guest]:
 		world.players[pid]["epoch"] = 12
-		for key in ["food", "wood", "gold", "stone", "iron"]:
+		for key in ["food", "wood", "planks", "gold", "stone", "iron", "coal", "metal", "weapons", "bricks", "oil", "fuel"]:
 			world.players[pid][key] = 5000
 		var front := _front(pid)
 		var made := []

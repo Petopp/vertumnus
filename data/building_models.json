@@ -25,5 +25,17 @@
  "space_dock": [15],
  "space_turret": [15],
  "drone_station": [12, 14],
- "laser_defense": [14]
+ "laser_defense": [14],
+ "lumber_camp": [2],
+ "sawmill": [3],
+ "pit": [1],
+ "mine": [2],
+ "charcoal_kiln": [3],
+ "smelter": [5],
+ "warehouse": [2],
+ "armory": [5],
+ "brickworks": [3],
+ "oil_pump": [9],
+ "refinery": [9],
+ "oil_rig": [10]
 }

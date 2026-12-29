@@ -34,7 +34,7 @@ func _run() -> void:
 	# Gegner stillhalten
 	world.ai_state.clear()
 	var player: Dictionary = world.players[pid]
-	for key in ["food", "wood", "gold", "stone", "iron"]:
+	for key in ["food", "wood", "planks", "gold", "stone", "iron", "coal", "metal", "weapons", "bricks", "oil", "fuel"]:
 		player[key] = 99999
 	player["civ"] = "germany"
 	player["epoch"] = 11

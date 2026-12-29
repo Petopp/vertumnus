@@ -174,6 +174,8 @@ func _level_height(type_id: String, position: Vector3, half: Vector2) -> float:
 		return maxf(w._footprint_lowest(position, half.x * 2.0, half.y * 2.0), w.SEA_LEVEL + 0.2)
 	if type_id in ["dock", "naval_yard"]:
 		return w.SEA_LEVEL + 0.3
+	if type_id == "oil_rig":
+		return w.SEA_LEVEL
 	var neighbour: float = w.terrain_pads.level_at_overlap(Vector2(position.x, position.z), half)
 	if not is_nan(neighbour):
 		return neighbour
@@ -187,7 +189,7 @@ func _level_height(type_id: String, position: Vector3, half: Vector2) -> float:
 func _level_ground(id: int, entity: Dictionary) -> void:
 	"""Boden unter einem Gebaeude einebnen (laeuft bei Gastgeber und Mitspielern)."""
 	var type_id := String(entity.get("type", ""))
-	if type_id in ["wall", "gate"] or w.terrain_pads.has(id):
+	if type_id in ["wall", "gate", "oil_rig"] or w.terrain_pads.has(id):
 		return
 	var pos: Vector3 = entity.get("pos", Vector3.ZERO)
 	var harbor := type_id in ["dock", "naval_yard"]
@@ -352,14 +354,17 @@ func _build_hud() -> void:
 
 	var icons := {
 		"food": "button_fish.png", "wood": "button_tree.png", "gold": "button_gold.png",
-		"stone": "button_stone.png", "iron": "button_iron.png",
+		"stone": "button_stone.png", "iron": "button_iron.png", "planks": "button_planks.png",
+		"coal": "button_coal.png", "metal": "button_metal.png",
+		"weapons": "button_weapons.png", "bricks": "button_bricks.png", "oil": "button_oil.png", "fuel": "button_fuel.png",
 	}
-	for key in ["food", "wood", "gold", "stone", "iron"]:
+	for key in w.RESOURCE_KEYS:
 		var item := HBoxContainer.new()
 		item.add_theme_constant_override("separation", 4)
+		item.tooltip_text = Loc.t("res_" + key)
 		var icon := TextureRect.new()
 		icon.texture = UiSkinScript.texture(String(icons[key]))
-		icon.custom_minimum_size = Vector2(22, 22)
+		icon.custom_minimum_size = Vector2(26, 26)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		item.add_child(icon)
@@ -487,10 +492,13 @@ func _hud_panel(preset: int, offset: Vector2) -> PanelContainer:
 
 
 func _build_resource_nodes() -> void:
-	var kinds := ["gold", "stone", "iron"]
 	var spawn_points := w._spawn_points()
 	var attempts := 0
-	while w.nodes.size() < int(130 * w.map_scale * w.map_scale) and attempts < int(6000 * w.map_scale * w.map_scale):
+	var stones := 0
+	var stone_limit := int(45 * w.map_scale * w.map_scale)
+	var tries := int(6000 * w.map_scale * w.map_scale)
+	var has_mountains: bool = w.map_shape != null and not w.map_shape.massifs.is_empty()
+	while w.nodes.size() < int(130 * w.map_scale * w.map_scale) and attempts < tries:
 		attempts += 1
 		var px := w.rng.randf_range(-w.MAP_SIZE * 0.46, w.MAP_SIZE * 0.46)
 		var pz := w.rng.randf_range(-w.MAP_SIZE * 0.46, w.MAP_SIZE * 0.46)
@@ -502,27 +510,32 @@ func _build_resource_nodes() -> void:
 			if Vector2(px - sp.x, pz - sp.z).length() < 13.0:
 				too_close = true
 				break
+		# Gold, Eisen und Kohle liegen offen nur am Bergfuss, Stein ueberall
+		var foot: bool = has_mountains and w.map_shape.at_foot(px, pz)
+		if w._too_steep(px, pz) or (not foot and stones >= stone_limit):
+			continue
 		if too_close or not _node_gap(px, pz, w.MINERAL_GAP, true):
 			continue
-		var kind: String = kinds[w.rng.randi() % kinds.size()]
+		var kind: String = ["gold", "iron", "coal", "iron", "gold", "coal", "stone"][w.rng.randi() % 7] if foot else "stone"
+		stones += int(kind == "stone")
 		_create_node(kind, Vector3(px, height, pz))
 	if w.map_shape != null:
 		_build_home_deposits(spawn_points)
 
 
 func _build_home_deposits(spawn_points: Array) -> void:
-	"""Jeder Spieler findet nahe dem Start gleich viel Gold, Stein und Eisen (wichtig auf Inseln)."""
+	"""Jeder Spieler findet nahe dem Start gleich viel Stein; Gold, Eisen und Kohle liegen dort im Boden (geology_system.gd)."""
 	for spawn in spawn_points:
 		var base := w.rng.randf_range(0.0, TAU)
 		var step := 0
-		for kind in ["gold", "gold", "stone", "stone", "iron", "iron"]:
+		for kind in ["stone", "stone", "stone"]:
 			for attempt in 40:
-				var angle := base + step * 1.05 + w.rng.randf_range(-0.3, 0.3) + attempt * 0.41
+				var angle := base + step * 2.1 + w.rng.randf_range(-0.3, 0.3) + attempt * 0.41
 				var distance := w.rng.randf_range(15.0, 28.0)
 				var px: float = spawn.x + cos(angle) * distance
 				var pz: float = spawn.z + sin(angle) * distance
 				var height := w._terrain_height(px, pz)
-				if height < w.SEA_LEVEL + 0.8 or not _node_gap(px, pz, 6.5 if attempt < 30 else 3.5):
+				if height < w.SEA_LEVEL + 0.8 or w._too_steep(px, pz) or not _node_gap(px, pz, 6.5 if attempt < 30 else 3.5):
 					continue
 				_create_node(kind, Vector3(px, height, pz))
 				break
@@ -604,7 +617,7 @@ func _food_group(food_rng: RandomNumberGenerator, center: Vector2, animal: Strin
 			return
 		var spot := center + Vector2(food_rng.randf_range(-spread, spread), food_rng.randf_range(-spread, spread)) * 1.4
 		var ground := w._terrain_height(spot.x, spot.y)
-		if ground < w.SEA_LEVEL + 0.4 or absf(spot.x) > w.MAP_SIZE * 0.47 or absf(spot.y) > w.MAP_SIZE * 0.47:
+		if ground < w.SEA_LEVEL + 0.4 or w._too_steep(spot.x, spot.y) or absf(spot.x) > w.MAP_SIZE * 0.47 or absf(spot.y) > w.MAP_SIZE * 0.47:
 			continue
 		var blocked := false
 		for node_id in w._nodes_near(spot.x, spot.y, 1.6):
@@ -668,7 +681,7 @@ func _grow_forest(forest_rng: RandomNumberGenerator, center: Vector2, radius: fl
 			if offset.length() > edge or _near_spawn(spot.x, spot.y):
 				continue
 			var ground := w._terrain_height(spot.x, spot.y)
-			if ground < w.SEA_LEVEL + 0.3 or absf(spot.x) > limit or absf(spot.y) > limit:
+			if ground < w.SEA_LEVEL + 0.3 or w._too_steep(spot.x, spot.y) or absf(spot.x) > limit or absf(spot.y) > limit:
 				continue
 			var blocked := false
 			for node_id in w._nodes_near(spot.x, spot.y, 2.6):
@@ -738,7 +751,8 @@ func _build_scenery() -> void:
 				var ix := px + offset_x
 				var iz := pz + offset_z
 				var ground := w._terrain_height(ix, iz)
-				if ground < w.SEA_LEVEL + 0.3 or w.terrain_pads.covers(ix, iz):
+				# Am Fels waechst nichts mehr
+				if ground < w.SEA_LEVEL + 0.3 or w._too_steep(ix, iz) or w.terrain_pads.covers(ix, iz):
 					continue
 				var harvest := _harvest_kind(String(group["model"]))
 				if harvest != "":
@@ -785,6 +799,11 @@ func _create_node(kind: String, position: Vector3, look: Dictionary = {}) -> voi
 		"iron":
 			amount = 2100
 			resource = "iron"
+		"coal":
+			amount = 2100
+			resource = "coal"
+		"sign":
+			resource = "sign"
 	var id := w.next_node_id
 	w.next_node_id += 1
 	w.nodes[id] = {
@@ -816,6 +835,7 @@ func _create_node_visual(id: int, node: Dictionary) -> void:
 		return
 	_build_node_visual(id, node)
 	if w.node_visuals.has(id):
+		w.workshop_sys.watch(id, node)
 		w.view_sys._fog_register(w.node_visuals[id]["root"])
 		w.nature_batch.adopt(w.node_visuals[id]["root"])
 
@@ -836,6 +856,16 @@ func _build_node_visual(id: int, node: Dictionary) -> void:
 		w.node_visuals[id] = {"root": anchor}
 		return
 	var kind := String(node["kind"])
+	if kind == "sign":
+		# Nur der eigene Spieler und Verbuendete sehen, was der Geologe gefunden hat
+		if w._is_ally(w.local_id, int(node["owner"])):
+			var board := ModelVisualScript.new()
+			board.setup("res://assets/vehicles/schild_%s.glb" % node["ore"], "cargo", 11.0, Color.WHITE, 0.0)
+			board.position = node["pos"]
+			board.rotation.y = 0.35
+			w.visual_root.add_child(board)
+			w.node_visuals[id] = {"root": board}
+		return
 	if kind == "fish":
 		w.naval_sys._fish_visual(id, node)
 		return
@@ -885,6 +915,10 @@ func _build_node_visual(id: int, node: Dictionary) -> void:
 			node_kind = "rock"
 		"iron":
 			candidates = ["node_iron"]
+			target = 1.6
+			node_kind = "rock"
+		"coal":
+			candidates = ["node_coal"]
 			target = 1.6
 			node_kind = "rock"
 	if not candidates.is_empty():
@@ -959,7 +993,7 @@ func _setup_ww2_scenario() -> void:
 		var pid := int(w._sorted_player_ids()[index])
 		var player: Dictionary = w.players[pid]
 		player["epoch"] = 11
-		for key in ["food", "wood", "gold", "stone", "iron"]:
+		for key in w.RESOURCE_KEYS:
 			player[key] = 20000
 		player["effects"] = GameData.merge_effects(player.get("effects", {}), {"pop_cap": 150})
 		var base := w._player_spawn(index)
@@ -1036,6 +1070,14 @@ func _spawn_initial() -> void:
 		var plenty := float(w.config.get("start_resources", 1.0))
 		for key in w.START_STOCK:
 			w.players[pid][key] = int(round(float(w.START_STOCK[key]) * plenty))
+		# Wer nach der Jungsteinzeit beginnt, hat schon Bretter
+		if w._start_epoch() >= 3:
+			w.players[pid]["planks"] = int(round(200.0 * plenty))
+		if w._start_epoch() >= 5:
+			w.players[pid]["metal"] = int(round(250.0 * plenty))
+			w.players[pid]["coal"] = int(round(100.0 * plenty))
+		if w._start_epoch() >= 10:
+			w.players[pid]["fuel"] = int(round(200.0 * plenty))
 		w._create_building("settlement", pid, center, true)
 		for k in range(4):
 			var angle := TAU * float(k) / 4.0

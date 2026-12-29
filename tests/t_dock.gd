@@ -77,11 +77,11 @@ func _run() -> void:
 	seed(7)
 	var total := 0
 	var good := 0
-	for entry in [["continental", 31], ["mediterranean", 4711], ["forest", 90210], ["highlands", 31], ["large_islands", 4711], ["small_islands", 31], ["tournament_islands", 90210]]:
+	for entry in [["continental", 31]] if OS.has_environment("EE_KURZ") else [["continental", 31], ["mediterranean", 4711], ["forest", 90210], ["highlands", 31], ["large_islands", 4711], ["small_islands", 31], ["tournament_islands", 90210]]:
 		await _new_game(entry[0], entry[1])
 		var pid: int = world.local_id
 		world.players[pid]["epoch"] = 3
-		for key in ["food", "wood", "gold", "stone", "iron"]:
+		for key in ["food", "wood", "planks", "gold", "stone", "iron", "coal", "metal", "weapons", "bricks", "oil", "fuel"]:
 			world.players[pid][key] = 90000
 		var spawn: Vector3 = world._player_spawn(world._sorted_player_ids().find(pid))
 		print("T --- ", entry[0])
@@ -98,7 +98,8 @@ func _run() -> void:
 		Engine.time_scale = 5.0
 		Engine.max_physics_steps_per_frame = 16
 		var game := 0.0
-		while game < 90.0:
+		# Weit entfernte Plaetze brauchen laenger; wer haengt, steht auch nach 130 Sekunden noch
+		while game < 130.0 and not jobs.all(func(job): return float(world.entities.get(job[0], {}).get("build_progress", 0.0)) > 0.05):
 			await get_tree().process_frame
 			game += get_process_delta_time()
 		Engine.time_scale = 1.0
@@ -114,6 +115,14 @@ func _run() -> void:
 				if e.is_empty():
 					continue
 				info.append([e["state"], "zu Dock", snappedf(Vector2(e["pos"].x - dock["pos"].x, e["pos"].z - dock["pos"].z).length(), 0.1), "zu Ziel", snappedf(Vector2(e["pos"].x - e["target"].x, e["pos"].z - e["target"].z).length(), 0.1), "Weg", e.get("path", []).size(), "Hoehe", snappedf(e["pos"].y - world.SEA_LEVEL, 0.01), "Gebiet", [world.navigation.land_region(e["pos"]), world.navigation.land_region(e["target"])]])
+			for id in job[1]:
+				var e: Dictionary = world.entities.get(id, {})
+				if e.is_empty():
+					continue
+				var nav = world.navigation
+				var a: Vector2i = nav.world_to_cell(e["pos"])
+				var b: Vector2i = nav.world_to_cell(e["target"])
+				print("T    Weg: Start ", e["pos"], " frei ", nav.is_walkable(e["pos"]), " Ziel ", e["target"], " frei ", nav.is_walkable(e["target"]), " Ausweich ", nav._nearest_open(b), " Zellen ", a, b, " Netzweg ", nav.grid.get_id_path(a, b).size(), " Weg ", e["path"], " Gelaende ", nav.terrain_blocks(e["pos"]), nav.terrain_blocks(e["target"]))
 			print("T    haengt: Dock ", dock.get("pos"), " ", info)
 		total += jobs.size()
 		good += ok

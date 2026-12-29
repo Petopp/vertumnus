@@ -6,18 +6,28 @@ extends RefCounted
 # Wie dringend jeder Rohstoff gebraucht wird; ab Epoche 9 zaehlt Eisen mehr als Stein
 # Bedarf nach den Kosten aus tools/spielwerte.py: fruehe Einheiten brauchen Nahrung und Holz, spaete Eisen und Gold
 const RESOURCE_WEIGHTS := {"food": 1.1, "wood": 1.0, "gold": 0.65, "iron": 0.45, "stone": 0.55}
-const MIDDLE_WEIGHTS := {"food": 1.0, "wood": 0.8, "gold": 0.85, "iron": 0.75, "stone": 0.45}
-const MODERN_WEIGHTS := {"food": 0.85, "wood": 0.65, "gold": 1.0, "iron": 1.1, "stone": 0.35}
+const MIDDLE_WEIGHTS := {"food": 1.0, "wood": 0.8, "gold": 0.85, "iron": 0.75, "stone": 0.45, "coal": 0.3}
+const MODERN_WEIGHTS := {"food": 0.85, "wood": 0.65, "gold": 1.0, "iron": 1.1, "stone": 0.35, "coal": 0.45}
+const ORES := ["gold", "iron", "coal"]
+const WARES := ["planks", "metal", "weapons", "bricks", "oil", "fuel"]
+## Kreise, auf denen der Geologe rund ums Dorf sucht: [Abstand, Haltepunkte]
+const SEARCH_RINGS := [[23.0, 7], [44.0, 11], [68.0, 15], [94.0, 18]]
+## Unter diesem Vorrat an Metall wird geschmolzen
+const METAL_GOAL := 400.0
+## Weitere Betriebe: [Ware, bis zu diesem Vorrat, Betrieb]. Darueber gehen die Arbeiter wieder sammeln
+const EXTRAS := [["fuel", 260.0, "refinery"], ["oil", 200.0, "oil_pump"], ["weapons", 60.0, "armory"], ["bricks", 90.0, "brickworks"]]
 const CENTERS := ["settlement", "town_center", "capitol"]
 const MILITARY := ["barracks", "archery_range", "stable", "siege_factory", "factory", "airport", "cyber_factory"]
 # [Gebaeude, gewuenschte Anzahl, ab so vielen Buergern]
 const BUILD_PLAN := [
-	["barracks", 1, 6], ["farm", 2, 8], ["archery_range", 1, 8], ["granary", 1, 9], ["stable", 1, 10],
+	["barracks", 1, 6], ["lumber_camp", 1, 7], ["sawmill", 1, 8], ["smelter", 1, 8], ["charcoal_kiln", 1, 9], ["refinery", 1, 12], ["armory", 1, 13], ["brickworks", 1, 14], ["farm", 2, 8], ["archery_range", 1, 8], ["granary", 1, 9], ["stable", 1, 10],
 	["temple", 1, 12], ["university", 1, 12], ["tower", 2, 10], ["hospital", 1, 14], ["siege_factory", 1, 12], ["factory", 1, 10],
-	["barracks", 2, 14], ["airport", 1, 12], ["farm", 4, 14], ["aa_gun", 2, 12], ["cyber_factory", 1, 12],
+	["barracks", 2, 14], ["airport", 1, 12], ["farm", 4, 14], ["lumber_camp", 2, 14], ["aa_gun", 2, 12], ["cyber_factory", 1, 12],
 	["drone_station", 1, 14], ["laser_defense", 1, 14],
-	["factory", 2, 16], ["tower", 4, 16],
+	["smelter", 2, 16], ["factory", 2, 16], ["tower", 4, 16],
 ]
+## Pflichtbetriebe und ab welcher Epoche
+const ESSENTIAL := {"sawmill": 3, "smelter": 5, "charcoal_kiln": 5, "refinery": 10}
 # Sekunden bis zum naechsten Epochenaufstieg fruehestens, Armeegrenze
 const PACE := {"easy": {"epoch": 360.0, "army": 18}, "normal": {"epoch": 270.0, "army": 34}, "hard": {"epoch": 180.0, "army": 55}}
 # Spielweisen: jeder Computergegner bekommt zu Beginn eine davon (gespeichert in ai_state["style"]).
@@ -48,7 +58,7 @@ const TARGET_VALUE := {
 	"settlement": 3.0, "town_center": 3.2, "capitol": 3.5,
 	"barracks": 2.0, "archery_range": 2.0, "stable": 2.0, "siege_factory": 2.2, "factory": 2.4,
 	"airport": 2.4, "cyber_factory": 2.4, "drone_station": 2.0, "dock": 1.8, "naval_yard": 1.8,
-	"university": 1.6, "temple": 1.6, "hospital": 1.5, "granary": 1.3, "farm": 1.1, "house": 0.8,
+	"warehouse": 1.3, "university": 1.6, "temple": 1.6, "hospital": 1.5, "granary": 1.3, "farm": 1.1, "house": 0.8,
 	"tower": 0.5, "aa_gun": 0.5, "laser_defense": 0.5, "wall": 0.15, "gate": 0.2,
 }
 
@@ -59,7 +69,60 @@ func _init(owner_world: Node) -> void:
 	world = owner_world
 
 
-func step(pid: int, delta: float) -> void:
+## Hoechstens so viel Planung je Bild (Mikrosekunden); der Rest folgt in den naechsten Bildern
+const PLAN_TIME := 2500
+var plan_frame := -1
+var plan_used := 0
+# Vorkommen nach Rohstoff sortiert, damit nicht jede Suche alle rund 3000 Vorkommen durchgeht
+var stock := {}
+var stock_time := -INF
+# Vergebliche Platzsuche: [Spieler, Gebaeude, Stelle] -> Spielzeit, ab der sie sich wieder lohnt
+var no_room := {}
+# Bauplaene mit ausgewuerfelter Reihenfolge: Zahl aus den Eigenheiten -> Plan
+var plans := {}
+## Fuer diese Truppenarten hat jeder Gegner eigene Vorlieben
+const ARM_ROLES := ["infantry", "ranged", "cavalry", "siege", "armor", "air"]
+## Eines dieser Gebaeude baut jeder Gegner einmal mehr
+const FAVOURITES := ["barracks", "archery_range", "stable", "siege_factory", "factory", "tower", "farm"]
+## Bis zu so vielen Sekunden versetzt beginnt die Planung
+const STAGGER := {"economy": 2.5, "navy": 3.0, "build": 5.0, "military": 6.0, "research": 20.0, "defend": 3.0, "raid": 5.0}
+
+
+func step(pid: int, delta: float, spread: bool = false) -> void:
+	"""spread: Planung aller Computergegner auf mehrere Bilder verteilen (im laufenden Spiel)."""
+	if not spread:
+		_plan(pid, delta)
+		return
+	if plan_frame != Engine.get_process_frames():
+		plan_frame = Engine.get_process_frames()
+		plan_used = 0
+	var began := Time.get_ticks_usec()
+	_plan(pid, delta, true)
+	plan_used += Time.get_ticks_usec() - began
+
+
+func _due(state: Dictionary, key: String, spread: bool, began: int) -> bool:
+	"""Ist diese Aufgabe dran und in diesem Bild noch Zeit dafuer?"""
+	return float(state[key]) <= 0.0 and (not spread or plan_used + Time.get_ticks_usec() - began < PLAN_TIME)
+
+
+func _places(resource: String) -> Array:
+	"""Vorkommen eines Rohstoffs, hoechstens fuenf Sekunden alt."""
+	if world.match_time - stock_time > 5.0 or world.match_time < stock_time:
+		stock_time = world.match_time
+		stock.clear()
+		for id in world.nodes:
+			var node: Dictionary = world.nodes[id]
+			if node.has("workshop") or String(node.get("kind", "")) == "fish":
+				continue
+			var kind := String(node.get("resource", ""))
+			if not stock.has(kind):
+				stock[kind] = []
+			stock[kind].append(id)
+	return stock.get(resource, [])
+
+
+func _plan(pid: int, delta: float, spread: bool = false) -> void:
 	var state: Dictionary = world.ai_state.get(pid, {})
 	var player: Dictionary = world.players.get(pid, {})
 	if state.is_empty() or player.is_empty():
@@ -68,7 +131,17 @@ func step(pid: int, delta: float) -> void:
 		# Spielstil aus der Lobby, sonst zufaellig
 		var wanted := String(world.config.get("peers", {}).get(pid, {}).get("style", ""))
 		var names: Array = STYLES.keys()
-		state["style"] = wanted if STYLES.has(wanted) else String(names[world.rng.randi() % names.size()])
+		if not STYLES.has(wanted):
+			# Zufaellig, aber erst alle Spielweisen einmal, bevor sich eine wiederholt
+			var used := {}
+			for other in world.ai_state.values():
+				used[other.get("style", "")] = int(used.get(other.get("style", ""), 0)) + 1
+			var least: int = names.map(func(n): return int(used.get(n, 0))).min()
+			names = names.filter(func(n): return int(used.get(n, 0)) == least)
+			wanted = String(names[world.rng.randi() % names.size()])
+		state["style"] = wanted
+	if not state.has("traits"):
+		_give_traits(state)
 	for key in ["economy", "build", "military", "attack", "research", "defend", "navy", "raid"]:
 		state[key] = float(state.get(key, 2.0)) - delta
 	state["age"] = float(state.get("age", 0.0)) + delta
@@ -77,6 +150,9 @@ func step(pid: int, delta: float) -> void:
 			and float(state["attack"]) > 0.0 and float(state["research"]) > 0.0 and float(state["defend"]) > 0.0 \
 			and float(state["navy"]) > 0.0 and float(state["raid"]) > 0.0:
 		return
+	if spread and plan_used >= PLAN_TIME:
+		return
+	var began := Time.get_ticks_usec()
 	var own := _survey(pid)
 	if own["centers"].is_empty():
 		if not own["citizens"].is_empty() and float(state["build"]) <= 0.0:
@@ -86,36 +162,84 @@ func step(pid: int, delta: float) -> void:
 	var center: Vector3 = world.entities[own["centers"][0]]["pos"]
 	var level: Dictionary = world._ai_level(pid)
 	var pace: Dictionary = PACE.get(world._ai_difficulty(pid), PACE["normal"])
-	if float(state["economy"]) <= 0.0:
-		state["economy"] = 2.5
+	if _due(state, "economy", spread, began):
+		state["economy"] = _pause(2.5)
 		_economy(pid, state, own, center, level)
-	if float(state["navy"]) <= 0.0:
-		state["navy"] = 3.0
+	if _due(state, "navy", spread, began):
+		state["navy"] = _pause(3.0)
 		_navy(pid, state, own, center)
-	if float(state["build"]) <= 0.0:
-		state["build"] = 5.0
+	if _due(state, "build", spread, began):
+		state["build"] = _pause(5.0)
 		# Liegt der Gegner jenseits des Wassers, wird zuerst ein Hafen gebraucht
 		if bool(state.get("overseas", false)) and not own["count"].has("dock") and own["citizens"].size() >= 7 \
 				and _try_dock(pid, center):
 			return
 		_construct(pid, own, center, bool(state.get("saving", false)))
 	_advance(pid, state, own, pace)
-	if float(state["military"]) <= 0.0:
-		state["military"] = float(level["train"])
+	if _due(state, "military", spread, began):
+		state["military"] = _pause(float(level["train"]))
 		_train_army(pid, state, own, pace)
-	if float(state["research"]) <= 0.0:
-		state["research"] = 20.0
+	if _due(state, "research", spread, began):
+		state["research"] = _pause(20.0)
 		_research(pid, state, own)
-	if float(state["defend"]) <= 0.0:
-		state["defend"] = 3.0
+	if _due(state, "defend", spread, began):
+		state["defend"] = _pause(3.0)
 		_defend(pid, state, own, center)
 		_lead_march(pid, state)
-	if float(state["raid"]) <= 0.0:
-		state["raid"] = 5.0
+	if _due(state, "raid", spread, began):
+		state["raid"] = _pause(5.0)
 		_raid(pid, state, own, center)
-	if float(state["attack"]) <= 0.0:
-		state["attack"] = float(level["every"]) * float(_style(pid)["every"])
+	if _due(state, "attack", spread, began):
+		state["attack"] = _pause(float(level["every"]) * float(_style(pid)["every"]) * _trait(pid, "every"))
 		_attack(pid, state, own, level)
+
+
+func _give_traits(state: Dictionary) -> void:
+	"""Eigenheiten zu Partiebeginn auswuerfeln; sie werden mit der Partie gespeichert.
+	Sie aendern nur Vorlieben und Zeitpunkte, nicht die Staerke der Schwierigkeitsstufe."""
+	var rng: RandomNumberGenerator = world.rng
+	var arms := {}
+	for role in ARM_ROLES:
+		arms[role] = rng.randf_range(0.5, 1.8)
+	state["traits"] = {"plan": rng.randi() % 100000, "arms": arms, "every": rng.randf_range(0.85, 1.2),
+		"wave": rng.randf_range(0.85, 1.2), "epoch": rng.randf_range(0.9, 1.15), "extra": FAVOURITES[rng.randi() % FAVOURITES.size()]}
+	# Nicht alle planen im selben Augenblick
+	for key in STAGGER:
+		state[key] = float(state.get(key, 2.0)) + rng.randf_range(0.0, float(STAGGER[key]))
+	# Der erste Angriff kommt nie frueher, als die Schwierigkeit erlaubt
+	if float(state.get("attack", 0.0)) >= 600.0:
+		state["attack"] = float(state["attack"]) * rng.randf_range(1.0, 1.3)
+
+
+func _trait(pid: int, key: String) -> float:
+	return float(world.ai_state.get(pid, {}).get("traits", {}).get(key, 1.0))
+
+
+func _pause(seconds: float) -> float:
+	"""Planungsabstand mit etwas Zufall, damit die Gegner nicht im Gleichschritt handeln."""
+	return seconds * world.rng.randf_range(0.85, 1.2)
+
+
+func _build_plan(pid: int) -> Array:
+	"""Bauplan mit eigener Reihenfolge: jedes Gebaeude rueckt um bis zu vier Plaetze.
+	Die Kaserne und die lebenswichtigen Werkstaetten bleiben vorn."""
+	var number := int(_trait(pid, "plan"))
+	if plans.has(number):
+		return plans[number]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = number
+	var order: Array = []
+	for index in BUILD_PLAN.size():
+		var place := index + rng.randf_range(-4.0, 4.0)
+		if index == 0:
+			place = -10.0
+		elif ESSENTIAL.has(BUILD_PLAN[index][0]):
+			# Ohne diese Werkstaetten stockt alles andere: nie nach hinten schieben
+			place = index - 2.0
+		order.append([place, BUILD_PLAN[index]])
+	order.sort_custom(func(a, b): return a[0] < b[0])
+	plans[number] = order.map(func(entry): return entry[1])
+	return plans[number]
 
 
 func _style(pid: int) -> Dictionary:
@@ -123,7 +247,7 @@ func _style(pid: int) -> Dictionary:
 
 
 func _survey(pid: int) -> Dictionary:
-	var own := {"centers": [], "citizens": [], "army": [], "buildings": [], "count": {}, "done": {}}
+	var own := {"centers": [], "citizens": [], "geologists": [], "army": [], "buildings": [], "count": {}, "done": {}}
 	for id in world.entities.keys():
 		var entity: Dictionary = world.entities[id]
 		if int(entity.get("owner", -1)) != pid:
@@ -138,6 +262,8 @@ func _survey(pid: int) -> Dictionary:
 				own["centers"].append(id)
 		elif String(entity.get("role", "")) == "citizen":
 			own["citizens"].append(id)
+		elif type_id == "geologist":
+			own["geologists"].append(id)
 		elif String(entity.get("role", "")) != "support":
 			own["army"].append(id)
 	return own
@@ -169,26 +295,58 @@ func _economy(pid: int, state: Dictionary, own: Dictionary, center: Vector3, lev
 			var resource := String(world.nodes[node_id].get("resource", "food"))
 			working[resource] = int(working.get(resource, 0)) + 1
 			gatherers[resource] = gatherers.get(resource, []) + [id]
+	_send_geologist(pid, state, own, center)
+	_free_workers(player, pid, own)
+	var blocked: Array = ORES.filter(func(ore): return _ore_place(pid, own, ore, center) == 0)
+	# Beim Sparen zaehlt nur, was fuer den Aufstieg noch fehlt
+	var goal: Dictionary = world._queue_cost("epoch", pid) if bool(state.get("saving", false)) else {}
+	if not goal.is_empty():
+		# Schmelze und Raffinerie brauchen Stein, auch waehrend gespart wird
+		goal["stone"] = 170
+	# Verarbeitung zuerst, wenn dort Platz und genug Ware da ist
+	var opening := _opening(player, own, blocked)
 	for id in idle:
-		var resource := _needed(player, working)
-		if _gather(id, resource, center):
+		var resource := _needed(player, working, blocked, goal)
+		if opening > 0 and _hire(pid, id, opening):
+			opening = _opening(player, own, blocked)
+			continue
+		if _gather(id, resource, center, own):
 			working[resource] = int(working.get(resource, 0)) + 1
+	# Niemand frei: einen Holzfaeller oder Sammler in den Betrieb schicken
+	if idle.is_empty() and opening > 0:
+		var spare := gatherers.keys().filter(func(key): return key not in WARES)
+		spare.sort_custom(func(a, b): return float(player.get(a, 0)) - float(goal.get(a, 0)) > float(player.get(b, 0)) - float(goal.get(b, 0)))
+		var donors: Array = gatherers[spare[0]] if not spare.is_empty() else []
+		if not donors.is_empty() and _hire(pid, donors[0], opening):
+			return
 	# Stark ungleiche Vorraete: nach und nach umschichten
-	var short := _needed(player, working)
+	var short := _needed(player, working, blocked, goal)
 	var rich := ""
 	for resource in gatherers.keys():
+		if resource in WARES + ["coal"] and float(player.get(resource, 0)) < 600.0:
+			continue
 		if resource != short and (rich == "" or float(player.get(resource, 0)) > float(player.get(rich, 0))):
 			rich = resource
-	if rich != "" and gatherers[rich].size() > 1 and float(player.get(rich, 0)) > float(player.get(short, 0)) * 2.0 + 300.0:
-		_gather(gatherers[rich][0], short, center)
+	var lacking := float(player.get(short, 0)) < float(goal.get(short, 0)) and float(player.get(rich, 0)) > float(goal.get(rich, 0)) + 250.0
+	if rich != "" and (lacking or gatherers[rich].size() > 1 and float(player.get(rich, 0)) > float(player.get(short, 0)) * 2.0 + 300.0):
+		_gather(gatherers[rich][0], short, center, own)
 
 
-func _needed(player: Dictionary, working: Dictionary) -> String:
+func _needed(player: Dictionary, working: Dictionary, blocked: Array = [], goal: Dictionary = {}) -> String:
 	var best := "food"
 	var best_score := INF
+	for resource in goal:
+		var share := (float(player.get(resource, 0)) + 60.0 * float(working.get(resource, 0))) / float(goal[resource])
+		if resource not in blocked and float(player.get(resource, 0)) < float(goal[resource]) and share < best_score:
+			best_score = share
+			best = resource
+	if best_score < INF:
+		return best
 	var epoch := int(player.get("epoch", 1))
 	var weights: Dictionary = MODERN_WEIGHTS if epoch >= 9 else MIDDLE_WEIGHTS if epoch >= 5 else RESOURCE_WEIGHTS
 	for resource in weights.keys():
+		if resource in blocked:
+			continue
 		var weight: float = weights[resource]
 		var score := (float(player.get(resource, 0)) + 150.0 * float(working.get(resource, 0))) / weight
 		if score < best_score:
@@ -197,14 +355,200 @@ func _needed(player: Dictionary, working: Dictionary) -> String:
 	return best
 
 
-func _gather(id: int, resource: String, center: Vector3) -> bool:
+func _planks_short(player: Dictionary) -> bool:
+	return int(player.get("epoch", 1)) <= 9 and float(player.get("planks", 0)) < 250.0 and float(player.get("wood", 0)) >= 100.0
+
+
+func _opening(player: Dictionary, own: Dictionary, blocked: Array) -> int:
+	"""Betrieb, der jetzt einen Arbeiter braucht, sonst 0."""
+	if _planks_short(player):
+		var saw := _workshop(own, "sawmill")
+		if saw > 0:
+			return saw
+	if int(player.get("epoch", 1)) < 5:
+		return 0
+	if float(player.get("metal", 0)) < METAL_GOAL and float(player.get("iron", 0)) >= 30.0 and float(player.get("coal", 0)) >= 15.0:
+		var smelter := _workshop(own, "smelter")
+		if smelter > 0:
+			return smelter
+	for extra in EXTRAS:
+		var shop := _workshop(own, extra[2])
+		if shop > 0 and float(player.get(extra[0], 0)) < float(extra[1]) and world.workshop_sys.staff(shop) == 0 and world.workshop_sys.busy(world.entities[shop], false):
+			return shop
+	if float(player.get("coal", 0)) < (150.0 if "coal" in blocked else 40.0) and float(player.get("wood", 0)) >= 150.0:
+		return _workshop(own, "charcoal_kiln")
+	return 0
+
+
+func _free_workers(player: Dictionary, pid: int, own: Dictionary) -> void:
+	"""Genug Waffen, Ziegel oder Treibstoff auf Lager: Arbeiter wieder freigeben."""
+	for id in own["citizens"]:
+		var node: Dictionary = world.nodes.get(int(world.entities[id].get("gather_node", 0)), {})
+		for extra in EXTRAS:
+			if String(node.get("workshop", "")) == extra[2] and float(player.get(extra[0], 0)) > float(extra[1]) * 2.0:
+				world._apply_stop(pid, [id])
+
+
+func _ore_place(pid: int, own: Dictionary, ore: String, center: Vector3) -> int:
+	"""Knoten, an dem jetzt jemand dieses Erz holen kann: Grube, Bergwerk oder offenes Vorkommen; sonst 0."""
+	for id in own["buildings"]:
+		var building: Dictionary = world.entities.get(id, {})
+		var type_id := String(building.get("type", ""))
+		if type_id not in ["pit", "mine"] or float(building.get("build_progress", 1.0)) < 1.0 or world.workshop_sys.free_places(id) <= 0:
+			continue
+		if world.workshop_sys.good_of(building) != ore:
+			# Ein leeres Bergwerk stellt sich auf das um, was fehlt
+			if type_id == "pit" or world.workshop_sys.staff(id) > 0:
+				continue
+			world.workshop_sys.change_ore(pid, id, ore)
+		return int(building.get("farm_node", 0))
+	var home: int = world.navigation.land_region(center)
+	var best := 0
+	var best_distance := 130.0
+	for id in _places(ore):
+		var node: Dictionary = world.nodes.get(id, {})
+		if String(node.get("kind", "")) != ore or node.has("farm") or float(node.get("amount", 0.0)) <= 0.0:
+			continue
+		var distance: float = center.distance_to(node["pos"])
+		if distance < best_distance and world.navigation.land_region(node["pos"]) == home:
+			best_distance = distance
+			best = id
+	return best
+
+
+func _open_sites(pid: int, ore: String) -> Array:
+	"""Gefundene, noch nicht bebaute Bodenschaetze dieser Art."""
+	return world.geology_sys.deposits.filter(func(deposit): return deposit["ore"] == ore and not deposit.get("sea", false) and float(deposit["amount"]) > 0.0 \
+		and world.geology_sys.known_to(pid, deposit) and not world.geology_sys._built_over(deposit["pos"]))
+
+
+func _diggings(own: Dictionary, ore: String) -> int:
+	var count := 0
+	for id in own["buildings"]:
+		var building: Dictionary = world.entities.get(id, {})
+		if String(building.get("type", "")) == "pit" and (String(building.get("ore", ore)) == ore):
+			count += 1
+	return count
+
+
+func _send_geologist(pid: int, state: Dictionary, own: Dictionary, center: Vector3) -> void:
+	"""Sucht Kreise ums Dorf ab, solange von einem Erz weder Grube noch freier Fund da ist."""
+	if ORES.all(func(ore): return _diggings(own, ore) > 0 or not _open_sites(pid, ore).is_empty()) and int(world.players[pid].get("epoch", 1)) < 6:
+		return
+	var total := 0
+	for ring in SEARCH_RINGS:
+		total += int(ring[1])
+	if int(state.get("geo_step", 0)) >= total:
+		return
+	if own["geologists"].is_empty():
+		if own["citizens"].size() < 6 or not world._has_pop_space(pid, 1):
+			return
+		for id in own["centers"]:
+			var building: Dictionary = world.entities[id]
+			if building.get("queue", []).is_empty() and float(building.get("build_progress", 1.0)) >= 1.0:
+				world._train(pid, id, "geologist")
+				return
+		return
+	var id: int = own["geologists"][0]
 	var entity: Dictionary = world.entities[id]
+	if String(entity.get("state", "idle")) != "idle" or not entity.has("surveyed") or entity["surveyed"].distance_to(entity["pos"]) > 4.0:
+		return
+	while int(state.get("geo_step", 0)) < total:
+		var step := int(state.get("geo_step", 0))
+		state["geo_step"] = step + 1
+		for ring in SEARCH_RINGS:
+			if step >= int(ring[1]):
+				step -= int(ring[1])
+				continue
+			var spot := center + Vector3.RIGHT.rotated(Vector3.UP, TAU * step / float(ring[1])) * float(ring[0])
+			spot.y = world._terrain_height(spot.x, spot.z)
+			if world.navigation.is_walkable(spot) and world.navigation.land_region(spot) == world.navigation.land_region(center):
+				world._apply_move(pid, [id], spot)
+				return
+			break
+
+
+func _open_pit(pid: int, state: Dictionary, own: Dictionary, center: Vector3) -> bool:
+	"""Gruben auf Funde setzen, wo Erz fehlt; am Gebirge ein Bergwerk."""
+	var player: Dictionary = world.players[pid]
+	var epoch := int(player.get("epoch", 1))
+	var ores: Array = ORES.filter(func(ore): return ore != "coal" or epoch >= 4)
+	ores.sort_custom(func(a, b): return float(player.get(a, 0)) < float(player.get(b, 0)))
+	if epoch >= 9 and int(own["count"].get("oil_pump", 0)) < 1:
+		for site in _open_sites(pid, "oil"):
+			if _build_near(pid, "oil_pump", site["pos"], 0.0, 7.0):
+				return true
+	for ore in ores:
+		if _diggings(own, ore) >= (1 if epoch < 6 else 2):
+			continue
+		var sites := _open_sites(pid, ore)
+		sites.sort_custom(func(a, b): return center.distance_to(a["pos"]) < center.distance_to(b["pos"]))
+		for site in sites.slice(0, 2):
+			if _build_near(pid, "pit", site["pos"], 0.0, 7.0):
+				return true
+	if epoch < 2 or own["count"].has("mine") or world.map_shape == null or world.map_shape.massifs.is_empty() or float(state.get("mine_later", 0.0)) > world.match_time:
+		return false
+	state["mine_later"] = world.match_time + 60.0
+	return _build_near(pid, "mine", center, 18.0, 85.0)
+
+
+func _build_near(pid: int, type_id: String, middle: Vector3, from: float, to: float) -> bool:
+	if not world._can_afford(pid, world._civ_cost(GameData.buildings[type_id].get("cost", {}), pid, type_id)):
+		return false
+	var spot_key := [pid, type_id, middle.snapped(Vector3.ONE)]
+	if world.match_time < float(no_room.get(spot_key, 0.0)):
+		return false
+	var home: int = world.navigation.land_region(middle)
+	var step := 1.6 if to < 20.0 else 4.0
+	var distance := from
+	while distance <= to:
+		var points := maxi(1, int(TAU * distance / (step * 1.5)))
+		for k in points:
+			var spot := middle + Vector3.RIGHT.rotated(Vector3.UP, TAU * k / points) * distance
+			# Die billigen Pruefungen zuerst
+			if world.navigation.land_region(spot) == home and _roomy(type_id, spot) and world._placement_problem(type_id, spot, 0.0, pid) == "":
+				return world._place_building(pid, type_id, spot)
+		distance += step
+	# Hier ist gerade kein Platz: erst nach einer Weile wieder suchen
+	no_room[spot_key] = world.match_time + 45.0
+	return false
+
+
+func _workshop(own: Dictionary, type_id: String) -> int:
+	"""Fertiger eigener Betrieb mit freiem Arbeitsplatz, sonst 0."""
+	for id in own["buildings"]:
+		var building: Dictionary = world.entities[id]
+		if String(building["type"]) == type_id and float(building.get("build_progress", 1.0)) >= 1.0 and world.workshop_sys.free_places(id) > 0:
+			return id
+	return 0
+
+
+func _hire(pid: int, id: int, building_id: int) -> bool:
+	var node_id := int(world.entities[building_id].get("farm_node", 0))
+	world._apply_gather(pid, [id], node_id)
+	return int(world.entities[id].get("gather_node", 0)) == node_id
+
+
+func _gather(id: int, resource: String, center: Vector3, own: Dictionary = {}) -> bool:
+	var entity: Dictionary = world.entities[id]
+	if resource in ORES and not own.is_empty():
+		var place := _ore_place(int(entity["owner"]), own, resource, center)
+		if place == 0:
+			return false
+		world._apply_gather(int(entity["owner"]), [id], place)
+		return int(entity.get("gather_node", 0)) == place
+	if resource == "wood":
+		var pid := int(entity["owner"])
+		for other in world.entities.keys():
+			var camp: Dictionary = world.entities[other]
+			if String(camp["type"]) == "lumber_camp" and int(camp["owner"]) == pid and world.workshop_sys.free_places(other) > 0 and world.workshop_sys.tree_for(camp, entity["pos"]) >= 0:
+				return _hire(pid, id, other)
 	var best := -1
 	var best_distance := INF
 	var home: int = world.navigation.land_region(center)
-	for node_id in world.nodes.keys():
-		var node: Dictionary = world.nodes[node_id]
-		if String(node.get("kind", "")) == "fish" or String(node.get("resource", "")) != resource or float(node.get("amount", 0.0)) <= 0.0:
+	for node_id in _places(resource):
+		var node: Dictionary = world.nodes.get(node_id, {})
+		if node.is_empty() or node.has("workshop") or String(node.get("kind", "")) == "fish" or String(node.get("resource", "")) != resource or float(node.get("amount", 0.0)) <= 0.0:
 			continue
 		if world.navigation.land_region(node["pos"]) != home:
 			continue
@@ -250,19 +594,45 @@ func _construct(pid: int, own: Dictionary, center: Vector3, saving: bool) -> voi
 	if int(player.get("pop_cap", 0)) - int(player.get("pop", 0)) <= spare and int(player.get("pop_cap", 0)) < 190 and houses < 24:
 		_try_build(pid, "house", center)
 		return
-	# Beim Sparen auf den Aufstieg nur noch Haeuser
+	# Ohne Erz geht der Aufstieg nicht: Gruben auch beim Sparen
+	if own["count"].has("barracks") and _open_pit(pid, world.ai_state[pid], own, center):
+		return
+	# Ohne Bretter, Metall und Treibstoff steht spaeter alles still: Diese Betriebe auch beim Sparen bauen
+	if own["count"].has("barracks") and own["citizens"].size() >= 8:
+		for type_id in ESSENTIAL:
+			if epoch >= int(ESSENTIAL[type_id]) and not own["count"].has(type_id) and _available(type_id, epoch) and _try_build(pid, type_id, center):
+				return
+	# Beim Sparen auf den Aufstieg sonst nur noch Haeuser
 	if saving and own["count"].has("barracks"):
 		return
 	if _upgrade_center(pid, own):
 		return
-	for plan in BUILD_PLAN:
+	if epoch >= 2 and own["citizens"].size() >= 10 and _far_store(pid, own):
+		return
+	var favourite := String(world.ai_state.get(pid, {}).get("traits", {}).get("extra", ""))
+	for plan in _build_plan(pid):
 		var type_id := String(plan[0])
 		if not _available(type_id, epoch) or own["citizens"].size() < int(plan[2]):
 			continue
-		if int(own["count"].get(type_id, 0)) >= int(plan[1]) + int(_style(pid)["extra"].get(type_id, 0)):
+		if int(own["count"].get(type_id, 0)) >= int(plan[1]) + int(_style(pid)["extra"].get(type_id, 0)) + (1 if type_id == favourite else 0):
 			continue
+		world.model_preload.wish_building(type_id, pid)
 		if _try_build(pid, type_id, center):
 			return
+
+
+func _far_store(pid: int, own: Dictionary) -> bool:
+	"""Lagerhaus dorthin, wo Sammler weit laufen muessen; hoechstens zwei."""
+	if int(own["count"].get("warehouse", 0)) >= 2:
+		return false
+	for id in own["citizens"]:
+		var node: Dictionary = world.nodes.get(int(world.entities[id].get("gather_node", 0)), {})
+		if node.is_empty() or node.has("workshop") or node.has("farm") or String(node.get("kind", "")) == "fish":
+			continue
+		var near: Vector3 = world.economy_sys._nearest_dropoff(pid, node["pos"], String(node.get("resource", "")))
+		if near.distance_to(node["pos"]) > 30.0:
+			return _build_near(pid, "warehouse", node["pos"], 6.0, 12.0)
+	return false
 
 
 func _upgrade_center(pid: int, own: Dictionary) -> bool:
@@ -308,6 +678,9 @@ func _try_build(pid: int, type_id: String, center: Vector3) -> bool:
 		return false
 	if not world._can_afford(pid, world._civ_cost(GameData.buildings[type_id].get("cost", {}), pid, type_id)):
 		return false
+	# Die Huette gehoert an den Waldrand
+	if type_id == "lumber_camp":
+		center = _woods(center)
 	for attempt in range(60):
 		var angle: float = world.rng.randf_range(0.0, TAU)
 		var distance: float = world.rng.randf_range(11.0, 28.0 + attempt * 0.6)
@@ -318,6 +691,21 @@ func _try_build(pid: int, type_id: String, center: Vector3) -> bool:
 		if world._placement_problem(type_id, position) == "" and _roomy(type_id, position):
 			return world._place_building(pid, type_id, position)
 	return false
+
+
+func _woods(center: Vector3) -> Vector3:
+	"""Waldstueck mit den meisten Baeumen nahe am Dorf."""
+	var best := center
+	var most := 3
+	for step in 24:
+		var spot := center + Vector3.RIGHT.rotated(Vector3.UP, TAU * step / 12.0) * (24.0 if step < 12 else 38.0)
+		if world.navigation.land_region(spot) != world.navigation.land_region(center):
+			continue
+		var trees: int = world._nodes_near(spot.x, spot.z, 14.0).filter(func(n): return String(world.nodes[n].get("kind", "")) == "wood" and not world.nodes[n].has("farm")).size()
+		if trees > most:
+			most = trees
+			best = spot
+	return best
 
 
 func _try_dock(pid: int, center: Vector3) -> bool:
@@ -361,7 +749,7 @@ func _advance(pid: int, state: Dictionary, own: Dictionary, pace: Dictionary) ->
 		state["age"] = 0.0
 	state["epoch_seen"] = epoch
 	# Fuer den Aufstieg sparen, sobald die Zeit reif ist
-	state["saving"] = epoch < world._max_epoch() and float(state["age"]) >= float(pace["epoch"]) * float(_style(pid)["epoch"]) and own["citizens"].size() >= 8
+	state["saving"] = epoch < world._max_epoch() and float(state["age"]) >= float(pace["epoch"]) * float(_style(pid)["epoch"]) * _trait(pid, "epoch") and own["citizens"].size() >= 8
 	if bool(state["saving"]) and world._can_afford(pid, world._queue_cost("epoch", pid)):
 		for id in own["centers"]:
 			if world._advance_epoch(pid, id):
@@ -389,7 +777,7 @@ func _train_army(pid: int, state: Dictionary, own: Dictionary, pace: Dictionary)
 			# Atombomber baut der Rechner nicht
 			return float(GameData.units[unit].get("attack", 0.0)) < 2000.0)
 		if not candidates.is_empty():
-			world._train(pid, id, _counter_pick(candidates, foes))
+			world._train(pid, id, _counter_pick(candidates, foes, state.get("traits", {}).get("arms", {})))
 	_train_drones(pid, own, foes)
 	_train_navy(pid, state, own, foes, epoch)
 
@@ -451,7 +839,7 @@ func _train_navy(pid: int, state: Dictionary, own: Dictionary, foes: Dictionary,
 				return false
 			return float(def.get("attack", 0.0)) > 0.0 and float(def.get("attack", 0.0)) < 2000.0)
 		if not candidates.is_empty():
-			world._train(pid, id, _counter_pick(candidates, foes))
+			world._train(pid, id, _counter_pick(candidates, foes, state.get("traits", {}).get("arms", {})))
 			return
 
 
@@ -476,11 +864,18 @@ func _enemy_mix(pid: int) -> Dictionary:
 	return {"roles": roles, "weapons": weapons, "total": total}
 
 
-func _counter_pick(candidates: Array, foes: Dictionary) -> String:
+func _counter_pick(candidates: Array, foes: Dictionary, arms: Dictionary = {}) -> String:
 	"""Bevorzugt Einheiten, die gut gegen die gegnerische Armee sind und wenig von ihr einstecken.
 	Gewuerfelt wird trotzdem, damit eine gemischte Truppe entsteht."""
 	if int(foes["total"]) < 4:
-		return String(candidates[world.rng.randi() % candidates.size()])
+		# Noch kaum Gegner bekannt: nach eigener Vorliebe wuerfeln
+		var weights: Array = candidates.map(func(unit): return float(arms.get(String(GameData.units[unit].get("role", "")), 1.0)))
+		var pick: float = world.rng.randf() * weights.reduce(func(a, b): return a + b, 0.0)
+		for i in candidates.size():
+			pick -= float(weights[i])
+			if pick <= 0.0:
+				return String(candidates[i])
+		return String(candidates[-1])
 	var role_total := 0.0
 	for count in foes["roles"].values():
 		role_total += float(count)
@@ -498,7 +893,7 @@ func _counter_pick(candidates: Array, foes: Dictionary) -> String:
 		for enemy_weapon in foes["weapons"].keys():
 			danger += float(foes["weapons"][enemy_weapon]) * world._damage_multiplier(enemy_weapon, own_role)
 		danger /= float(foes["total"])
-		var score := pow(offence / (0.5 + danger), 2.0)
+		var score := pow(offence / (0.5 + danger), 2.0) * float(arms.get(own_role, 1.0))
 		scores.append(score)
 		sum += score
 	var roll: float = world.rng.randf() * sum
@@ -539,13 +934,11 @@ func _threat(pid: int, center: Vector3, radius: float) -> int:
 	for id in world.entities.keys():
 		var entity: Dictionary = world.entities[id]
 		var owner := int(entity.get("owner", -1))
-		if not world._is_enemy(pid, owner) or String(entity.get("kind", "")) != "unit":
-			continue
-		# Getauchte U-Boote ohne eigenes oder verbuendetes Sonar sind unsichtbar
-		if world._is_hidden_from(pid, entity):
+		if owner == pid or String(entity.get("kind", "")) != "unit" or not world._is_enemy(pid, owner):
 			continue
 		var distance: float = center.distance_to(entity["pos"])
-		if distance < best_distance:
+		# Getauchte U-Boote ohne eigenes oder verbuendetes Sonar sind unsichtbar
+		if distance < best_distance and not world._is_hidden_from(pid, entity):
 			best_distance = distance
 			best = id
 	return best
@@ -629,7 +1022,7 @@ func _attack(pid: int, state: Dictionary, own: Dictionary, level: Dictionary) ->
 		return
 	# Die ersten Wellen sind klein und wachsen dann
 	var size := mini(int(level["wave"]), int(level["open"]) + int(level["grow"]) * int(state.get("wave", 0)))
-	size = maxi(2, int(round(float(size) * float(style["wave"]))))
+	size = maxi(2, int(round(float(size) * float(style["wave"]) * _trait(pid, "wave"))))
 	# Vorsichtige Spielweisen lassen einen Teil der Armee daheim
 	size = mini(size, own["army"].size() - int(float(own["army"].size()) * float(style["keep"])))
 	var target := _pick_target(pid, state, own, size)

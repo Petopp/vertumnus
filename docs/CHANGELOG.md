@@ -1,5 +1,68 @@
 # Änderungsprotokoll
 
+## Flüssigeres Spiel und eigenwillige Gegner (29.12.2026, nach Version 0.5)
+
+- Bäume und Sträucher werfen ihren Schatten als einfachen Umriss. Das entlastet die Grafik deutlich.
+- Weniger Ruckler: Minikarte, Sicht, Baustellen, Wegsuche und Planung der Computergegner rechnen sparsamer und verteilen ihre Arbeit auf mehrere Bilder.
+- Der Ladebildschirm lädt die Modelle der aktuellen und der nächsten Epoche vorab, spätere Epochen folgen im Hintergrund. Das Laden dauert etwas länger, dafür stockt das Spiel seltener, wenn eine Einheit oder ein Gebäude zum ersten Mal erscheint.
+- Nach einem Epochenaufstieg wechseln die Gebäude nach und nach ihr Aussehen statt alle auf einmal.
+- Computergegner haben eigene Vorlieben: Reihenfolge der Gebäude, Lieblingsgebäude, Truppen sowie Zeitpunkt und Größe der Angriffe unterscheiden sich von Partie zu Partie.
+
+## Fehlerbehebungen und Symbole (29.12.2026, nach Version 0.5)
+
+- Neue, deutlich besser erkennbare Symbole für Bretter, Kohle, Metall, Waffen, Ziegel, Öl und Treibstoff. Alle Warensymbole in der Leiste sind etwas größer.
+- Behoben: Bürger blieben manchmal vor einem neuen Hafen stehen und bauten ihn nicht.
+- Behoben: Computergegner bauten beim Sparen auf die nächste Epoche kein Sägewerk und blieben ohne Bretter.
+- Mehrspieler: Kommt ein Spieler nach einem Abbruch zurück, steht die Partie für alle still, bis er fertig geladen hat. Alle sehen, auf wen gewartet wird; der Gastgeber kann auch ohne Warten weiterspielen.
+
+## Lagerhaus und Fahrwege (29.12.2026, nach Version 0.5)
+
+- Neu ab Epoche 2: Lagerhaus. Bürger liefern dort alles ab, was sie sammeln; Karren und Lastwagen fahren zum nächsten Lagerhaus oder Zentrum.
+- Karren und Lastwagen halten vor den Gebäuden, laden dort auf und ab und fahren um alles herum.
+- Computergegner bauen Lagerhäuser bei weit entfernten Vorkommen und kommen beim Start in späten Epochen besser voran.
+
+## Waffen, Ziegel und Treibstoff (29.12.2026, nach Version 0.5)
+
+- Neu ab Epoche 5: Waffenschmiede. Zwei Bürger machen aus Metall und Kohle Waffen. Neue Soldaten und Reiter nehmen je 10 davon von selbst mit: +15 % Angriff, +10 % Leben.
+- Neu ab Epoche 3: Ziegelei. Zwei Bürger graben Lehm und brennen ihn mit Kohle zu Ziegeln. Neue Gebäude und Mauern verbrauchen sie von selbst: +25 % Leben.
+- Beides ist ein Vorteil, keine Pflicht: Ohne Waffen und Ziegel wird ganz normal ausgebildet und gebaut.
+- Neu ab Epoche 9: Öl und Treibstoff. Die Ölpumpe fördert, wo der Geologe Öl gefunden hat; die Raffinerie macht daraus Treibstoff, ohne Öl ersatzweise aus Kohle.
+- Neu ab Epoche 10: Öl aus dem Meer. Das Suchschiff findet es, die Bohrinsel fördert es ohne Arbeiter, Öltanker bringen es selbstständig in den Hafen. Ohne Tanker kommt nichts an Land.
+- Flugzeuge, Panzer und Schiffe mit Motor kosten ab Epoche 10 Treibstoff statt eines Teils des Metalls. Ausgenommen sind Drohnen, Atomschiffe, Fischerboote, Suchschiff und Öltanker.
+- Die Leiste oben zeigt eine Ware erst, wenn ihre Epoche erreicht ist. Reicht der Platz nicht, stehen dort nur Symbol und Zahl.
+
+## Bergbau, Kohle und Metall (29.12.2026, nach Version 0.5)
+
+- Gold, Eisen und Kohle liegen offen nur noch am Bergfuß. Auf allen Karten gibt es dazu Bodenschätze, die zuerst gefunden werden müssen.
+- Neue Einheit „Geologe“: untersucht den Boden, sucht auf Wunsch selbstständig weiter und steckt Schilder mit Art und Menge.
+- Neu: die Grube fördert Bodenschätze (überall baubar, ohne Fund kommt nichts), das Bergwerk am Bergfuß Gold, Eisen, Kohle oder Stein.
+- Neu: Köhlerei macht Kohle aus Holz, Schmelze ab Epoche 5 Metall aus Eisen und Kohle. Einheiten kosten ab dann Metall statt Eisen.
+- Man sieht in jedem Betrieb die Bürger arbeiten, dazu Rauch, Glut, Funken und bewegte Teile.
+- Ein Klick auf den Betrieb zeigt, wie viele Arbeiter da sind und wie viele fehlen; beim Bauen zeigt der Hinweis, wie viele gebraucht werden.
+- Computergegner suchen, fördern und schmelzen selbst.
+
+## Berge (29.12.2026, nach Version 0.5)
+
+- Neuer Kartentyp „Gebirge“: hohe Bergzüge zwischen den Spielern, durch die nur Pässe führen.
+- Einzelne Berge auch auf „Kontinental“ und „Hochland“, für alle Spieler gleich weit entfernt.
+- Fels und Schnee am Berg. Niemand läuft hinauf, dort wird nicht gebaut; ein Klick auf den Berg führt an seinen Fuß.
+- Offene Vorkommen von Gold und Eisen liegen am Bergfuß.
+- Flugzeuge, Hubschrauber und Drohnen steigen über Berge, die Kamera weicht ihnen aus.
+- Berge geben Deckung: Bodentruppen, Schiffe und Türme sehen und schießen nicht hindurch. Wer ein Ziel hinter einem Berg angreift, geht herum. Flugzeuge sehen darüber hinweg.
+- Einheiten bleiben nicht mehr an Felsecken hängen.
+- Einheiten und Gebäude hinter einem Berg scheinen als Umriss in Spielerfarbe durch.
+- Berge sind auf der Übersichtskarte und in der Kartenvorschau zu sehen. Gespeicherte Partien behalten ihre bisherige Karte.
+
+## Warenkette Holz (29.12.2026, nach Version 0.5)
+
+- Neue Ware „Bretter“. Von Epoche 3 bis 9 ersetzen sie bei größeren Gebäuden, Schiffen und Belagerungswaffen die Hälfte des Holzes.
+- Neu ab Epoche 2: Holzfällerhütte. Bis zu drei Bürger fällen Bäume im Umkreis, liefern dort ab und pflanzen nach (abschaltbar).
+- Neu ab Epoche 3: Sägewerk. Bis zu zwei Bürger machen aus Holz Bretter. Es lässt sich anhalten und lässt immer etwas Holz im Vorrat.
+- Träger mit Korb, Handkarren oder Lastwagen bringen die Waren sichtbar zum Zentrum.
+- Computergegner bauen und besetzen beide Betriebe.
+- Hinweise erscheinen sofort, sobald die Maus auf einem Symbol steht.
+- Mitspieler brauchen dieselbe Fassung; mit Version 0.5 lässt sich nicht zusammen spielen.
+
 ## Rückmeldungen aus dem Spiel (28.12.2026, für Version 0.5)
 
 - Schiffe folgen Befehlen zuverlässig: Ziele in einem anderen Gewässer enden an der nächsten erreichbaren Stelle, Klicks neben Bäumen oder Fischen gehen nicht mehr verloren.

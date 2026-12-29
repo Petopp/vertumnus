@@ -369,10 +369,10 @@ func _check_resources(world: Node) -> void:
 				count[String(node["kind"])] = int(count.get(String(node["kind"]), 0)) + 1
 		lines.append(str(count))
 		woods.append(int(count.get("wood", 0)))
-		if int(count.get("gold", 0)) < 2 or int(count.get("stone", 0)) < 2 or int(count.get("iron", 0)) < 2 \
+		if int(count.get("stone", 0)) < 2 \
 				or int(count.get("food", 0)) < 5 or int(count.get("wood", 0)) < 12:
 			fair = false
-	_check("jeder Start: Gold, Stein, Eisen je >= 2, Nahrung >= 5, Holz >= 12", fair, " | ".join(lines))
+	_check("jeder Start: Stein >= 2, Nahrung >= 5, Holz >= 12", fair, " | ".join(lines))
 
 
 func _signature(world: Node) -> void:
@@ -701,6 +701,14 @@ func _host_wieder() -> void:
 	# [47] Wiedereinstieg mit der Kennung
 	var back := await _until(func(): return not bool(world.players[guest].get("dropped", false)), 150.0)
 	_check("[47] Mitspieler wieder im Spiel", back)
+	if case_name != "wiederende":
+		# Waehrend er laedt, steht die Partie; danach laeuft sie von selbst weiter
+		_check("[47] Partie steht, solange er laedt", world.net_paused and world.takeover.loading.has(guest))
+		var stopped := float(world.match_time)
+		var loaded := await _until(func(): return not world.takeover.loading.has(guest), 90.0)
+		_check("[47] Fertigmeldung kommt an, die Spielzeit stand so lange still", loaded and float(world.match_time) - stopped < 0.5, float(world.match_time) - stopped)
+		await _wait(1.0)
+		_check("[47] danach geht es von selbst weiter", not world.net_paused and float(world.match_time) > stopped)
 	_check("[47] Computersteuerung beendet", not bool(world.players[guest].get("ai", false)) and not world.players[guest].has("ai_temp"))
 	_check("[47] Wiedereinsteiger hat seine alte Spielernummer", Net.aliases.values().has(guest), Net.aliases)
 	if case_name == "wiederende":
@@ -1273,8 +1281,13 @@ func _host_pause() -> void:
 	await _shot("pause")
 	var back := await _until(func(): return not bool(world.players[leaver].get("dropped", false)), 150.0)
 	_check("[026] Wiedereinstieg waehrend der Pause (Netz arbeitet weiter)", back)
-	await _wait(1.0)
-	_check("[026] Pause endet, wenn alle zurueck sind", not world.net_paused)
+	_check("[026] Pause bleibt, bis der Rueckkehrer geladen hat", world.net_paused and world.takeover.loading.has(leaver))
+	var clock_before := float(world.match_time)
+	var resumed := await _until(func():
+		if world.net_paused and float(world.match_time) == clock_before:
+			return false
+		return true, 90.0)
+	_check("[026] Pause endet, wenn alle zurueck sind", resumed and not world.net_paused and world.takeover.loading.is_empty())
 	var moving := _frozen(world)
 	await _wait(5.0)
 	_check("[026] Spiel laeuft danach weiter", _frozen(world)["pos"] != moving["pos"])
@@ -1329,6 +1342,10 @@ func _last_count() -> int:
 	return int(case_name.trim_prefix("last")) if case_name.trim_prefix("last").is_valid_int() else 250
 
 
+# Beide Fenster laufen aus derselben Testkopie: so meldet der Mitspieler dem Gastgeber, dass er fertig ist
+const LAST_READY := "res://last_mitspieler_fertig.txt"
+
+
 func _host_last() -> void:
 	var lobby := await _setup_menu()
 	if not await _open_and_fill(lobby):
@@ -1374,6 +1391,8 @@ func _host_last() -> void:
 	print("T MESSUNG Objekte=%d Knoten=%d Speicher=%.0f MB" % [world.entities.size(), Performance.get_monitor(Performance.OBJECT_NODE_COUNT), Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0])
 	await _shot("schlacht")
 	_check("[%s] Mitspielernummer bekannt" % case_name, guest != 0, guest)
+	if FileAccess.file_exists(LAST_READY):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(LAST_READY))
 	var dropped := await _until(func(): return bool(world.players.get(guest, {}).get("dropped", false)), 120.0)
 	_check("[%s] Abbruch in der Massenschlacht erkannt" % case_name, dropped)
 	var taken := await _until(func(): return bool(world.players[guest].get("ai", false)), 10.0)
@@ -1383,7 +1402,10 @@ func _host_last() -> void:
 	_frames_start()
 	var back := await _until(func(): return not bool(world.players[guest].get("dropped", false)), 150.0)
 	_check("[%s] Wiedereinstieg in die grosse Partie" % case_name, back)
-	await _wait(6.0)
+	# Erst neu laden, wenn der Mitspieler seinen ersten Befehl geprueft hat: auf langsamen Rechnern
+	# lief der Befehl sonst in die schon angehaltene Partie
+	await _until(func(): return FileAccess.file_exists(LAST_READY), 60.0)
+	await _wait(1.0)
 	_frames_report("waehrend Wiedereinstieg und danach")
 	print("T SYNCZAHL host %d" % world.entities.size())
 	# Speichern und wieder laden (alle Teilnehmer). Version 0.2: Simulation anhalten, Stand merken und nach
@@ -1479,6 +1501,7 @@ func _client_last() -> void:
 	if not again:
 		return
 	world = _world()
+	var old_world_id := world.get_instance_id()
 	var full := await _until(func(): return _world() != null and int(_world().full_state_msec) > asked, 60.0)
 	var full_s := float(int(_world().full_state_msec) - asked) / 1000.0 if full else -1.0
 	_check("[%s] vollstaendiger Zustand nach Wiedereinstieg uebernommen" % case_name, full, snappedf(full_s, 0.01))
@@ -1495,12 +1518,16 @@ func _client_last() -> void:
 		var cmd_s := float(Time.get_ticks_msec() - asked) / 1000.0
 		_check("[%s] erster Befehl nach Wiedereinstieg wirkt beim Gastgeber" % case_name, effective, snappedf(cmd_s, 0.01))
 		print("T MESSUNG Wiedereinstieg bis erster Befehl wirkt (Rueckmeldung ueber Momentaufnahme) %.2f s" % cmd_s)
-	_check("[%s] alte Spielernummer" % case_name, int(world.local_id) == me)
-	var ids: Array = world.entities.keys()
-	print("T SYNCZAHL gast %d" % ids.size())
-	_check("[%s] keine doppelten Objekte" % case_name, ids.size() == world.entity_visuals.size() or absi(ids.size() - world.entity_visuals.size()) <= 3, [ids.size(), world.entity_visuals.size()])
 	# Der Gastgeber laedt kurz danach neu; die alte Welt kann dabei schon freigegeben sein
-	var old_world_id := world.get_instance_id()
+	var current: Node = world if is_instance_valid(world) else _world()
+	if current != null:
+		_check("[%s] alte Spielernummer" % case_name, int(current.local_id) == me)
+		var ids: Array = current.entities.keys()
+		print("T SYNCZAHL gast %d" % ids.size())
+		_check("[%s] keine doppelten Objekte" % case_name, ids.size() == current.entity_visuals.size() or absi(ids.size() - current.entity_visuals.size()) <= 3, [ids.size(), current.entity_visuals.size()])
+	var ready_mark := FileAccess.open(LAST_READY, FileAccess.WRITE)
+	ready_mark.store_line("fertig")
+	ready_mark.close()
 	var reloaded := await _until(func(): return _world() != null and _world().get_instance_id() != old_world_id and _world().setup_done, 120.0)
 	_check("[%s] Laden kommt beim Mitspieler an" % case_name, reloaded)
 	if reloaded:
@@ -1537,8 +1564,37 @@ func _lang_sample(world: Node, minute: float, fps: Array) -> Dictionary:
 		"speicher_mb": snappedf(Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0, 0.1),
 		"fps_median": sorted[sorted.size() / 2] if not sorted.is_empty() else 0.0, "fps_min": sorted[0] if not sorted.is_empty() else 0.0,
 		"generation": int(world.snap_gen) if Net.is_host else int(world.snap_seen_gen)}
+	# Wird die Berechnung, die Grafik oder der Rechner selbst langsamer?
+	var times := lang_times.duplicate()
+	times.sort()
+	lang_times.clear()
+	var states := {}
+	for entity in world.entities.values():
+		if entity.get("kind", "") == "unit":
+			states[entity.get("state", "")] = int(states.get(entity.get("state", ""), 0)) + 1
+	values.merge({"rechnen_ms": snappedf(times[times.size() / 2], 0.01) if not times.is_empty() else 0.0,
+		"probe_ms": _speed_probe(), "zeichenaufrufe": int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),
+		"dreiecke": int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)),
+		"bildspeicher_mb": snappedf(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0, 0.1),
+		"epochen": world.players.values().map(func(p): return int(p.get("epoch", 1))), "zustaende": states,
+		"traeger": world.carrier_view.carriers.size(), "zoom": snappedf(world.camera_rig.position.y, 0.1)})
 	print("T MESS lang30 ", role, " ", JSON.stringify(values))
 	return values
+
+
+var lang_times: Array = []
+
+
+func _speed_probe() -> float:
+	"""Immer dieselbe Rechenaufgabe: dauert sie laenger, ist der Rechner langsamer geworden, nicht das Spiel."""
+	var best := INF
+	for turn in 3:
+		var began := Time.get_ticks_usec()
+		var sum := 0.0
+		for i in 60000:
+			sum += sqrt(float(i)) * 0.5
+		best = minf(best, (Time.get_ticks_usec() - began) / 1000.0)
+	return snappedf(best, 0.01)
 
 
 func _lang_run(world: Node) -> Array:
@@ -1562,6 +1618,7 @@ func _lang_run(world: Node) -> Array:
 				print("T Partie entschieden bei %.1f min" % minute)
 			break
 		fps.append(Engine.get_frames_per_second())
+		lang_times.append(Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0)
 		await _wait(1.0)
 	return samples
 

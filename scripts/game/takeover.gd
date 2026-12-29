@@ -7,11 +7,14 @@ extends RefCounted
 ##   host    Gastgeber entscheidet                  pause  Partie wird angehalten, Gastgeber entscheidet
 ## Der Gastgeber bekommt immer ein kleines Fenster: KI jetzt, Pause/Weiter, Sicherung speichern.
 ## Kommt der Spieler mit seiner Wiedereinstiegskennung zurueck (network_manager.gd), endet die Computersteuerung.
+## Solange er laedt, steht die Partie fuer alle still; erst seine Fertigmeldung (ready) laesst sie weiterlaufen.
 
 const WAIT := 60.0
 
 var world: Node
 var waiting := {}      # pid -> verbleibende Sekunden bis zur KI-Uebernahme
+var loading := {}      # pid -> true: wieder verbunden, laedt aber noch
+var own_pause := false # Die Pause gibt es nur wegen des Ladens
 var panel: CanvasLayer
 
 
@@ -23,6 +26,7 @@ func dropped(pid: int) -> void:
 	if not world.players.has(pid) or bool(world.players[pid].get("ai", false)) and not bool(world.players[pid].get("ai_temp", false)):
 		return
 	world.players[pid]["dropped"] = true
+	var was_loading := loading.erase(pid)
 	var name := String(world.players[pid].get("name", "?"))
 	if bool(world.players[pid].get("out", false)):
 		# Ausgeschiedener Zuschauer: nichts zu uebernehmen, keine Pause, kein Entscheidungsfenster
@@ -36,8 +40,12 @@ func dropped(pid: int) -> void:
 			waiting[pid] = WAIT
 			world._broadcast_notice(Loc.t("%s hat die Verbindung verloren. Der Computer übernimmt in 60 Sekunden.") % name)
 		"pause":
+			own_pause = false
 			world._set_net_pause(true, Loc.t("Partie angehalten: %s hat die Verbindung verloren.") % name)
 	_show_panel(pid)
+	if was_loading:
+		# Beim Laden erneut getrennt: nicht weiter auf ihn warten
+		_go_on()
 
 
 func rejoined(pid: int) -> void:
@@ -49,13 +57,47 @@ func rejoined(pid: int) -> void:
 	if bool(player.get("ai_temp", false)):
 		player["ai"] = false
 		player.erase("ai_temp")
-	if bool(player.get("out", false)):
-		world._broadcast_notice(Loc.t("%s schaut wieder zu.") % String(player.get("name", "?")))
-	else:
-		world._broadcast_notice(Loc.t("%s ist wieder im Spiel.") % String(player.get("name", "?")))
-	if world.net_paused and not _anyone_away():
-		world._set_net_pause(false, "")
 	_close_panel()
+	if bool(player.get("out", false)) or world.game_over:
+		world._broadcast_notice(Loc.t("%s schaut wieder zu.") % String(player.get("name", "?")))
+		_go_on()
+		return
+	loading[pid] = true
+	if not world.net_paused:
+		own_pause = true
+	world._set_net_pause(true, _loading_text(pid))
+	_show_panel(pid)
+
+
+func ready(pid: int) -> void:
+	"""Der Rueckkehrer hat den ganzen Stand uebernommen und sieht das Spiel."""
+	if not loading.erase(pid):
+		return
+	world._broadcast_notice(Loc.t("%s ist wieder im Spiel.") % String(world.players.get(pid, {}).get("name", "?")))
+	_close_panel()
+	_go_on()
+
+
+func _go_on() -> void:
+	"""Weiterspielen, sobald niemand mehr laedt und keine andere Pause gilt."""
+	if not world.net_paused:
+		own_pause = false
+		return
+	if not loading.is_empty():
+		world._set_net_pause(true, _loading_text(loading.keys()[0]))
+	elif own_pause or not _anyone_away():
+		own_pause = false
+		world._set_net_pause(false, "")
+	else:
+		for pid in world.players:
+			if bool(world.players[pid].get("dropped", false)) and not bool(world.players[pid].get("out", false)):
+				world._set_net_pause(true, Loc.t("Partie angehalten: %s hat die Verbindung verloren.") % String(world.players[pid].get("name", "?")))
+				_show_panel(int(pid))
+				return
+
+
+func _loading_text(pid: int) -> String:
+	return Loc.t("Partie angehalten: %s ist zurück und lädt noch.") % String(world.players.get(pid, {}).get("name", "?"))
 
 
 func take(pid: int) -> void:
@@ -102,9 +144,19 @@ func _show_panel(pid: int) -> void:
 	column.add_theme_constant_override("separation", 6)
 	margin.add_child(column)
 	var label := Label.new()
-	label.text = Loc.t("%s hat die Verbindung verloren.") % String(world.players.get(pid, {}).get("name", "?"))
+	label.text = _loading_text(pid) if loading.has(pid) else Loc.t("%s hat die Verbindung verloren.") % String(world.players.get(pid, {}).get("name", "?"))
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(label)
+	if loading.has(pid):
+		# Haengt das Laden, kann der Gastgeber ohne ihn weiterspielen
+		var skip := Button.new()
+		skip.text = Loc.t("Ohne Warten weiterspielen")
+		skip.pressed.connect(func():
+			loading.clear()
+			_close_panel()
+			_go_on())
+		column.add_child(skip)
+		return
 	var hint := Label.new()
 	hint.text = Loc.t("Volk, Einheiten und Team bleiben erhalten. Mit seiner Kennung kann der Spieler wieder beitreten.")
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -118,7 +170,9 @@ func _show_panel(pid: int) -> void:
 	row.add_child(ai)
 	var hold := Button.new()
 	hold.text = Loc.t("Pause / Weiter")
-	hold.pressed.connect(func(): world._set_net_pause(not world.net_paused, Loc.t("Partie vom Gastgeber angehalten.")))
+	hold.pressed.connect(func():
+		own_pause = false
+		world._set_net_pause(not world.net_paused, Loc.t("Partie vom Gastgeber angehalten.")))
 	row.add_child(hold)
 	var save := Button.new()
 	save.text = Loc.t("Sicherung speichern")

@@ -202,7 +202,7 @@ func _run() -> void:
 		return
 	for pid in world.players:
 		world.players[pid]["ai"] = false
-		for key in ["food", "wood", "gold", "stone", "iron"]:
+		for key in ["food", "wood", "planks", "gold", "stone", "iron", "coal", "metal", "weapons", "bricks", "oil", "fuel"]:
 			world.players[pid][key] = 50000
 	await _wait(1.0)
 	_populate(250)

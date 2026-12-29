@@ -34,6 +34,7 @@ static func collect(world: Node) -> Dictionary:
 		"pending_hits": world.pending_hits.duplicate(true),
 		"nodes": world.nodes.duplicate(true),
 		"removed_nodes": world.removed_nodes.duplicate(true),
+		"deposits": world.geology_sys.deposits.duplicate(true),
 		"next_entity_id": world.next_entity_id,
 		"next_node_id": world.next_node_id,
 		"ai_state": world.ai_state.duplicate(true),
@@ -482,6 +483,9 @@ static func apply(world: Node, data: Dictionary) -> void:
 	world.fish_ids.clear()
 	world.nodes = (data["nodes"] as Dictionary).duplicate(true)
 	world.removed_nodes = (data["removed_nodes"] as Dictionary).duplicate(true)
+	# Aeltere Staende kennen keine Bodenschaetze: dort gelten die frisch verteilten
+	if data.has("deposits"):
+		world.geology_sys.deposits = (data["deposits"] as Array).duplicate(true)
 	for id in world.nodes:
 		if String(world.nodes[id].get("kind", "")) == "fish":
 			world.fish_ids[id] = true

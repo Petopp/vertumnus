@@ -88,12 +88,18 @@ func _mark() -> void:
 			var x1 := mini(cells - 1, int((pos.x + radius + half) / CELL))
 			var z0 := maxi(0, int((pos.z - radius + half) / CELL))
 			var z1 := mini(cells - 1, int((pos.z + radius + half) / CELL))
+			var flying := String(entity.get("role", "")) == "air"
 			for z in range(z0, z1 + 1):
 				for x in range(x0, x1 + 1):
 					var index := z * cells + x
 					if map[index] == 0:
 						var spot := _center(index)
 						if Vector2(spot.x - pos.x, spot.z - pos.z).length_squared() <= radius * radius:
+							# Hinter einem Berg ist noch nichts erkundet; der Fels selbst muss nicht besucht werden
+							if not flying and w.map_shape != null and not w._too_steep(spot.x, spot.z):
+								spot.y = w._terrain_height(spot.x, spot.z) + 2.0
+								if w.map_shape.blocks_line(w._eye_of(entity), spot):
+									continue
 							map[index] = 1
 		maps[owner] = map
 

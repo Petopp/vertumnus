@@ -17,6 +17,10 @@ func _move_entity(id: int, entity: Dictionary, target: Vector3, delta: float, st
 		entity["replan"] = maxf(0.0, float(entity.get("replan", 0.0)) - delta)
 		return w.naval_sys._move_ship(id, entity, target, delta, stop)
 
+	if entity.has("path_wait"):
+		_start_path(entity, target)
+		if entity.has("path_wait"):
+			return false
 	if entity.get("role") != "air":
 		speed = _march_speed(entity) * _ground_pace(entity, delta)
 	elif bool(entity.get("jammed", false)):
@@ -341,6 +345,12 @@ func _formation_slots(center: Vector3, count: int) -> Array[Vector3]:
 	return slots
 
 
+# So viele Mikrosekunden je Bild duerfen neue Wege kosten
+const PATH_TIME := 5000
+var path_frame := -1
+var path_used := 0
+
+
 func _start_path(entity: Dictionary, goal: Vector3) -> void:
 	"""Berechnet einen Pfad um Wasser und Gebaeude herum."""
 	var empty: Array[Vector3] = []
@@ -351,14 +361,22 @@ func _start_path(entity: Dictionary, goal: Vector3) -> void:
 	if w.navigation == null or String(entity.get("role", "")) == "air":
 		entity["path"] = empty
 		return
+	# Brechen viele zugleich auf, planen die letzten erst in den naechsten Bildern (_move_entity)
+	if path_frame != w.frame_count:
+		path_frame = w.frame_count
+		path_used = 0
+	if path_used > PATH_TIME:
+		entity["path"] = empty
+		entity["path_wait"] = true
+		return
+	entity.erase("path_wait")
+	var began := Time.get_ticks_usec()
 	entity["path"] = w.navigation.find_path(entity["pos"], goal)
+	path_used += Time.get_ticks_usec() - began
 
 
 func _wander_animals(delta: float) -> void:
-	var hunted := {}
-	for entity in w.entities.values():
-		if String(entity.get("state", "")) in ["to_node", "gather"]:
-			hunted[int(entity.get("gather_node", 0))] = true
+	var hunted: Dictionary = w.hunted
 	w.wander_slice = (w.wander_slice + 1) % 4
 	delta *= 4.0
 	for id in w.animal_ids.keys():

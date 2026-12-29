@@ -33,7 +33,7 @@ static func entity_line(id: int, entity: Dictionary, guest: bool) -> String:
 
 static func player_line(pid: int, data: Dictionary) -> String:
 	var parts := [str(pid), str(int(data.get("team", 0))), str(int(data.get("epoch", 1)))]
-	for key in ["food", "wood", "stone", "gold", "iron"]:
+	for key in ["food", "wood", "stone", "gold", "iron", "planks", "coal", "metal", "weapons", "bricks", "oil", "fuel"]:
 		parts.append(str(int(data.get(key, 0))))
 	parts.append(str(int(data.get("pop", 0))))
 	parts.append("out" if bool(data.get("out", false)) else "in")

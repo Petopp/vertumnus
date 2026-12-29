@@ -49,7 +49,7 @@ SPECIAL = {
 def kind_of(key, unit):
     """Gattung -> (Name fuer den Staerkevergleich, Grundpreis, Anteile)"""
     role, weapon, epoch = unit["role"], unit.get("weapon", ""), unit["epoch"]
-    if role == "citizen":
+    if role in ("citizen", "support"):
         return None
     if key in SPECIAL:
         return (key,) + SPECIAL[key]
@@ -94,8 +94,22 @@ def split(total, shares):
     return {key: tidy(total * share) for key, share in shares.items()}
 
 
+# Feste Preise: Suchschiff und Tanker kosten keinen Treibstoff, sonst kaeme man nie an Oel
+FIXED = {"survey_ship": {"metal": 90, "gold": 40}, "oil_tanker": {"metal": 140, "gold": 20}}
+# Fahren mit Kernkraft und brauchen keinen Treibstoff
+NUCLEAR = ("nautilus", "trident", "hunter_submarine", "missile_submarine", "supercarrier")
+
+
+def with_fuel(key, unit, cost):
+    """Flugzeuge, Panzer und Motorschiffe ab Epoche 10: ein Drittel des Metalls wird Treibstoff."""
+    if unit["epoch"] < 10 or unit["role"] not in ("air", "armor", "naval") or key in NUCLEAR or "fishing" in key or unit.get("battery"):
+        return cost
+    fuel = tidy(cost.get("metal", 0) / 3)
+    return {**cost, "metal": cost["metal"] - fuel, "fuel": fuel} if fuel else cost
+
+
 def unit_costs(units):
-    kinds = {key: kind_of(key, unit) for key, unit in units.items()}
+    kinds = {key: None if key in FIXED else kind_of(key, unit) for key, unit in units.items()}
     power = {key: math.sqrt(max(1, u["hp"]) * max(1, u["attack"])) / 1.13 ** u["epoch"] for key, u in units.items()}
     groups = {}
     for key, kind in kinds.items():
@@ -104,12 +118,20 @@ def unit_costs(units):
     costs = {}
     for key, unit in units.items():
         kind = kinds[key]
+        if key in FIXED:
+            costs[key] = dict(FIXED[key])
+            continue
         if kind is None:
-            costs[key] = {"food": 50}
+            costs[key] = {"food": 60 if key == "geologist" else 50}
             continue
         strength = (power[key] / statistics.median(groups[kind[0]])) ** 0.3
         total = kind[1] * (1 + GROWTH * (unit["epoch"] - 1)) * min(1.25, max(0.85, strength))
         costs[key] = split(total, mix(kind[2]))
+        if unit["role"] in ("naval", "siege"):
+            costs[key] = with_planks(costs[key], unit["epoch"])
+        if unit["epoch"] >= 5:
+            costs[key] = with_metal(costs[key])
+        costs[key] = with_fuel(key, unit, costs[key])
     return costs
 
 
@@ -124,6 +146,34 @@ BUILDINGS = {
     "cyber_factory": "stone 60 iron 260 gold 160", "aa_gun": "stone 30 iron 80 gold 40", "space_dock": "stone 80 iron 340 gold 220",
     "space_turret": "stone 90 iron 190 gold 50", "drone_station": "stone 80 iron 180 gold 90", "laser_defense": "stone 40 iron 130 gold 120",
 }
+# Betriebe der Warenketten kosten nie Bretter oder Metall, sonst gaebe es eine Sackgasse
+WORKSHOPS = {"lumber_camp": "wood 50", "sawmill": "wood 80 stone 40", "pit": "wood 60 stone 20", "mine": "wood 90 stone 30",
+             "charcoal_kiln": "wood 60 stone 30", "smelter": "wood 100 stone 120", "brickworks": "wood 70 stone 60", "warehouse": "wood 80 stone 30",
+             "armory": "wood 90 stone 110", "oil_pump": "wood 60 stone 40 iron 60", "refinery": "wood 60 stone 160 iron 80",
+             "oil_rig": "stone 60 iron 160 gold 40"}
+BUILDINGS |= WORKSHOPS
+# Ab dieser Epoche gibt es Bretter; bis Epoche 9 ersetzen sie die Haelfte des Holzes (Gebaeude, Schiffe, Belagerung).
+PLANKS = range(3, 10)
+
+
+def with_metal(cost):
+    """Einheiten ab Epoche 5 und Gebaeude ab Epoche 10 brauchen Metall aus der Schmelze statt Eisen."""
+    return {"metal" if key == "iron" else key: value for key, value in cost.items()}
+
+
+def with_planks(cost, epoch):
+    wood = cost.get("wood", 0)
+    if epoch not in PLANKS or wood < 60:
+        return cost
+    planks = tidy(wood / 2)
+    result = {}
+    for key, value in cost.items():
+        result[key] = wood - planks if key == "wood" else value
+        if key == "wood":
+            result["planks"] = planks
+    return result
+
+
 # Wer erforscht was. 'culture' ersetzt die frueheren Priester-Forschungen, 'military' lag bisher brach.
 RESEARCH = {
     "settlement": ["economy"], "town_center": ["economy", "civic"], "capitol": ["economy", "civic"],
@@ -310,6 +360,10 @@ def main():
     for key, building in buildings.items():
         parts = BUILDINGS[key].split()
         building["cost"] = {parts[i]: int(parts[i + 1]) for i in range(0, len(parts), 2)}
+        if key not in WORKSHOPS:
+            building["cost"] = with_planks(building["cost"], building["epoch"])
+            if building["epoch"] >= 10:
+                building["cost"] = with_metal(building["cost"])
         building["research"] = RESEARCH.get(key, [])
         if key == "temple":
             building.update({"trains": [], "pop_cap": 3})

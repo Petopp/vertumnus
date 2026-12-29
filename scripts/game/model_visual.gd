@@ -71,13 +71,13 @@ static func citizen_look(epoch: int, woman: bool = false) -> String:
 
 static func is_woman(type_id: String, id: int) -> bool:
 	"""Frau oder Mann folgt aus der Nummer der Einheit: bei allen Mitspielern und nach dem Laden gleich."""
-	if type_id == "citizen":
+	if type_id in ["citizen", "geologist"]:
 		return id % 2 == 1
 	return id % 3 == 0 and ResourceLoader.exists("res://assets/models/soldier_%sw.gltf" % type_id)
 
 
 static func unit_model(type_id: String, woman: bool = false) -> String:
-	if type_id == "citizen":
+	if type_id in ["citizen", "geologist"]:
 		return "res://assets/models/citizen_e02.gltf"  # im Spiel waehlt world.gd das Aussehen nach Epoche
 	if String(GameData.units.get(type_id, {}).get("role", "")) == "naval":
 		var own_hull := "res://assets/ships/%s.glb" % type_id
@@ -354,9 +354,13 @@ func _variant_for(state: String, gather_type: String) -> String:
 		return "build"
 	if state == "to_drop":
 		return "carry"
+	if state == "survey":
+		return "mine"
 	if state == "gather":
-		if gather_type == "wood":
+		if gather_type in ["wood", "planks"]:
 			return "chop"
+		if gather_type == "wait":
+			return ""
 		# Jagen nutzt den Wurf des Grundmodells, Sammeln die Erntebewegung
 		if gather_type == "hunt":
 			return ""
@@ -608,7 +612,7 @@ func animate(delta: float, state: String, moving: bool, gather_type: String) -> 
 		var clip := ""
 		if moving:
 			clip = "walk"
-		elif state in ["attack", "gather", "build"] and animation_player.has_animation("action"):
+		elif state in ["attack", "gather", "build", "survey"] and gather_type != "wait" and animation_player.has_animation("action"):
 			clip = "action"
 		if clip == "":
 			if animation_name != "":
@@ -624,7 +628,7 @@ func animate(delta: float, state: String, moving: bool, gather_type: String) -> 
 			if not (state == "attack" and clip == "action"):
 				animation_player.speed_scale = 1.0
 			# Im Bergwerk geduckt hauen
-			if stoops and state == "gather" and gather_type in ["gold", "stone", "iron"]:
+			if stoops and state == "gather" and gather_type in ["gold", "stone", "iron", "coal"]:
 				model_root.scale = base_scale * Vector3(1.0, 0.8, 1.0)
 		return
 	if animation_player != null and not animation_names.is_empty():

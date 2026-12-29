@@ -34,7 +34,7 @@ func _run() -> void:
 	for pid in world.players.keys():
 		world.players[pid]["ai"] = true
 		world.players[pid]["epoch"] = 4
-		for key in ["food", "wood", "gold", "stone", "iron"]:
+		for key in ["food", "wood", "planks", "gold", "stone", "iron", "coal", "metal", "weapons", "bricks", "oil", "fuel"]:
 			world.players[pid][key] = 2500
 		if not world.ai_state.has(pid):
 			world.ai_state[pid] = {"economy": 2.0, "build": 8.0, "military": 6.0, "attack": 120.0, "wave": 0}

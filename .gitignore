@@ -25,6 +25,7 @@
 !/tools/sprachen/
 !/tools/webseite/
 !/tools/ausbildung.py
+!/tools/betriebssymbole.gd
 !/tools/auslagern.py
 !/tools/auslagern_015.sh
 !/tools/buerger_kleidung.py
@@ -47,6 +48,8 @@
 !/tools/unit_lines.py
 !/tools/unit_sizes.py
 !/tools/vehicle_textures.py
+!/tools/warensymbole.gd
+!/tools/warensymbole_vorlage.jpg
 !/tools/voelker.py
 !/tools/zeroad_*.py
 

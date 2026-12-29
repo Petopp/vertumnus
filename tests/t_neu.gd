@@ -48,7 +48,7 @@ func _new_game(map: String, seed_value: int, foes: int, epoch: int = 1) -> void:
 
 
 func _rich(pid: int) -> void:
-	for key in ["food", "wood", "gold", "stone", "iron"]:
+	for key in ["food", "wood", "planks", "gold", "stone", "iron", "coal", "metal", "weapons", "bricks", "oil", "fuel"]:
 		world.players[pid][key] = 90000
 
 
@@ -87,7 +87,7 @@ func _resources() -> void:
 	print("T --- Rohstoffe")
 	for map in ["continental", "plains", "forest", "highlands", "small_islands"]:
 		await _new_game(map, 4711, 3)
-		var minerals: Array = world.nodes.values().filter(func(n): return n["kind"] in ["gold", "stone", "iron"])
+		var minerals: Array = world.nodes.values().filter(func(n): return n["kind"] in ["gold", "stone", "iron", "coal"])
 		var closest := INF
 		var tight := 0
 		for i in minerals.size():
@@ -111,7 +111,16 @@ func _resources() -> void:
 			stock += int(n["amount"])
 		var woods: int = world.nodes.values().filter(func(n): return n["kind"] == "wood").size()
 		_check(map + ": Erze mit Abstand", closest >= 3.4 and tight <= minerals.size() / 10, "%d Vorkommen, engstes %.1f, unter 6 m: %d, Vorrat %d, Baeume %d" % [minerals.size(), closest, tight, stock, woods])
-		_check(map + ": jeder Start hat Gold, Stein, Eisen", homes.all(func(h): return h[0] >= 2 and h[1] >= 2 and h[2] >= 2), str(homes))
+		_check(map + ": jeder Start hat Stein", homes.all(func(h): return h[1] >= 2), str(homes))
+		var hidden: Array = []
+		for index in world._sorted_player_ids().size():
+			var home: Vector3 = world._player_spawn(index)
+			var ores := {}
+			for deposit in world.geology_sys.deposits:
+				if Vector2(deposit["pos"].x - home.x, deposit["pos"].z - home.z).length() < 40.0:
+					ores[deposit["ore"]] = int(ores.get(deposit["ore"], 0)) + 1
+			hidden.append(ores)
+		_check(map + ": jeder Start hat Gold, Eisen und Kohle im Boden", hidden.all(func(h): return h.size() == 3), str(hidden))
 
 
 func _clear_area(center: Vector3, radius: float) -> void:
@@ -305,13 +314,18 @@ func _rally_and_gate() -> void:
 	var entry: Dictionary = world.entity_visuals[gate]
 	_check("Tor Epoche 11 modern", String(world._building_model("gate", me)).ends_with("bld_tower_10.glb") and entry.get("door") != null and entry["door"].get_child_count() > 10, str(entry["door"].get_child_count()))
 	world.players[me]["epoch"] = 14
-	world._refresh_building_models()
+	# Die Gebaeude wechseln nach und nach
+	for turn in 60:
+		world._refresh_building_models()
+		await _frames(1)
 	await _frames(3)
 	_check("Tor wechselt mit der Epoche", world.entity_visuals[gate].get("door") != null and String(world._building_model("gate", me)).ends_with("bld_gate_14.glb"))
 	# Tor der Epochen 8 und 9: Eisenband statt gelbem Warnstreifen
 	for case in [[8, false], [9, false], [10, true]]:
 		world.players[me]["epoch"] = case[0]
-		world._refresh_building_models()
+		for turn in 60:
+			world._refresh_building_models()
+			await _frames(1)
 		await _frames(3)
 		var yellow := false
 		for part in world.entity_visuals[gate]["door"].get_children():
@@ -326,7 +340,7 @@ func _rally_and_gate() -> void:
 		_check("Aussehen %s Epoche %d" % [case[0], case[1]], String(world._building_model(case[0], me)).ends_with("bld_%s.glb" % case[2]), world._building_model(case[0], me))
 	# Siedlung -> Stadtzentrum (ab 2) -> Hauptstadt (ab 6)
 	var center: int = world._create_building("settlement", me, at + Vector3(0, 0, 24), true)
-	for key in ["food", "wood", "gold", "stone", "iron"]:
+	for key in ["food", "wood", "planks", "gold", "stone", "iron", "coal", "metal", "weapons", "bricks", "oil", "fuel"]:
 		world.players[me][key] = 5000
 	var steps := []
 	for epoch in [1, 2, 5, 6, 7]:

@@ -4,6 +4,7 @@ extends Node
 # Einheiten, Geschosse, Effekte, Bildzeit, KI- und Sichtzeit. Bewertet wird, ob etwas stetig waechst.
 
 const Teams := preload("res://scripts/game/teams.gd")
+const ModelVisual := preload("res://scripts/game/model_visual.gd")
 const MARKS := [0.0, 5.0, 10.0, 20.0, 30.0, 40.0]
 const SPEED := 6.0
 
@@ -105,6 +106,7 @@ func _sample(mark: float) -> Dictionary:
 		"orphans": int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT)),
 		"resources": int(Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT)),
 		"mem_mb": snappedf(Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0, 0.1),
+		"models": ModelVisual._scenes.size(),
 		"entities": world.entities.size(),
 		"units": units,
 		"visuals": world.entity_visuals.size(),
@@ -142,7 +144,10 @@ func _evaluate() -> void:
 	_check("Knotenzuwachs passt zur Zahl der Objekte", extra_nodes <= maxi(extra_visuals, 0) * 80 + 400, [extra_nodes, extra_visuals])
 	_check("Modelle und Einheiten stimmen ueberein", absi(int(last["visuals"]) - int(last["entities"])) <= 10, [last["visuals"], last["entities"]])
 	_check("Geschosse und Effekte begrenzt", samples.all(func(s): return int(s["hits"]) < 400 and int(s["effects"]) < 200), samples.map(func(s): return [s["hits"], s["effects"]]))
-	_check("Speicher waechst nicht ungebremst (< +60 %)", float(last["mem_mb"]) <= float(first["mem_mb"]) * 1.6, [first["mem_mb"], last["mem_mb"]])
+	# Geladene Modelle bleiben absichtlich im Speicher (ohne Fenster rund 3 MB je Modell, gemessen 29.12.2026);
+	# alles darueber hinaus waere ein Leck
+	var allowed := float(first["mem_mb"]) * 1.2 + (int(last["models"]) - int(first["models"])) * 4.0
+	_check("Speicher waechst nur mit neu geladenen Modellen", float(last["mem_mb"]) <= allowed, [first["mem_mb"], last["mem_mb"], "erlaubt %.0f" % allowed, "Modelle %d -> %d" % [first["models"], last["models"]]])
 	# Neue Zeitalter und Einheitenarten laden neue Modelle; ohne beides darf die Zahl kaum wachsen
 	var calm := 0
 	for k in range(1, samples.size()):

@@ -520,7 +520,7 @@ func _map_setup(players: Dictionary) -> Dictionary:
 	map_seed = 0
 	custom_starts = []
 	custom_key = ""
-	return {"seed": seed_value, "map": map_type, "scale": map_scale, "shape": 2, "starts": starts,
+	return {"seed": seed_value, "map": map_type, "scale": map_scale, "shape": 3, "starts": starts,
 		"start_epoch": start_epoch, "end_epoch": maxi(start_epoch, end_epoch)}
 
 

@@ -63,7 +63,7 @@ func _point(near: Vector3) -> Vector3:
 func _populate(epoch: int) -> void:
 	for pid in world.players.keys():
 		world.players[pid]["epoch"] = epoch
-		for key in ["food", "wood", "gold", "stone", "iron"]:
+		for key in ["food", "wood", "planks", "gold", "stone", "iron", "coal", "metal", "weapons", "bricks", "oil", "fuel"]:
 			world.players[pid][key] = 100000
 	var mid: Vector3 = world._player_spawn(0)
 	var units: Array = GameData.units.keys().filter(func(u): return int(GameData.units[u].get("epoch", 1)) <= epoch and int(GameData.units[u].get("epoch", 1)) >= epoch - 2)

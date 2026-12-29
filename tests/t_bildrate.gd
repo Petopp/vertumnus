@@ -74,6 +74,9 @@ func _run() -> void:
 	root.scaling_3d_scale = 1.0
 	await get_tree().create_timer(4.0).timeout
 	print("T BEDINGUNGEN Fenster ", root.size, " Karte ", Net.map_type, " Epoche ", Net.start_epoch, " Einheiten+Gebaeude ", world.entities.size(), " Vorkommen ", world.nodes.size())
+	if OS.get_environment("BILD_BERGE") == "1":
+		await _mountains(root)
+		return
 	var far := Vector3(0.0, 96.0, 88.0)
 	world.camera_base_position = far
 	await _measure("Beginn, weit, 100 %")
@@ -181,6 +184,42 @@ func _run() -> void:
 	world.camera_base_position = Vector3(0.0, 48.0, 44.0)
 	await get_tree().create_timer(0.6).timeout
 	root.get_texture().get_image().save_png(ProjectSettings.globalize_path("res://bildrate.png"))
+	print("T Fehler gesamt 0")
+	QuitGuard.shutdown()
+
+
+func _mountains(root: Window) -> void:
+	"""Gleiche Stelle auf der Karte, damit sich BILD_KARTE=mountains und plains vergleichen lassen."""
+	var shape = preload("res://scripts/game/map_shape.gd").new()
+	shape.setup("mountains", 7, world.MAP_SIZE, world.config.get("starts", []))
+	var massif: Dictionary = shape.massifs[0]
+	var spot: Vector2 = massif["a"].lerp(massif["b"], 0.5)
+	world.fog.explored.fill(1)
+	world.fog.shades.fill(107)
+	world.view_sys._update_prop_visibility()
+	world.camera_rig.position = Vector3(spot.x, 0.0, spot.y)
+	for view in [["weit", Vector3(0, 96, 88)], ["mittel", Vector3(0, 48, 44)], ["nah", Vector3(0, 24, 19)]]:
+		world.camera_base_position = view[1]
+		await _measure("Bergstelle " + view[0])
+	world.camera_base_position = Vector3(0, 48, 44)
+	world.players[world.local_id]["pop_cap"] = 2000
+	var types := ["citizen", "long_sword", "knight", "citizen"]
+	var army: Array = []
+	for n in 150:
+		var at := Vector3(spot.x + (n % 25 - 12) * 2.4, 0, spot.y - float(massif["half"]) - 3.0 - (n / 25) * 2.4)
+		at.y = world._terrain_height(at.x, at.z)
+		army.append(world._create_unit(types[n % 4], world.local_id, at))
+	await _measure("150 Einheiten hinter dem Berg")
+	print("T verdeckt ", world.outline_sys.covered.size())
+	root.get_texture().get_image().save_png(ProjectSettings.globalize_path("res://berge_%s.png" % Net.map_type))
+	world._apply_move(world.local_id, army, world._player_spawn(1))
+	await _measure("150 Einheiten laufen")
+	for system in [["Umrisse", func(): world.outline_sys.wait = 0.0; world.outline_sys.tick(0.0)],
+			["Sicht", func(): world.fog.update_visibility([world.local_id], world.entities, Callable(world, "_vision_of"))]]:
+		var begin := Time.get_ticks_usec()
+		for n in 10:
+			system[1].call()
+		print("T Rechenzeit %s je Aufruf %.2f ms" % [system[0], (Time.get_ticks_usec() - begin) / 10000.0])
 	print("T Fehler gesamt 0")
 	QuitGuard.shutdown()
 

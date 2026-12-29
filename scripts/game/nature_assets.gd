@@ -30,6 +30,7 @@ const TABLE := {
 	"prop_rocks": [["Rock_Medium_1", "Rock_Medium_2", "Rock_Medium_3"], 0.6, Color.WHITE],
 	"node_stone": [["Rock_Medium_1", "Rock_Medium_2", "Rock_Medium_3"], 0.9, Color.WHITE],
 	"node_gold": [["Rock_Medium_1", "Rock_Medium_2", "Rock_Medium_3"], 0.9, Color(1.9, 1.35, 0.25)],
+	"node_coal": [["Rock_Medium_1", "Rock_Medium_2", "Rock_Medium_3"], 0.9, Color(0.16, 0.16, 0.18)],
 	"node_iron": [["Rock_Medium_1", "Rock_Medium_2", "Rock_Medium_3"], 0.9, Color(1.05, 0.55, 0.4)],
 	"prop_grass": [["Grass_Common_Short", "Grass_Wispy_Short"], 0.55, Color.WHITE],
 	"prop_crabgrass": [["Grass_Wispy_Short"], 0.45, Color.WHITE],

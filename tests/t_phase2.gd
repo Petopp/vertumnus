@@ -50,7 +50,7 @@ func _run() -> void:
 	me = world.local_id
 	for pid in world.players:
 		world.players[pid]["ai"] = false
-		for key in ["food", "wood", "gold", "stone", "iron"]:
+		for key in ["food", "wood", "planks", "gold", "stone", "iron", "coal", "metal", "weapons", "bricks", "oil", "fuel"]:
 			world.players[pid][key] = 20000
 	var center: int = _first(me, func(e): return String(e.get("type", "")) in ["settlement", "town_center", "capitol"])
 	var citizen: int = _first(me, func(e): return String(e.get("type", "")) == "citizen")

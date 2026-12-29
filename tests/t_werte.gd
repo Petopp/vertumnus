@@ -57,7 +57,7 @@ func _run() -> void:
 	me = world.local_id
 	eco = world.economy_sys
 	world.players[me]["civ"] = "keins"
-	for key in ["food", "wood", "gold", "stone", "iron"]:
+	for key in ["food", "wood", "planks", "gold", "stone", "iron", "coal", "metal", "weapons", "bricks", "oil", "fuel"]:
 		world.players[me][key] = 100000
 	var center := 0
 	var citizen := 0
@@ -225,8 +225,8 @@ func _run() -> void:
 		4: {"kind": "building", "type": "town_center", "queue": ["gilgamesh", "citizen", "epoch", "tech:wheel"], "queue_time": 150.0}}
 	SaveGame._drop_unknown_units(old)
 	_check("Alter Spielstand: Helden entfernt, Rest bleibt", not old.has(1) and old.has(2) and old[3]["cargo"] == [{"type": "citizen"}] and old[4]["queue"] == ["citizen", "epoch", "tech:wheel"] and float(old[4]["queue_time"]) < 150.0, old)
-	var offered: Array = GameData.units.keys().filter(func(t): return "town_center" in GameData.units[t].get("trained_at", []) and t != "citizen")
-	_check("Zentrum bildet nur noch Buerger aus", offered.is_empty(), offered)
+	var offered: Array = GameData.units.keys().filter(func(t): return "town_center" in GameData.units[t].get("trained_at", []) and t not in ["citizen", "geologist"])
+	_check("Zentrum bildet nur Buerger und Geologen aus", offered.is_empty(), offered)
 
 	# Kosten: fruehe Einheiten ohne Eisen und Gold, alle Rohstoffe bekannt
 	var odd := []
@@ -235,6 +235,17 @@ func _run() -> void:
 		if cost.is_empty() or int(GameData.units[type_id]["epoch"]) == 1 and (cost.has("iron") or cost.has("gold")):
 			odd.append(type_id)
 	_check("Einheiten der Vorgeschichte ohne Eisen und Gold", odd.is_empty(), odd)
+	# Metall gibt es erst aus der Schmelze (Epoche 5); Betriebe duerfen weder Bretter noch Metall kosten
+	odd = []
+	for type_id in GameData.units:
+		var unit: Dictionary = GameData.units[type_id]
+		if unit["cost"].has("metal") and int(unit["epoch"]) < 5 or unit["cost"].has("iron") and int(unit["epoch"]) >= 5:
+			odd.append(type_id)
+	for type_id in GameData.buildings:
+		var cost: Dictionary = GameData.buildings[type_id]["cost"]
+		if cost.has("metal") and int(GameData.buildings[type_id]["epoch"]) < 10 or type_id in world.workshop_sys.TYPES and (cost.has("planks") or cost.has("metal")):
+			odd.append(type_id)
+	_check("Metall erst ab Epoche 5, Betriebe ohne Bretter und Metall", odd.is_empty(), odd)
 	print("T Fehler gesamt ", bad)
 	get_tree().quit(1 if bad > 0 else 0)
 

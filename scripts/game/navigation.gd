@@ -16,13 +16,17 @@ var blocked: PackedByteArray
 var terrain_blocked: PackedByteArray
 
 
-func setup(extent: float, height_of: Callable, water_level: float) -> void:
+var steep_lookup: Callable
+
+
+func setup(extent: float, height_of: Callable, water_level: float, steep_at := Callable()) -> void:
 	half_extent = extent
 	sea_level = water_level
 	cells = int(ceil(extent * 2.0 / CELL))
 	blocked.resize(cells * cells)
 	blocked.fill(0)
 	height_lookup = height_of
+	steep_lookup = steep_at
 	grid = AStarGrid2D.new()
 	grid.region = Rect2i(0, 0, cells, cells)
 	grid.cell_size = Vector2(CELL, CELL)
@@ -50,7 +54,7 @@ func _rebuild_walkable() -> void:
 			if z > 0:
 				grade = maxf(grade, absf(height - heights[index - cells]) / CELL)
 			grid.set_point_weight_scale(Vector2i(x, z), 1.0 + grade + (0.6 if height < sea_level + 0.85 else 0.0))
-			if height < sea_level + 0.25 or grade > 1.25:
+			if height < sea_level + 0.25 or grade > 1.25 or (steep_lookup.is_valid() and steep_lookup.call(world.x, world.z)):
 				blocked[z * cells + x] = 1
 				grid.set_point_solid(Vector2i(x, z), true)
 
@@ -175,17 +179,26 @@ func find_path(from: Vector3, to: Vector3) -> Array[Vector3]:
 	# Zellenpfad in Weltpunkte umwandeln und glätten
 	var points: Array[Vector3] = []
 	for cell in id_path:
-		var world := cell_to_world(Vector2i(cell.x, cell.y))
-		world.y = float(height_lookup.call(world.x, world.z))
-		points.append(world)
-	points[points.size() - 1] = Vector3(to.x, float(height_lookup.call(to.x, to.z)), to.z)
-	return _smooth(points, from)
+		points.append(cell_to_world(Vector2i(cell.x, cell.y)))
+	points[points.size() - 1] = Vector3(to.x, 0.0, to.z)
+	points = _smooth(points, from)
+	for i in points.size():
+		points[i].y = float(height_lookup.call(points[i].x, points[i].z))
+	return points
+
+
+func reaches(from: Vector3, to: Vector3) -> bool:
+	"""Fuehrt zu Fuss ein Weg genau dorthin, auch um Gebaeude herum?"""
+	var start := world_to_cell(from)
+	var goal := world_to_cell(to)
+	return start == goal or not grid.get_id_path(start, goal).is_empty()
 
 
 func _nearest_open(cell: Vector2i) -> Vector2i:
 	var best := Vector2i(-1, -1)
 	var best_distance := 1e9
-	for radius in range(1, 14):
+	# Bis zu 50 m: ein Klick mitten auf einen Berg fuehrt an seinen Fuss
+	for radius in range(1, 26):
 		for dz in range(-radius, radius + 1):
 			for dx in range(-radius, radius + 1):
 				if absi(dx) != radius and absi(dz) != radius:
@@ -221,16 +234,25 @@ func _smooth(points: Array[Vector3], from: Vector3) -> Array[Vector3]:
 		index = furthest + 1
 	return result
 
+# Abstand zu Ecken: ein Wegpunkt gilt schon 0,6 m vorher als erreicht, von dort darf der naechste Abschnitt nicht anecken
+const MARGIN := 0.6
+
+
 func _line_clear(a: Vector3, b: Vector3) -> bool:
-	var steps := int(ceil(a.distance_to(b) / (CELL * 0.5)))
+	"""Zwei Linien links und rechts der Geraden: so rutscht auch keine Ecke zwischen zwei Pruefpunkten durch."""
+	var way := Vector2(b.x - a.x, b.z - a.z)
+	var steps := int(ceil(way.length() / (CELL * 0.5)))
 	if steps <= 0:
 		return true
+	var side := way.normalized().orthogonal() * MARGIN
 	for step in range(steps + 1):
 		var t := float(step) / float(steps)
-		var point := a.lerp(b, t)
-		var cell := world_to_cell(point)
-		if blocked[cell.y * cells + cell.x] != 0:
-			return false
+		var x := a.x + way.x * t
+		var z := a.z + way.y * t
+		for turn in [1.0, -1.0]:
+			var cell := world_to_cell(Vector3(x + side.x * turn, 0.0, z + side.y * turn))
+			if blocked[cell.y * cells + cell.x] != 0:
+				return false
 	return true
 
 

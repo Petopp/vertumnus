@@ -79,7 +79,7 @@ func _float_test(ocean: Vector3) -> void:
 			else:
 				broken.append(String(type_id))
 		world._collect_dead([id], false)
-	_check("48 Rümpfe laden auf Soll-Länge und schneiden die Wasserlinie" + (" (" + ", ".join(broken) + ")" if not broken.is_empty() else ""), checked == 48)
+	_check("50 Rümpfe laden auf Soll-Länge und schneiden die Wasserlinie" + (" (" + ", ".join(broken) + ")" if not broken.is_empty() else ""), checked == 50)
 	var ids := []
 	for i in FLEET.size():
 		var origin := ocean + Vector3(float(i % 2) * 25.0 - 8.0, 0, (floorf(i / 2.0) - 1.5) * 38.0)

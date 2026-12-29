@@ -64,6 +64,7 @@ cross_bow|Armbrustschütze|Arbalétrier|Ballestero
 cavalry_archer||Archer monté|Arquero a caballo
 long_bow||Archer à arc long|Arquero de arco largo
 citizen||Citoyen|Ciudadano
+geologist||Géologue|Geólogo
 fishing_raft|Fischerfloß|Radeau de pêche|Balsa de pesca
 transport_raft|Transportfloß|Radeau de transport|Balsa de transporte
 war_raft|Kriegsfloß|Radeau de guerre|Balsa de guerra
@@ -94,6 +95,8 @@ frigate_royal|Schwere Fregatte|Frégate lourde|Fragata pesada
 battleship_royal|Dreidecker|Trois-ponts|Navío de tres puentes
 galleon_royal|Korvette|Corvette|Corbeta
 transport_atomic|Truppentransporter|Transport de troupes|Transporte de tropas
+survey_ship|Suchschiff|Navire de prospection|Buque de prospección
+oil_tanker|Öltanker|Pétrolier|Petrolero
 dardo_cruiser|Dardo-Kreuzer|Croiseur Dardo|Crucero Dardo
 u_boat|U-Boot|Sous-marin U-Boot|Submarino U-Boot
 fishing_boat_trawler|Fischtrawler|Chalutier|Barco arrastrero

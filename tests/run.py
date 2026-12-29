@@ -4,6 +4,10 @@
     python3 tests/run.py alles            alle Pruefungen ohne Fenster (etwa 45 Minuten)
     python3 tests/run.py neu todo dock    einzelne Pruefungen
     python3 tests/run.py drohnen          Drohnen: Station, Akku, Laden, Kamikaze, Abfangen, Stoersender (gut 2 Minuten)
+    python3 tests/run.py treibstoff       Waffen, Ziegel, Oel, Raffinerie, Bohrinsel, Tanker; EE_TEIL=land, meer oder computer
+    python3 tests/run.py bergbau          Bodenschaetze, Geologe, Grube, Bergwerk, Koehlerei, Schmelze, Computergegner
+    python3 tests/run.py waren            Warenkette Holz: Huette, Saegewerk, Traeger, Computergegner (gut 3 Minuten)
+    python3 tests/run.py berge_form berge Berge: Form auf 60 Karten; im Spiel Paesse, Vorkommen, Flug, Kamera, Computergegner
     python3 tests/run.py matrix           Gefechte aller Einheiten ueber die Epochen hinweg, mehrere Prozesse
     python3 tests/run.py soldaten         neue Fusssoldaten im Spiel: Modelle, Groesse, Soldatinnen, Gefecht (gut 2 Minuten)
     python3 tests/run.py lan              Netzwerkspiel: zwei Prozesse auf diesem Rechner
@@ -21,6 +25,7 @@
     python3 tests/run.py menue [erst groessen lan]   Hauptmenue mit Maus- und Tastenereignissen im Fenster
     python3 tests/run.py mp [zwei 2v2 ...]   Mehrspieler-Faelle mit mehreren Fenstern (t_mp.gd)
     python3 tests/run.py leistung 1.0:continental   Bildrate mit grosser Flotte (mit Fenster)
+    python3 tests/run.py bremse           Lange Partie mit einem Spiel im Vollbild: was bremst? Rund 10 Minuten; BREMSE_MARKEN=1,10,20,30
     python3 tests/run.py bildrate         Bildrate im Vollbild, Teile einzeln abgeschaltet; BILD_ZOOM=1: alle Zoomstufen mit Heer
     python3 tests/run.py langlauf         sechs Computer, 30 Spielminuten, Messwerte bei 0/5/10/20/30 min
     python3 tests/run.py phase15          Regressionstests Mehrspieler-Phase 1.5 (Teams, Schaden, Sieg, Spielstaende, Stabilitaet)
@@ -54,9 +59,9 @@ WORK = HERE / "_work"
 OUT = WORK / "ergebnisse"
 
 # Name -> Zeitgrenze in Sekunden
-SINGLE = {"werte": 60, "kampf": 400, "neu": 900, "soldaten": 300, "drohnen": 400, "todo": 1800, "dock": 1200, "play": 700, "save": 700, "crowd": 700,
+SINGLE = {"treibstoff": 700, "bergbau": 700, "waren": 500, "berge": 700, "werte": 60, "kampf": 400, "neu": 900, "soldaten": 300, "drohnen": 400, "todo": 1800, "dock": 1200, "play": 700, "save": 700, "crowd": 700,
           "react": 700, "gruppen": 300, "teams": 400, "phase15": 900, "phase2": 300, "speicher": 900, "zyklen": 1200, "langlauf": 2700, "heli": 700, "island": 900, "game": 1500, "stress": 2400, "pace": 2400}
-ALL = ["skripte", "modelle", "rpc", "vermittler", "krypto", "air", "phase15", "phase2", "werte", "kampf", "neu", "soldaten", "drohnen", "todo", "dock", "play", "save", "crowd", "react", "gruppen", "teams", "heli", "island", "game", "stress", "speicher"]
+ALL = ["skripte", "modelle", "rpc", "vermittler", "krypto", "air", "phase15", "phase2", "werte", "waren", "bergbau", "treibstoff", "berge_form", "berge", "kampf", "neu", "soldaten", "drohnen", "todo", "dock", "play", "save", "crowd", "react", "gruppen", "teams", "heli", "island", "game", "stress", "speicher"]
 # Name -> (Testdatei, Ersetzungen in network_manager.gd)
 LAN = {
     "standard": ("t_lan2", []),
@@ -173,16 +178,29 @@ def single(name: str, godot: str) -> int:
         out += run([godot, "--headless", "--path", str(ROOT), "--verbose", "res://tests/t_beenden.tscn"], 120)
         leaks = out.count("leaked at exit") + out.count("still in use at exit")
         return report(name, out + "\nT %s Freigabewarnungen beim normalen Beenden: %d\n" % ("ok    " if leaks == 0 else "FEHLER", leaks))
+    if name == "berge_form":
+        return report(name, run([godot, "--headless", "--path", str(ROOT), "--script", "tests/t_berge_form.gd"], 180))
     if name == "air":
         command = [godot, "--headless", "--path", str(ROOT), "--script", "tests/t_air.gd"]
         output = run(command, 90)
         return report(name, output) + int("T ok" not in output)
     test = "t_" + name
-    copy = prepare("einzel", test, godot, "world")
+    # EE_PLATZ=2: eigene Arbeitskopie und eigener Speicherordner, damit mehrere Einzeltests gleichzeitig laufen koennen
+    place = os.environ.get("EE_PLATZ", "")
+    slot = "einzel" + place
+    if place and not (WORK / slot).exists() and (WORK / "einzel").exists():
+        clone = ["cp", "-cR"] if sys.platform == "darwin" else ["cp", "-R", "--reflink=auto"]
+        subprocess.run(clone + [str(WORK / "einzel"), str(WORK / slot)], check=True)
+    copy = prepare(slot, test, godot, "world")
+    if place:
+        project = copy / "project.godot"
+        text = re.sub(r"^config/(use_custom_user_dir|custom_user_dir_name)=.*\n", "", read(project), flags=re.M)
+        text = text.replace("[application]\n", '[application]\n\nconfig/use_custom_user_dir=true\nconfig/custom_user_dir_name="VertumnusTest%s"\n' % place, 1)
+        project.write_text(text, encoding="utf-8")
     env = dict(os.environ)
     if name == "pace":
         env.setdefault("PACE_LEVEL", "normal")
-    return report(name, run([godot, "--headless", "--path", str(copy), "--", "--skirmish-test"], SINGLE[name], env))
+    return report(name + env.get("EE_TEIL", ""), run([godot, "--headless", "--path", str(copy), "--", "--skirmish-test"], SINGLE[name], env))
 
 
 def lan(godot: str, kinds) -> int:
@@ -545,6 +563,12 @@ def frame_rate(godot: str) -> int:
     return report("bildrate", run([godot, "--path", str(copy), "--", "--skirmish-test"], 180))
 
 
+def brake(godot: str) -> int:
+    """Lange Partie mit einem Spiel im Vollbild: was bremst? (t_bremse.gd), rund 10 Minuten."""
+    copy = prepare("profil", "t_bremse", godot, "world")
+    return report("bremse", run([godot, "--path", str(copy), "--", "--skirmish-test"], 2400))
+
+
 def flight(godot: str) -> int:
     """Flugbewegungen, Luftkaempfe und Bomben im sichtbaren Fenster (t_flug.gd), Bildfolgen in ergebnisse/flug/."""
     copy = prepare("fenster", "t_flug", godot, "world")
@@ -575,6 +599,17 @@ def pictures015(godot: str) -> int:
     if "T Fehler gesamt" not in out:
         out += "\nT FEHLER Bildserie ohne Abschlussmeldung\n"
     return report("bilder015", out)
+
+
+def workshop_pictures(godot: str) -> int:
+    """Alle Betriebe bei der Arbeit, zwei Aufnahmen je Betrieb, nach tests/_work/betriebsbild/."""
+    copy = prepare("fenster", "t_betriebsbild", godot, "world")
+    target = WORK / "betriebsbild"
+    target.mkdir(parents=True, exist_ok=True)
+    out = run([godot, "--path", str(copy), "--resolution", "1280x720", "--position", "40,40", "--", "--skirmish-test"], 240, dict(os.environ, SHOTDIR=str(target)))
+    if "T Fehler gesamt" not in out:
+        out += "\nT FEHLER Bilder ohne Abschlussmeldung\n"
+    return report("betriebsbild", out)
 
 
 def poses(godot: str) -> int:
@@ -875,12 +910,16 @@ def main() -> None:
                 bad += matrix(godot)
             elif name == "bildrate":
                 bad += frame_rate(godot)
+            elif name == "bremse":
+                bad += brake(godot)
             elif name == "profil":
                 bad += profile(godot)
             elif name == "flug":
                 bad += flight(godot)
             elif name == "bilder015":
                 bad += pictures015(godot)
+            elif name == "betriebsbild":
+                bad += workshop_pictures(godot)
             elif name == "posen":
                 bad += poses(godot)
             elif name == "oberflaeche":
@@ -901,7 +940,7 @@ def main() -> None:
                 bad += start_times(godot)
             elif name == "intro":
                 bad += startup_intro(godot)
-            elif name in ("air", "skripte", "modelle", "rpc", "vermittler", "krypto", "beenden") or name in SINGLE:
+            elif name in ("air", "skripte", "modelle", "rpc", "vermittler", "krypto", "beenden", "berge_form") or name in SINGLE:
                 bad += single(name, godot)
             else:
                 sys.exit("Unbekannt: " + name)

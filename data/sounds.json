@@ -346,5 +346,23 @@
  "laser_heavy": [
   "res://assets/sounds_elevenlabs/laser_heavy_01.wav",
   "res://assets/sounds_elevenlabs/laser_heavy_02.wav"
+ ],
+ "saw_work": [
+  "res://assets/sounds_elevenlabs/saw_work_01.wav"
+ ],
+ "winch": [
+  "res://assets/sounds_elevenlabs/winch_01.wav"
+ ],
+ "mine_cart": [
+  "res://assets/sounds_elevenlabs/mine_cart_01.wav"
+ ],
+ "kiln": [
+  "res://assets/sounds_elevenlabs/kiln_01.wav"
+ ],
+ "smelter": [
+  "res://assets/sounds_elevenlabs/smelter_01.wav"
+ ],
+ "survey": [
+  "res://assets/sounds_elevenlabs/survey_01.wav"
  ]
 }

@@ -48,7 +48,7 @@ func _new_game(map: String, seed_value: int, foes: int, epoch: int = 1) -> void:
 
 
 func _rich(pid: int) -> void:
-	for key in ["food", "wood", "gold", "stone", "iron"]:
+	for key in ["food", "wood", "planks", "gold", "stone", "iron", "coal", "metal", "weapons", "bricks", "oil", "fuel"]:
 		world.players[pid][key] = 90000
 
 

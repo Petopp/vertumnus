@@ -15,7 +15,17 @@ const PICTURE_SIZE := 256
 # Neigung der Spielkamera (world_builder._build_camera): aus dieser Richtung werden die Fernbilder aufgenommen
 const CAMERA_TILT := -48.0
 
+# Ab so vielen Dreiecken wirft statt des Modells sein Umriss den Schatten (Baeume, Straeucher)
+const HEAVY := 400
+# Lage der Umrissflaeche hinter der Mitte, siehe schattenbild.gdshader
+const SHADE_BACK := 0.0
+# Der Umriss wirft keine feinen Schatten zwischen die Zweige; ohne Ausgleich wirken Nadelbaeume zu hell
+const NEEDLES := "Leaves_Pine"
+const NEEDLE_SHADE := 0.84
+
 var groups := {}
+# Kennung des Netzes -> Material mit dem Umriss aus Sicht der Sonne
+var outlines := {}
 var changed := {}
 # Kennung des Netzes -> Rechteck mit dem Fernbild; null, solange es noch nicht aufgenommen ist
 var pictures := {}
@@ -92,8 +102,12 @@ func _process(_delta: float) -> void:
 			_develop_pictures()
 	elif not wanted.is_empty() and DisplayServer.get_name() != "headless":
 		# Jedes Modell einmal aus Sicht der Spielkamera aufnehmen, im Licht des Spiels
-		for mesh in wanted:
+		for mesh: Mesh in wanted:
+			if _triangles(mesh) >= HEAVY:
+				_shade_needles(mesh)
 			studios.append(_studio(mesh))
+			if not outlines.has(mesh.get_instance_id()) and _triangles(mesh) >= HEAVY:
+				studios.append(_studio(mesh, true))
 		wanted.clear()
 		studio_wait = 4
 
@@ -134,6 +148,11 @@ func _show(group: Dictionary) -> void:
 		if quad != null and group["distant"].multimesh.mesh != quad:
 			group["distant"].multimesh.mesh = quad
 		group["distant"].visible = filled
+		var outline: Material = outlines.get(group["mesh"].get_instance_id())
+		if outline != null and group["caster"].material_override == null:
+			# Gleiche Plaetze wie das Fernbild, aber der Umriss zur Sonne statt des ganzen Modells
+			group["caster"].multimesh = group["distant"].multimesh
+			group["caster"].material_override = outline
 	group["caster"].visible = filled and shadows
 
 
@@ -164,6 +183,16 @@ func _develop_pictures() -> void:
 		image.convert(Image.FORMAT_RGBA8)
 		image.fix_alpha_edges()
 		image.generate_mipmaps()
+		if studio.get_meta("sunward"):
+			var shade := ShaderMaterial.new()
+			shade.shader = preload("res://assets/shaders/schattenbild.gdshader")
+			shade.set_shader_parameter("outline", ImageTexture.create_from_image(image))
+			shade.set_shader_parameter("middle", studio.get_meta("middle"))
+			shade.set_shader_parameter("reach", studio.get_meta("reach"))
+			shade.set_shader_parameter("back", SHADE_BACK)
+			outlines[studio.get_meta("mesh_id")] = shade
+			studio.queue_free()
+			continue
 		var material := ShaderMaterial.new()
 		material.shader = preload("res://assets/shaders/fernbild.gdshader")
 		material.set_shader_parameter("picture", ImageTexture.create_from_image(image))
@@ -180,10 +209,36 @@ func _develop_pictures() -> void:
 		_show(groups[key])
 
 
-func _studio(mesh: Mesh) -> SubViewport:
+func _shade_needles(mesh: Mesh) -> void:
+	for surface in mesh.get_surface_count():
+		var plain := mesh.surface_get_material(surface) as BaseMaterial3D
+		if plain == null or plain.resource_name != NEEDLES or plain.has_meta("plain"):
+			continue
+		var darker := plain.duplicate() as BaseMaterial3D
+		darker.albedo_color = Color(plain.albedo_color.r * NEEDLE_SHADE, plain.albedo_color.g * NEEDLE_SHADE, plain.albedo_color.b * NEEDLE_SHADE, plain.albedo_color.a)
+		darker.set_meta("plain", plain)
+		mesh.surface_set_material(surface, darker)
+
+
+func _triangles(mesh: Mesh) -> int:
+	var count := 0
+	for surface in mesh.get_surface_count():
+		var corners: int = mesh.surface_get_array_index_len(surface) if mesh is ArrayMesh else 0
+		if mesh is ArrayMesh and corners == 0:
+			corners = mesh.surface_get_array_len(surface)
+		count += corners / 3
+	return count
+
+
+func _studio(mesh: Mesh, sunward: bool = false) -> SubViewport:
+	"""Modell aufnehmen: aus Sicht der Spielkamera oder (sunward) aus Sicht der Sonne fuer den Schatten."""
+	var w := get_parent()
 	var box := mesh.get_aabb()
 	var wide := maxf(maxf(absf(box.position.x), absf(box.end.x)), maxf(absf(box.position.z), absf(box.end.z)))
-	var tilt := deg_to_rad(-CAMERA_TILT)
+	if sunward:
+		# Die Sonne steht schraeg zur Karte
+		wide *= sqrt(2.0)
+	var tilt: float = -w.sun_light.rotation.x if sunward else deg_to_rad(-CAMERA_TILT)
 	var middle := box.get_center().y
 	var reach := maxf(wide, box.size.y * 0.5 * cos(tilt) + wide * sin(tilt)) * 1.02
 	var studio := SubViewport.new()
@@ -194,12 +249,17 @@ func _studio(mesh: Mesh) -> SubViewport:
 	studio.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	studio.set_meta("mesh_id", mesh.get_instance_id())
 	studio.set_meta("box", box)
+	studio.set_meta("sunward", sunward)
 	studio.set_meta("middle", middle)
 	studio.set_meta("reach", reach)
 	var model := MeshInstance3D.new()
 	model.mesh = mesh
+	# Nadelbaeume zeigen auch nah keine feinen Schatten: im Fernbild ebenso, sonst springt beim Zoomen die Farbe
+	for surface in mesh.get_surface_count():
+		var used := mesh.surface_get_material(surface)
+		if used != null and used.has_meta("plain"):
+			model.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	studio.add_child(model)
-	var w := get_parent()
 	var sun := DirectionalLight3D.new()
 	sun.rotation = w.sun_light.rotation
 	sun.light_energy = w.sun_light.light_energy
@@ -214,8 +274,8 @@ func _studio(mesh: Mesh) -> SubViewport:
 	var eye := Camera3D.new()
 	eye.projection = Camera3D.PROJECTION_ORTHOGONAL
 	eye.size = reach * 2.0
-	eye.rotation.x = -tilt
-	eye.position = Vector3(0.0, middle, 0.0) + Vector3(0.0, sin(tilt), cos(tilt)) * reach * 4.0
+	eye.rotation = w.sun_light.rotation if sunward else Vector3(-tilt, 0.0, 0.0)
+	eye.position = Vector3(0.0, middle, 0.0) + Basis.from_euler(eye.rotation).z * reach * 4.0
 	eye.far = reach * 10.0
 	eye.current = true
 	studio.add_child(eye)
