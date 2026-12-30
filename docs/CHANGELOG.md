@@ -1,6 +1,6 @@
 # Änderungsprotokoll
 
-## Funde, Symbole und Meldungen (30.12.2026, nach Version 0.5)
+## Funde, Symbole und Meldungen (30.12.2026, für Version 0.6)
 
 - Funde des Geologen: Ein Knopf links unten (Taste N) springt von Fund zu Fund, solange nichts darauf gebaut ist.
 - Steigt ein anderer Spieler in eine neue Epoche auf, erscheint eine Meldung. Mitspieler sehen jetzt auch die Meldung zum eigenen Aufstieg und zu eigenen Forschungen.
@@ -12,7 +12,7 @@
 - Gruppe 0 füllt sich von selbst mit allen Militäreinheiten ohne Gruppe und steht links unter den Gruppen 1 bis 9. Strg + 0 nimmt Einheiten aus ihrer Gruppe.
 - Sammelpunkte bleiben genau dort, wohin man klickt, und springen nicht mehr auf Bäume oder Beeren in der Nähe. Bei weit entfernten Fahnen reicht die Linie jetzt bis zum Ziel.
 
-## Steinmetz, Mauszeiger und klarere Hinweise (30.12.2026, nach Version 0.5)
+## Steinmetz, Mauszeiger und klarere Hinweise (30.12.2026, für Version 0.6)
 
 - Neu ab Epoche 2: Steinmetz. Bis zu drei Bürger hauen die Felsen im Umkreis ab und liefern den Stein direkt am Betrieb ab. Computergegner bauen ihn auch.
 - Der Mauszeiger zeigt, was der nächste Klick bewirkt: fällen, abbauen, ernten, jagen, fischen, bauen, angreifen, einsteigen, gehen, sammeln, ansehen oder „geht nicht“.
@@ -22,7 +22,7 @@
 - Bodenschätze sind nochmals 20 % häufiger.
 - Titelbildschirm mit Hinweis: Mit Unterstützung von KI erstellt.
 
-## Arbeiter, Grube, Stimmen und Anzeigen (30.12.2026, nach Version 0.5)
+## Arbeiter, Grube, Stimmen und Anzeigen (30.12.2026, für Version 0.6)
 
 - Bürger mit festem Arbeitsplatz zählen nicht mehr zur Bevölkerung. Abziehen lassen sie sich nur, wenn Bevölkerung frei ist.
 - Zuweisen klappt zuverlässig: Ein Klick irgendwo auf das Gebäude genügt, auch wenn Leute davorstehen.
@@ -38,15 +38,15 @@
 - Die Leiste oben passt Schrift und Reihen an, damit alle Waren Platz haben.
 - Felsen werfen einen richtigen Schatten.
 
-## Farben der Völker (30.12.2026, nach Version 0.5)
+## Farben der Völker (30.12.2026, für Version 0.6)
 
 - Neun Völker bauen in eigenen Farben: Deutschland, Großbritannien, Frankreich, Ukraine, Europäische Union, Rom, Griechenland, Spanien und Osmanisches Reich. Formen und Spielerfarben bleiben gleich.
 
-## Kanada (30.12.2026, nach Version 0.5)
+## Kanada (30.12.2026, für Version 0.6)
 
 - Kanada ersetzt die Vereinigten Staaten, mit denselben Stärken und den Gebäuden im Stil Nordamerikas. Alte Spielstände laufen weiter.
 
-## Brot, Strom, Beton, Elektronik und Transportdrohnen (30.12.2026, nach Version 0.5)
+## Brot, Strom, Beton, Elektronik und Transportdrohnen (30.12.2026, für Version 0.6)
 
 - Neu ab Epoche 4: Backhaus. Zwei Bürger backen aus Nahrung Brot; Bergleute nehmen es von selbst und arbeiten 30 % schneller.
 - Neu ab Epoche 10: Betonwerk (Stein und Kohle). Mauern, Türme, Festungen und große Gebäude halten mit Beton 40 % mehr aus. Alle anderen Gebäude nehmen weiter Ziegel, ab dann nur halb so viele.
@@ -62,7 +62,7 @@
 - Flüssiger: Beim Aufstieg in eine neue Epoche und beim ersten Auftauchen einer Einheit stockt das Bild deutlich weniger.
 - Behoben: Das Spiel konnte abstürzen, während es Modelle im Hintergrund lud. Version 0.5 ist davon nicht betroffen.
 
-## Flüssigeres Spiel und eigenwillige Gegner (29.12.2026, nach Version 0.5)
+## Flüssigeres Spiel und eigenwillige Gegner (29.12.2026, für Version 0.6)
 
 - Bäume und Sträucher werfen ihren Schatten als einfachen Umriss. Das entlastet die Grafik deutlich.
 - Weniger Ruckler: Minikarte, Sicht, Baustellen, Wegsuche und Planung der Computergegner rechnen sparsamer und verteilen ihre Arbeit auf mehrere Bilder.
@@ -70,20 +70,20 @@
 - Nach einem Epochenaufstieg wechseln die Gebäude nach und nach ihr Aussehen statt alle auf einmal.
 - Computergegner haben eigene Vorlieben: Reihenfolge der Gebäude, Lieblingsgebäude, Truppen sowie Zeitpunkt und Größe der Angriffe unterscheiden sich von Partie zu Partie.
 
-## Fehlerbehebungen und Symbole (29.12.2026, nach Version 0.5)
+## Fehlerbehebungen und Symbole (29.12.2026, für Version 0.6)
 
 - Neue, deutlich besser erkennbare Symbole für Bretter, Kohle, Metall, Waffen, Ziegel, Öl und Treibstoff. Alle Warensymbole in der Leiste sind etwas größer.
 - Behoben: Bürger blieben manchmal vor einem neuen Hafen stehen und bauten ihn nicht.
 - Behoben: Computergegner bauten beim Sparen auf die nächste Epoche kein Sägewerk und blieben ohne Bretter.
 - Mehrspieler: Kommt ein Spieler nach einem Abbruch zurück, steht die Partie für alle still, bis er fertig geladen hat. Alle sehen, auf wen gewartet wird; der Gastgeber kann auch ohne Warten weiterspielen.
 
-## Lagerhaus und Fahrwege (29.12.2026, nach Version 0.5)
+## Lagerhaus und Fahrwege (29.12.2026, für Version 0.6)
 
 - Neu ab Epoche 2: Lagerhaus. Bürger liefern dort alles ab, was sie sammeln; Karren und Lastwagen fahren zum nächsten Lagerhaus oder Zentrum.
 - Karren und Lastwagen halten vor den Gebäuden, laden dort auf und ab und fahren um alles herum.
 - Computergegner bauen Lagerhäuser bei weit entfernten Vorkommen und kommen beim Start in späten Epochen besser voran.
 
-## Waffen, Ziegel und Treibstoff (29.12.2026, nach Version 0.5)
+## Waffen, Ziegel und Treibstoff (29.12.2026, für Version 0.6)
 
 - Neu ab Epoche 5: Waffenschmiede. Zwei Bürger machen aus Metall und Kohle Waffen. Neue Soldaten und Reiter nehmen je 10 davon von selbst mit: +15 % Angriff, +10 % Leben.
 - Neu ab Epoche 3: Ziegelei. Zwei Bürger graben Lehm und brennen ihn mit Kohle zu Ziegeln. Neue Gebäude und Mauern verbrauchen sie von selbst: +25 % Leben.
@@ -93,7 +93,7 @@
 - Flugzeuge, Panzer und Schiffe mit Motor kosten ab Epoche 10 Treibstoff statt eines Teils des Metalls. Ausgenommen sind Drohnen, Atomschiffe, Fischerboote, Suchschiff und Öltanker.
 - Die Leiste oben zeigt eine Ware erst, wenn ihre Epoche erreicht ist. Reicht der Platz nicht, stehen dort nur Symbol und Zahl.
 
-## Bergbau, Kohle und Metall (29.12.2026, nach Version 0.5)
+## Bergbau, Kohle und Metall (29.12.2026, für Version 0.6)
 
 - Gold, Eisen und Kohle liegen offen nur noch am Bergfuß. Auf allen Karten gibt es dazu Bodenschätze, die zuerst gefunden werden müssen.
 - Neue Einheit „Geologe“: untersucht den Boden, sucht auf Wunsch selbstständig weiter und steckt Schilder mit Art und Menge.
@@ -103,7 +103,7 @@
 - Ein Klick auf den Betrieb zeigt, wie viele Arbeiter da sind und wie viele fehlen; beim Bauen zeigt der Hinweis, wie viele gebraucht werden.
 - Computergegner suchen, fördern und schmelzen selbst.
 
-## Berge (29.12.2026, nach Version 0.5)
+## Berge (29.12.2026, für Version 0.6)
 
 - Neuer Kartentyp „Gebirge“: hohe Bergzüge zwischen den Spielern, durch die nur Pässe führen.
 - Einzelne Berge auch auf „Kontinental“ und „Hochland“, für alle Spieler gleich weit entfernt.
@@ -115,7 +115,7 @@
 - Einheiten und Gebäude hinter einem Berg scheinen als Umriss in Spielerfarbe durch.
 - Berge sind auf der Übersichtskarte und in der Kartenvorschau zu sehen. Gespeicherte Partien behalten ihre bisherige Karte.
 
-## Warenkette Holz (29.12.2026, nach Version 0.5)
+## Warenkette Holz (29.12.2026, für Version 0.6)
 
 - Neue Ware „Bretter“. Von Epoche 3 bis 9 ersetzen sie bei größeren Gebäuden, Schiffen und Belagerungswaffen die Hälfte des Holzes.
 - Neu ab Epoche 2: Holzfällerhütte. Bis zu drei Bürger fällen Bäume im Umkreis, liefern dort ab und pflanzen nach (abschaltbar).

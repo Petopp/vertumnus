@@ -88,7 +88,7 @@ const RelayClient := preload("res://scripts/net/relay_client.gd")
 const INTERNET := "internet:"
 const DEFAULT_RELAY := "vertumnus.petop.eu"
 # Bei jeder Aenderung am Netzwerkverhalten oder an den Spielregeln erhoehen: nur gleiche Fassungen spielen im Internet zusammen
-const GAME_VERSION := "0.5"
+const GAME_VERSION := "0.6"
 # Nur Internetpartien: spart rund zwei Drittel der Daten (28.12.2026 gemessen: 513 -> 183 kB/s je Gast bei 600 Objekten).
 # zlib spart etwas mehr, kostet den Gastgeber aber deutlich Bildrate. Beide Seiten brauchen dasselbe Verfahren.
 const COMPRESSION := ENetConnection.COMPRESS_RANGE_CODER

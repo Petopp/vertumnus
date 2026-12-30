@@ -85,7 +85,8 @@ func _run() -> void:
 	var body = world.entity_visuals[base]["visual"]
 	_check("Station hat ihr Modell", body.model_root != null and body.model_root.scene_file_path.contains("drone_station_12"))
 	_check("Eine Station: hoechstens sechs Drohnen", drones.limit(me) == 6)
-	world.players[me]["pop_cap"] = 200
+	# Ueber die Wirkung setzen: "pop_cap" selbst rechnet das Spiel vor jeder Ausbildung neu aus
+	world.players[me]["effects"]["pop_cap"] = 200
 	_check("Ausbildung angenommen", world._train(me, base, "scout_drone"))
 	world.entities[base]["queue_time"] = 0.1
 	await _until(5.0, func(): return drones.count(me) == 1 and world.entities[base]["queue"].is_empty())
