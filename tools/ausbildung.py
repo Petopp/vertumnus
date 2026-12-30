@@ -29,7 +29,7 @@ VALUES = """
 40 1 wall_breaker flame_thrower
 42 1 long_bow
 45 1 elite_guard machine_gun trench_mortar heavy_mortar
-60 1 sharpshooter sniper
+60 1 sharpshooter
 40 2 horseman
 44 2 bronze_cavalry persian_cavalry
 46 2 dragoon

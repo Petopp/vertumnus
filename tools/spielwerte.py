@@ -34,7 +34,7 @@ SPECIAL = {
     "javelin_thrower": (62, "food 5 wood 5"), "pilum": (62, "food 5 wood 3 iron 2"),
     "wall_breaker": (110, "food 3 wood 7"), "flame_thrower": (105, "food 4 iron 4 gold 2"),
     "cross_bow": (95, "food 3 wood 4 iron 3"), "hand_cannoneer": (92, "food 4 iron 5 gold 1"), "elite_guard": (80, "food 4 iron 3 gold 3"),
-    "sharpshooter": (125, "food 4 iron 2 gold 4"), "sniper": (125, "food 4 iron 2 gold 4"),
+    "sharpshooter": (125, "food 4 iron 2 gold 4"),
     "machine_gun": (125, "food 4 iron 5 gold 1"), "trench_mortar": (130, "food 4 iron 6"), "heavy_mortar": (120, "food 4 iron 6"),
     "stinger_soldier": (76, "food 4 iron 3 gold 3"),
     "horseman": (115, "food 8 wood 2"), "war_elephant": (185, "food 8 wood 1 gold 1"), "elephant_archer": (185, "food 7 wood 2 gold 1"),

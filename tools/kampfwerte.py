@@ -53,7 +53,6 @@ grenadier 1.2 1.6 7.5 5 0 musket
 partisan .95 1.15 9 5.4 0 musket
 doughboy 1 1.4 10 5.2 0 rifle
 sharpshooter 0.8 4.2 13 5.1 0 sniper
-sniper 0.8 5 14 5.1 0 sniper
 machine_gun 1.25 2.15 11 4.5 2.5 machinegun
 grenade_launcher 1.1 .7 9 4.8 2.5 antitank
 marine 1.1 1.35 10.5 5.4 0 rifle
@@ -220,7 +219,6 @@ breaker|Smashes walls and buildings at close range|Zertrümmert Mauern und Gebä
 bow|Ranged: strong against foot soldiers, nearly useless against armour and buildings|Fernkampf: stark gegen Fußsoldaten, fast wirkungslos gegen Panzer und Gebäude|À distance : fort contre les fantassins, presque sans effet sur blindés et bâtiments|A distancia: fuerte contra la infantería, casi inútil contra blindados y edificios
 musket|Firearm with a short range, strong against soldiers and cavalry|Feuerwaffe mit kurzer Reichweite, stark gegen Soldaten und Reiter|Arme à feu à courte portée, forte contre soldats et cavaliers|Arma de fuego de corto alcance, fuerte contra soldados y jinetes
 rifle|Rifle: strong against soldiers, weak against armour; also hits drones|Gewehr: stark gegen Soldaten, schwach gegen Panzer; trifft auch Drohnen|Fusil : fort contre les soldats, faible contre les blindés ; touche aussi les drones|Fusil: fuerte contra soldados, débil contra blindados; también alcanza drones
-sniper|Hits single soldiers from very far away; also hits drones|Trifft einzelne Soldaten aus sehr großer Entfernung; trifft auch Drohnen|Touche des soldats isolés de très loin ; touche aussi les drones|Alcanza a soldados aislados desde muy lejos; también alcanza drones
 machinegun|Hits several soldiers standing close together; also hits drones|Trifft mehrere Soldaten, die dicht beieinander stehen; trifft auch Drohnen|Touche plusieurs soldats groupés ; touche aussi les drones|Alcanza a varios soldados agrupados; también alcanza drones
 flame|Very short range: strong against soldiers and buildings|Sehr kurze Reichweite: stark gegen Soldaten und Gebäude|Très courte portée : fort contre soldats et bâtiments|Alcance muy corto: fuerte contra soldados y edificios
 antitank|Pierces armour, weak against soldiers|Durchschlägt Panzer, schwach gegen Soldaten|Perce les blindages, faible contre les soldats|Perfora blindajes, débil contra soldados
@@ -291,7 +289,7 @@ def build(units):
             done[key] = {
                 "hp": step(life * life_up ** age * float(hp), 5), "attack": step(strike, 1 if strike < 60 else 5) if strike else 0,
                 "range": float(reach) if float(reach) else unit["range"], "speed": float(speed),
-                "vision": 11.0 if key in ("sharpshooter", "sniper") else float(VISION[unit["role"]]),
+                "vision": 11.0 if key == "sharpshooter" else float(VISION[unit["role"]]),
                 "splash_radius": float(splash), "splash_friendly": 0.5 if float(splash) and key != "machine_gun" else 0.0,  # Kugeln treffen nicht die eigene Reihe
             }
             hints[key] = hint

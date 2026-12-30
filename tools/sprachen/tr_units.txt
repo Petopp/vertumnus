@@ -33,7 +33,6 @@ grenadier||Grenadier|Granadero
 partisan||Partisan|Partisano
 doughboy||Fantassin|Soldado de infantería
 grenade_launcher||Lance-grenades|Lanzagranadas
-sniper||Franc-tireur|Francotirador
 trench_mortar||Mortier de tranchée|Mortero de trinchera
 machine_gun||Mitrailleuse|Ametralladora
 marine||Fusilier marin|Infante de marina

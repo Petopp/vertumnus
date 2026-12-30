@@ -75,7 +75,7 @@ LINES = [
 ]
 
 # Doppelt vorhanden (gleiche Einheit): nicht anbieten
-HIDDEN = ["sniper"]
+HIDDEN = []
 
 
 def apply(units):

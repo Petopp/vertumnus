@@ -504,7 +504,7 @@ func _damage(attacker: Dictionary, target: Dictionary, dead: Array) -> void:
 
 # Einheiten, deren Waffe anders klingt als ihre Waffenart vermuten laesst
 const UNIT_SOUNDS := {
-	"sharpshooter": "rifle", "sniper": "rifle", "doughboy": "rifle", "flame_thrower": "flame",
+	"sharpshooter": "rifle", "doughboy": "rifle", "flame_thrower": "flame",
 	"trench_mortar": "mortar", "heavy_mortar": "mortar", "grenade_launcher": "mortar",
 	"bazooka": "rocket", "stinger_soldier": "rocket", "anti_aircraft_tank": "rocket", "air_defense_cruiser": "rocket",
 	"helicopter_at": "rocket", "tank_hunter_helicopter": "rocket", "kamikaze_drone": "rocket", "interceptor_drone": "machinegun",

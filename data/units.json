@@ -1087,32 +1087,6 @@
    "barracks"
   ]
  },
- "sniper": {
-  "id": "sniper",
-  "name": "Sniper",
-  "de": "Scharfschütze",
-  "epoch": 10,
-  "available_all": false,
-  "weapon": "Gun",
-  "role": "ranged",
-  "cost": {
-   "food": 70,
-   "metal": 35,
-   "gold": 70
-  },
-  "attack": 165,
-  "hp": 295,
-  "range": 14.0,
-  "speed": 5.1,
-  "vision": 11.0,
-  "pop": 1,
-  "build_time": 60.0,
-  "splash_radius": 0.0,
-  "splash_friendly": 0.0,
-  "special": "Hits single soldiers from very far away; also hits drones",
-  "last_epoch": 12,
-  "trained_at": []
- },
  "trench_mortar": {
   "id": "trench_mortar",
   "name": "Trench Mortar",
