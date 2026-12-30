@@ -47,6 +47,8 @@ func _rig(rig: Dictionary, passed: float) -> void:
 		if float(rig["build_progress"]) > 0.999:
 			rig["build_progress"] = 1.0
 			w._tell(int(rig["owner"]), "Bohrinsel ist fertig")
+			if int(rig["owner"]) == w.local_id:
+				AudioManager.play_ui("complete_" + RIG, -2.0)
 	if float(rig["build_progress"]) < 1.0:
 		return
 	if int(rig["hp"]) < int(rig["max_hp"]):
@@ -147,8 +149,8 @@ func haul(id: int, entity: Dictionary, delta: float) -> void:
 	entity["ashore"] = float(entity.get("ashore", 0.0)) + ashore
 	var whole := int(float(entity["ashore"]) + 0.001)
 	entity["ashore"] = float(entity["ashore"]) - whole
-	var player: Dictionary = w.players.get(int(entity["owner"]), {})
-	player["oil"] = int(player.get("oil", 0)) + whole
+	if w.players.has(int(entity["owner"])):
+		w.economy_sys.credit(int(entity["owner"]), "oil", whole)
 	if float(entity["carry"]) <= 0.001:
 		entity["carry"] = 0.0
 		entity["state"] = "idle"

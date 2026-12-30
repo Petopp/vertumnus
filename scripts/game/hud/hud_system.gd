@@ -6,6 +6,14 @@ var w: GameWorld
 const ModelVisualScript := preload("res://scripts/game/model_visual.gd")
 const Tooltips := preload("res://scripts/ui/tooltips.gd")
 const UiSkinScript := preload("res://scripts/ui/ui_skin.gd")
+const CostButton := preload("res://scripts/ui/cost_button.gd")
+
+
+## Ton beim Abschluss einer Forschung: ein Zehntel leiser als die uebrigen Hinweise
+const RESEARCH_DB := -0.92
+var finds_button: Button
+## Zuletzt gesehene Epoche und Zahl der Forschungen je Spieler
+var progress := {}
 
 
 func _init(world: GameWorld) -> void:
@@ -31,6 +39,7 @@ func _update_affordability() -> void:
 		child.modulate = Color.WHITE if lack == "" else Color(1.0, 0.42, 0.38, 0.8)
 		var base: String = child.get_meta("tip")
 		child.tooltip_text = base if lack == "" else base + "\n" + lack
+		child.set_meta("stock", w.players.get(w.local_id, {}))
 	var player: Dictionary = w.players.get(w.local_id, {})
 	var spent: Array[String] = []
 	for key in w.RESOURCE_NAMES:
@@ -83,6 +92,103 @@ func _update_idle_button() -> void:
 	w.idle_alert.text = Loc.t("%d frei (.)") % count
 
 
+func finds() -> Array:
+	"""Schilder des Geologen (eigene und die von Verbuendeten), auf denen noch nichts steht. Nahe am Haupthaus zuerst."""
+	var home := w._player_center(w.local_id)
+	var list: Array = w.sign_ids.keys().filter(func(id): return w.nodes.has(id))
+	list.sort_custom(func(a, b): return home.distance_squared_to(w.nodes[a]["pos"]) < home.distance_squared_to(w.nodes[b]["pos"]))
+	return list
+
+
+func show_next_find() -> void:
+	var list := finds()
+	if list.is_empty():
+		return
+	AudioManager.play_ui("click")
+	var id: int = list[(list.find(w.selected_node) + 1) % list.size()]
+	w.build_menu = false
+	w.tech_menu = false
+	w.selected.clear()
+	w.selected_node = id
+	w.camera_rig.position = w.nodes[id]["pos"]
+	_rebuild_commands(true)
+	_update_selection_rings()
+
+
+func _update_finds_button() -> void:
+	"""Knopf ueber dem der freien Buerger: springt von Fund zu Fund."""
+	var count: int = w.sign_ids.keys().filter(func(id): return w.nodes.has(id)).size()
+	if finds_button == null:
+		if count == 0:
+			return
+		var panel := w.build_sys._hud_panel(Control.PRESET_BOTTOM_LEFT, Vector2.ZERO)
+		(panel.get_parent() as MarginContainer).add_theme_constant_override("margin_bottom", 274)
+		finds_button = Button.new()
+		finds_button.icon = GameData.icon_for("geologist", "citizen")
+		finds_button.expand_icon = true
+		finds_button.custom_minimum_size = Vector2(120, 46)
+		finds_button.pressed.connect(show_next_find)
+		panel.add_child(finds_button)
+	(finds_button.get_parent() as Control).visible = count > 0
+	if count == int(finds_button.get_meta("count", -1)):
+		return
+	finds_button.set_meta("count", count)
+	finds_button.text = Loc.t("%d Funde (N)") % count
+	var goods := {}
+	for id in finds():
+		goods[w.nodes[id]["ore"]] = int(goods.get(w.nodes[id]["ore"], 0)) + 1
+	var lines: Array = [Loc.t("Nächsten Bodenschatz zeigen, auf dem noch nichts gebaut ist (Taste N)")]
+	for ore in goods:
+		lines.append("%s: %d" % [Loc.t(w.RESOURCE_NAMES[ore]), goods[ore]])
+	finds_button.tooltip_text = "\n".join(PackedStringArray(lines))
+
+
+func _watch_progress() -> void:
+	"""Meldet auf jedem Rechner selbst, wenn ein anderer Spieler aufsteigt; Mitspielern auch den eigenen Fortschritt."""
+	var lines: Array = []
+	for pid in w.players:
+		var player: Dictionary = w.players[pid]
+		var epoch := int(player.get("epoch", 1))
+		var techs: Array = player.get("techs", [])
+		var before: Dictionary = progress.get(pid, {})
+		progress[pid] = {"epoch": epoch, "techs": techs.size()}
+		if before.is_empty():
+			continue
+		if int(pid) != w.local_id:
+			if epoch > int(before["epoch"]):
+				lines.append(Loc.t("%s steigt auf: %s") % [String(player.get("name", "?")), GameData.epoch_name(epoch)])
+		elif not Net.is_host:
+			# Beim Gastgeber meldet das economy_system.gd
+			if epoch > int(before["epoch"]):
+				lines.append(Loc.t("msg_epoch_up") % GameData.epoch_name(epoch))
+				AudioManager.play_ui("epoch")
+			elif techs.size() > int(before["techs"]):
+				lines.append(Loc.t("msg_researched") % GameData.tech_name(String(techs[-1])))
+				AudioManager.play_ui("research", RESEARCH_DB)
+	if lines.is_empty():
+		return
+	if w.message_timer > 1.0 and w.message_label.text != "":
+		# Eine noch frische Meldung nicht verdraengen
+		lines.push_front(w.message_label.text.get_slice("\n", w.message_label.text.get_slice_count("\n") - 1))
+	w._show_message("\n".join(PackedStringArray(lines)))
+
+
+func _techs_in_progress() -> Array:
+	var running: Array = []
+	for entity in w.entities.values():
+		if int(entity.get("owner", -1)) == w.local_id:
+			for entry in entity.get("queue", []):
+				if String(entry).begins_with("tech:"):
+					running.append(String(entry).substr(5))
+	return running
+
+
+func _grey_out(button: Button, why: String) -> void:
+	button.disabled = true
+	button.modulate = Color(0.55, 0.55, 0.55, 0.6)
+	button.tooltip_text += "\n" + why
+
+
 func _update_site_labels() -> void:
 	for id in w.entity_visuals.keys():
 		var entry: Dictionary = w.entity_visuals[id]
@@ -122,7 +228,9 @@ func _update_site_labels() -> void:
 		label.text = "%d %%" % int(progress * 100.0)
 
 
-const GOODS_FROM := {"planks": 3, "coal": 2, "metal": 5, "weapons": 5, "bricks": 3, "oil": 9, "fuel": 9}
+const GOODS_FROM := {"planks": 3, "coal": 2, "metal": 5, "weapons": 5, "bricks": 3, "oil": 9, "fuel": 9, "bread": 4, "concrete": 10, "electronics": 12}
+## Danach nur noch zu sehen, solange etwas davon da ist
+const GOODS_UNTIL := {"planks": 9}
 
 
 func _update_queue_row() -> void:
@@ -232,9 +340,11 @@ func _update_rally_marker() -> void:
 	var way := Vector3(goal.x - origin.x, 0.0, goal.z - origin.z)
 	var skip := w._footprint_radius(building) if String(building.get("kind", "")) == "building" else 4.0
 	var length := way.length() - skip - 1.5
+	# Weit entfernte Fahnen: Punkte weiter auseinander, damit die Linie bis zur Fahne reicht
+	var gap := maxf(2.0, length / w.RALLY_DOTS)
 	for index in range(w.RALLY_DOTS):
 		var dot_node := w.rally_marker.get_node("dot%d" % index) as Node3D
-		var along := skip + 0.6 + float(index) * 2.0
+		var along := skip + 0.6 + float(index) * gap
 		dot_node.visible = along - skip < length
 		if dot_node.visible:
 			var spot := origin + way.normalized() * along
@@ -263,6 +373,18 @@ func _marker_part(parent: Node3D, mesh: Mesh, material: Material, at: Vector3) -
 	return part
 
 
+func good_icon(good: String) -> Texture2D:
+	return (w.hud_labels[good].get_parent().get_child(0) as TextureRect).texture if w.hud_labels.has(good) else null
+
+
+func sign_text(node: Dictionary) -> String:
+	var stock: String = Loc.t("unbegrenzt") if w.infinite_resources else str(int(ceil(float(node["amount"]))))
+	var advice: String = Loc.t("Hier lohnt sich eine Grube")
+	if String(node["ore"]) == "oil":
+		advice = Loc.t("Hier lohnt sich eine Bohrinsel") if w._terrain_height(node["pos"].x, node["pos"].z) < w.SEA_LEVEL else Loc.t("Hier lohnt sich eine Ölpumpe")
+	return "\n".join([Loc.t("Bodenschatz: %s") % Loc.t(w.RESOURCE_NAMES[node["ore"]]), Loc.t("Menge: %s") % stock, advice])
+
+
 func _update_node_info() -> bool:
 	"""Zeigt Art und Fuellstand des angeklickten Vorkommens."""
 	if w.node_ring == null:
@@ -287,9 +409,8 @@ func _update_node_info() -> bool:
 	if node.has("farm"):
 		return false
 	if kind == "sign":
-		var ore: String = Loc.t(w.RESOURCE_NAMES[node["ore"]])
-		w.info_icon.texture = null
-		w.info_label.text = Loc.t("Bodenschatz: %s\nMenge: %d\nHier lohnt sich eine Grube") % [ore, int(ceil(float(node["amount"])))]
+		w.info_icon.texture = good_icon(String(node["ore"]))
+		w.info_label.text = sign_text(node)
 		return true
 	var title: String = animal_title if animal_title != "" else {"wood": Loc.t("Baum"), "food": Loc.t("Beerenbusch"), "gold": Loc.t("Goldvorkommen"), "stone": Loc.t("Steinvorkommen"), "iron": Loc.t("Eisenvorkommen"), "coal": Loc.t("Kohlevorkommen")}.get(kind, kind)
 	var resource := String(node.get("resource", kind))
@@ -302,7 +423,7 @@ func _update_node_info() -> bool:
 		title += Loc.t(" (erlegt)")
 	var stock := "%d / %d" % [int(ceil(float(node["amount"]))), int(node.get("max_amount", node["amount"]))]
 	if w.infinite_resources and not node.has("animal"):
-		stock = "unbegrenzt"
+		stock = Loc.t("unbegrenzt")
 	w.info_label.text = Loc.t("%s\n%s: %s\nBürger daran: %d") % [title, Loc.t(w.RESOURCE_NAMES.get(resource, resource)), stock, workers]
 	return true
 
@@ -344,18 +465,27 @@ func _update_selected_info() -> void:
 		var queue: Array = entity.get("queue", [])
 		if not queue.is_empty():
 			lines.append(Loc.t("Warteschlange: %d") % queue.size())
-		if w.workshop_sys.is_workshop(entity) and progress >= 0.999:
+		if w.workshop_sys.places(type_id) > 0 and progress >= 0.999:
 			lines.append_array(w.workshop_sys.info_lines(entity))
+		elif Tooltips.workers_text(type_id) != "":
+			lines.append(Tooltips.workers_text(type_id))
+		if w.power_sys.is_plant(entity) and progress >= 0.999:
+			lines.append_array(w.power_sys.info_lines(entity))
+		if bool(entity.get("concrete", false)):
+			lines.append(Loc.t("Aus Beton gebaut: +40 % Leben"))
 		if bool(entity.get("brick", false)):
 			lines.append(Loc.t("Aus Ziegeln gebaut: +25 % Leben"))
 		if type_id == "oil_rig" and progress >= 0.999:
 			lines.append(Loc.t("Im Tank: %d / %d Öl") % [int(entity.get("store", 0.0)), int(w.oil_sys.STORE)])
-			lines.append(Loc.t("Öltanker holen es ab, noch %d übrig") % int(entity.get("left", 0)) if int(entity.get("left", 0)) > 0 else Loc.t("Hier liegt kein Öl, es gibt nichts zu fördern"))
+			lines.append((Loc.t("Öltanker holen es ab, unbegrenzt") if w.infinite_resources else Loc.t("Öltanker holen es ab, noch %d übrig") % int(entity.get("left", 0))) if int(entity.get("left", 0)) > 0 else Loc.t("Hier liegt kein Öl, es gibt nichts zu fördern"))
 		if type_id == "airport":
 			lines.append(Loc.t("Flugzeuge im Hangar: %d / %d") % [w.flight_sys._hangared(id).size(), w.AIRPORT_SLOTS])
 		if type_id == w.drone_sys.STATION:
 			lines.append(Loc.t("Drohnen: %d / %d") % [w.drone_sys.count(int(entity.get("owner", -1))), w.drone_sys.limit(int(entity.get("owner", -1)))])
-			lines.append(Loc.t("Landeplätze belegt: %d / %d") % [w.drone_sys.landed_at(id), w.drone_sys.SLOTS])
+			if w.courier_sys.count(int(entity.get("owner", -1))) > 0:
+				lines.append(Loc.t("Transportdrohnen: %d / %d") % [w.courier_sys.count(int(entity.get("owner", -1))), w.courier_sys.limit(int(entity.get("owner", -1)))])
+		if w.drone_sys.is_base(entity):
+			lines.append(Loc.t("Landeplätze belegt: %d / %d") % [w.drone_sys.landed_at(id), w.drone_sys.pads(entity).size()])
 	else:
 		lines.append(Loc.t("HP: %d / %d") % [int(entity.get("hp", 0)), int(entity.get("max_hp", 0))])
 		if int(def.get("attack", 0)) > 0:
@@ -364,13 +494,28 @@ func _update_selected_info() -> void:
 			lines.append(Loc.t("Reichweite: %.1f") % float(def.get("range", 0.0)))
 		if float(def.get("splash_radius", 0.0)) > 0.0:
 			lines.append(Loc.t("Flächenschaden: %.1f") % float(def.get("splash_radius", 0.0)))
-		lines.append(Loc.t("Bevölkerung: %d") % int(def.get("pop", 1)))
+		var workplace: Dictionary = w.entities.get(w.workshop_sys.workplace(entity), {})
+		if workplace.is_empty():
+			lines.append(Loc.t("Bevölkerung: %d") % int(def.get("pop", 1)))
+		else:
+			lines.append(Loc.t("Arbeitet hier: %s") % GameData.building_name(String(workplace["type"])))
+			lines.append(Loc.t("Zählt dort nicht zur Bevölkerung"))
 		if w._is_plane(entity):
 			lines.append(Loc.t("Treibstoff: %d %%") % int(100.0 * float(entity.get("fuel", 0.0)) / w.flight_sys._flight_time(entity)))
 		if type_id == w.drone_sys.SWARM:
 			lines.append(Loc.t("Drohnen im Schwarm: %d / %d") % [w.drone_sys.swarm_count(entity), w.drone_sys.SWARM_SIZE])
 		if bool(entity.get("armed", false)):
 			lines.append(Loc.t("Gut bewaffnet: +15 % Angriff, +10 % Leben"))
+		if bool(entity.get("wired", false)):
+			lines.append(Loc.t("Mit Elektronik: +15 % Angriff, +10 % Leben"))
+		if w.courier_sys.is_courier(entity):
+			var ware := String(entity.get("ware", ""))
+			if ware != "":
+				lines.append(Loc.t("Bringt %s ins Lager") % Loc.t(w.RESOURCE_NAMES[ware]))
+			elif String(entity.get("state", "")) == "ferry":
+				lines.append(Loc.t("Holt Ware ab"))
+			else:
+				lines.append(Loc.t("Sucht einen Betrieb, in dem gearbeitet wird"))
 		if type_id == "oil_tanker":
 			lines.append(Loc.t("Ladung: %d / %d Öl") % [int(entity.get("carry", 0.0)), int(w.oil_sys.LOAD)])
 		if type_id in ["geologist", "survey_ship"]:
@@ -422,11 +567,40 @@ func _update_health_bars() -> void:
 
 
 func _update_selection_rings() -> void:
+	var shop := _selected_shop()
 	for raw_id in w.entity_visuals.keys():
 		var id := int(raw_id)
 		var visual: Dictionary = w.entity_visuals[id]
 		var ring: MeshInstance3D = visual["ring"]
-		ring.visible = w.selected.has(id)
+		# Beim Gebaeude auch die Leute zeigen, die dort arbeiten
+		ring.visible = w.selected.has(id) or (shop > 0 and w.workshop_sys.workplace(w.entities.get(id, {})) == shop)
+
+
+func _selected_shop() -> int:
+	"""Das eine ausgewaehlte eigene Gebaeude, wenn dort Buerger arbeiten koennen, sonst 0."""
+	if w.selected.size() != 1:
+		return 0
+	var building: Dictionary = w.entities.get(int(w.selected[0]), {})
+	return int(w.selected[0]) if int(building.get("owner", -1)) == w.local_id and w.workshop_sys.places(String(building.get("type", ""))) > 0 else 0
+
+
+func _select_workers(ids: Array) -> void:
+	w.selected.assign(ids.filter(func(id): return w.entities.has(id)))
+	_rebuild_commands(true)
+	_update_selection_rings()
+
+
+func _add_worker_buttons(building_id: int) -> void:
+	"""Je Arbeiter ein Knopf: ein Klick waehlt ihn aus, dann laesst er sich wegschicken."""
+	var workers: Array = w.workshop_sys.workers_of(building_id)
+	if workers.is_empty():
+		return
+	for id in workers:
+		var type_id := String(w.entities[id]["type"])
+		var button := _add_icon_button(GameData.icon_for(type_id, "citizen"), Loc.t("Arbeitet hier. Klick: auswählen"), _select_workers.bind([id]), 46)
+		button.set_meta("no_caption", true)
+	if workers.size() > 1:
+		_add_button(Loc.t("Alle Arbeiter auswählen"), _select_workers.bind(workers))
 
 
 func _rebuild_commands(force: bool = false) -> void:
@@ -442,6 +616,12 @@ func _rebuild_commands(force: bool = false) -> void:
 		player.get("techs", []).size(), int(player.get("pop", 0)),
 		w.build_mode, str(w.build_menu), str(w.tech_menu),
 	]
+	if w.tech_menu:
+		signature += str(_techs_in_progress())
+	if _selected_shop() > 0:
+		signature += "w" + str(w.workshop_sys.workers_of(_selected_shop()))
+	if w.selected.size() > 0:
+		signature += str(bool(w.entities.get(w.selected[0], {}).get("paused", false)))
 	if w.selected.is_empty() and w._clearable(w.selected_node):
 		signature += "n%d" % w.selected_node
 	for raw_id in w.selected:
@@ -463,12 +643,12 @@ func _rebuild_commands(force: bool = false) -> void:
 			w._cancel_menu, 46)
 		for type_id in GameData.buildable_buildings(int(player.get("epoch", 1))):
 			var building: Dictionary = GameData.buildings[type_id]
-			var cost: Dictionary = building.get("cost", {})
+			var cost := w._civ_cost(building.get("cost", {}), w.local_id, String(type_id))
 			var hint := GameData.building_name(type_id)
 			if not cost.is_empty():
 				hint += "\n" + Tooltips.cost_text(cost)
 			var button := _add_icon_button(_building_icon(String(type_id)),
-				Tooltips.building_tooltip(String(type_id)), w._on_build_selected.bind(String(type_id)), 46)
+				Tooltips.building_tooltip(String(type_id), cost), w._on_build_selected.bind(String(type_id)), 46)
 			button.set_meta("hint", hint)
 			button.set_meta("cost", cost)
 			button.set_meta("tip", button.tooltip_text)
@@ -481,13 +661,21 @@ func _rebuild_commands(force: bool = false) -> void:
 				w._close_tech, 46)
 			var building: Dictionary = w.entities[building_id]
 			var available := GameData.techs_for_building(String(building.get("type", "")), int(player.get("epoch", 1)), player.get("techs", []))
+			var running := _techs_in_progress()
 			for tech_id in available:
 				var tech: Dictionary = GameData.techs[tech_id]
-				_add_icon_button(GameData.tech_icon(String(tech_id)),
-					Tooltips.tech_tooltip(String(tech_id)), w._on_research.bind(String(tech_id)), 46)
-				var research_button: Button = w.buttons_box.get_child(w.buttons_box.get_child_count() - 1)
+				var tip := Tooltips.tech_tooltip(String(tech_id))
+				var research_button := _add_icon_button(GameData.tech_icon(String(tech_id)), tip, w._on_research.bind(String(tech_id)), 46)
+				if String(tech_id) in running:
+					_grey_out(research_button, Loc.t("Wird gerade erforscht"))
+					continue
 				research_button.set_meta("cost", tech.get("cost", {}))
-				research_button.set_meta("tip", research_button.tooltip_text)
+				research_button.set_meta("tip", tip)
+			# Erforschtes bleibt ausgegraut am Ende stehen
+			var categories: Array = GameData.buildings.get(String(building.get("type", "")), {}).get("research", [])
+			for tech_id in player.get("techs", []):
+				if categories.has(String(GameData.techs.get(tech_id, {}).get("category", ""))):
+					_grey_out(_add_icon_button(GameData.tech_icon(String(tech_id)), Tooltips.tech_tooltip(String(tech_id)), func(): pass, 46), Loc.t("Bereits erforscht"))
 		return
 
 	if w.selected.is_empty():
@@ -506,6 +694,10 @@ func _rebuild_commands(force: bool = false) -> void:
 		var trainable := GameData.trains_units(type_id, int(player.get("epoch", 1)), int(player.get("epoch", 1)))
 		# Neueste Epoche zuerst, sonst fallen neue Einheiten aus dem Menue
 		trainable.reverse()
+		if trainable.has("citizen"):
+			# Der Buerger steht immer ganz vorn, vor dem Geologen
+			trainable.erase("citizen")
+			trainable.push_front("citizen")
 		if type_id == "airport":
 			_add_airport_panel(int(w.selected[0]), trainable)
 		else:
@@ -515,11 +707,18 @@ func _rebuild_commands(force: bool = false) -> void:
 			var tech_button := _add_icon_button(GameData.button_icon("act_research"),
 				Loc.t("hud_techs"), w._open_tech, 46)
 			tech_button.set_meta("hint", Loc.t("hud_techs"))
+		if _selected_shop() > 0:
+			_add_worker_buttons(_selected_shop())
 		if w.workshop_sys.is_workshop(building) and float(building.get("build_progress", 1.0)) >= 1.0:
-			_add_button(Loc.t("Nachpflanzen an/aus") if type_id == "lumber_camp" else Loc.t("Anhalten/Weiter"), w._on_workshop)
+			if type_id == "lumber_camp":
+				_add_plant_button(building)
+			elif not w.workshop_sys.CAMPS.has(type_id):
+				_add_pause_button(building)
 			if type_id == "mine":
 				var ore_button := _add_button(Loc.t("Rohstoff wechseln"), w._on_ore)
 				ore_button.set_meta("hint", Loc.t("Eisen, Gold, Kohle oder Stein fördern"))
+		if type_id == "power_plant" and float(building.get("build_progress", 1.0)) >= 1.0:
+			_add_pause_button(building)
 		if w.CENTER_UPGRADES.has(type_id) and float(building.get("build_progress", 1.0)) >= 1.0:
 			w._add_upgrade_button(type_id)
 		var next_epoch := int(player.get("epoch", 1)) + 1
@@ -527,7 +726,15 @@ func _rebuild_commands(force: bool = false) -> void:
 			# Das Zeichen der naechsten Epoche (roemische Zahl) statt eines Gebaeudes
 			var epoch_text := "%s: %s" % [Loc.t("hud_epoch"), GameData.epoch_name(next_epoch)]
 			var epoch_button := _add_icon_button(GameData.button_icon("epoche_%02d" % next_epoch), epoch_text, w._on_epoch, 46)
-			epoch_button.set_meta("hint", epoch_text)
+			var epoch_cost: Dictionary = w.economy_sys._queue_cost("epoch", w.local_id)
+			var needed: int = w.economy_sys.EPOCH_BUILDINGS
+			var standing: int = mini(needed, w.economy_sys.finished_buildings(w.local_id))
+			epoch_button.tooltip_text = "\n".join([epoch_text, Loc.t("Kosten: %s") % Tooltips.cost_text(epoch_cost),
+				Loc.t("Dauer: %d Sekunden") % int(w.economy_sys._queue_duration("epoch", w.local_id)),
+				Loc.t("Voraussetzung: %d fertige Gebäude (%d vorhanden)") % [needed, standing]])
+			epoch_button.set_meta("hint", epoch_text + "\n" + Tooltips.cost_text(epoch_cost))
+			epoch_button.set_meta("cost", epoch_cost)
+			epoch_button.set_meta("tip", epoch_button.tooltip_text)
 	elif w.selected.size() == 1 and String(selected_entity.get("type", "")) in w.CARRIERS:
 		_add_airport_panel(int(w.selected[0]), w.flight_sys._carrier_fighters(int(player.get("epoch", 1))))
 		_add_button(Loc.t("hud_stop"), w._on_stop)
@@ -535,9 +742,6 @@ func _rebuild_commands(force: bool = false) -> void:
 		if w.selected.any(func(id): return String(w.entities.get(id, {}).get("kind", "")) == "unit" and String(w.entities[id].get("role", "")) not in ["citizen", "support", "air"]):
 			var hold_button := _add_button(Loc.t("Halten (G)"), w._on_hold)
 			hold_button.set_meta("hint", "Position halten: nur angreifen, was in Reichweite kommt")
-		if w.selected.any(func(id): return w.scout_sys.can_explore(w.entities.get(id, {}))):
-			var explore_button := _add_button(Loc.t("Erkunden (K)"), w._on_explore)
-			explore_button.set_meta("hint", Loc.t("Erkundet selbstständig unbekanntes Gebiet, bis ein anderer Befehl kommt"))
 		var roles := {}
 		for raw_id in w.selected:
 			var entity: Dictionary = w.entities.get(int(raw_id), {})
@@ -545,6 +749,11 @@ func _rebuild_commands(force: bool = false) -> void:
 		if roles.has("citizen"):
 			var build_button := _add_button(Loc.t("hud_build"), w._open_build, "citizen", "citizen")
 			build_button.tooltip_text = Loc.t("hud_build")
+		if w.selected.any(func(id): return w.scout_sys.can_explore(w.entities.get(id, {}))):
+			var seekers: Array = w.selected.filter(func(id): return w.scout_sys.can_explore(w.entities.get(id, {})))
+			var seeking: bool = seekers.all(func(id): return String(w.entities[id]["type"]) in ["geologist", "survey_ship"])
+			var explore_button := _add_button(Loc.t("Suchen (K)") if seeking else Loc.t("Erkunden (K)"), w._on_explore)
+			explore_button.set_meta("hint", Loc.t("Sucht selbstständig nach Bodenschätzen, bis ein anderer Befehl kommt") if seeking else Loc.t("Erkundet selbstständig unbekanntes Gebiet, bis ein anderer Befehl kommt"))
 		for raw_id in w.selected:
 			var kind_of := String(w.entities.get(int(raw_id), {}).get("type", ""))
 			if w._upgrade_target(kind_of, w.local_id) != "":
@@ -561,6 +770,24 @@ func _rebuild_commands(force: bool = false) -> void:
 		Tooltips.action_button(stop_button, "act_stop", Loc.t("hud_stop"))
 
 
+func _add_plant_button(camp: Dictionary) -> void:
+	"""Nachpflanzen: Bild und Text zeigen, wie es gerade steht; ein Klick schaltet um."""
+	var on := not bool(camp.get("paused", false))
+	var button := _add_button(Loc.t("Nachpflanzen: an") if on else Loc.t("Nachpflanzen: aus"), w._on_workshop)
+	button.icon = GameData.button_icon("act_plant" if on else "act_plant_off")
+	button.expand_icon = true
+	button.custom_minimum_size = Vector2(0, 46)
+	button.add_theme_constant_override("icon_max_width", 38)
+	button.custom_minimum_size.x = button.get_theme_font("font").get_string_size(button.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 72.0
+	button.add_theme_color_override("font_color", Color(0.6, 1.0, 0.5) if on else Color(1.0, 0.55, 0.45))
+	button.tooltip_text = (Loc.t("Die Holzfäller setzen neue Bäume im Umkreis, solange dort weniger als %d stehen.\nJunge Bäume brauchen %d Sekunden, bis man sie fällen kann.") % [w.workshop_sys.PLANT_LIMIT, int(w.workshop_sys.GROW_TIME)]
+		+ "\n" + (Loc.t("Klick: nicht mehr nachpflanzen") if on else Loc.t("Klick: wieder nachpflanzen")))
+
+
+func _add_pause_button(building: Dictionary) -> void:
+	_add_button(Loc.t("Weiterarbeiten") if bool(building.get("paused", false)) else Loc.t("Anhalten"), w._on_workshop)
+
+
 func _add_train_button(unit_id: String) -> void:
 	var unit: Dictionary = GameData.units[unit_id]
 	var cost := w._civ_cost(unit.get("cost", {}), w.local_id, unit_id)
@@ -568,7 +795,7 @@ func _add_train_button(unit_id: String) -> void:
 	if not cost.is_empty():
 		hint += "\n" + Tooltips.cost_text(cost)
 	var button := _add_icon_button(GameData.icon_for(unit_id, String(unit.get("role", ""))),
-		Tooltips.unit_tooltip(unit_id), w._on_train.bind(unit_id), 46)
+		Tooltips.unit_tooltip(unit_id, cost), w._on_train.bind(unit_id), 46)
 	button.set_meta("hint", hint)
 	button.set_meta("cost", cost)
 	button.set_meta("tip", button.tooltip_text)
@@ -687,7 +914,7 @@ func _add_airport_panel(airport_id: int, trainable: Array) -> void:
 
 
 func _add_button(text: String, callback: Callable, type_id: String = "", role: String = "") -> Button:
-	var button := Button.new()
+	var button := CostButton.new()
 	button.text = text
 	button.custom_minimum_size = Vector2(0, 34)
 	button.add_theme_font_size_override("font_size", 16)
@@ -703,7 +930,7 @@ func _add_button(text: String, callback: Callable, type_id: String = "", role: S
 
 func _add_icon_button(icon: Texture2D, tooltip: String, callback: Callable, size: int = 46) -> Button:
 	"""Baumenue-Knopf: nur Symbol, Text im Tooltip."""
-	var button := Button.new()
+	var button := CostButton.new()
 	button.custom_minimum_size = Vector2(size, size)
 	button.text = ""
 	button.tooltip_text = tooltip
@@ -770,17 +997,18 @@ func _cost_text(cost: Dictionary) -> String:
 
 func _refresh_hud() -> void:
 	_update_group_bar()
+	_watch_progress()
 	if w.hud_labels.is_empty():
 		return
 	var local: Dictionary = w.players.get(w.local_id, {})
 	if local.is_empty():
 		local = {
-			"food": 0, "wood": 0, "planks": 0, "gold": 0, "stone": 0, "iron": 0, "coal": 0, "metal": 0, "weapons": 0, "bricks": 0, "oil": 0, "fuel": 0,
+			"food": 0, "wood": 0, "planks": 0, "gold": 0, "stone": 0, "iron": 0, "coal": 0, "metal": 0, "weapons": 0, "bricks": 0, "oil": 0, "fuel": 0, "bread": 0, "concrete": 0, "electronics": 0,
 			"pop": 0, "pop_cap": 0, "epoch": 1,
 		}
 	AudioManager.play_epoch_music(int(local.get("epoch", 1)))
 	# Waren erscheinen erst mit ihrer Epoche; mit vielen Waren oder schmalem Fenster nur Symbol und Zahl
-	var shown: Array = w.RESOURCE_KEYS.filter(func(key): return int(local.get("epoch", 1)) >= int(GOODS_FROM.get(key, 1)) or int(local.get(key, 0)) > 0)
+	var shown: Array = w.RESOURCE_KEYS.filter(func(key): return int(local.get(key, 0)) > 0 or int(local.get("epoch", 1)) >= int(GOODS_FROM.get(key, 1)) and int(local.get("epoch", 1)) <= int(GOODS_UNTIL.get(key, 15)))
 	var texts := {}
 	for key in shown:
 		texts[key] = "%s: %d" % [Loc.t("res_" + key), int(local.get(key, 0))]
@@ -789,22 +1017,63 @@ func _refresh_hud() -> void:
 		Loc.t("res_epoch"),
 		GameData.epoch_name(int(local.get("epoch", 1))),
 	]
-	var named := _bar_width(texts) <= w.get_viewport().get_visible_rect().size.x
+	var named := _fit_bar(shown)
 	for key in w.RESOURCE_KEYS:
 		w.hud_labels[key].get_parent().visible = key in shown
 		w.hud_labels[key].text = String(texts[key]) if named and key in shown else str(int(local.get(key, 0)))
 	_update_selected_label()
 
 
-func _bar_width(texts: Dictionary) -> float:
-	"""Breite der oberen Leiste, wenn alle Waren mit Namen dastehen."""
-	var label: Label = w.hud_labels["pop"]
-	var font := label.get_theme_font("font")
-	var size := label.get_theme_font_size("font_size")
-	var width: float = 28.0 + 24.0 + 18.0 * 3 + w.hud_options_button.get_combined_minimum_size().x
-	for text in texts.values() + [label.text, w.hud_labels["epoch"].text]:
-		width += font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x + 48.0
-	return width
+## Schriftgroessen der Titelleiste: erst eine Reihe, dann zwei Reihen Waren
+const BAR_SIZES := [[1, 18], [1, 17], [1, 16], [1, 15], [1, 14], [2, 14], [2, 13], [2, 12], [2, 11]]
+var bar_layout := []
+
+
+func _fit_bar(shown: Array) -> bool:
+	"""Groesste Schrift, mit der alle Waren samt Namen in die Leiste passen. false: selbst die kleinste ist zu breit."""
+	var screen: float = w.get_viewport().get_visible_rect().size.x
+	var fitting := []
+	for option in BAR_SIZES:
+		fitting = option
+		if _bar_width(shown, option[0], option[1]) <= screen:
+			break
+	var layout := [fitting, shown]
+	if layout != bar_layout:
+		bar_layout = layout
+		var gap := 18 if fitting[1] > 16 else 11
+		for line in w.goods_lines.get_children():
+			line.add_theme_constant_override("separation", gap)
+		w.goods_lines.get_parent().add_theme_constant_override("separation", gap)
+		w.goods_lines.get_child(1).visible = fitting[0] == 2
+		for key in w.RESOURCE_KEYS:
+			var item: Control = w.hud_labels[key].get_parent()
+			item.get_parent().remove_child(item)
+			w.goods_lines.get_child(_bar_line(shown, key, fitting[0])).add_child(item)
+			(item.get_child(0) as Control).custom_minimum_size = Vector2.ONE * _bar_icon(fitting[0], fitting[1])
+			w.hud_labels[key].add_theme_font_size_override("font_size", fitting[1])
+		for key in ["pop", "epoch"]:
+			w.hud_labels[key].add_theme_font_size_override("font_size", fitting[1])
+	return _bar_width(shown, fitting[0], fitting[1]) <= screen
+
+
+func _bar_line(shown: Array, key: String, lines: int) -> int:
+	return 1 if lines == 2 and shown.find(key) >= ceili(shown.size() * 0.5) else 0
+
+
+func _bar_icon(lines: int, size: int) -> float:
+	return size + 8.0 if lines == 1 else size + 4.0
+
+
+func _bar_width(shown: Array, lines: int, size: int) -> float:
+	"""Breite der Leiste mit allen Namen; mit vierstelligen Zahlen gerechnet, damit sie beim Zaehlen nicht springt."""
+	var font: Font = w.hud_labels["pop"].get_theme_font("font")
+	var gap := 18.0 if size > 16 else 11.0
+	var wide := func(text: String) -> float: return font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	var stock: Dictionary = w.players.get(w.local_id, {})
+	var rows := [0.0, 0.0]
+	for key in shown:
+		rows[_bar_line(shown, key, lines)] += wide.call("%s: %s" % [Loc.t("res_" + key), "9".repeat(maxi(4, str(int(stock.get(key, 0))).length()))]) + _bar_icon(lines, size) + 4.0 + gap
+	return 28.0 + 24.0 + maxf(rows[0], rows[1]) + gap * 3.0 + wide.call("%s: 999/999" % Loc.t("res_pop")) + wide.call(w.hud_labels["epoch"].text) + w.hud_options_button.get_combined_minimum_size().x
 
 
 func _update_selected_label() -> void:
@@ -836,16 +1105,14 @@ func _update_selected_label() -> void:
 
 
 func _update_group_bar() -> void:
-	"""Links am Rand: je belegte Gruppe 1-0 ein Knopf mit dem Symbol der ersten lebenden Einheit/des Gebaeudes."""
+	"""Links am Rand: je belegte Gruppe 1-9 und zuletzt 0 (Militaer ohne Gruppe) ein Knopf mit dem Symbol der ersten lebenden Einheit/des Gebaeudes."""
 	if w.group_bar == null:
 		return
 	var entries: Array = []
 	var signature := ""
 	for group in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]:
-		if not w.control_groups.has(group):
-			continue
 		var alive: Array = []
-		for raw_id in w.control_groups[group]:
+		for raw_id in w.free_military() if group == w.FREE_GROUP else w.control_groups.get(group, []):
 			if w.entities.has(int(raw_id)):
 				alive.append(int(raw_id))
 		if alive.is_empty():
@@ -874,6 +1141,8 @@ func _update_group_bar() -> void:
 			button.expand_icon = true
 			button.add_theme_constant_override("icon_max_width", 30)
 		button.tooltip_text = Loc.t("Gruppe %d: %d Einheiten, Klick wählt aus, zweiter Klick springt hin") % [group % 10, entry[2]]
+		if group == w.FREE_GROUP:
+			button.tooltip_text = Loc.t("Militär ohne Gruppe: %d Einheiten, Klick wählt aus, zweiter Klick springt hin") % entry[2]
 		button.pressed.connect(func():
 			AudioManager.play_ui("click")
 			w._recall_group(group))

@@ -24,7 +24,8 @@ func _fog_register(root: Node3D) -> void:
 	# Unerforschtes verbirgt auch Baeume, Felsen und Rohstoffe.
 	if w.fog == null or not is_instance_valid(root):
 		return
-	var seen: bool = not w.fog_enabled or w.fog.is_explored(root.position)
+	# Schilder des Geologen bleiben immer sichtbar
+	var seen: bool = not w.fog_enabled or root.has_meta("sign") or w.fog.is_explored(root.position)
 	root.visible = seen
 	if not seen:
 		var cell: int = w.fog.cell_index(root.position)

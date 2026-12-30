@@ -135,7 +135,7 @@ func _simulate_fishing(id: int, entity: Dictionary, delta: float) -> void:
 			return
 	var owner := int(entity["owner"])
 	if w.players.has(owner):
-		w.players[owner]["food"] = int(w.players[owner].get("food", 0)) + int(entity.get("carry", 0.0))
+		w.economy_sys.credit(owner, "food", int(entity.get("carry", 0.0)))
 	entity["carry"] = 0.0
 	var next := node_id if w.nodes.has(node_id) else _nearest_fish(entity, 90.0)
 	if next > 0:
@@ -215,7 +215,7 @@ func _apply_board(owner: int, ids: Array, ship_id: int) -> void:
 		return
 	var center := Vector3.ZERO
 	var count := 0
-	for raw_id in ids:
+	for raw_id in w.workshop_sys.release(owner, ids):
 		var entity: Dictionary = w.entities.get(int(raw_id), {})
 		if int(entity.get("owner", -1)) != owner or not _can_board(entity):
 			continue

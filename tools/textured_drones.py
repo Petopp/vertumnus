@@ -157,8 +157,24 @@ def swarm(m):
     m.use()
 
 
+def transport(m):
+    """Transportdrohne: acht Schrauben an vier Auslegern, breiter Rumpf, unten ein Greifer. Die Ladung haengt das Spiel darunter."""
+    t = (0.9, 0.76, 0.3)
+    m.oval([(-1.5, 1.5, 0.12, 0.1), (-1.2, 1.5, 0.5, 0.28), (-0.2, 1.55, 0.78, 0.4), (0.8, 1.55, 0.72, 0.38), (1.45, 1.52, 0.35, 0.22)], "skin", t, 12)
+    m.glass(-1.0, -0.4, 1.68, 0.32, 0.2, 1.0, 1, SLATE)
+    m.box(0, 1.88, 0.4, 0.85, 0.14, 1.0, "cloth", player=True, skip=())
+    arms(m, [(s * x, z) for s in (-1, 1) for x, z in ((1.6, -1.6), (2.35, -0.55), (2.35, 0.75), (1.6, 1.8))], 1.6, 0.68, SLATE, 2, root=(0.5, 0.4))
+    for s in (-1, 1):                                                                   # Greifer und Kufen
+        m.pipe([(s * 0.45, 1.25, -0.45), (s * 0.7, 0.95, -0.45), (s * 0.62, 0.75, -0.45)], 0.07, "steel", IRON, 6)
+        m.pipe([(s * 0.45, 1.25, 0.55), (s * 0.7, 0.95, 0.55), (s * 0.62, 0.75, 0.55)], 0.07, "steel", IRON, 6)
+        m.pipe([(s * 0.6, 1.3, 0.0), (s * 1.05, 0.06, 0.0)], 0.06, "plaster", IRON, 5)
+        m.pipe([(s * 1.05, 0.06, -1.1), (s * 1.05, 0.06, 1.2)], 0.07, "plaster", IRON, 5)
+    disc(m, 0, 1.4, -1.45, 0.11, "glow")
+    m.pipe([(0, 1.85, 1.1), (0, 2.4, 1.2)], 0.03, "plaster", IRON, 4)
+
+
 def body(m, x, y, z, t):
     m.box(x, y + 0.1, z, 0.32, 0.23, 0.72, "steel", t, skip=())
 
 
-DESIGNS = {"attack_drone": attack, "swarm_drone": swarm, "scout_drone": scout, "interceptor_drone": interceptor, "kamikaze_drone": kamikaze, "jammer": jammer}
+DESIGNS = {"transport_drone": transport, "attack_drone": attack, "swarm_drone": swarm, "scout_drone": scout, "interceptor_drone": interceptor, "kamikaze_drone": kamikaze, "jammer": jammer}

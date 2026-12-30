@@ -97,7 +97,7 @@ FLIGHT = """
 185 heavy_atomic_bomber
 """
 # Eigene Werte aus tools/drohnen_daten.py bleiben
-OWN = {"scout_drone", "interceptor_drone", "kamikaze_drone", "attack_drone", "swarm_drone", "jammer"}
+OWN = {"scout_drone", "interceptor_drone", "kamikaze_drone", "attack_drone", "swarm_drone", "transport_drone", "jammer", "geologist", "survey_ship", "oil_tanker"}
 
 
 def build(units):

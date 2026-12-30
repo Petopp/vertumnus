@@ -117,6 +117,9 @@ func _run() -> void:
 	var cheaper: Dictionary = eco._queue_cost("epoch", me)
 	_check("Tempel: Epochenaufstieg 5 % billiger", int(cheaper["food"]) == int(round(int(full["food"]) * 0.95)), [full, cheaper])
 	# Erstattung genau wie bezahlt, auch wenn der Tempel inzwischen weg ist
+	# Das Lager endet bei 9999, darueber gibt es nichts zurueck
+	for key in full:
+		world.players[me][key] = eco.MOST
 	var stock := int(world.players[me]["food"])
 	var started_epoch: bool = eco._advance_epoch(me, center)
 	for id in world.entities.keys():

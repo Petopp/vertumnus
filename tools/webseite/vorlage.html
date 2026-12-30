@@ -49,14 +49,18 @@
     </div>
 
     <div class="stadt" id="stadt">
-      <figure><img src="{{w}}bilder/bau/house_06.jpg" width="400" height="320" alt=""><figcaption>{{haus}}</figcaption></figure>
-      <figure><img src="{{w}}bilder/bau/capitol_06.jpg" width="400" height="320" alt=""><figcaption>{{hauptstadt}}</figcaption></figure>
-      <figure><img src="{{w}}bilder/bau/barracks_06.jpg" width="400" height="320" alt=""><figcaption>{{kaserne}}</figcaption></figure>
+      <figure><img src="{{w}}bilder/bau/great_britain__house_06.jpg" width="400" height="320" alt=""><figcaption>{{haus}}</figcaption></figure>
+      <figure><img src="{{w}}bilder/bau/great_britain__capitol_06.jpg" width="400" height="320" alt=""><figcaption>{{hauptstadt}}</figcaption></figure>
+      <figure><img src="{{w}}bilder/bau/great_britain__barracks_06.jpg" width="400" height="320" alt=""><figcaption>{{kaserne}}</figcaption></figure>
     </div>
     <p class="neu"><b>{{neu}}</b> <span id="neu">{{neuheiten}}</span></p>
 
     <div class="voelker" id="voelker" role="group" aria-label="{{volk_waehlen}}"></div>
     <p class="volk" id="volk" aria-live="polite"></p>
+
+    <h3>{{h_farben}}</h3>
+    <p>{{p_farben}}</p>
+    <ul class="farben">{{farben}}</ul>
   </div>
 </section>
 
@@ -64,8 +68,8 @@
   <div class="band"><div class="innen">
     <h2>{{h_flotte}}</h2>
     <dl>
-      <div><dt>{{einheiten}}</dt><dd>181</dd></div>
-      <div><dt>{{gebaeude}}</dt><dd>26</dd></div>
+      <div><dt>{{einheiten}}</dt><dd>185</dd></div>
+      <div><dt>{{gebaeude}}</dt><dd>44</dd></div>
       <div><dt>{{forschungen}}</dt><dd>57</dd></div>
       <div><dt>{{voelker}}</dt><dd>12</dd></div>
     </dl>
@@ -106,27 +110,31 @@
   </div>
 </section>
 
-<section id="neues" class="band neues">
+<section id="waren" class="band waren">
   <div class="innen">
-    <h2>{{h_neues}}</h2>
-    <p class="vorspann">{{p_neues}}</p>
-    <div class="ketten">
-      <ul><li><img src="{{w}}bilder/waren/holz.png" width="64" height="64" loading="lazy" alt="">{{holz}}</li><li class="pfeil" aria-hidden="true">→</li><li><img src="{{w}}bilder/waren/bretter.png" width="64" height="64" loading="lazy" alt="">{{bretter}}</li></ul>
-      <ul><li><img src="{{w}}bilder/waren/eisen.png" width="64" height="64" loading="lazy" alt="">{{eisen}}</li><li class="pfeil" aria-hidden="true">+</li><li><img src="{{w}}bilder/waren/kohle.png" width="64" height="64" loading="lazy" alt="">{{kohle}}</li><li class="pfeil" aria-hidden="true">→</li><li><img src="{{w}}bilder/waren/metall.png" width="64" height="64" loading="lazy" alt="">{{metall}}</li><li class="pfeil" aria-hidden="true">→</li><li><img src="{{w}}bilder/waren/waffen.png" width="64" height="64" loading="lazy" alt="">{{waffen}}</li></ul>
-      <ul><li><img src="{{w}}bilder/waren/oel.png" width="64" height="64" loading="lazy" alt="">{{oel}}</li><li class="pfeil" aria-hidden="true">→</li><li><img src="{{w}}bilder/waren/treibstoff.png" width="64" height="64" loading="lazy" alt="">{{treibstoff}}</li></ul>
-    </div>
+    <h2>{{h_waren}}</h2>
+    <p class="vorspann">{{p_waren}}</p>
+    <h3>{{rohstoffe}}</h3>
+    <ul class="kurz">{{rohstoffliste}}</ul>
+    <h3>{{waren}}</h3>
+    <ul class="kurz">{{warenliste}}</ul>
+    <details>
+      <summary>{{waren_auf}}</summary>
+      <table>
+        <thead><tr><th scope="col">{{waren}}</th><th scope="col">{{sp_ab}}</th><th scope="col">{{sp_woher}}</th><th scope="col">{{sp_wofuer}}</th></tr></thead>
+        <tbody>
+{{warentabelle}}
+        </tbody>
+      </table>
+    </details>
     <div class="spalten">
       <div>
-        <h3>{{h_ketten}}</h3>
-        <p>{{p_ketten}}</p>
         <h3>{{h_berge}}</h3>
         <p>{{p_berge}}</p>
       </div>
       <div>
-        <h3>{{h_eigensinn}}</h3>
-        <p>{{p_eigensinn}}</p>
-        <h3>{{h_fluessig}}</h3>
-        <p>{{p_fluessig}}</p>
+        <h3>{{h_spaet}}</h3>
+        <p>{{p_spaet}}</p>
       </div>
     </div>
   </div>

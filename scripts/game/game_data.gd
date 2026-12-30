@@ -11,6 +11,7 @@ var building_models: Dictionary = {}
 var _building_stages: Dictionary = {}
 var building_regions: Dictionary = {}
 var _building_region_by_civ: Dictionary = {}
+var civ_tones: Dictionary = {}
 var meshy_models: Dictionary = {}
 var unit_sizes: Dictionary = {}
 # Abfolgen, in denen eine Einheit die vorige abloest
@@ -31,6 +32,9 @@ func _ready() -> void:
 	techs = _load_dict("res://data/techs.json")
 	civs = _load_dict("res://data/civilizations.json")
 	building_regions = _load_dict("res://data/building_regions.json")
+	# EE_OHNE_TOENE=1 zum Vergleich: alle Voelker einer Region sehen gleich aus
+	if not OS.has_environment("EE_OHNE_TOENE"):
+		civ_tones = _load_dict("res://data/civ_tones.json")
 	for region in building_regions:
 		for civ_id in building_regions[region]["civs"]:
 			_building_region_by_civ[civ_id] = region
@@ -73,7 +77,7 @@ func tech_name(tech_id: String) -> String:
 # Seit 27.12.2026 gibt es zwoelf Voelker. Alte Spielstaende und Aufstellungen nennen noch die frueheren.
 const CIV_SUCCESSORS := {
 	"byzantine_rome": "rome", "italy": "rome", "kingdom_of_italy": "rome", "england": "great_britain", "franks": "france",
-	"austria": "germany", "russia": "ukraine", "novaya_russia": "ukraine", "rebel_forces": "european_union", "carthage": "spain",
+	"united_states": "canada", "austria": "germany", "russia": "ukraine", "novaya_russia": "ukraine", "rebel_forces": "european_union", "carthage": "spain",
 	"assyrian_empire": "ottoman_empire", "babylon": "ottoman_empire", "kingdom_of_israel": "classical_greece",
 }
 
@@ -140,6 +144,24 @@ func model_path_for(path: String, civ_id: String = "") -> String:
 			return own_model
 	var replace: Dictionary = meshy_models.get("replace", {})
 	return String(replace.get(stem, path))
+
+
+func civ_tones_for(civ_id: String, board: String) -> PackedVector4Array:
+	"""Farbtoene eines Volkes fuer die 24 Felder einer Texturtafel; leer, wenn alles bleibt wie im Modell."""
+	var result := PackedVector4Array()
+	var wanted: Dictionary = civ_tones.get("civs", {}).get(current_civ(civ_id), {})
+	var layout: Dictionary = civ_tones.get("boards", {}).get(board, {})
+	if wanted.is_empty() or layout.is_empty():
+		return result
+	result.resize(24)
+	for index in 24:
+		var entry: Array = wanted.get(layout["fields"][index], [])
+		if entry.is_empty():
+			continue
+		var color := Color(String(entry[0])).srgb_to_linear()
+		var light := float(layout["light"][index])
+		result[index] = Vector4(color.r / light, color.g / light, color.b / light, float(entry[1]))
+	return result
 
 
 func trains_units(building_type: String, epoch: int, current_epoch: int) -> Array:

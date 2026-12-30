@@ -21,6 +21,8 @@ var ambient_player: AudioStreamPlayer
 var voice_player: AudioStreamPlayer
 var voice_random := RandomNumberGenerator.new()
 var last_voice_variant: Dictionary = {}
+var work_voices: Dictionary = {}
+var spoken := 0
 var current_music := ""
 var current_ambient := ""
 var current_music_volume_db := -14.0
@@ -102,6 +104,8 @@ func play_unit_voice(civil: bool, action: String, woman: bool = false) -> void:
 	# Fehlen Aufnahmen einer Stimme, spricht die andere Stimme derselben Rolle
 	if not ResourceLoader.exists("%s%s/%s/select_01.mp3" % [UNIT_VOICE_DIR, language, role]):
 		role = "civ" if civil else "mil"
+	if civil and _play_work_voice(language, role, action):
+		return
 	var spoken_action := action if action in UNIT_VOICE_ACTIONS[role] else "move"
 	var key := "%s%s/%s/%s" % [UNIT_VOICE_DIR, language, role, spoken_action]
 	var previous: int = last_voice_variant.get(key, 0)
@@ -113,10 +117,42 @@ func play_unit_voice(civil: bool, action: String, woman: bool = false) -> void:
 	if stream == null:
 		return
 	last_voice_variant[key] = variant
-	# Eine Stimme zur Zeit, damit schnelle Befehle nicht durcheinanderrufen
+	_speak(stream)
+
+
+func _speak(stream: AudioStream, from: float = 0.0, until: float = 0.0) -> void:
+	"""Eine Stimme zur Zeit, damit schnelle Befehle nicht durcheinanderrufen. until: hier endet der Spruch in einer langen Aufnahme."""
 	voice_player.stream = stream
 	voice_player.volume_db = Settings.volume_db("master") + Settings.volume_db("voice") + 3.0
-	voice_player.play()
+	voice_player.play(from)
+	spoken += 1
+	if until > from:
+		get_tree().create_timer(until - from).timeout.connect(_hush.bind(spoken))
+
+
+func _hush(number: int) -> void:
+	if number == spoken and voice_player != null:
+		voice_player.stop()
+
+
+func _play_work_voice(language: String, role: String, action: String) -> bool:
+	"""Sprueche der Arbeiter: je Stimme eine Aufnahme, darin liegen alle hintereinander (tools/arbeiterstimmen.py)."""
+	if work_voices.is_empty():
+		var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://data/worker_voices.json"))
+		work_voices = parsed if parsed is Dictionary else {"": {}}
+	var spans: Array = work_voices.get(language, {}).get(role, {}).get(action, [])
+	if spans.is_empty():
+		return false
+	var stream := _stream("%s%s/%s/work.mp3" % [UNIT_VOICE_DIR, language, role])
+	if stream == null:
+		return false
+	var key := "%s/%s/%s" % [language, role, action]
+	var pick := voice_random.randi_range(0, spans.size() - 1)
+	if last_voice_variant.get(key, -1) == pick:
+		pick = (pick + 1) % spans.size()
+	last_voice_variant[key] = pick
+	_speak(stream, float(spans[pick][0]), float(spans[pick][1]))
+	return true
 
 
 # Geraeusche: Ereignis -> Dateien in data/sounds.json

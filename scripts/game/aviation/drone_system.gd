@@ -6,6 +6,8 @@ extends RefCounted
 var w: GameWorld
 
 const STATION := "drone_station"
+const CHARGER := "charging_pad"
+const BASES := [STATION, CHARGER]
 const JAMMER := "jammer"
 const KAMIKAZE := "kamikaze_drone"
 const INTERCEPTOR := "interceptor_drone"
@@ -28,6 +30,7 @@ const GUARD_RANGE := 24.0
 # Landeplaetze vor der Station (Eingang +Z): drei auf dem Startdeck, drei davor am Boden
 const PADS := [Vector3(-2.8, 0.55, 2.2), Vector3(0.0, 0.55, 2.2), Vector3(2.8, 0.55, 2.2),
 	Vector3(-2.8, 0.05, 6.2), Vector3(0.0, 0.05, 6.2), Vector3(2.8, 0.05, 6.2)]
+const CHARGER_PADS := [Vector3(-1.25, 0.2, 0.2), Vector3(1.25, 0.2, 0.2)]
 
 # Je Simulationsschritt neu gesammelt (world.gd, _simulate)
 var jammers: Array = []
@@ -97,19 +100,23 @@ func count(owner: int) -> int:
 	for entity in w.entities.values():
 		if int(entity.get("owner", -1)) != owner:
 			continue
-		if is_drone(entity):
+		if is_drone(entity) and not w.courier_sys.is_courier(entity):
 			total += 1
 		elif String(entity.get("type", "")) == STATION:
-			total += entity.get("queue", []).filter(func(item): return battery(String(item)) > 0.0).size()
+			total += entity.get("queue", []).filter(func(item): return battery(String(item)) > 0.0 and String(item) != w.courier_sys.TYPE).size()
 	return total
 
 
 func limit(owner: int) -> int:
+	return mini(MAX_DRONES, stations_of(owner) * SLOTS)
+
+
+func stations_of(owner: int) -> int:
 	var built := 0
 	for entity in w.entities.values():
 		if int(entity.get("owner", -1)) == owner and String(entity.get("type", "")) == STATION and float(entity.get("build_progress", 1.0)) >= 1.0:
 			built += 1
-	return mini(MAX_DRONES, built * SLOTS)
+	return built
 
 
 func landed_at(station_id: int) -> int:
@@ -192,7 +199,7 @@ func _free_slot(station_id: int, own_id: int) -> int:
 	for entity in w.entities.values():
 		if int(entity.get("home", 0)) == station_id and int(entity.get("id", 0)) != own_id and String(entity.get("air_state", "")) in ["docked", "return"]:
 			used[int(entity.get("dock_slot", 0))] = true
-	for slot in SLOTS:
+	for slot in pads(w.entities.get(station_id, {})).size():
 		if not used.has(slot):
 			return slot
 	return -1
@@ -211,8 +218,18 @@ func _reserve(entity: Dictionary, wanted: int = 0) -> bool:
 	return false
 
 
+func is_base(entity: Dictionary) -> bool:
+	"""Hier koennen Drohnen landen und laden: Drohnenstation oder Ladestation."""
+	return String(entity.get("type", "")) in BASES
+
+
+func pads(station: Dictionary) -> Array:
+	return CHARGER_PADS if String(station.get("type", "")) == CHARGER else PADS
+
+
 func pad_position(station: Dictionary, slot: int) -> Vector3:
-	var pad: Vector3 = PADS[clampi(slot, 0, SLOTS - 1)]
+	var places := pads(station)
+	var pad: Vector3 = places[clampi(slot, 0, places.size() - 1)]
 	return station["pos"] + pad.rotated(Vector3.UP, float(station.get("yaw", 0.0)))
 
 
@@ -225,7 +242,8 @@ func _start_return(entity: Dictionary) -> bool:
 	entity["engaged"] = false
 	entity.erase("recalled")
 	var station: Dictionary = w.entities[int(entity["home"])]
-	if String(entity.get("state", "idle")) == "idle" and entity["pos"].distance_to(station["pos"]) > 14.0:
+	entity["dip"] = false
+	if String(entity.get("state", "idle")) == "idle" and not w.courier_sys.is_courier(entity) and entity["pos"].distance_to(station["pos"]) > 14.0:
 		# Beobachtungsposten: danach wieder dorthin
 		entity["state"] = "move"
 		entity["target"] = entity["pos"]
@@ -235,7 +253,7 @@ func _start_return(entity: Dictionary) -> bool:
 
 func _fly_home(id: int, entity: Dictionary, delta: float) -> void:
 	var station: Dictionary = w.entities.get(int(entity.get("home", 0)), {})
-	if String(station.get("type", "")) != STATION or int(station.get("owner", -1)) != int(entity.get("owner", -1)):
+	if not is_base(station) or int(station.get("owner", -1)) != int(entity.get("owner", -1)):
 		if not _reserve(entity):
 			entity["air_state"] = "fly"
 			entity["home"] = 0
@@ -272,9 +290,11 @@ func admit(id: int, building: Dictionary) -> void:
 
 func _charge(id: int, entity: Dictionary, full: float, delta: float) -> void:
 	var station: Dictionary = w.entities.get(int(entity.get("home", 0)), {})
-	if String(station.get("type", "")) != STATION or int(station.get("owner", -1)) != int(entity.get("owner", -1)):
+	if not is_base(station) or int(station.get("owner", -1)) != int(entity.get("owner", -1)):
 		_take_off(entity)
 		return
+	if w.courier_sys.is_courier(entity) and String(entity.get("state", "idle")) == "idle":
+		w.courier_sys.rest(entity, delta)
 	entity["fuel"] = minf(full, float(entity.get("fuel", full)) + full * delta / CHARGE_TIME)
 	var repair := float(entity.get("air_repair", 0.0)) + float(entity["max_hp"]) * delta / CHARGE_TIME
 	entity["hp"] = mini(int(entity["max_hp"]), int(entity["hp"]) + int(repair))
@@ -365,6 +385,8 @@ func animate(id: int, entity: Dictionary, delta: float) -> void:
 	elif String(entity.get("type", "")) == KAMIKAZE and bool(entity.get("engaged", false)):
 		goal = 1.2
 		rate = 16.0
+	elif bool(entity.get("dip", false)):
+		goal = w.courier_sys.DIP
 	var current: float = entry.get("height", 0.3 if mode == "docked" else FLY_HEIGHT)
 	var next := move_toward(current, goal, rate * delta)
 	entry["height"] = next
@@ -375,6 +397,8 @@ func animate(id: int, entity: Dictionary, delta: float) -> void:
 	(entry["health_root"] as Node3D).position.y = 1.8 + next
 	if String(entity.get("type", "")) == SWARM:
 		_animate_swarm(entry, entity, next)
+	if w.courier_sys.is_courier(entity):
+		w.courier_sys.show_ware(entry, entity, next)
 	_flight_sounds(entry, entity, mode)
 	if bool(entity.get("jammed", false)):
 		var wait := float(entry.get("jam_spark", 0.0)) - delta
@@ -460,7 +484,7 @@ func hum(delta: float) -> void:
 			AudioManager.set_loop_volume(hums[id], -16.0)
 			continue
 		var type := String(w.entities[id]["type"])
-		var event := "drone_swarm" if type == SWARM else ("drone_heavy" if type in [ATTACK, KAMIKAZE] else "drone_fly")
+		var event := "drone_swarm" if type == SWARM else ("drone_heavy" if type in [ATTACK, KAMIKAZE, w.courier_sys.TYPE] else "drone_fly")
 		var player := AudioManager.loop_3d(event, w.visual_root, 1.0 + float(int(id) % 5 - 2) * 0.03)
 		if player != null:
 			player.position = w.entity_visuals[id]["root"].position

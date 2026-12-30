@@ -21,7 +21,7 @@ Es gilt die Datei [LICENSE](LICENSE).
 | Schiffe | `assets/ships/`, ohne den Unterordner `kenney/` |
 | Boden und Wasser | `assets/terrain/` |
 | Bäume, Rohstoffe und Requisiten aus eigenen Skripten | `assets/models/node_*`, `prop_*`, `tree_*` und `assets/models/props/` |
-| Selbst gezeichnete und aus eigenen Modellen gerenderte Symbole | 31 Bilder in `assets/oberflaeche/`; die übrigen 227 stehen in Abschnitt 3 |
+| Selbst gezeichnete und aus eigenen Modellen gerenderte Symbole | Schiffe, Drohnen und 23 Zeichnungen in `assets/oberflaeche/`; die übrigen stehen in Abschnitt 3 |
 
 ## 2. Fremde Inhalte: eigene Lizenz bleibt
 
@@ -49,7 +49,7 @@ Sie sind Teil des Spiels, stehen aber nicht unter MIT. Wer sie außerhalb dieses
 | --- | --- | --- |
 | Einheitenstimmen | `assets/unit_voices/` | ElevenLabs |
 | Waffen-, Drohnen- und Lasergeräusche | `assets/sounds_elevenlabs/` | ElevenLabs |
-| 227 Symbole und Knöpfe | `assets/oberflaeche/` | ElevenLabs |
+| Alle übrigen Symbole und Knöpfe | `assets/oberflaeche/` | ElevenLabs |
 | Programmsymbol | `assets/ui/icon/` | ElevenLabs |
 | Menümusik „Morgen über dem Tal“ | `assets/music/morgen_ueber_dem_tal.mp3` | Suno |
 | Startvideos in vier Sprachen | `assets/intro/` | ElevenLabs (Sprecher), Suno (Musik) |

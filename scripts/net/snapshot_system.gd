@@ -2,6 +2,8 @@ extends RefCounted
 # Ausgelagert aus world.gd (Version 0.1.5). Zugriff auf den Weltzustand ueber `w`.
 
 var w: GameWorld
+## Ja-Nein-Angaben der spaeten Warenketten: Kuerzel -> Feld
+const FLAGS := {"pw": "powered", "rn": "running", "fd": "fed", "bt": "concrete", "wd": "wired", "dp": "dip"}
 
 const SyncCheck := preload("res://scripts/net/sync_check.gd")
 
@@ -77,6 +79,9 @@ func _entity_snapshot(entity: Dictionary) -> Dictionary:
 		info["ar"] = entity.get("air_rally", {})
 	if int(entity.get("farm_node", 0)) > 0:
 		info["fn"] = int(entity["farm_node"])
+	var workplace: int = w.workshop_sys.workplace(entity)
+	if workplace > 0:
+		info["wp"] = workplace
 	if int(entity.get("workers", 0)) > 0:
 		info["wk"] = int(entity["workers"])
 	if bool(entity.get("paused", false)):
@@ -92,6 +97,13 @@ func _entity_snapshot(entity: Dictionary) -> Dictionary:
 		info["am"] = true
 	if bool(entity.get("brick", false)):
 		info["br"] = true
+	for key in FLAGS:
+		if bool(entity.get(FLAGS[key], false)):
+			info[key] = true
+	if float(entity.get("served", 0.0)) > 0.0:
+		info["sv"] = true
+	if String(entity.get("ware", "")) != "":
+		info["wa"] = entity["ware"]
 	return info
 
 
@@ -140,6 +152,7 @@ func _apply_snapshot_part(snap: Dictionary, gen: int = 0) -> void:
 		entity["home"] = int(info.get("hm", 0))
 		entity["farm_node"] = int(info.get("fn", 0))
 		entity["workers"] = int(info.get("wk", 0))
+		entity["workplace"] = int(info.get("wp", 0))
 		entity["paused"] = bool(info.get("ps", false))
 		if info.has("or"):
 			entity["ore"] = info["or"]
@@ -148,6 +161,10 @@ func _apply_snapshot_part(snap: Dictionary, gen: int = 0) -> void:
 			entity["store" if String(entity["type"]) == "oil_rig" else "carry"] = info["st"]
 		entity["armed"] = bool(info.get("am", false))
 		entity["brick"] = bool(info.get("br", false))
+		for key in FLAGS:
+			entity[FLAGS[key]] = bool(info.get(key, false))
+		entity["served"] = 45.0 if info.has("sv") else 0.0
+		entity["ware"] = String(info.get("wa", ""))
 		if info.has("ar"):
 			entity["air_rally"] = info["ar"]
 		entity["air_time"] = float(info.get("at", 0.0))

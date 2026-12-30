@@ -93,8 +93,12 @@ func tech_factor(entity: Dictionary, stat: String) -> float:
 	var extra := 1.0
 	if bool(entity.get("armed", false)):
 		extra = ARMED_HP if stat == "hp" else ARMED_ATTACK
+	elif bool(entity.get("concrete", false)) and stat == "hp":
+		extra = CONCRETE_HP
 	elif bool(entity.get("brick", false)) and stat == "hp":
 		extra = BRICK_HP
+	if bool(entity.get("wired", false)):
+		extra *= WIRED_HP if stat == "hp" else WIRED_ATTACK
 	return extra if key.is_empty() else extra * (1.0 + effect(int(entity.get("owner", -1)), key))
 
 
@@ -106,11 +110,31 @@ const BRICKS := 20
 const BRICKS_FOR := {"wall": 4, "gate": 8, "tower": 12, "fortress": 40}
 const WITHOUT_BRICKS := ["farm", "oil_rig"]
 const BRICK_HP := 1.25
+## Beton fuer Wehrbauten und grosse Gebaeude; alles andere nimmt ab Epoche 10 nur noch halb so viele Ziegel
+const CONCRETE_FOR := {"wall": 2, "gate": 6, "tower": 12, "fortress": 40, "aa_gun": 10, "laser_defense": 15, "space_turret": 15, "drone_station": 20, "power_plant": 20,
+	"factory": 25, "cyber_factory": 25, "naval_yard": 25, "airport": 30, "space_dock": 40}
+const CONCRETE_HP := 1.4
+## Elektronik fuer Drohnen, Kampfroboter und Raketen
+const CIRCUITS := 15
+const WIRED_HP := 1.1
+const WIRED_ATTACK := 1.15
+
+
+func takes_circuits(type_id: String) -> bool:
+	var unit: Dictionary = GameData.units.get(type_id, {})
+	return float(unit.get("attack", 0)) > 0.0 and (String(unit.get("role", "")) == "cyber" or float(unit.get("battery", 0.0)) > 0.0 \
+		or int(unit.get("epoch", 1)) >= 11 and String(unit.get("weapon", "")) in ["AT", "AA"])
 
 
 func equip(entity: Dictionary) -> void:
-	"""Neuer Soldat nimmt Waffen aus dem Vorrat mit, wenn welche da sind."""
+	"""Neuer Soldat nimmt Waffen aus dem Vorrat mit, wenn welche da sind; Drohnen, Roboter und Raketen Elektronik."""
 	var player: Dictionary = w.players.get(int(entity.get("owner", -1)), {})
+	if int(player.get("electronics", 0)) >= CIRCUITS and takes_circuits(String(entity["type"])):
+		player["electronics"] = int(player["electronics"]) - CIRCUITS
+		entity["wired"] = true
+		entity["max_hp"] = int(round(float(entity["max_hp"]) * WIRED_HP))
+		entity["hp"] = int(entity["max_hp"])
+		entity["attack"] = int(round(float(entity["attack"]) * WIRED_ATTACK))
 	if String(entity.get("role", "")) not in ["infantry", "ranged", "cavalry"] or int(player.get("weapons", 0)) < ARMS:
 		return
 	player["weapons"] = int(player["weapons"]) - ARMS
@@ -121,10 +145,19 @@ func equip(entity: Dictionary) -> void:
 
 
 func brick_up(entity: Dictionary) -> void:
-	"""Neues Gebaeude aus Ziegeln, wenn genug da sind."""
+	"""Neues Gebaeude aus Beton oder Ziegeln, wenn genug da ist."""
 	var type_id := String(entity["type"])
 	var player: Dictionary = w.players.get(int(entity.get("owner", -1)), {})
+	var concrete := int(CONCRETE_FOR.get(type_id, 0))
+	if concrete > 0 and int(player.get("concrete", 0)) >= concrete:
+		player["concrete"] = int(player["concrete"]) - concrete
+		entity["concrete"] = true
+		entity["max_hp"] = int(round(float(entity["max_hp"]) * CONCRETE_HP))
+		entity["hp"] = int(round(float(entity["hp"]) * CONCRETE_HP))
+		return
 	var needed := int(BRICKS_FOR.get(type_id, BRICKS))
+	if int(player.get("epoch", 1)) >= 10:
+		needed = maxi(1, needed / 2)
 	if type_id in WITHOUT_BRICKS or int(player.get("bricks", 0)) < needed:
 		return
 	player["bricks"] = int(player["bricks"]) - needed
@@ -258,7 +291,7 @@ func _continue_gathering(id: int, entity: Dictionary) -> void:
 	var resource := String(entity.get("gather_type", ""))
 	if resource == "hunt":
 		resource = "food"
-	elif resource in ["wait", "planks", "metal", "weapons", "bricks", "oil", "fuel", ""]:
+	elif resource in ["wait", "planks", "metal", "weapons", "bricks", "oil", "fuel", "bread", "concrete", "electronics", ""]:
 		# Betrieb verschwunden: als Holzfaeller weiterarbeiten
 		resource = "wood"
 		entity["gather_type"] = "wood"
@@ -266,7 +299,7 @@ func _continue_gathering(id: int, entity: Dictionary) -> void:
 	var best_distance := 18.0
 	for node_id in w.nodes.keys():
 		var node: Dictionary = w.nodes[node_id]
-		if String(node.get("resource", "")) != resource or float(node.get("amount", 0.0)) <= 0.0 or String(node.get("kind", "")) == "fish" or node.has("workshop"):
+		if String(node.get("resource", "")) != resource or float(node.get("amount", 0.0)) <= 0.0 or String(node.get("kind", "")) == "fish" or node.has("workshop") or not w.workshop_sys.open_to(node, int(entity["owner"])):
 			continue
 		var distance: float = entity["pos"].distance_to(node["pos"])
 		if distance < best_distance:
@@ -281,12 +314,21 @@ func _continue_gathering(id: int, entity: Dictionary) -> void:
 	w.move_sys._start_path(entity, w.nodes[best]["pos"])
 
 
+## So viel passt von jeder Ware ins Lager, was darueber hinausgeht, ist verloren
+const MOST := 9999
+
+
+func credit(owner: int, good: String, amount: int) -> void:
+	var stock := int(w.players[owner].get(good, 0))
+	w.players[owner][good] = maxi(stock, mini(MOST, stock + amount))
+
+
 func _deposit(entity: Dictionary) -> void:
 	var owner := int(entity.get("owner", -1))
 	var resource := String(entity.get("carry_type", ""))
 	var amount := int(float(entity.get("carry", 0.0)))
 	if w.players.has(owner) and not resource.is_empty() and amount > 0:
-		w.players[owner][resource] = int(w.players[owner].get(resource, 0)) + amount
+		credit(owner, resource, amount)
 		if owner == w.local_id:
 			w._work_sound("deposit", entity["pos"], -5.0)
 	entity["carry"] = 0.0
@@ -313,7 +355,7 @@ func _nearest_dropoff(owner: int, position: Vector3, resource: String = "") -> V
 			continue
 		if float(entity.get("build_progress", 1.0)) < 1.0:
 			continue
-		if String(entity.get("type", "")) not in (CENTERS + (["lumber_camp"] if resource == "wood" else ["mine"] if w.MINERALS.has(resource) else [])):
+		if String(entity.get("type", "")) not in (CENTERS + (["lumber_camp"] if resource == "wood" else ["mine", "stonecutter"] if resource == "stone" else ["mine"] if w.MINERALS.has(resource) else [])):
 			continue
 		var d: float = entity["pos"].distance_to(position)
 		if d < best_distance:
@@ -351,13 +393,18 @@ func _recalc_player(pid: int) -> void:
 	if not w.players.has(pid):
 		return
 	var used := 0
+	var employed := 0
 	var cap := 5 + int(w.players[pid].get("effects", {}).get("pop_cap", 0))
 	for id in w.entities.keys():
 		var entity: Dictionary = w.entities[id]
 		if int(entity.get("owner", -1)) != pid:
 			continue
 		if String(entity.get("kind", "")) == "unit":
-			used += int(entity.get("pop", 1))
+			if w.workshop_sys.workplace(entity) > 0:
+				# Wer fest in einem Gebaeude arbeitet, wohnt dort
+				employed += 1
+			else:
+				used += int(entity.get("pop", 1))
 			for passenger in entity.get("cargo", []):
 				used += int(passenger.get("pop", 1))
 		elif String(entity.get("kind", "")) == "building" and float(entity.get("build_progress", 1.0)) >= 1.0:
@@ -369,6 +416,7 @@ func _recalc_player(pid: int) -> void:
 		cap = mini(cap, limit)
 	w.players[pid]["pop"] = used
 	w.players[pid]["pop_cap"] = cap
+	w.players[pid]["employed"] = employed
 
 
 func _can_afford(pid: int, cost: Dictionary) -> bool:
@@ -408,12 +456,18 @@ func _train(pid: int, building_id: int, unit_type: String) -> bool:
 		if pid == w.local_id:
 			w._show_message(Loc.t("Der Träger ist voll (höchstens %d Flugzeuge)") % w.CARRIER_SLOTS if building["type"] in w.CARRIERS else Loc.t("Flugzeuge im Hangar: %d / %d") % [w.AIRPORT_SLOTS, w.AIRPORT_SLOTS])
 		return false
-	if w.drone_sys.battery(unit_type) > 0.0 and w.drone_sys.count(pid) >= w.drone_sys.limit(pid):
+	if unit_type == w.courier_sys.TYPE:
+		if w.courier_sys.count(pid) >= w.courier_sys.limit(pid):
+			if pid == w.local_id:
+				w._show_message(Loc.t("Transportdrohnen: höchstens %d (je Station %d)") % [w.courier_sys.limit(pid), w.courier_sys.PER_STATION])
+			return false
+	elif w.drone_sys.battery(unit_type) > 0.0 and w.drone_sys.count(pid) >= w.drone_sys.limit(pid):
 		if pid == w.local_id:
 			w._show_message(Loc.t("Drohnen: höchstens %d (je Station %d)") % [w.drone_sys.limit(pid), w.drone_sys.SLOTS])
 		return false
 	if queue.size() >= w.QUEUE_LIMIT:
 		return false
+	_recalc_player(pid)
 	if not _has_pop_space(pid, int(unit.get("pop", 1))):
 		if pid == w.local_id:
 			w._show_message(Loc.t("msg_pop_full"))
@@ -471,6 +525,14 @@ func _research(pid: int, building_id: int, tech_id: String) -> bool:
 	return true
 
 
+## So viele fertige Gebaeude braucht der Aufstieg
+const EPOCH_BUILDINGS := 2
+
+
+func finished_buildings(pid: int) -> int:
+	return w.entities.values().filter(func(entity): return int(entity.get("owner", -1)) == pid and String(entity.get("kind", "")) == "building" and float(entity.get("build_progress", 1.0)) >= 1.0).size()
+
+
 func _advance_epoch(pid: int, building_id: int) -> bool:
 	if not w.entities.has(building_id):
 		return false
@@ -489,12 +551,7 @@ func _advance_epoch(pid: int, building_id: int) -> bool:
 	var queue: Array = building.get("queue", [])
 	if queue.size() >= w.QUEUE_LIMIT:
 		return false
-	var completed := 0
-	for id in w.entities.keys():
-		var entity: Dictionary = w.entities[id]
-		if int(entity.get("owner", -1)) == pid and String(entity.get("kind", "")) == "building" and float(entity.get("build_progress", 1.0)) >= 1.0:
-			completed += 1
-	if completed < 2:
+	if finished_buildings(pid) < EPOCH_BUILDINGS:
 		if pid == w.local_id:
 			w._show_message(Loc.t("msg_epoch_buildings"))
 		return false
@@ -568,7 +625,7 @@ func _cancel_queue(pid: int, building_id: int, index: int) -> void:
 	if String(queue[index]) == "epoch":
 		cost = building.get("epoch_paid", cost)
 	for key in cost.keys():
-		w.players[pid][key] = int(w.players[pid].get(key, 0)) + int(cost[key])
+		credit(pid, key, int(cost[key]))
 	queue.remove_at(index)
 	building["queue"] = queue
 	if index == 0 and not queue.is_empty():
@@ -654,5 +711,5 @@ func _complete_research(pid: int, tech_id: String) -> void:
 	_recalc_player(pid)
 	if pid == w.local_id:
 		w._show_message(Loc.t("msg_researched") % GameData.tech_name(tech_id))
-		AudioManager.play_ui("research")
+		AudioManager.play_ui("research", w.hud_sys.RESEARCH_DB)
 		w.hud_sys._rebuild_commands(true)

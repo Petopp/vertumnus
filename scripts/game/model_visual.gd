@@ -1,10 +1,20 @@
 extends Node3D
 
 static var _tinted := {}
+const CIV_SHADER := preload("res://assets/shaders/gebaeude.gdshader")
+# Volk des Besitzers, vor setup() setzen: Gebaeude mancher Voelker haben eigene Farbtoene
+var civ := ""
 # Geladene Modelle festhalten: sonst wird die Datei fuer jeden Baum neu gelesen
 static var _scenes := {}
 # Gemeinsame Animationsbilder fuer grosse Gruppen identischer Figuren.
 static var _poses := {}
+# Je Modell irgendeine fertige Pose, fuer Figuren, die auf ihre erste noch warten
+static var _any_pose := {}
+# Neue Posen berechnen kostet: hoechstens so viele Millisekunden je Bild (EE_POSEN_ZEIT zum Vergleich)
+static var pose_budget := float(OS.get_environment("EE_POSEN_ZEIT")) if OS.has_environment("EE_POSEN_ZEIT") else 3.0
+static var pose_frame := -1
+static var pose_spent := 0.0
+static var pose_total := 0.0
 # Ab wie vielen Animationsscheiben der Posen-Zwischenspeicher statt der Engine-Formschluessel-Animation
 # genutzt wird. 0.1.5: 3 (erst ab etwa 91 animierten Figuren). Messung 0.2 (PERFORMANCE.md): schon 15 sichtbare
 # Figuren mit Formschluessel-Animation kosten im Fenster rund 35 ms je Bild, daher immer (1).
@@ -371,6 +381,12 @@ func _variant_for(state: String, gather_type: String) -> String:
 
 
 func _base_bounds(mesh: Mesh) -> AABB:
+	"""Groesse in der Grundhaltung. Nur Modelle mit Posen muessen dafuer gemessen werden, und nur einmal: Die Eckpunkte
+	kommen aus dem Grafikspeicher zurueck, und das haelt das Bild an."""
+	if mesh.get_blend_shape_count() == 0:
+		return mesh.get_aabb()
+	if mesh.has_meta("base_bounds"):
+		return mesh.get_meta("base_bounds")
 	var bounds := AABB()
 	var first := true
 	for surface in range(mesh.get_surface_count()):
@@ -381,6 +397,7 @@ func _base_bounds(mesh: Mesh) -> AABB:
 				first = false
 			else:
 				bounds = bounds.expand(vertex)
+	mesh.set_meta("base_bounds", bounds)
 	return bounds
 
 
@@ -431,6 +448,23 @@ func _stand() -> void:
 	animation_player.pause()
 
 
+static func civ_material(texture: Texture2D, civ_id: String) -> ShaderMaterial:
+	"""Ein gemeinsames Material je Texturtafel und Volk; null, wenn das Volk keine eigenen Farbtoene hat."""
+	if texture == null:
+		return null
+	var tones := GameData.civ_tones_for(civ_id, texture.resource_path.get_file().get_basename())
+	if tones.is_empty():
+		return null
+	var key := "%s|%s" % [texture.resource_path, civ_id]
+	if not _tinted.has(key):
+		var made := ShaderMaterial.new()
+		made.shader = CIV_SHADER
+		made.set_shader_parameter("board", texture)
+		made.set_shader_parameter("tones", tones)
+		_tinted[key] = made
+	return _tinted[key]
+
+
 func _tint_meshes() -> void:
 	for node in model_root.find_children("*", "MeshInstance3D", true, false):
 		var mesh_instance := node as MeshInstance3D
@@ -439,6 +473,11 @@ func _tint_meshes() -> void:
 		for surface in range(mesh_instance.mesh.get_surface_count()):
 			var material := mesh_instance.get_active_material(surface)
 			if material is BaseMaterial3D:
+				if kind == "building" and tint_strength <= 0.0 and "player" not in String(material.resource_name).to_lower():
+					var own := civ_material((material as BaseMaterial3D).albedo_texture, civ)
+					if own != null:
+						mesh_instance.set_surface_override_material(surface, own)
+						continue
 				var duplicate := material.duplicate() as BaseMaterial3D
 				var material_name := String(duplicate.resource_name).to_lower()
 				if "player" in material_name:
@@ -523,22 +562,35 @@ func _show_pose(step: float) -> bool:
 	var frames := maxi(2, ceili(length * 12.0))
 	var index := floori(pose_time * frames / length)
 	var key := [pose_body.mesh.get_instance_id(), clip, index]
-	if not _poses.has(key):
-		animation_player.seek(length * index / frames, true)
-		var baked: ArrayMesh = pose_body.call("bake_mesh_from_current_blend_shape_mix")
-		if baked == null:
-			return false
-		_poses[key] = baked
+	var shown: Mesh = _poses.get(key)
+	if shown == null:
+		if pose_frame != Engine.get_process_frames():
+			pose_frame = Engine.get_process_frames()
+			pose_spent = 0.0
+		# Ist die Zeit fuer dieses Bild verbraucht, bleibt die bisherige Pose noch kurz stehen
+		if pose_spent >= pose_budget:
+			shown = pose_view.mesh if pose_view != null else _any_pose.get(key[0])
+		if shown == null:
+			var began := Time.get_ticks_usec()
+			animation_player.seek(length * index / frames, true)
+			shown = pose_body.call("bake_mesh_from_current_blend_shape_mix")
+			if shown == null:
+				return false
+			_poses[key] = shown
+			_any_pose[key[0]] = shown
+			var spent := (Time.get_ticks_usec() - began) / 1000.0
+			pose_spent += spent
+			pose_total += spent
 	if pose_view == null:
 		pose_view = MeshInstance3D.new()
 		pose_body.get_parent().add_child(pose_view)
 		pose_view.transform = pose_body.transform
-		pose_view.mesh = _poses[key]
+		pose_view.mesh = shown
 		for surface in pose_body.mesh.get_surface_count():
 			pose_view.set_surface_override_material(surface, pose_body.get_active_material(surface))
 		pose_body.hide()
-	elif pose_view.mesh != _poses[key]:
-		pose_view.mesh = _poses[key]
+	elif pose_view.mesh != shown:
+		pose_view.mesh = shown
 	pose_view.show()
 	pose_body.hide()
 	return true

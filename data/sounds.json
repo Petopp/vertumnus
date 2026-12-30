@@ -356,6 +356,12 @@
  "mine_cart": [
   "res://assets/sounds_elevenlabs/mine_cart_01.wav"
  ],
+ "mixer": [
+  "res://assets/sounds_elevenlabs/mixer_01.wav"
+ ],
+ "chips": [
+  "res://assets/sounds_elevenlabs/chips_01.wav"
+ ],
  "kiln": [
   "res://assets/sounds_elevenlabs/kiln_01.wav"
  ],
@@ -364,5 +370,86 @@
  ],
  "survey": [
   "res://assets/sounds_elevenlabs/survey_01.wav"
+ ],
+ "complete_bakery": [
+  "res://assets/sounds_elevenlabs/done_furnace_01.wav"
+ ],
+ "complete_concrete_plant": [
+  "interface/complete/building/complete_forge.ogg"
+ ],
+ "complete_electronics_plant": [
+  "res://assets/sounds_elevenlabs/done_power_01.wav"
+ ],
+ "complete_power_plant": [
+  "res://assets/sounds_elevenlabs/done_power_01.wav"
+ ],
+ "complete_solar_park": [
+  "res://assets/sounds_elevenlabs/done_power_01.wav"
+ ],
+ "complete_charging_pad": [
+  "res://assets/sounds_elevenlabs/done_power_01.wav"
+ ],
+ "pumpjack": [
+  "res://assets/sounds_elevenlabs/pumpjack_01.wav"
+ ],
+ "refinery_work": [
+  "res://assets/sounds_elevenlabs/refinery_01.wav"
+ ],
+ "dough": [
+  "res://assets/sounds_elevenlabs/dough_01.wav"
+ ],
+ "clay": [
+  "res://assets/sounds_elevenlabs/clay_01.wav"
+ ],
+ "forge": [
+  "res://assets/sounds_elevenlabs/forge_01.wav"
+ ],
+ "digging": [
+  "res://assets/sounds_elevenlabs/digging_01.wav"
+ ],
+ "power_hum": [
+  "res://assets/sounds_elevenlabs/power_hum_01.wav"
+ ],
+ "wind_turbine": [
+  "res://assets/sounds_elevenlabs/wind_turbine_01.wav"
+ ],
+ "complete_lumber_camp": [
+  "res://assets/sounds_elevenlabs/done_wood_01.wav"
+ ],
+ "complete_stonecutter": [
+  "res://assets/sounds_elevenlabs/done_mine_01.wav"
+ ],
+ "complete_sawmill": [
+  "res://assets/sounds_elevenlabs/done_wood_01.wav"
+ ],
+ "complete_pit": [
+  "res://assets/sounds_elevenlabs/done_mine_01.wav"
+ ],
+ "complete_mine": [
+  "res://assets/sounds_elevenlabs/done_mine_01.wav"
+ ],
+ "complete_charcoal_kiln": [
+  "res://assets/sounds_elevenlabs/done_furnace_01.wav"
+ ],
+ "complete_smelter": [
+  "res://assets/sounds_elevenlabs/done_furnace_01.wav"
+ ],
+ "complete_brickworks": [
+  "res://assets/sounds_elevenlabs/done_furnace_01.wav"
+ ],
+ "complete_armory": [
+  "res://assets/sounds_elevenlabs/done_armory_01.wav"
+ ],
+ "complete_oil_pump": [
+  "res://assets/sounds_elevenlabs/done_oil_01.wav"
+ ],
+ "complete_refinery": [
+  "res://assets/sounds_elevenlabs/done_oil_01.wav"
+ ],
+ "complete_oil_rig": [
+  "res://assets/sounds_elevenlabs/done_oil_01.wav"
+ ],
+ "complete_warehouse": [
+  "res://assets/sounds_elevenlabs/done_store_01.wav"
  ]
 }

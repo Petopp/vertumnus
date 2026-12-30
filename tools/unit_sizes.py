@@ -27,7 +27,9 @@ GROUND = {
     "helicopter_transport": 12.0, "helicopter_gunship": 10.0, "helicopter_at": 12.0, "sea_king": 10.5,
     "submarine_hunter_helicopter": 12.0, "battle_helicopter": 11.0, "tank_hunter_helicopter": 12.0,
     # Drohnen (vergroessert, damit man sie sieht) und Stoersender
-    "scout_drone": 2.4, "kamikaze_drone": 2.8, "interceptor_drone": 2.6, "attack_drone": 3.0, "swarm_drone": 3.4, "jammer": 6.5,
+    "scout_drone": 2.4, "kamikaze_drone": 2.8, "interceptor_drone": 2.6, "attack_drone": 3.0, "swarm_drone": 3.4, "transport_drone": 3.6, "jammer": 6.5,
+    # Schiffe der Oelkette, Laenge im Spiel
+    "survey_ship": 17.0, "oil_tanker": 27.0,
 }
 
 # Flugzeuge: groesseres Mass aus Spannweite und Laenge in Metern

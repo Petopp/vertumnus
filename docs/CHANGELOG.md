@@ -1,5 +1,67 @@
 # Änderungsprotokoll
 
+## Funde, Symbole und Meldungen (30.12.2026, nach Version 0.5)
+
+- Funde des Geologen: Ein Knopf links unten (Taste N) springt von Fund zu Fund, solange nichts darauf gebaut ist.
+- Steigt ein anderer Spieler in eine neue Epoche auf, erscheint eine Meldung. Mitspieler sehen jetzt auch die Meldung zum eigenen Aufstieg und zu eigenen Forschungen.
+- Eigene Symbole für 33 Einheiten, die sich bisher ein Bild teilten, darunter Mauerbrecher, Geschütze, Hubschrauber und Läufer, und für vier Forschungen.
+- Laufende und fertige Forschungen stehen ausgegraut im Menü.
+- Träger der ersten Epochen gehen zum Laden ins Haus und kommen mit der Ware wieder heraus.
+- Der Ton nach einer Forschung ist 10 % leiser.
+- Bodenschätze liegen um die Hälfte dichter, auch das Öl.
+- Gruppe 0 füllt sich von selbst mit allen Militäreinheiten ohne Gruppe und steht links unter den Gruppen 1 bis 9. Strg + 0 nimmt Einheiten aus ihrer Gruppe.
+- Sammelpunkte bleiben genau dort, wohin man klickt, und springen nicht mehr auf Bäume oder Beeren in der Nähe. Bei weit entfernten Fahnen reicht die Linie jetzt bis zum Ziel.
+
+## Steinmetz, Mauszeiger und klarere Hinweise (30.12.2026, nach Version 0.5)
+
+- Neu ab Epoche 2: Steinmetz. Bis zu drei Bürger hauen die Felsen im Umkreis ab und liefern den Stein direkt am Betrieb ab. Computergegner bauen ihn auch.
+- Der Mauszeiger zeigt, was der nächste Klick bewirkt: fällen, abbauen, ernten, jagen, fischen, bauen, angreifen, einsteigen, gehen, sammeln, ansehen oder „geht nicht“.
+- Fehlt etwas zum Bauen oder Ausbilden, stehen genau diese Waren im Hinweis rot, auch am Bauplan neben dem Mauszeiger.
+- Nachpflanzen beim Holzfäller ist jetzt zu sehen: Der Knopf zeigt „an“ oder „aus“ mit Bild und Farbe und erklärt die Wirkung. Dazu die Zahl der Bäume, der Umkreis und jemand, der den Setzling einsetzt. Gepflanzt wird, solange weniger als 20 Bäume im Umkreis stehen (bisher 14).
+- „Bauen“ steht bei Bürgern jetzt vor „Erkunden“, in der Siedlung der Bürger vor dem Geologen.
+- Bodenschätze sind nochmals 20 % häufiger.
+- Titelbildschirm mit Hinweis: Mit Unterstützung von KI erstellt.
+
+## Arbeiter, Grube, Stimmen und Anzeigen (30.12.2026, nach Version 0.5)
+
+- Bürger mit festem Arbeitsplatz zählen nicht mehr zur Bevölkerung. Abziehen lassen sie sich nur, wenn Bevölkerung frei ist.
+- Zuweisen klappt zuverlässig: Ein Klick irgendwo auf das Gebäude genügt, auch wenn Leute davorstehen.
+- Das angeklickte Gebäude zeigt seine Arbeiter mit Ring und Knöpfen; jedes Gebäude sagt, ob es Arbeiter braucht. Ein Bauernhof hat fünf Plätze.
+- Die Grube ist in den Epochen 1 bis 3 ein offenes Loch mit Leiter und Winde, danach wie bisher.
+- Träger bleiben vor dem Gebäude stehen und laden sichtbar ab und auf.
+- Neue Sprüche für Bergwerk, Grube und alle Betriebe, passend zur Arbeit und zum Rohstoff, in vier Sprachen.
+- Neue Symbole für Betriebe, Geologe, Suchschiff und Tanker.
+- Der Knopf für die nächste Epoche nennt Kosten, Dauer und Voraussetzung.
+- Schilder des Geologen sind anklickbar und haben einen Hinweis, auch im Nebel. Der Geologe „sucht“ jetzt, statt zu erkunden.
+- Unbegrenzte Rohstoffe gelten auch für Bodenschätze, Berge und Öl. Bodenschätze sind 20 % häufiger.
+- Von jeder Ware passen höchstens 9999 ins Lager, was darüber hinausgeht, verfällt. Volle Betriebe warten.
+- Die Leiste oben passt Schrift und Reihen an, damit alle Waren Platz haben.
+- Felsen werfen einen richtigen Schatten.
+
+## Farben der Völker (30.12.2026, nach Version 0.5)
+
+- Neun Völker bauen in eigenen Farben: Deutschland, Großbritannien, Frankreich, Ukraine, Europäische Union, Rom, Griechenland, Spanien und Osmanisches Reich. Formen und Spielerfarben bleiben gleich.
+
+## Kanada (30.12.2026, nach Version 0.5)
+
+- Kanada ersetzt die Vereinigten Staaten, mit denselben Stärken und den Gebäuden im Stil Nordamerikas. Alte Spielstände laufen weiter.
+
+## Brot, Strom, Beton, Elektronik und Transportdrohnen (30.12.2026, nach Version 0.5)
+
+- Neu ab Epoche 4: Backhaus. Zwei Bürger backen aus Nahrung Brot; Bergleute nehmen es von selbst und arbeiten 30 % schneller.
+- Neu ab Epoche 10: Betonwerk (Stein und Kohle). Mauern, Türme, Festungen und große Gebäude halten mit Beton 40 % mehr aus. Alle anderen Gebäude nehmen weiter Ziegel, ab dann nur halb so viele.
+- Neu ab Epoche 11: Kraftwerk. Betriebe im Umkreis arbeiten 30 % schneller. Es verbrennt Öl, aber nur, solange dort gearbeitet wird. Der Umkreis ist beim Anklicken und Bauen zu sehen.
+- Neu ab Epoche 12: Elektronikwerk (Metall und Gold). Neue Drohnen, Kampfroboter und Raketentruppen bekommen +15 % Angriff und +10 % Leben.
+- Neu ab Epoche 13: Transportdrohnen. Sie holen Waren selbstständig ab, versorgte Betriebe arbeiten 50 % schneller. Dazu die Ladestation mit zwei Landeplätzen für alle Drohnen.
+- Neu ab Epoche 14: Solar- und Windpark, Strom ohne Öl, mit kleinerem Umkreis.
+- Alle 18 Betriebe der Warenketten sehen je Region und Zeitalter anders aus: früh, Handwerk, Industrie und Zukunft, in Europa, Mittelmeer, Zentralasien, Ostasien und Nordamerika.
+- Neue Geräusche: Backhaus, Ziegelei, Waffenschmiede, Grube, Ölpumpe, Bohrinsel, Raffinerie, Kraftwerk und Windrad klingen verschieden. Jeder Betrieb hat einen eigenen Ton, wenn er fertig gebaut ist.
+- Computergegner suchen früher nach Gold und Eisen, finden Öl im Meer schneller und sparen besser für Strom, Beton und Elektronik.
+- Alles ist ein Vorteil, keine Pflicht. Computergegner nutzen die neuen Betriebe und holen auf Inselkarten Öl aus dem Meer.
+- Behoben: Fehlermeldungen beim Mitspieler, wenn der Gastgeber einen Spielstand lud.
+- Flüssiger: Beim Aufstieg in eine neue Epoche und beim ersten Auftauchen einer Einheit stockt das Bild deutlich weniger.
+- Behoben: Das Spiel konnte abstürzen, während es Modelle im Hintergrund lud. Version 0.5 ist davon nicht betroffen.
+
 ## Flüssigeres Spiel und eigenwillige Gegner (29.12.2026, nach Version 0.5)
 
 - Bäume und Sträucher werfen ihren Schatten als einfachen Umriss. Das entlastet die Grafik deutlich.

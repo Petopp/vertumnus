@@ -18,7 +18,7 @@
 
   const setze = (figur, art, name, e) => {
     const stufe = stufen[art].filter(s => s <= e).pop();
-    const datei = `${t.wurzel}bilder/bau/${volk[0]}${art}_${String(stufe).padStart(2, '0')}.jpg`;
+    const datei = `${t.wurzel}bilder/bau/${volk[3]}${art}_${String(stufe).padStart(2, '0')}.jpg`;
     const bild = figur.firstElementChild;
     if (bild.getAttribute('src') !== datei) bild.src = datei;
     bild.alt = `${name}, ${volk[1]}, ${t.epochen[e - 1][0]}`;

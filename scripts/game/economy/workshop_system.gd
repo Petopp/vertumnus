@@ -1,5 +1,5 @@
 extends RefCounted
-# Betriebe: Holzfaellerhuette (faellt und pflanzt nach), Bergwerk und Grube (foerdern), Saegewerk, Koehlerei und
+# Betriebe: Holzfaellerhuette (faellt und pflanzt nach), Steinmetz (baut Felsen im Umkreis ab), Bergwerk und Grube (foerdern), Saegewerk, Koehlerei und
 # Schmelze (verarbeiten). "from": Verbrauch je Schub, "batch": Ertrag je Schub, "rate": Ertrag je Arbeiter und Sekunde.
 # Jeder Betrieb hat wie ein Bauernhof einen Arbeitsplatz als Knoten (building["farm_node"], node["workshop"]).
 # Holzfaeller tragen zusaetzlich building-Nummer in entity["post"]; sie gilt nur, solange sie einen Sammelauftrag haben.
@@ -7,17 +7,23 @@ extends RefCounted
 const CivBonus := preload("res://scripts/game/civ_bonus.gd")
 const TYPES := {
 	"lumber_camp": {"workers": 3, "good": "wood"},
+	"stonecutter": {"workers": 3, "good": "stone"},
 	"sawmill": {"workers": 2, "good": "planks", "from": {"wood": 5}, "batch": 5, "rate": 0.5, "sound": "saw_work"},
 	"charcoal_kiln": {"workers": 2, "good": "coal", "from": {"wood": 10}, "batch": 5, "rate": 0.4, "sound": "kiln"},
 	"smelter": {"workers": 3, "good": "metal", "from": {"iron": 6, "coal": 3}, "batch": 6, "rate": 0.34, "sound": "smelter"},
 	"mine": {"workers": 4, "good": "iron", "from": {}, "batch": 5, "rate": 0.75, "sound": "mine_cart"},
-	"armory": {"workers": 2, "good": "weapons", "from": {"metal": 3, "coal": 2}, "batch": 5, "rate": 0.4, "sound": "smelter"},
-	"brickworks": {"workers": 2, "good": "bricks", "from": {"coal": 2}, "batch": 8, "rate": 0.6, "sound": "kiln"},
-	"oil_pump": {"workers": 2, "good": "oil", "from": {}, "batch": 5, "rate": 0.8, "sound": "winch"},
+	"armory": {"workers": 2, "good": "weapons", "from": {"metal": 3, "coal": 2}, "batch": 5, "rate": 0.4, "sound": "forge"},
+	"brickworks": {"workers": 2, "good": "bricks", "from": {"coal": 2}, "batch": 8, "rate": 0.6, "sound": "clay"},
+	"oil_pump": {"workers": 2, "good": "oil", "from": {}, "batch": 5, "rate": 0.8, "sound": "pumpjack"},
 	# Ohne Oel macht die Raffinerie Treibstoff aus Kohle ("instead"), damit niemand ohne Oelfund festsitzt
-	"refinery": {"workers": 3, "good": "fuel", "from": {"oil": 6}, "instead": {"coal": 10}, "batch": 6, "rate": 0.4, "sound": "smelter"},
-	"pit": {"workers": 4, "good": "", "from": {}, "batch": 5, "rate": 0.8, "sound": "winch"},
+	"refinery": {"workers": 3, "good": "fuel", "from": {"oil": 6}, "instead": {"coal": 10}, "batch": 6, "rate": 0.4, "sound": "refinery_work"},
+	"bakery": {"workers": 2, "good": "bread", "from": {"food": 10}, "batch": 5, "rate": 0.25, "sound": "dough"},
+	"concrete_plant": {"workers": 2, "good": "concrete", "from": {"stone": 4, "coal": 2}, "batch": 8, "rate": 0.5, "sound": "mixer"},
+	"electronics_plant": {"workers": 2, "good": "electronics", "from": {"metal": 3, "gold": 3}, "batch": 5, "rate": 0.35, "sound": "chips"},
+	"pit": {"workers": 4, "good": "", "from": {}, "batch": 5, "rate": 0.8, "sound": "digging"},
 }
+## Hier arbeiten die Leute draussen im Umkreis: Betrieb -> Art der Vorkommen
+const CAMPS := {"lumber_camp": "wood", "stonecutter": "stone"}
 ## Was ein Bergwerk foerdern kann, in der Reihenfolge des Knopfs
 const MINE_ORES := ["iron", "gold", "coal", "stone"]
 ## So nah muss ein Bodenschatz an der Grube liegen, so weit holt das Bergwerk offene Vorkommen
@@ -28,16 +34,23 @@ const DRILLS := {"pit": [["gold", "iron", "coal"], false, PIT_REACH], "oil_pump"
 ## Ohne offenes Vorkommen schoepft das Bergwerk langsam aus dem Fels
 const BARE_ROCK := 0.45
 const RADIUS := 22.0
-## Holzfaeller mit Huette arbeiten schneller als ohne
+## Holzfaeller und Steinmetze mit Huette arbeiten schneller als ohne
 const CAMP_BONUS := 0.25
-## So viel Holz lassen Saegewerk und Koehlerei immer im Vorrat
+## So viel Holz lassen Saegewerk und Koehlerei immer im Vorrat, so viel Nahrung das Backhaus
 const RESERVE := 50
+const KEEP := {"wood": RESERVE, "food": 100}
+## Bergleute mit Brot arbeiten schneller; ein Brot reicht einem Arbeiter so viele Sekunden
+const HUNGRY := ["mine", "pit"]
+const MEAL_TIME := 30.0
+const MEAL_BONUS := 0.3
 ## Alle so viele Sekunden waechst ein Baum nach, bis genug im Umkreis stehen
 const PLANT_TIME := 45.0
-const PLANT_LIMIT := 14
+const PLANT_LIMIT := 20
 const SAPLING_WOOD := 100
 const GROW_TIME := 90.0
 const JOBS := ["to_node", "gather", "to_drop"]
+## Ein Hof ist kein Betrieb mit Schueben, hat aber ebenso feste Arbeitsplaetze
+const FARM_PLACES := 5
 
 var w: GameWorld
 var tick := 0.0
@@ -50,6 +63,48 @@ func _init(world: GameWorld) -> void:
 
 func is_workshop(entity: Dictionary) -> bool:
 	return TYPES.has(String(entity.get("type", "")))
+
+
+static func places(type_id: String) -> int:
+	"""Arbeitsplaetze eines Gebaeudes, 0: hier arbeitet niemand fest."""
+	return FARM_PLACES if type_id == "farm" else int(TYPES.get(type_id, {}).get("workers", 0))
+
+
+func workplace(entity: Dictionary) -> int:
+	"""Gebaeude, in dem der Buerger fest arbeitet, sonst 0. Solche Buerger zaehlen nicht zur Bevoelkerung."""
+	if String(entity.get("role", "")) != "citizen":
+		return 0
+	if not Net.is_host:
+		return int(entity.get("workplace", 0))
+	if int(entity.get("gather_node", 0)) == 0 or String(entity.get("state", "")) not in JOBS:
+		return 0
+	var node: Dictionary = w.nodes.get(int(entity["gather_node"]), {})
+	return int(node["farm"]) if node.has("farm") else int(camp_of(entity).get("id", 0))
+
+
+func workers_of(building_id: int) -> Array:
+	return w.entities.keys().filter(func(id): return workplace(w.entities[id]) == building_id)
+
+
+func open_to(node: Dictionary, owner: int) -> bool:
+	"""Darf der Spieler hier noch jemanden hinschicken? Hoefe haben feste Plaetze, freie Vorkommen nicht."""
+	if not node.has("farm"):
+		return true
+	return int(w.entities.get(int(node["farm"]), {}).get("owner", -1)) == owner and free_places(int(node["farm"])) > 0
+
+
+func release(owner: int, ids: Array) -> Array:
+	"""Wer seinen Arbeitsplatz verlassen darf: Danach zaehlt er wieder zur Bevoelkerung, also nur, solange dort Platz ist."""
+	var employed: Array = ids.filter(func(id): return int(w.entities.get(int(id), {}).get("owner", -1)) == owner and workplace(w.entities[int(id)]) > 0)
+	if employed.is_empty() or bool(w.players.get(owner, {}).get("ai", false)):
+		return ids
+	w.economy_sys._recalc_player(owner)
+	var room := maxi(0, int(w.players[owner]["pop_cap"]) - int(w.players[owner]["pop"]))
+	if room >= employed.size():
+		return ids
+	var staying: Array = employed.slice(room)
+	w._tell(owner, "Keine Bevölkerung frei: Bürger bleiben am Arbeitsplatz (%s)", [str(staying.size())])
+	return ids.filter(func(id): return not staying.has(id))
 
 
 func open(building: Dictionary) -> void:
@@ -94,22 +149,14 @@ func camp_of(entity: Dictionary) -> Dictionary:
 
 
 func staff(building_id: int) -> int:
-	var building: Dictionary = w.entities.get(building_id, {})
-	var node_id := int(building.get("farm_node", 0))
-	var count := 0
-	for entity in w.entities.values():
-		if String(entity.get("role", "")) != "citizen" or int(entity.get("gather_node", 0)) == 0 or String(entity.get("state", "")) not in JOBS:
-			continue
-		if int(entity.get("post", 0)) == building_id or int(entity["gather_node"]) == node_id:
-			count += 1
-	return count
+	return workers_of(building_id).size()
 
 
 func free_places(building_id: int) -> int:
 	var building: Dictionary = w.entities.get(building_id, {})
-	if not is_workshop(building) or not w.nodes.has(int(building.get("farm_node", 0))):
+	if not w.nodes.has(int(building.get("farm_node", 0))):
 		return 0
-	return maxi(0, int(TYPES[building["type"]]["workers"]) - staff(building_id))
+	return maxi(0, places(String(building["type"])) - staff(building_id))
 
 
 func hire(owner: int, ids: Array, node_id: int) -> Array:
@@ -118,37 +165,42 @@ func hire(owner: int, ids: Array, node_id: int) -> Array:
 	var building: Dictionary = w.entities.get(building_id, {})
 	if int(building.get("owner", -1)) != owner:
 		return []
-	var places := free_places(building_id)
+	var free := free_places(building_id)
+	var full := false
 	var taken: Array = []
 	for raw_id in ids:
 		var entity: Dictionary = w.entities.get(int(raw_id), {})
 		if int(entity.get("owner", -1)) != owner or String(entity.get("role", "")) != "citizen":
 			continue
-		if int(entity.get("gather_node", 0)) == node_id or (int(entity.get("post", 0)) == building_id and not camp_of(entity).is_empty()):
+		# Nicht nach gather_node fragen: Wer stehen geblieben ist, traegt den alten Platz noch, arbeitet dort aber nicht mehr
+		if workplace(entity) == building_id:
 			continue
-		if places <= 0:
+		if free <= 0:
+			full = true
 			break
-		places -= 1
+		free -= 1
 		taken.append(int(raw_id))
-	if taken.is_empty() and owner == w.local_id:
-		w._show_message(Loc.t("Hier sind alle Arbeitsplätze besetzt"))
+	if full:
+		w._tell(owner, "Hier sind alle Arbeitsplätze besetzt")
+	building["workers"] = staff(building_id) + taken.size()
 	return taken
 
 
 func assign(entity: Dictionary, node_id: int) -> void:
 	entity.erase("post")
-	if String(w.nodes[node_id].get("workshop", "")) == "lumber_camp":
+	if CAMPS.has(String(w.nodes[node_id].get("workshop", ""))):
 		entity["post"] = int(w.nodes[node_id]["farm"])
 
 
 func tree_for(camp: Dictionary, from: Vector3) -> int:
-	"""Naechster ausgewachsener Baum im Umkreis der Huette."""
+	"""Naechster ausgewachsener Baum (beim Steinmetz: Felsen) im Umkreis der Huette."""
+	var kind: String = CAMPS[camp["type"]]
 	var best := -1
 	var best_distance := INF
 	var center: Vector3 = camp["pos"]
 	for id in w._nodes_near(center.x, center.z, RADIUS):
 		var node: Dictionary = w.nodes[id]
-		if String(node.get("kind", "")) != "wood" or node.has("farm") or float(node.get("amount", 0.0)) <= 0.0 or float(node.get("young", 0.0)) > 0.0:
+		if String(node.get("kind", "")) != kind or node.has("farm") or float(node.get("amount", 0.0)) <= 0.0 or float(node.get("young", 0.0)) > 0.0:
 			continue
 		if center.distance_to(node["pos"]) > RADIUS:
 			continue
@@ -157,6 +209,17 @@ func tree_for(camp: Dictionary, from: Vector3) -> int:
 			best_distance = distance
 			best = id
 	return best
+
+
+func stand(camp: Dictionary) -> Vector2i:
+	"""Vorkommen im Umkreis der Huette: alle, davon noch junge Baeume."""
+	var result := Vector2i.ZERO
+	var center: Vector3 = camp["pos"]
+	for id in w._nodes_near(center.x, center.z, RADIUS):
+		var node: Dictionary = w.nodes[id]
+		if String(node.get("kind", "")) == CAMPS[camp["type"]] and not node.has("farm") and center.distance_to(node["pos"]) <= RADIUS:
+			result += Vector2i(1, int(float(node.get("young", 0.0)) > 0.0))
+	return result
 
 
 func continue_work(entity: Dictionary) -> bool:
@@ -181,14 +244,19 @@ func work(entity: Dictionary, node: Dictionary, delta: float) -> void:
 	var building: Dictionary = w.entities.get(int(node["farm"]), {})
 	if building.is_empty():
 		return
-	if String(node["workshop"]) == "lumber_camp":
+	if CAMPS.has(String(node["workshop"])):
 		# Nichts zu faellen: warten, bis Nachgepflanztes gross ist
+		if int(entity.get("carry", 0.0)) > 0:
+			# Letzte, nicht ganz volle Ladung auch abgeben
+			w.economy_sys.credit(int(entity["owner"]), String(entity.get("carry_type", CAMPS[node["workshop"]])), int(entity["carry"]))
+			entity["carry"] = 0.0
+			entity["carry_type"] = ""
 		entity["gather_type"] = "wait"
 		entity["work_time"] = float(entity.get("work_time", 0.0)) - delta
 		if float(entity["work_time"]) <= 0.0:
 			entity["work_time"] = 2.0
 			if tree_for(building, entity["pos"]) >= 0:
-				entity["gather_type"] = "wood"
+				entity["gather_type"] = CAMPS[node["workshop"]]
 				continue_work(entity)
 		return
 	var owner := int(entity["owner"])
@@ -206,6 +274,12 @@ func work(entity: Dictionary, node: Dictionary, delta: float) -> void:
 	var rate := float(spec["rate"]) * w.economy_sys.work_factor(entity) * (1.0 + w.economy_sys.effect(owner, "gather_all"))
 	if spec["from"].is_empty():
 		rate *= _dig_bonus(owner, good)
+	if type_id in HUNGRY:
+		rate *= 1.0 + _eat(entity, building, delta)
+	if bool(building.get("powered", false)):
+		rate *= 1.0 + w.power_sys.BOOST
+	if w.courier_sys.serves(building):
+		rate *= 1.0 + w.courier_sys.BOOST
 	var amount := rate * delta
 	if DRILLS.has(type_id):
 		_dig(building, w.geology_sys.deposits[int(building["site"])], amount)
@@ -223,7 +297,22 @@ func work(entity: Dictionary, node: Dictionary, delta: float) -> void:
 		var used := recipe(building)
 		for key in used:
 			w.players[owner][key] = int(w.players[owner].get(key, 0)) - int(used[key])
-		w.players[owner][good] = int(w.players[owner].get(good, 0)) + batch
+		w.economy_sys.credit(owner, good, batch)
+
+
+func _eat(entity: Dictionary, building: Dictionary, delta: float) -> float:
+	"""Bergmann nimmt sich Brot aus dem Vorrat, wenn welches da ist. Gibt seinen Zuschlag zurueck."""
+	var left := float(entity.get("meal", 0.0)) - delta
+	if left <= 0.0:
+		var stock: Dictionary = w.players.get(int(entity["owner"]), {})
+		if int(stock.get("bread", 0)) <= 0:
+			entity["meal"] = 0.0
+			return 0.0
+		stock["bread"] = int(stock["bread"]) - 1
+		left += MEAL_TIME
+	entity["meal"] = left
+	building["fed_until"] = w.match_time + 2.0
+	return MEAL_BONUS
 
 
 func _dig_bonus(owner: int, ore: String) -> float:
@@ -268,7 +357,7 @@ func short_of(building: Dictionary) -> String:
 	var stock: Dictionary = w.players.get(int(building.get("owner", -1)), {})
 	var from := recipe(building)
 	for key in from:
-		if int(stock.get(key, 0)) < int(from[key]) + (RESERVE if key == "wood" else 0):
+		if int(stock.get(key, 0)) < int(from[key]) + int(KEEP.get(key, 0)):
 			return key
 	return ""
 
@@ -277,9 +366,15 @@ func busy(building: Dictionary, staffed: bool = true) -> bool:
 	"""Wird hier gerade gearbeitet? Gilt auf jedem Rechner, auch fuer Traeger und Bewegungen."""
 	if building.is_empty() or staffed and int(building.get("workers", 0)) <= 0:
 		return false
-	if String(building["type"]) == "lumber_camp":
+	if CAMPS.has(String(building["type"])):
 		return true
-	return not bool(building.get("paused", false)) and good_of(building) != "" and short_of(building) == ""
+	return not bool(building.get("paused", false)) and good_of(building) != "" and short_of(building) == "" and not stocked_up(building)
+
+
+func stocked_up(building: Dictionary) -> bool:
+	"""Lager voll: Wer Ware verbraucht, wartet lieber. Bergwerke und Gruben foerdern weiter, der Ueberschuss ist verloren."""
+	var stock: Dictionary = w.players.get(int(building.get("owner", -1)), {})
+	return not TYPES[building["type"]].get("from", {}).is_empty() and int(stock.get(good_of(building), 0)) >= w.economy_sys.MOST
 
 
 func _look_for_ore(building: Dictionary) -> void:
@@ -343,13 +438,25 @@ func step(delta: float) -> void:
 		return
 	var passed := tick
 	tick = 0.0
+	for pid in w.players:
+		w.economy_sys._recalc_player(int(pid))
+	var crews := {}
+	for entity in w.entities.values():
+		var place := workplace(entity)
+		if place > 0:
+			crews[place] = int(crews.get(place, 0)) + 1
 	for id in w.entities.keys():
 		var building: Dictionary = w.entities[id]
+		if String(building.get("type", "")) == "farm":
+			building["workers"] = int(crews.get(id, 0))
+			continue
 		if not is_workshop(building) or float(building.get("build_progress", 1.0)) < 1.0:
 			continue
 		if not w.nodes.has(int(building.get("farm_node", 0))):
 			open(building)
-		building["workers"] = staff(id)
+		building["workers"] = int(crews.get(id, 0))
+		building["fed"] = float(building.get("fed_until", 0.0)) > w.match_time
+		building["served"] = maxf(0.0, float(building.get("served", 0.0)) - passed)
 		_look_for_ore(building)
 		if String(building["type"]) != "lumber_camp" or int(building["workers"]) == 0 or bool(building.get("paused", false)):
 			continue
@@ -381,6 +488,7 @@ func _plant(camp: Dictionary) -> void:
 		var look := sample.duplicate()
 		look["yaw"] = w.rng.randf() * TAU
 		look["young"] = GROW_TIME
+		look["planter"] = int(camp["owner"])
 		w.build_sys._create_node("wood", spot, look)
 		w.nodes[id]["amount"] = SAPLING_WOOD
 		w.nodes[id]["max_amount"] = SAPLING_WOOD
@@ -423,6 +531,8 @@ func watch(id: int, node: Dictionary) -> void:
 	if float(node.get("young", 0.0)) > 0.0:
 		saplings[id] = true
 		_size(id, node)
+		if float(node["young"]) > GROW_TIME - 1.5:
+			w.workshop_view.show_planting(node)
 
 
 func _size(id: int, node: Dictionary) -> void:
@@ -434,30 +544,63 @@ func _size(id: int, node: Dictionary) -> void:
 
 func toggle(owner: int, id: int) -> void:
 	var building: Dictionary = w.entities.get(id, {})
-	if is_workshop(building) and int(building.get("owner", -1)) == owner:
+	if (is_workshop(building) or w.power_sys.is_plant(building)) and int(building.get("owner", -1)) == owner:
 		building["paused"] = not bool(building.get("paused", false))
+
+
+func _camp_lines(camp: Dictionary) -> Array:
+	var count := stand(camp)
+	if camp["type"] == "stonecutter":
+		return [Loc.t("Felsen im Umkreis: %d") % count.x if count.x > 0 else Loc.t("Keine Felsen mehr im Umkreis")]
+	var lines: Array = [Loc.t("Bäume im Umkreis: %d, davon %d junge") % [count.x, count.y]]
+	if bool(camp.get("paused", false)):
+		lines.append(Loc.t("Nachpflanzen: aus"))
+	elif count.x >= PLANT_LIMIT:
+		lines.append(Loc.t("Nachpflanzen: an, beginnt unter %d Bäumen") % PLANT_LIMIT)
+	elif int(camp.get("workers", 0)) == 0:
+		lines.append(Loc.t("Nachpflanzen: an, braucht Arbeiter"))
+	else:
+		lines.append(Loc.t("Nachpflanzen: an, alle %d Sekunden ein Baum") % int(PLANT_TIME))
+	return lines
 
 
 func info_lines(building: Dictionary) -> Array:
 	var type_id := String(building["type"])
-	var missing := int(TYPES[type_id]["workers"]) - int(building.get("workers", 0))
-	var staffed: String = Loc.t("Arbeiter: %d / %d") % [int(building.get("workers", 0)), int(TYPES[type_id]["workers"])]
+	var missing := places(type_id) - int(building.get("workers", 0))
+	var staffed: String = Loc.t("Arbeiter: %d / %d") % [int(building.get("workers", 0)), places(type_id)]
 	if missing > 0:
 		staffed += " (" + Loc.t("%d fehlen" if missing > 1 else "%d fehlt") % missing + ")"
 	var lines: Array = [staffed]
 	if int(building.get("workers", 0)) == 0:
 		lines.append(Loc.t("Bürger auswählen und rechts anklicken"))
+	elif type_id == "farm":
+		return lines
 	elif type_id == "lumber_camp":
-		lines.append(Loc.t("Nachpflanzen: aus") if bool(building.get("paused", false)) else Loc.t("Nachpflanzen: an"))
+		pass
+	elif type_id == "stonecutter":
+		pass
 	elif bool(building.get("paused", false)):
 		lines.append(Loc.t("Angehalten"))
 	elif short_of(building) != "":
 		lines.append(Loc.t("Wartet auf %s") % Loc.t(w.RESOURCE_NAMES[short_of(building)]))
+	elif stocked_up(building):
+		lines.append(Loc.t("Lager voll"))
+	if int(building.get("workers", 0)) > 0:
+		if bool(building.get("powered", false)):
+			lines.append(Loc.t("Strom: +30 % Tempo"))
+		if w.courier_sys.serves(building):
+			lines.append(Loc.t("Transportdrohne: +50 % Tempo"))
+		if bool(building.get("fed", false)):
+			lines.append(Loc.t("Brot: +30 % Tempo"))
+	if CAMPS.has(type_id):
+		lines.append_array(_camp_lines(building))
 	if type_id not in ["mine", "pit", "oil_pump"]:
 		return lines
 	var ore := good_of(building)
 	if ore == "":
 		lines.append(Loc.t("Hier liegt kein Öl, es gibt nichts zu fördern") if type_id == "oil_pump" else Loc.t("Hier liegt kein Bodenschatz, es gibt nichts zu fördern"))
+	elif int(building.get("left", 0)) > 0 and w.infinite_resources:
+		lines.append(Loc.t("Fördert %s, unbegrenzt") % Loc.t(w.RESOURCE_NAMES[ore]))
 	elif int(building.get("left", 0)) > 0:
 		lines.append(Loc.t("Fördert %s, noch %d übrig") % [Loc.t(w.RESOURCE_NAMES[ore]), int(building["left"])])
 	else:

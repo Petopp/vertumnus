@@ -183,7 +183,8 @@
   "attack_drone": "Attack Drone",
   "swarm_drone": "Drone Swarm",
   "survey_ship": "Survey Ship",
-  "oil_tanker": "Oil Tanker"
+  "oil_tanker": "Oil Tanker",
+  "transport_drone": "Transport Drone"
  },
  "building": {
   "laser_defense": "Laser Defense",
@@ -197,6 +198,7 @@
   "university": "University",
   "barracks": "Barracks",
   "lumber_camp": "Lumber Camp",
+  "stonecutter": "Stonecutter",
   "sawmill": "Sawmill",
   "pit": "Pit",
   "mine": "Mine",
@@ -207,6 +209,12 @@
   "brickworks": "Brickworks",
   "oil_pump": "Oil Pump",
   "refinery": "Refinery",
+  "charging_pad": "Charging Pad",
+  "solar_park": "Solar and Wind Park",
+  "power_plant": "Power Plant",
+  "electronics_plant": "Electronics Plant",
+  "concrete_plant": "Concrete Plant",
+  "bakery": "Bakery",
   "oil_rig": "Oil Rig",
   "stable": "Stable",
   "dock": "Dock",
@@ -294,7 +302,7 @@
   "france": "France",
   "germany": "Germany",
   "ukraine": "Ukraine",
-  "united_states": "United States",
+  "canada": "Canada",
   "china": "China",
   "european_union": "European Union"
  },

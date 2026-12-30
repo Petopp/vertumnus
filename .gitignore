@@ -24,8 +24,13 @@
 !/tools/requirements.txt
 !/tools/sprachen/
 !/tools/webseite/
+!/tools/arbeiterstimmen.py
 !/tools/ausbildung.py
+!/tools/betriebe_*.py
 !/tools/betriebssymbole.gd
+!/tools/betriebssymbole_vorlage_*.jpg
+!/tools/mauszeiger.gd
+!/tools/mauszeiger_vorlage.jpg
 !/tools/auslagern.py
 !/tools/auslagern_015.sh
 !/tools/buerger_kleidung.py

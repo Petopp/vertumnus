@@ -42,7 +42,7 @@ static func action_button(button: Button, key: String, text: String) -> void:
 		button.add_theme_constant_override("icon_max_width", 24)
 
 
-static func unit_tooltip(unit_id: String) -> String:
+static func unit_tooltip(unit_id: String, price: Dictionary = {}) -> String:
 	"""Beschreibungstext einer Einheit."""
 	var def: Dictionary = GameData.units.get(unit_id, {})
 	if def.is_empty():
@@ -64,7 +64,7 @@ static func unit_tooltip(unit_id: String) -> String:
 	var pop := int(def.get("pop", 1))
 	if pop > 1:
 		lines.append(Loc.t("Bevölkerung: %d") % pop)
-	var cost: Dictionary = def.get("cost", {})
+	var cost: Dictionary = price if not price.is_empty() else def.get("cost", {})
 	if not cost.is_empty():
 		lines.append(Loc.t("Kosten: %s") % cost_text(cost))
 	var build_time := float(def.get("build_time", 0.0))
@@ -78,10 +78,12 @@ static func unit_tooltip(unit_id: String) -> String:
 
 # Aufgaben, die sich nicht aus den Werten ablesen lassen (Zahlen: scripts/game/economy/economy_system.gd)
 const DUTIES := {
+	"farm": "Bis zu fünf Bürger ernten hier Nahrung.",
 	"house": "Wohnraum: 5 Plätze, 7 ab Epoche 6, 10 ab Epoche 10. Bestehende Häuser wachsen mit.",
 	"temple": "Bürger im Umkreis arbeiten 10 % schneller, der Epochenaufstieg kostet 5 % weniger. Mehrere Tempel zählen einmal.",
 	"hospital": "Heilt Bürger, Fußsoldaten und Reiter im Umkreis.",
 	"lumber_camp": "Bis zu drei Bürger fällen hier Bäume im Umkreis und pflanzen nach. Kurze Wege: Holz wird direkt abgeliefert.",
+	"stonecutter": "Bis zu drei Bürger hauen hier Felsen im Umkreis ab. Kurze Wege: Stein wird direkt abgeliefert. Felsen wachsen nicht nach.",
 	"sawmill": "Bis zu zwei Bürger sägen aus Holz Bretter. Bretter braucht man für größere Gebäude, Schiffe und Belagerungswaffen.",
 	"mine": "Bis zu vier Bürger fördern Eisen, Gold, Kohle oder Stein. Nur am Fuß eines Berges baubar. Ohne offenes Vorkommen geht es langsamer.",
 	"pit": "Bis zu vier Bürger holen Bodenschätze herauf. Überall baubar, fördert aber nur, wo etwas im Boden liegt. Der Geologe findet solche Stellen.",
@@ -92,6 +94,12 @@ const DUTIES := {
 	"oil_pump": "Bis zu zwei Bürger fördern Öl. Überall baubar, fördert aber nur, wo Öl im Boden liegt. Der Geologe findet es.",
 	"oil_rig": "Fördert Öl aus dem Meer, ganz ohne Arbeiter. Das Suchschiff findet die Stellen, Öltanker bringen das Öl an Land.",
 	"refinery": "Bis zu drei Bürger machen aus Öl Treibstoff. Ohne Öl geht es auch mit Kohle. Flugzeuge, Panzer und moderne Schiffe brauchen Treibstoff.",
+	"bakery": "Bis zu zwei Bürger backen aus Nahrung Brot. Bergleute in Bergwerken und Gruben nehmen es von selbst und arbeiten 30 % schneller.",
+	"concrete_plant": "Bis zu zwei Bürger mischen aus Stein und Kohle Beton. Mauern, Türme, Festungen und große Gebäude halten damit 40 % mehr aus.",
+	"electronics_plant": "Bis zu zwei Bürger bauen aus Metall und Gold Elektronik. Neue Drohnen, Kampfroboter und Raketentruppen werden damit stärker.",
+	"power_plant": "Betriebe im Umkreis arbeiten 30 % schneller. Verbrennt Öl, aber nur solange dort gearbeitet wird.",
+	"solar_park": "Betriebe im Umkreis arbeiten 30 % schneller. Braucht kein Öl, reicht aber weniger weit als ein Kraftwerk.",
+	"charging_pad": "Zwei Landeplätze, auf denen alle Drohnen laden. Nah an Betriebe oder an die Front bauen.",
 	"warehouse": "Bürger liefern hier alles ab, was sie sammeln. Karren und Lastwagen fahren zum nächsten Lagerhaus oder Zentrum. Nah an weit entfernte Vorkommen bauen.",
 	"university": "Alle Forschungen laufen 15 % schneller. Mehrere Universitäten zählen einmal.",
 }
@@ -122,12 +130,17 @@ static func _trained_groups(building_id: String) -> Array[String]:
 
 
 static func workers_needed(building_id: String) -> int:
-	"""Arbeitsplaetze eines Betriebs, bei allen anderen Gebaeuden 0."""
-	var shops: Dictionary = load("res://scripts/game/economy/workshop_system.gd").TYPES
-	return int(shops.get(building_id, {}).get("workers", 0))
+	"""Arbeitsplaetze eines Gebaeudes, 0: hier arbeitet niemand fest."""
+	return load("res://scripts/game/economy/workshop_system.gd").places(building_id)
 
 
-static func building_tooltip(building_id: String) -> String:
+static func workers_text(building_id: String) -> String:
+	if building_id in ["wall", "gate"]:
+		return ""
+	return Loc.t("Braucht Arbeiter: %d") % workers_needed(building_id) if workers_needed(building_id) > 0 else Loc.t("Braucht keine Arbeiter")
+
+
+static func building_tooltip(building_id: String, price: Dictionary = {}) -> String:
 	var def: Dictionary = GameData.buildings.get(building_id, {})
 	if def.is_empty():
 		return ""
@@ -135,7 +148,7 @@ static func building_tooltip(building_id: String) -> String:
 	lines.append(GameData.building_name(building_id))
 	lines.append(Loc.t("Epoche %d") % int(def.get("epoch", 1)))
 	lines.append(Loc.t("Lebenspunkte: %d") % int(def.get("hp", 0)))
-	var cost: Dictionary = def.get("cost", {})
+	var cost: Dictionary = price if not price.is_empty() else def.get("cost", {})
 	if not cost.is_empty():
 		lines.append(Loc.t("Kosten: %s") % cost_text(cost))
 	var build_time := float(def.get("build_time", 0.0))
@@ -159,8 +172,8 @@ static func building_tooltip(building_id: String) -> String:
 		for field in research:
 			fields.append(Loc.name_of("category", String(field), String(field)))
 		lines.append(Loc.t("Forschung: %s") % ", ".join(fields))
-	if workers_needed(building_id) > 0:
-		lines.append(Loc.t("Braucht Arbeiter: %d") % workers_needed(building_id))
+	if workers_text(building_id) != "":
+		lines.append(workers_text(building_id))
 	if DUTIES.has(building_id):
 		# Je Satz eine Zeile, sonst wird der Hinweis breiter als der halbe Bildschirm
 		lines.append(Loc.t(DUTIES[building_id]).replace(". ", ".\n"))

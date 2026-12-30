@@ -67,7 +67,7 @@ great_britain|Großbritannien|Grande-Bretagne|Gran Bretaña
 france|Frankreich|France|Francia
 germany|Deutschland|Allemagne|Alemania
 ukraine|Ukraine|Ukraine|Ucrania
-united_states|Vereinigte Staaten|États-Unis|Estados Unidos
+canada|Kanada|Canada|Canadá
 china|China|Chine|China
 european_union|Europäische Union|Union européenne|Unión Europea
 #epoch index|de|fr|es
@@ -98,6 +98,7 @@ temple|Tempel|Temple|Templo
 university|Universität|Université|Universidad
 barracks|Kaserne|Caserne|Cuartel
 lumber_camp|Holzfällerhütte|Hutte de bûcheron|Cabaña de leñadores
+stonecutter|Steinmetz|Tailleur de pierre|Cantería
 sawmill|Sägewerk|Scierie|Aserradero
 pit|Grube|Puits de mine|Pozo minero
 mine|Bergwerk|Mine|Mina
@@ -108,6 +109,12 @@ armory|Waffenschmiede|Armurerie|Armería
 brickworks|Ziegelei|Briqueterie|Ladrillera
 oil_pump|Ölpumpe|Pompe à pétrole|Bomba de petróleo
 refinery|Raffinerie|Raffinerie|Refinería
+charging_pad|Ladestation|Borne de recharge|Estación de carga
+solar_park|Solar- und Windpark|Parc solaire et éolien|Parque solar y eólico
+power_plant|Kraftwerk|Centrale électrique|Central eléctrica
+electronics_plant|Elektronikwerk|Usine électronique|Planta electrónica
+concrete_plant|Betonwerk|Centrale à béton|Planta de hormigón
+bakery|Backhaus|Boulangerie|Panadería
 oil_rig|Bohrinsel|Plateforme pétrolière|Plataforma petrolífera
 stable|Stall|Écurie|Establo
 dock|Hafen|Port|Puerto
@@ -163,9 +170,6 @@ Hospitals heal N% faster|Hospitäler heilen N % schneller|Les hôpitaux soignent
 
 #special english|de|fr|es
 Gathers, builds and repairs|Sammelt, baut und repariert|Récolte, construit et répare|Recolecta, construye y repara
-Finds oil under the sea|Findet Öl unter dem Meer|Trouve du pétrole sous la mer|Encuentra petróleo bajo el mar
-Brings oil from rigs to the harbour by itself|Bringt Öl von Bohrinseln selbstständig in den Hafen|Transporte seul le pétrole des plateformes au port|Lleva solo el petróleo de las plataformas al puerto
-Finds gold, iron and coal in the ground|Findet Gold, Eisen und Kohle im Boden|Trouve or, fer et charbon dans le sol|Encuentra oro, hierro y carbón en el suelo
 Close combat: strong against foot soldiers|Nahkampf: stark gegen Fußsoldaten|Corps à corps : fort contre les fantassins|Cuerpo a cuerpo: fuerte contra la infantería
 Close combat: strong against cavalry|Nahkampf: stark gegen Reiter|Corps à corps : fort contre la cavalerie|Cuerpo a cuerpo: fuerte contra la caballería
 Throws over a short distance|Wirft auf kurze Entfernung|Lance à courte distance|Lanza a corta distancia
@@ -221,4 +225,8 @@ Hunts drones; the battery is limited|Jagt Drohnen; der Akku ist begrenzt|Chasse 
 Dives into its target and is destroyed; strong against vehicles|Stürzt sich ins Ziel und wird dabei zerstört; stark gegen Fahrzeuge|Plonge sur sa cible et se détruit ; fort contre les véhicules|Se lanza contra el objetivo y se destruye; fuerte contra vehículos
 Fires rockets at vehicles; the battery is limited|Schießt Raketen auf Fahrzeuge; der Akku ist begrenzt|Tire des roquettes sur les véhicules ; batterie limitée|Dispara cohetes a vehículos; batería limitada
 Seven small drones against soldiers; the battery is limited|Sieben kleine Drohnen gegen Soldaten; der Akku ist begrenzt|Sept petits drones contre les soldats ; batterie limitée|Siete drones pequeños contra soldados; batería limitada
+Flies goods from workshops to the nearest warehouse by itself; the workshop runs faster|Bringt Waren von Betrieben selbstständig ins nächste Lager; der Betrieb arbeitet schneller|Livre seul les marchandises des ateliers à l'entrepôt le plus proche ; l'atelier travaille plus vite|Lleva solo las mercancías de los talleres al almacén más cercano; el taller trabaja más rápido
+Finds gold, iron and coal in the ground|Findet Gold, Eisen und Kohle im Boden|Trouve or, fer et charbon dans le sol|Encuentra oro, hierro y carbón en el suelo
+Finds oil under the sea|Findet Öl unter dem Meer|Trouve du pétrole sous la mer|Encuentra petróleo bajo el mar
+Brings oil from rigs to the harbour by itself|Bringt Öl von Bohrinseln selbstständig in den Hafen|Transporte seul le pétrole des plateformes au port|Lleva solo el petróleo de las plataformas al puerto
 Disrupts enemy drones nearby|Stört gegnerische Drohnen in der Nähe|Brouille les drones ennemis proches|Interfiere con los drones enemigos cercanos

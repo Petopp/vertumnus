@@ -42,7 +42,7 @@ SPECIAL = {
     "ram": (135, "wood 9 iron 1"), "heavy_ram": (135, "wood 7 iron 3"), "catapult": (270, "wood 7 stone 3"),
     "stone_thrower": (270, "wood 6 stone 4"), "trebuchet": (270, "wood 7 stone 3"), "ballista": (270, "wood 6 iron 4"),
     "scout_drone": (42, "iron 4 gold 6"), "interceptor_drone": (75, "iron 4 gold 6"), "kamikaze_drone": (75, "iron 5 gold 5"),
-    "attack_drone": (135, "iron 4 gold 6"), "swarm_drone": (150, "iron 4 gold 6"), "jammer": (135, "iron 6 gold 4"),
+    "attack_drone": (135, "iron 4 gold 6"), "swarm_drone": (150, "iron 4 gold 6"), "transport_drone": (60, "iron 5 gold 3"), "jammer": (135, "iron 6 gold 4"),
 }
 
 
@@ -147,10 +147,12 @@ BUILDINGS = {
     "space_turret": "stone 90 iron 190 gold 50", "drone_station": "stone 80 iron 180 gold 90", "laser_defense": "stone 40 iron 130 gold 120",
 }
 # Betriebe der Warenketten kosten nie Bretter oder Metall, sonst gaebe es eine Sackgasse
-WORKSHOPS = {"lumber_camp": "wood 50", "sawmill": "wood 80 stone 40", "pit": "wood 60 stone 20", "mine": "wood 90 stone 30",
+WORKSHOPS = {"lumber_camp": "wood 50", "stonecutter": "wood 50", "sawmill": "wood 80 stone 40", "pit": "wood 60 stone 20", "mine": "wood 90 stone 30",
              "charcoal_kiln": "wood 60 stone 30", "smelter": "wood 100 stone 120", "brickworks": "wood 70 stone 60", "warehouse": "wood 80 stone 30",
              "armory": "wood 90 stone 110", "oil_pump": "wood 60 stone 40 iron 60", "refinery": "wood 60 stone 160 iron 80",
-             "oil_rig": "stone 60 iron 160 gold 40"}
+             "oil_rig": "stone 60 iron 160 gold 40", "bakery": "wood 70 stone 50", "concrete_plant": "wood 40 stone 120 iron 60",
+             "electronics_plant": "stone 130 iron 110 gold 60", "power_plant": "stone 160 iron 140", "solar_park": "stone 80 iron 160 gold 180",
+             "charging_pad": "stone 40 iron 60 gold 30"}
 BUILDINGS |= WORKSHOPS
 # Ab dieser Epoche gibt es Bretter; bis Epoche 9 ersetzen sie die Haelfte des Holzes (Gebaeude, Schiffe, Belagerung).
 PLANKS = range(3, 10)

@@ -19,6 +19,7 @@ static func attach(visual: Node3D, epoch: int, color: Color, tower_path: String,
 		visual.call("center_horizontally")
 		model.position.z += 3.3
 		var post := ModelVisualScript.new()
+		post.set("civ", visual.get("civ"))
 		post.call("setup", tower_path, "building", 4.0, color, 0.0)
 		var post_model: Node3D = post.get("model_root")
 		if post_model != null:
@@ -52,6 +53,7 @@ static func attach(visual: Node3D, epoch: int, color: Color, tower_path: String,
 		var shift := Vector3(0.0, 0.0, 0.755 * BARRIER_SCALE * GATE_STRETCH)
 		model.position += shift
 		var door := ModelVisualScript.new()
+		door.set("civ", visual.get("civ"))
 		door.call("setup", leaf_path, "building", 4.0, color, 0.0)
 		if door.get("model_root") != null:
 			# Das ganze Blatt muss beim Absenken um 4,5 Einheiten unter die Geländeoberfläche passen.

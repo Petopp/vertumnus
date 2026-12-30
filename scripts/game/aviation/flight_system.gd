@@ -569,7 +569,7 @@ func _plane_order(entity: Dictionary) -> bool:
 
 func _land_planes(owner: int, ids: Array, airport_id: int) -> void:
 	var base: Dictionary = w.entities.get(airport_id, {})
-	if String(base.get("type", "")) == w.drone_sys.STATION and int(base.get("owner", -1)) == owner:
+	if w.drone_sys.is_base(base) and int(base.get("owner", -1)) == owner:
 		w.drone_sys.recall(owner, ids, airport_id)
 		return
 	if not w._is_airbase(base) or int(base.get("owner", -1)) != owner:

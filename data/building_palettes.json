@@ -113,5 +113,35 @@
   "wall": "#8b949c",
   "roof": "#4f5a66",
   "accent": "#d9b45a"
+ },
+ "bakery": {
+  "wall": "#a88a4e",
+  "roof": "#c9ab5c",
+  "accent": "#d9b45a"
+ },
+ "concrete_plant": {
+  "wall": "#8b949c",
+  "roof": "#4f5a66",
+  "accent": "#d9b45a"
+ },
+ "electronics_plant": {
+  "wall": "#8b949c",
+  "roof": "#4f5a66",
+  "accent": "#d9b45a"
+ },
+ "power_plant": {
+  "wall": "#8b949c",
+  "roof": "#4f5a66",
+  "accent": "#d9b45a"
+ },
+ "solar_park": {
+  "wall": "#8b949c",
+  "roof": "#4f5a66",
+  "accent": "#d9b45a"
+ },
+ "charging_pad": {
+  "wall": "#8b949c",
+  "roof": "#4f5a66",
+  "accent": "#d9b45a"
  }
 }

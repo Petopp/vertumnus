@@ -5134,5 +5134,33 @@
   "trained_at": [
    "dock"
   ]
+ },
+ "transport_drone": {
+  "id": "transport_drone",
+  "name": "Transport Drone",
+  "de": "Transportdrohne",
+  "epoch": 13,
+  "available_all": false,
+  "weapon": "",
+  "role": "air",
+  "cost": {
+   "metal": 55,
+   "gold": 35
+  },
+  "attack": 0,
+  "hp": 220,
+  "range": 0.0,
+  "speed": 10.0,
+  "vision": 9.0,
+  "pop": 1,
+  "build_time": 22.0,
+  "splash_radius": 0.0,
+  "splash_friendly": 0.0,
+  "special": "Flies goods from workshops to the nearest warehouse by itself; the workshop runs faster",
+  "last_epoch": 15,
+  "trained_at": [
+   "drone_station"
+  ],
+  "battery": 150.0
  }
 }

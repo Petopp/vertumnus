@@ -65,7 +65,7 @@ func _new_game(map: String, seed_value: int, foes: int) -> void:
 
 func _rich(pid: int) -> void:
 	for key in ["food", "wood", "planks", "gold", "stone", "iron", "coal", "metal", "weapons", "bricks", "oil", "fuel"]:
-		world.players[pid][key] = 50000
+		world.players[pid][key] = 5000
 
 
 func _center(pid: int) -> int:
@@ -83,6 +83,8 @@ func _run() -> void:
 		await _finds()
 	if part in ["", "werk"]:
 		await _works()
+	if part.begins_with("dichte"):
+		await _density(part.trim_prefix("dichte_"))
 	if part in ["", "computer"]:
 		await _computer()
 	for path in made:
@@ -99,6 +101,31 @@ func _place(type_id: String, me: int, near: Vector3, from: float) -> int:
 			if world._placement_problem(type_id, spot, 0.0, me) == "" and world.navigation.land_region(spot) == world.navigation.land_region(world._player_spawn(0)):
 				return world._create_building(type_id, me, spot, true)
 	return 0
+
+
+func _density(map: String) -> void:
+	"""Nur Messung (EE_TEIL=dichte_<Karte>): Wie oft trifft eine Untersuchung im Umkreis von 60 m, wenn mehr im Boden laege?"""
+	await _new_game(map, 77, 3)
+	var geo = world.geology_sys
+	var spawns: Array = range(world._sorted_player_ids().size()).map(func(i): return world._player_spawn(i))
+	var dice := RandomNumberGenerator.new()
+	dice.seed = 5
+	var spots: Array = []
+	while spots.size() < 4000:
+		var home: Vector3 = spawns[spots.size() % spawns.size()]
+		var spot := home + Vector3.RIGHT.rotated(Vector3.UP, dice.randf() * TAU) * 60.0 * sqrt(dice.randf())
+		if world.navigation.is_walkable(spot):
+			spots.append(spot)
+	var start: int = geo.deposits.filter(func(d): return not d.get("sea", false)).size()
+	for share in [1.0, 1.25, 1.5, 2.0]:
+		var tries := 0
+		while geo.deposits.filter(func(d): return not d.get("sea", false)).size() < roundi(start * share) and tries < 400:
+			geo._bury(["gold", "iron", "coal", "oil"][tries % 4], spawns[(tries / 4) % spawns.size()], geo.FAR, dice, spawns)
+			tries += 1
+		var land: Array = geo.deposits.filter(func(d): return not d.get("sea", false))
+		var hits: int = spots.filter(func(s): return land.any(func(d): return geo._flat(d["pos"], s) <= geo.RADIUS)).size()
+		var near: int = land.filter(func(d): return spawns.any(func(s): return geo._flat(d["pos"], s) <= 60.0)).size()
+		print("T ok     DICHTE %s x%.2f: %.1f Funde je Start, davon %.1f im Umkreis von 60 m, Treffer %d %%" % [map, share, land.size() / float(spawns.size()), near / float(spawns.size()), hits * 100 / spots.size()])
 
 
 func _finds() -> void:

@@ -20,6 +20,7 @@ var panel: PanelContainer
 var scroll: ScrollContainer
 var column: VBoxContainer
 var status_label: Label
+var ai_note: Label
 # Knoepfe der aktuellen Seite nach Namen (quick, setup, mp, load, options, extras, quit, host, join, connect, host_net, join_net, connect_net, relay, save_relay, gallery, credits, back)
 var buttons := {}
 var summary_label: Label
@@ -79,6 +80,13 @@ func _build_frame() -> void:
 	shade.anchor_left = 0.5
 	add_child(shade)
 
+	ai_note = Label.new()
+	ai_note.text = Loc.t("Mit Unterstützung von KI erstellt")
+	ai_note.add_theme_color_override("font_color", Color(1.0, 0.95, 0.82, 0.9))
+	ai_note.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.75))
+	ai_note.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(ai_note)
+
 	panel = PanelContainer.new()
 	var style := UiSkin.stone_panel_style()
 	style.bg_color.a = 0.66
@@ -107,6 +115,10 @@ func _layout() -> void:
 	if not is_equal_approx(zoom, _zoom) and not buttons.is_empty():
 		_rebuild()
 		return
+	ai_note.add_theme_font_size_override("font_size", roundi(16 * _zoom))
+	ai_note.add_theme_constant_override("outline_size", roundi(5 * _zoom))
+	ai_note.size = ai_note.get_combined_minimum_size()
+	ai_note.position = Vector2(EDGE, size.y - ai_note.size.y - EDGE * 0.6)
 	var width := minf(WIDTH * _zoom, size.x - 2.0 * EDGE)
 	var frame := panel.get_theme_stylebox("panel").get_minimum_size()
 	scroll.custom_minimum_size = Vector2(0, minf(column.get_combined_minimum_size().y, size.y - 2.0 * EDGE - frame.y))

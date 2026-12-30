@@ -183,7 +183,8 @@
   "attack_drone": "Angriffsdrohne",
   "swarm_drone": "Drohnenschwarm",
   "survey_ship": "Suchschiff",
-  "oil_tanker": "Öltanker"
+  "oil_tanker": "Öltanker",
+  "transport_drone": "Transportdrohne"
  },
  "building": {
   "laser_defense": "Laserabwehr",
@@ -197,6 +198,7 @@
   "university": "Universität",
   "barracks": "Kaserne",
   "lumber_camp": "Holzfällerhütte",
+  "stonecutter": "Steinmetz",
   "sawmill": "Sägewerk",
   "pit": "Grube",
   "mine": "Bergwerk",
@@ -207,6 +209,12 @@
   "brickworks": "Ziegelei",
   "oil_pump": "Ölpumpe",
   "refinery": "Raffinerie",
+  "charging_pad": "Ladestation",
+  "solar_park": "Solar- und Windpark",
+  "power_plant": "Kraftwerk",
+  "electronics_plant": "Elektronikwerk",
+  "concrete_plant": "Betonwerk",
+  "bakery": "Backhaus",
   "oil_rig": "Bohrinsel",
   "stable": "Stall",
   "dock": "Hafen",
@@ -294,7 +302,7 @@
   "france": "Frankreich",
   "germany": "Deutschland",
   "ukraine": "Ukraine",
-  "united_states": "Vereinigte Staaten",
+  "canada": "Kanada",
   "china": "China",
   "european_union": "Europäische Union"
  },
@@ -353,9 +361,6 @@
  },
  "special": {
   "Gathers, builds and repairs": "Sammelt, baut und repariert",
-  "Finds oil under the sea": "Findet Öl unter dem Meer",
-  "Brings oil from rigs to the harbour by itself": "Bringt Öl von Bohrinseln selbstständig in den Hafen",
-  "Finds gold, iron and coal in the ground": "Findet Gold, Eisen und Kohle im Boden",
   "Close combat: strong against foot soldiers": "Nahkampf: stark gegen Fußsoldaten",
   "Close combat: strong against cavalry": "Nahkampf: stark gegen Reiter",
   "Throws over a short distance": "Wirft auf kurze Entfernung",
@@ -411,6 +416,10 @@
   "Dives into its target and is destroyed; strong against vehicles": "Stürzt sich ins Ziel und wird dabei zerstört; stark gegen Fahrzeuge",
   "Fires rockets at vehicles; the battery is limited": "Schießt Raketen auf Fahrzeuge; der Akku ist begrenzt",
   "Seven small drones against soldiers; the battery is limited": "Sieben kleine Drohnen gegen Soldaten; der Akku ist begrenzt",
+  "Flies goods from workshops to the nearest warehouse by itself; the workshop runs faster": "Bringt Waren von Betrieben selbstständig ins nächste Lager; der Betrieb arbeitet schneller",
+  "Finds gold, iron and coal in the ground": "Findet Gold, Eisen und Kohle im Boden",
+  "Finds oil under the sea": "Findet Öl unter dem Meer",
+  "Brings oil from rigs to the harbour by itself": "Bringt Öl von Bohrinseln selbstständig in den Hafen",
   "Disrupts enemy drones nearby": "Stört gegnerische Drohnen in der Nähe"
  }
 }

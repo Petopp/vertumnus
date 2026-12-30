@@ -39,6 +39,9 @@ res_weapons|Weapons|Armes|Armas
 res_bricks|Bricks|Briques|Ladrillos
 res_oil|Oil|Pétrole|Petróleo
 res_fuel|Fuel|Carburant|Combustible
+res_bread|Bread|Pain|Pan
+res_concrete|Concrete|Béton|Hormigón
+res_electronics|Electronics|Électronique|Electrónica
 res_pop|Population|Population|Población
 res_epoch|Epoch|Époque|Época
 hud_nothing_selected|Nothing selected|Aucune sélection|Nada seleccionado
@@ -136,7 +139,7 @@ Aufwerten zu %s (U)\n%s|Upgrade to %s (U)\n%s|Améliorer en %s (U)\n%s|Mejorar a
 Ausgeladen|Unloaded|Débarqué|Desembarcado
 Ausladen (%d)|Unload (%d)|Débarquer (%d)|Desembarcar (%d)
 Ausserhalb der Karte|Outside the map|Hors de la carte|Fuera del mapa
-B Bauen · R Gebäude drehen · F Angriffsbewegung · X Stopp · G Position halten · K Erkunden\nH Haupthaus · . freier Bürger · Rücktaste zum Angriff · Rechtsklick auf die Karte: Befehl\nF2 Armee · Leertaste zur Auswahl · Entf auflösen · Umschalt mehrfach bauen\nMittlere Maustaste Karte ziehen · Strg/Opt+Zahl Gruppe|B build · R rotate building · F attack move · X stop · G hold position · K explore\nH main building · . idle citizen · Backspace to the attack · right click on the map: order\nF2 army · Space to selection · Del disband · Shift build several\nMiddle mouse drag map · Ctrl/Opt+number group|B construire · R tourner le bâtiment · F attaque en marche · X stop · G tenir la position · K explorer\nH bâtiment principal · . citoyen inactif · Retour arrière vers l'attaque · clic droit sur la carte : ordre\nF2 armée · Espace vers la sélection · Suppr dissoudre · Maj construire plusieurs\nBouton central déplacer la carte · Ctrl/Opt+chiffre groupe|B construir · R girar edificio · F ataque en marcha · X parar · G mantener posición · K explorar\nH edificio principal · . ciudadano ocioso · Retroceso ir al ataque · clic derecho en el mapa: orden\nF2 ejército · Espacio a la selección · Supr disolver · Mayús construir varios\nBotón central mover mapa · Ctrl/Opt+número grupo
+B Bauen · R Gebäude drehen · F Angriffsbewegung · X Stopp · G Position halten · K Erkunden\nH Haupthaus · . freier Bürger · N Funde des Geologen · Rücktaste zum Angriff · Rechtsklick auf die Karte: Befehl\nF2 Armee · Leertaste zur Auswahl · Entf auflösen · Umschalt mehrfach bauen\nMittlere Maustaste Karte ziehen · Strg/Opt+Zahl Gruppe|B build · R rotate building · F attack move · X stop · G hold position · K explore\nH main building · . idle citizen · N geologist's finds · Backspace to the attack · right click on the map: order\nF2 army · Space to selection · Del disband · Shift build several\nMiddle mouse drag map · Ctrl/Opt+number group|B construire · R tourner le bâtiment · F attaque en marche · X stop · G tenir la position · K explorer\nH bâtiment principal · . citoyen inactif · N découvertes du géologue · Retour arrière vers l'attaque · clic droit sur la carte : ordre\nF2 armée · Espace vers la sélection · Suppr dissoudre · Maj construire plusieurs\nBouton central déplacer la carte · Ctrl/Opt+chiffre groupe|B construir · R girar edificio · F ataque en marcha · X parar · G mantener posición · K explorar\nH edificio principal · . ciudadano ocioso · N hallazgos del geólogo · Retroceso ir al ataque · clic derecho en el mapa: orden\nF2 ejército · Espacio a la selección · Supr disolver · Mayús construir varios\nBotón central mover mapa · Ctrl/Opt+número grupo
 Bauen|Build|Construire|Construir
 Baum|Tree|Arbre|Árbol
 Baustelle: %d %%|Construction: %d %%|Chantier : %d %%|Obra: %d %%
@@ -726,3 +729,65 @@ Bürger liefern hier alles ab, was sie sammeln. Karren und Lastwagen fahren zum 
 Partie angehalten: %s ist zurück und lädt noch.|Game paused: %s is back and still loading.|Partie en pause : %s est de retour et charge encore.|Partida en pausa: %s ha vuelto y sigue cargando.
 Ohne Warten weiterspielen|Continue without waiting|Continuer sans attendre|Seguir sin esperar
 Modelle werden geladen …|Loading models …|Chargement des modèles …|Cargando modelos …
+Brot|Bread|Pain|Pan
+Beton|Concrete|Béton|Hormigón
+Elektronik|Electronics|Électronique|Electrónica
+Strom: +30 % Tempo|Power: +30 % speed|Électricité : +30 % de vitesse|Electricidad: +30 % de velocidad
+Transportdrohne: +50 % Tempo|Transport drone: +50 % speed|Drone de transport : +50 % de vitesse|Dron de transporte: +50 % de velocidad
+Brot: +30 % Tempo|Bread: +30 % speed|Pain : +30 % de vitesse|Pan: +30 % de velocidad
+Im Umkreis arbeitet gerade kein Betrieb|No workshop is working in range right now|Aucun atelier ne travaille à portée pour le moment|Ahora no trabaja ningún taller al alcance
+Versorgte Betriebe: %d|Workshops supplied: %d|Ateliers alimentés : %d|Talleres abastecidos: %d
+Transportdrohnen: höchstens %d (je Station %d)|Transport drones: at most %d (%d per station)|Drones de transport : %d au maximum (%d par station)|Drones de transporte: máximo %d (%d por estación)
+Transportdrohnen: %d / %d|Transport drones: %d / %d|Drones de transport : %d / %d|Drones de transporte: %d / %d
+Aus Beton gebaut: +40 % Leben|Built from concrete: +40 % health|Construit en béton : +40 % de vie|Construido con hormigón: +40 % de vida
+Mit Elektronik: +15 % Angriff, +10 % Leben|With electronics: +15 % attack, +10 % health|Avec électronique : +15 % d'attaque, +10 % de vie|Con electrónica: +15 % de ataque, +10 % de vida
+Bringt %s ins Lager|Takes %s to the warehouse|Livre à l'entrepôt : %s|Lleva al almacén: %s
+Holt Ware ab|Collecting goods|Va chercher des marchandises|Recoge mercancías
+Sucht einen Betrieb, in dem gearbeitet wird|Looking for a working workshop|Cherche un atelier en activité|Busca un taller en funcionamiento
+Bis zu zwei Bürger backen aus Nahrung Brot. Bergleute in Bergwerken und Gruben nehmen es von selbst und arbeiten 30 % schneller.|Up to two citizens bake bread from food. Miners in mines and pits take it automatically and work 30 % faster.|Jusqu'à deux citoyens font du pain avec de la nourriture. Les mineurs le prennent d'eux-mêmes et travaillent 30 % plus vite.|Hasta dos ciudadanos hacen pan con comida. Los mineros lo toman solos y trabajan un 30 % más rápido.
+Bis zu zwei Bürger mischen aus Stein und Kohle Beton. Mauern, Türme, Festungen und große Gebäude halten damit 40 % mehr aus.|Up to two citizens mix concrete from stone and coal. Walls, towers, fortresses and large buildings withstand 40 % more with it.|Jusqu'à deux citoyens font du béton avec de la pierre et du charbon. Murs, tours, forteresses et grands bâtiments résistent 40 % de plus.|Hasta dos ciudadanos hacen hormigón con piedra y carbón. Muros, torres, fortalezas y edificios grandes aguantan un 40 % más.
+Bis zu zwei Bürger bauen aus Metall und Gold Elektronik. Neue Drohnen, Kampfroboter und Raketentruppen werden damit stärker.|Up to two citizens make electronics from metal and gold. New drones, combat robots and rocket troops become stronger with them.|Jusqu'à deux citoyens fabriquent de l'électronique avec du métal et de l'or. Nouveaux drones, robots de combat et troupes à roquettes sont plus forts.|Hasta dos ciudadanos fabrican electrónica con metal y oro. Los nuevos drones, robots de combate y tropas con cohetes son más fuertes.
+Betriebe im Umkreis arbeiten 30 % schneller. Verbrennt Öl, aber nur solange dort gearbeitet wird.|Workshops in range work 30 % faster. Burns oil, but only while work is being done there.|Les ateliers à portée travaillent 30 % plus vite. Brûle du pétrole, mais seulement pendant qu'on y travaille.|Los talleres al alcance trabajan un 30 % más rápido. Quema petróleo, pero solo mientras se trabaja allí.
+Betriebe im Umkreis arbeiten 30 % schneller. Braucht kein Öl, reicht aber weniger weit als ein Kraftwerk.|Workshops in range work 30 % faster. Needs no oil but reaches less far than a power plant.|Les ateliers à portée travaillent 30 % plus vite. Pas besoin de pétrole, mais portée plus courte qu'une centrale.|Los talleres al alcance trabajan un 30 % más rápido. No necesita petróleo, pero alcanza menos que una central.
+Zwei Landeplätze, auf denen alle Drohnen laden. Nah an Betriebe oder an die Front bauen.|Two landing pads where all drones recharge. Build it close to workshops or to the front.|Deux aires où tous les drones se rechargent. À construire près des ateliers ou du front.|Dos plataformas donde cargan todos los drones. Constrúyela cerca de los talleres o del frente.
+Keine Bevölkerung frei: Bürger bleiben am Arbeitsplatz (%s)|No population free: citizens stay at their workplace (%s)|Pas de population libre : des citoyens restent à leur poste (%s)|Sin población libre: los ciudadanos siguen en su puesto (%s)
+Lager voll|Storage full|Stock plein|Almacén lleno
+Fördert %s, unbegrenzt|Extracts %s, unlimited|Extrait : %s, illimité|Extrae %s, ilimitado
+Braucht keine Arbeiter|Needs no workers|N'a pas besoin d'ouvriers|No necesita trabajadores
+Bis zu fünf Bürger ernten hier Nahrung.|Up to five citizens harvest food here.|Jusqu'à cinq citoyens récoltent ici de la nourriture.|Hasta cinco ciudadanos cosechan comida aquí.
+%s: Im Lager ist Platz für %d|%s: storage holds up to %d|%s : le stock contient jusqu'à %d|%s: caben hasta %d en el almacén
+unbegrenzt|unlimited|illimité|ilimitado
+Hier lohnt sich eine Grube|A pit is worthwhile here|Une carrière vaut la peine ici|Aquí merece la pena una excavación
+Hier lohnt sich eine Bohrinsel|An oil rig is worthwhile here|Une plateforme pétrolière vaut la peine ici|Aquí merece la pena una plataforma petrolífera
+Hier lohnt sich eine Ölpumpe|An oil pump is worthwhile here|Une pompe à pétrole vaut la peine ici|Aquí merece la pena una bomba de petróleo
+Bodenschatz: %s|Deposit: %s|Gisement : %s|Yacimiento: %s
+Menge: %s|Amount: %s|Quantité : %s|Cantidad: %s
+Öltanker holen es ab, unbegrenzt|Oil tankers collect it, unlimited|Les pétroliers viennent le chercher, illimité|Los petroleros lo recogen, ilimitado
+Arbeitet hier: %s|Works here: %s|Travaille ici : %s|Trabaja aquí: %s
+Zählt dort nicht zur Bevölkerung|Does not count towards population there|N'y compte pas dans la population|Allí no cuenta como población
+Arbeitet hier. Klick: auswählen|Works here. Click to select|Travaille ici. Clic : sélectionner|Trabaja aquí. Clic: seleccionar
+Alle Arbeiter auswählen|Select all workers|Sélectionner tous les ouvriers|Seleccionar todos los trabajadores
+Dauer: %d Sekunden|Duration: %d seconds|Durée : %d secondes|Duración: %d segundos
+Voraussetzung: %d fertige Gebäude (%d vorhanden)|Requires %d finished buildings (you have %d)|Condition : %d bâtiments terminés (%d présents)|Requisito: %d edificios terminados (hay %d)
+Suchen (K)|Search (K)|Chercher (K)|Buscar (K)
+Sucht selbstständig nach Bodenschätzen, bis ein anderer Befehl kommt|Searches for deposits on its own until another order comes|Cherche seul des gisements jusqu'au prochain ordre|Busca yacimientos por su cuenta hasta recibir otra orden
+Nachpflanzen: an, beginnt unter %d Bäumen|Replanting: on, starts below %d trees|Reboisement : actif, commence sous %d arbres|Replantar: activado, empieza con menos de %d árboles
+Nachpflanzen: an, braucht Arbeiter|Replanting: on, needs workers|Reboisement : actif, il faut des ouvriers|Replantar: activado, necesita trabajadores
+Nachpflanzen: an, alle %d Sekunden ein Baum|Replanting: on, one tree every %d seconds|Reboisement : actif, un arbre toutes les %d secondes|Replantar: activado, un árbol cada %d segundos
+Bäume im Umkreis: %d, davon %d junge|Trees in range: %d, %d of them young|Arbres à portée : %d, dont %d jeunes|Árboles en el radio: %d, %d de ellos jóvenes
+Felsen im Umkreis: %d|Rocks in range: %d|Rochers à portée : %d|Rocas en el radio: %d
+Keine Felsen mehr im Umkreis|No rocks left in range|Plus de rochers à portée|No quedan rocas en el radio
+Die Holzfäller setzen neue Bäume im Umkreis, solange dort weniger als %d stehen.\nJunge Bäume brauchen %d Sekunden, bis man sie fällen kann.|The lumberjacks plant new trees nearby as long as there are fewer than %d.\nYoung trees need %d seconds before they can be cut.|Les bûcherons plantent de nouveaux arbres tant qu'il y en a moins de %d à portée.\nLes jeunes arbres ont besoin de %d secondes avant de pouvoir être coupés.|Los leñadores plantan árboles nuevos mientras haya menos de %d en el radio.\nLos árboles jóvenes necesitan %d segundos antes de poder talarse.
+Klick: nicht mehr nachpflanzen|Click: stop replanting|Clic : ne plus replanter|Clic: dejar de replantar
+Klick: wieder nachpflanzen|Click: replant again|Clic : replanter à nouveau|Clic: volver a replantar
+Weiterarbeiten|Resume work|Reprendre le travail|Reanudar el trabajo
+Anhalten|Halt work|Arrêter le travail|Detener el trabajo
+Bis zu drei Bürger hauen hier Felsen im Umkreis ab. Kurze Wege: Stein wird direkt abgeliefert. Felsen wachsen nicht nach.|Up to three citizens cut rocks nearby. Short trips: stone is delivered right here. Rocks do not grow back.|Jusqu'à trois citoyens taillent les rochers alentour. Trajets courts : la pierre est livrée sur place. Les rochers ne repoussent pas.|Hasta tres ciudadanos pican las rocas cercanas. Trayectos cortos: la piedra se entrega aquí mismo. Las rocas no vuelven a crecer.
+Mit Unterstützung von KI erstellt|Made with the help of AI|Créé avec l'aide de l'IA|Creado con ayuda de IA
+Wird gerade erforscht|Being researched right now|Recherche en cours|Investigándose ahora
+Bereits erforscht|Already researched|Déjà recherché|Ya investigado
+%d Funde (N)|%d finds (N)|%d gisements (N)|%d hallazgos (N)
+Nächsten Bodenschatz zeigen, auf dem noch nichts gebaut ist (Taste N)|Show the next deposit with nothing built on it yet (key N)|Montrer le prochain gisement encore libre (touche N)|Mostrar el siguiente yacimiento aún sin construir (tecla N)
+%s steigt auf: %s|%s advances: %s|%s progresse : %s|%s avanza: %s
+Aus den Gruppen genommen: %d|Removed from groups: %d|Retirées des groupes : %d|Retiradas de los grupos: %d
+Militär ohne Gruppe: %d Einheiten, Klick wählt aus, zweiter Klick springt hin|Military without a group: %d units, click selects, click again to jump there|Militaires sans groupe : %d unités, clic pour choisir, deuxième clic pour y aller|Militares sin grupo: %d unidades, clic para elegir, segundo clic para ir allí

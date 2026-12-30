@@ -78,7 +78,7 @@ func _run() -> void:
 
 	# Station und Angebot
 	_check("Drohnenstation baubar ab Epoche 12", GameData.buildable_buildings(12).has("drone_station") and not GameData.buildable_buildings(11).has("drone_station"))
-	_check("Angebot der Station", GameData.trains_units("drone_station", 1, 13).size() == 5 and GameData.trains_units("drone_station", 1, 14).has("swarm_drone") and GameData.trains_units("drone_station", 1, 12) == ["scout_drone"], str(GameData.trains_units("drone_station", 1, 13)))
+	_check("Angebot der Station", GameData.trains_units("drone_station", 1, 13).size() == 6 and GameData.trains_units("drone_station", 1, 13).has("transport_drone") and GameData.trains_units("drone_station", 1, 14).has("swarm_drone") and GameData.trains_units("drone_station", 1, 12) == ["scout_drone"], str(GameData.trains_units("drone_station", 1, 13)))
 	_check("Ohne Station keine Drohnen", drones.limit(me) == 0)
 	var base: int = world._create_building("drone_station", me, home + Vector3(16, 0, 16), true)
 	await _seconds(0.5)

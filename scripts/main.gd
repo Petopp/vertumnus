@@ -32,6 +32,7 @@ var loading_notice: CanvasLayer = null
 
 
 func _ready() -> void:
+	preload("res://scripts/game/view/cursor_view.gd").use("pfeil")
 	Net.game_started.connect(_on_game_started)
 	Net.session_ended.connect(_on_session_ended)
 	var args := OS.get_cmdline_user_args()
@@ -227,6 +228,8 @@ func _on_game_started(config: Dictionary) -> void:
 	# Nach einer lokalen Partie erscheint die Startseite, nach einer LAN-Partie die Mehrspielerauswahl
 	menu_view = "mp" if Net.in_lan() else "start"
 	if world != null:
+		# Umbenennen, damit die neue Welt im selben Bild den festen Namen "World" bekommt
+		world.name = "Alt"
 		world.queue_free()
 		world = null
 	if loading_notice != null and is_instance_valid(loading_notice):
@@ -234,8 +237,8 @@ func _on_game_started(config: Dictionary) -> void:
 	var notice := LoadingScript.new()
 	loading_notice = notice
 	add_child(notice)
-	# Beim Wiedereinstieg muss Main/World bereits im selben Frame fuer RPCs existieren.
-	if not config.get("rejoin", false):
+	# Beim Gast muss Main/World bereits im selben Bild wieder da sein: Nachrichten des Gastgebers sind noch unterwegs.
+	if not config.get("rejoin", false) and (Net.is_host or not Net.in_lan()):
 		await notice.progress(0.02, Loc.t("Spiel wird vorbereitet …"))
 	var building := WorldScript.new()
 	building.name = "World"

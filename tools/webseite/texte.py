@@ -63,10 +63,10 @@ TEXTE = {
         "Vertumnus tiene el aspecto de los grandes juegos de estrategia de principios de los 2000 y se maneja como uno de hoy."),
     "h_wirtschaft": ("Wirtschaft", "Economy", "Économie", "Economía"),
     "p_wirtschaft": (
-        "Bürger sammeln Nahrung, Holz, Stein, Gold und Eisen. Damit baust du, forschst du und steigst in die nächste Epoche auf.",
-        "Citizens gather food, wood, stone, gold and iron. You use them to build, research and advance to the next epoch.",
-        "Les citoyens récoltent nourriture, bois, pierre, or et fer. Vous vous en servez pour bâtir, faire des recherches et passer à l’époque suivante.",
-        "Los ciudadanos recogen comida, madera, piedra, oro y hierro. Con ello construyes, investigas y avanzas a la época siguiente."),
+        "Bürger sammeln Nahrung, Holz, Stein, Gold und Eisen. Betriebe machen daraus Bretter, Metall und andere Waren. Damit baust du, forschst du und steigst in die nächste Epoche auf.",
+        "Citizens gather food, wood, stone, gold and iron. Workshops turn them into planks, metal and other goods. You use them to build, research and advance to the next epoch.",
+        "Les citoyens récoltent nourriture, bois, pierre, or et fer. Les ateliers en font des planches, du métal et d’autres marchandises. Vous vous en servez pour bâtir, faire des recherches et passer à l’époque suivante.",
+        "Los ciudadanos recogen comida, madera, piedra, oro y hierro. Los talleres los convierten en tablas, metal y otras mercancías. Con ello construyes, investigas y avanzas a la época siguiente."),
     "h_kampf": ("Kampf", "Combat", "Combat", "Combate"),
     "p_kampf": (
         "Zu Land, zu Wasser und in der Luft hat jede Truppe Stärken und Schwächen. Pikeniere halten Ritter auf, gegen Panzer brauchst du anderes.",
@@ -75,10 +75,10 @@ TEXTE = {
         "En tierra, mar y aire, cada unidad tiene puntos fuertes y débiles. Los piqueros frenan a los caballeros; contra los tanques necesitas otra cosa."),
     "h_gegner": ("Gegner", "Opponents", "Adversaires", "Rivales"),
     "p_gegner": (
-        "Spiele allein gegen Computergegner oder mit Freunden. Karte, Epochen, Teams und Regeln stellst du selbst ein.",
-        "Play alone against computer opponents or with friends. You choose the map, epochs, teams and rules.",
-        "Jouez seul contre l’ordinateur ou avec des amis. Vous choisissez la carte, les époques, les équipes et les règles.",
-        "Juega solo contra el ordenador o con amigos. Tú eliges el mapa, las épocas, los equipos y las reglas."),
+        "Spiele allein gegen Computergegner, die in jeder Partie andere Vorlieben haben, oder mit Freunden. Karte, Epochen, Teams und Regeln stellst du selbst ein.",
+        "Play alone against computer opponents, whose preferences change from match to match, or with friends. You choose the map, epochs, teams and rules.",
+        "Jouez seul contre l’ordinateur, dont les préférences changent à chaque partie, ou avec des amis. Vous choisissez la carte, les époques, les équipes et les règles.",
+        "Juega solo contra el ordenador, cuyas preferencias cambian en cada partida, o con amigos. Tú eliges el mapa, las épocas, los equipos y las reglas."),
     "h_sprachen": ("Sprachen", "Languages", "Langues", "Idiomas"),
     "p_sprachen": (
         "Texte und Einheitenstimmen gibt es auf Deutsch, Englisch, Französisch und Spanisch.",
@@ -100,44 +100,36 @@ TEXTE = {
     "strg": ("Strg", "Ctrl", "Ctrl", "Ctrl"),
     "bis": ("bis", "to", "à", "a"),
     "d_gruppe": ("Gruppe festlegen", "Assign a group", "Définir un groupe", "Asignar un grupo"),
-    "h_neues": ("In der nächsten Version", "In the next version", "Dans la prochaine version", "En la próxima versión"),
-    "p_neues": (
-        "Diese Neuerungen sind fertig gebaut und werden gerade getestet. Im Download sind sie noch nicht enthalten.",
-        "These additions are built and being tested right now. They are not part of the download yet.",
-        "Ces nouveautés sont prêtes et en cours de test. Elles ne sont pas encore dans la version à télécharger.",
-        "Estas novedades ya están hechas y se están probando. Todavía no están en la descarga."),
-    "h_ketten": ("Aus Rohstoffen werden Waren", "Raw materials become goods", "Les matières premières deviennent des marchandises", "Las materias primas se convierten en mercancías"),
-    "p_ketten": (
-        "In den Betrieben siehst du Bürger sägen, schmelzen und schmieden. Karren und später Lastwagen bringen die Waren zum Lagerhaus.",
-        "You can watch citizens saw, smelt and forge in the workshops. Carts, and later trucks, take the goods to the warehouse.",
-        "Dans les ateliers, vous voyez les citoyens scier, fondre et forger. Des charrettes, puis des camions, livrent les marchandises à l’entrepôt.",
-        "En los talleres ves a los ciudadanos serrar, fundir y forjar. Carros y, más tarde, camiones llevan las mercancías al almacén."),
-    "holz": ("Holz", "Wood", "Bois", "Madera"),
-    "bretter": ("Bretter", "Planks", "Planches", "Tablas"),
-    "eisen": ("Eisen", "Iron", "Fer", "Hierro"),
-    "kohle": ("Kohle", "Coal", "Charbon", "Carbón"),
-    "metall": ("Metall", "Metal", "Métal", "Metal"),
-    "waffen": ("Waffen", "Weapons", "Armes", "Armas"),
-    "oel": ("Öl", "Oil", "Pétrole", "Petróleo"),
-    "treibstoff": ("Treibstoff", "Fuel", "Carburant", "Combustible"),
+    "h_waren": ("Rohstoffe und Waren", "Raw materials and goods", "Matières premières et marchandises", "Materias primas y mercancías"),
+    "p_waren": (
+        "Bürger sammeln und fördern die Rohstoffe, Betriebe machen daraus Waren. Karren und später Lastwagen bringen sie zum Lagerhaus.",
+        "Citizens gather and mine raw materials, and workshops turn them into goods. Carts, and later trucks, take them to the warehouse.",
+        "Les citoyens récoltent et extraient les matières premières, les ateliers en font des marchandises. Des charrettes, puis des camions, les livrent à l’entrepôt.",
+        "Los ciudadanos recogen y extraen las materias primas, y los talleres las convierten en mercancías. Carros y, más tarde, camiones las llevan al almacén."),
+    "rohstoffe": ("Rohstoffe", "Raw materials", "Matières premières", "Materias primas"),
+    "waren": ("Waren", "Goods", "Marchandises", "Mercancías"),
+    "waren_auf": ("Woher sie kommen und wofür du sie brauchst", "Where they come from and what they are for", "D’où elles viennent et à quoi elles servent", "De dónde vienen y para qué sirven"),
+    "sp_ab": ("Ab Epoche", "From epoch", "Dès l’époque", "Desde la época"),
+    "sp_woher": ("Woher", "Source", "Origine", "Origen"),
+    "sp_wofuer": ("Wofür", "Used for", "Utilisation", "Uso"),
+    "h_spaet": ("Strom, Brot und Drohnen", "Power, bread and drones", "Électricité, pain et drones", "Electricidad, pan y drones"),
+    "p_spaet": (
+        "Mit Brot arbeiten Bergleute schneller. In späten Epochen liefern Kraftwerke und Solarparks Strom, und Drohnen übernehmen den Transport.",
+        "Miners work faster when they have bread. In later epochs, power plants and solar parks supply electricity, and drones take over transport.",
+        "Avec du pain, les mineurs travaillent plus vite. Aux époques tardives, centrales et parcs solaires fournissent l’électricité, et des drones assurent le transport.",
+        "Con pan, los mineros trabajan más rápido. En las épocas tardías, centrales y parques solares suministran electricidad, y los drones se encargan del transporte."),
+    "h_farben": ("Jedes Volk mit eigenem Gesicht", "Every people with its own look", "À chaque peuple son visage", "Cada pueblo con su propio aspecto"),
+    "p_farben": (
+        "Völker aus derselben Region bauen in eigenen Farben.",
+        "Peoples from the same region build in their own colours.",
+        "Les peuples d’une même région bâtissent dans leurs propres couleurs.",
+        "Los pueblos de una misma región construyen con sus propios colores."),
     "h_berge": ("Berge und Bodenschätze", "Mountains and mineral deposits", "Montagnes et gisements", "Montañas y yacimientos"),
     "p_berge": (
         "Geologen suchen nach Gold, Eisen, Kohle und Öl, Gruben und Bergwerke fördern sie. Öl gibt es auch im Meer: Ein Suchschiff findet es, Bohrinsel und Tanker holen es an Land.",
         "Geologists search for gold, iron, coal and oil, and pits and mines bring them up. There is oil at sea too: a survey ship finds it, an oil rig and tankers bring it ashore.",
         "Les géologues cherchent l’or, le fer, le charbon et le pétrole ; puits et mines les extraient. Il y a aussi du pétrole en mer : un navire de prospection le trouve, une plateforme et des pétroliers le ramènent à terre.",
         "Los geólogos buscan oro, hierro, carbón y petróleo; pozos y minas los extraen. También hay petróleo en el mar: un buque de prospección lo encuentra, y una plataforma y petroleros lo llevan a tierra."),
-    "h_eigensinn": ("Eigenwillige Gegner", "Opponents with a mind of their own", "Des adversaires au caractère bien à eux", "Rivales con carácter propio"),
-    "p_eigensinn": (
-        "Computergegner haben eigene Vorlieben. Was sie bauen und wann sie angreifen, ist von Partie zu Partie anders.",
-        "Computer opponents have their own preferences. What they build and when they attack differs from match to match.",
-        "Les adversaires de l’ordinateur ont leurs préférences. Ce qu’ils construisent et le moment où ils attaquent changent d’une partie à l’autre.",
-        "Los rivales del ordenador tienen sus propias preferencias. Lo que construyen y cuándo atacan cambia de una partida a otra."),
-    "h_fluessig": ("Flüssigeres Spiel", "Smoother play", "Un jeu plus fluide", "Un juego más fluido"),
-    "p_fluessig": (
-        "Große Städte laufen mit mehr Bildern pro Sekunde. Kehrt im Mehrspieler jemand nach einem Abbruch zurück, wartet die Partie, bis er wieder geladen hat.",
-        "Large cities run at a higher frame rate. If someone rejoins a multiplayer match after losing the connection, the game waits until they have loaded.",
-        "Les grandes villes s’affichent avec plus d’images par seconde. En multijoueur, si quelqu’un revient après une coupure, la partie attend la fin de son chargement.",
-        "Las ciudades grandes funcionan con más imágenes por segundo. Si en el multijugador alguien vuelve tras una desconexión, la partida espera a que termine de cargar."),
     "h_mehr": ("Bis zu acht Spieler in einer Partie", "Up to eight players in one match", "Jusqu’à huit joueurs par partie", "Hasta ocho jugadores por partida"),
     "h_lan": ("Im selben Netz", "On the same network", "Sur le même réseau", "En la misma red"),
     "p_lan": (
@@ -226,6 +218,28 @@ VOELKER = [
     ("", ("Europäische Union", "Kampfläufer, Jagdflugzeuge und günstige Gebäude"), ("European Union", "combat walkers, fighter planes and cheap buildings"), ("Union européenne", "marcheurs de combat, avions de chasse et bâtiments bon marché"), ("Unión Europea", "andadores de combate, cazas y edificios baratos")),
     ("central_asia__", ("Mongolen", "berittene Schützen, Jagd und schnelle Bürger"), ("Mongols", "mounted archers, hunting and fast citizens"), ("Mongols", "archers à cheval, chasse et citoyens rapides"), ("Mongoles", "arqueros a caballo, caza y ciudadanos rápidos")),
     ("east_asia__", ("China", "günstige Bogenschützen, Panzer und eine größere Bevölkerung"), ("China", "cheap archers, cheap tanks and a larger population"), ("Chine", "archers et chars bon marché, population plus nombreuse"), ("China", "arqueros y tanques baratos y mayor población")),
-    ("north_america__", ("Vereinigte Staaten", "Bomber, Goldabbau und schnelle Forschung"), ("United States", "bombers, gold mining and fast research"), ("États-Unis", "bombardiers, extraction d’or et recherche rapide"), ("Estados Unidos", "bombarderos, minería de oro e investigación rápida")),
+    ("north_america__", ("Kanada", "Bomber, Goldabbau und schnelle Forschung"), ("Canada", "bombers, gold mining and fast research"), ("Canada", "bombardiers, extraction d’or et recherche rapide"), ("Canadá", "bombarderos, minería de oro e investigación rápida")),
 ]
+# Rohstoffe und Waren: Bild, ab Epoche, dann je Sprache (Name, Woher, Wofür).
+# Werte aus data/*.json, workshop_system.gd und economy_system.gd; die ersten ROHSTOFFE Zeilen sind Rohstoffe.
+ROHSTOFFE = 7
+WAREN = [
+    ("nahrung", 1, ("Nahrung", "Jagd, Beeren, Fischfang, Bauernhof", "Bürger, Soldaten, Forschung, Brot"), ("Food", "hunting, berries, fishing, farms", "citizens, soldiers, research, bread"), ("Nourriture", "chasse, baies, pêche, ferme", "citoyens, soldats, recherche, pain"), ("Comida", "caza, bayas, pesca, granja", "ciudadanos, soldados, investigación, pan")),
+    ("holz", 1, ("Holz", "Bäume, Holzfällerhütte", "Gebäude, frühe Einheiten, Bretter, Holzkohle"), ("Wood", "trees, lumber camp", "buildings, early units, planks, charcoal"), ("Bois", "arbres, camp de bûcherons", "bâtiments, premières unités, planches, charbon de bois"), ("Madera", "árboles, campamento de leñadores", "edificios, primeras unidades, tablas, carbón vegetal")),
+    ("stein", 1, ("Stein", "Steinvorkommen, Steinmetz, Bergwerk", "Gebäude, Beton"), ("Stone", "stone deposits, stonecutter, mine", "buildings, concrete"), ("Pierre", "gisements de pierre, tailleur de pierre, mine", "bâtiments, béton"), ("Piedra", "yacimientos de piedra, cantería, mina", "edificios, hormigón")),
+    ("gold", 1, ("Gold", "Berge, Grube, Bergwerk", "viele Einheiten, Forschung, Elektronik"), ("Gold", "mountains, pit, mine", "many units, research, electronics"), ("Or", "montagnes, puits, mine", "nombreuses unités, recherche, électronique"), ("Oro", "montañas, pozo, mina", "muchas unidades, investigación, electrónica")),
+    ("eisen", 1, ("Eisen", "Berge, Grube, Bergwerk", "Metall, frühe Einheiten, Industriebauten"), ("Iron", "mountains, pit, mine", "metal, early units, industrial buildings"), ("Fer", "montagnes, puits, mine", "métal, premières unités, bâtiments industriels"), ("Hierro", "montañas, pozo, mina", "metal, primeras unidades, edificios industriales")),
+    ("kohle", 2, ("Kohle", "Grube, Bergwerk oder aus Holz in der Köhlerei", "Metall, Waffen, Ziegel, Beton, Treibstoff ohne Öl"), ("Coal", "pit, mine, or from wood in the charcoal kiln", "metal, weapons, bricks, concrete, fuel without oil"), ("Charbon", "puits, mine ou bois brûlé à la charbonnière", "métal, armes, briques, béton, carburant sans pétrole"), ("Carbón", "pozo, mina o madera en la carbonera", "metal, armas, ladrillos, hormigón, combustible sin petróleo")),
+    ("oel", 9, ("Öl", "Ölpumpe an Land, Bohrinsel im Meer", "Treibstoff, Strom"), ("Oil", "oil pump on land, oil rig at sea", "fuel, electricity"), ("Pétrole", "pompe à terre, plateforme en mer", "carburant, électricité"), ("Petróleo", "bomba en tierra, plataforma en el mar", "combustible, electricidad")),
+    ("bretter", 3, ("Bretter", "Sägewerk: Holz", "Belagerungswaffen, Schiffe, größere Gebäude"), ("Planks", "sawmill: wood", "siege weapons, ships, larger buildings"), ("Planches", "scierie : bois", "engins de siège, navires, grands bâtiments"), ("Tablas", "serrería: madera", "armas de asedio, barcos, edificios grandes")),
+    ("ziegel", 3, ("Ziegel", "Ziegelei: Lehm und Kohle", "neue Gebäude halten 25 % mehr aus"), ("Bricks", "brickworks: clay and coal", "new buildings are 25% sturdier"), ("Briques", "briqueterie : argile et charbon", "nouveaux bâtiments 25 % plus résistants"), ("Ladrillos", "ladrillera: arcilla y carbón", "los edificios nuevos resisten un 25 % más")),
+    ("brot", 4, ("Brot", "Backhaus: Nahrung", "Bergleute arbeiten 30 % schneller"), ("Bread", "bakery: food", "miners work 30% faster"), ("Pain", "boulangerie : nourriture", "les mineurs travaillent 30 % plus vite"), ("Pan", "panadería: comida", "los mineros trabajan un 30 % más rápido")),
+    ("metall", 5, ("Metall", "Schmelze: Eisen und Kohle", "Ritter, Kanonen, Panzer, Flugzeuge, Waffen"), ("Metal", "smelter: iron and coal", "knights, cannons, tanks, aircraft, weapons"), ("Métal", "fonderie : fer et charbon", "chevaliers, canons, chars, avions, armes"), ("Metal", "fundición: hierro y carbón", "caballeros, cañones, tanques, aviones, armas")),
+    ("waffen", 5, ("Waffen", "Waffenschmiede: Metall und Kohle", "neue Soldaten halten mehr aus und treffen härter"), ("Weapons", "armory: metal and coal", "new soldiers are tougher and hit harder"), ("Armes", "armurerie : métal et charbon", "nouveaux soldats plus résistants et plus forts"), ("Armas", "armería: metal y carbón", "los soldados nuevos resisten más y golpean más fuerte")),
+    ("treibstoff", 9, ("Treibstoff", "Raffinerie: Öl, ersatzweise Kohle", "Panzer, Flugzeuge, Motorschiffe"), ("Fuel", "refinery: oil, or coal instead", "tanks, aircraft, motor ships"), ("Carburant", "raffinerie : pétrole, à défaut charbon", "chars, avions, navires à moteur"), ("Combustible", "refinería: petróleo o, en su defecto, carbón", "tanques, aviones, barcos a motor")),
+    ("beton", 10, ("Beton", "Betonwerk: Stein und Kohle", "Wehrbauten und Großbauten halten 40 % mehr aus"), ("Concrete", "concrete plant: stone and coal", "defences and large buildings are 40% sturdier"), ("Béton", "cimenterie : pierre et charbon", "défenses et grands bâtiments 40 % plus résistants"), ("Hormigón", "planta de hormigón: piedra y carbón", "defensas y edificios grandes resisten un 40 % más")),
+    ("elektronik", 12, ("Elektronik", "Elektronikwerk: Metall und Gold", "bessere Drohnen, Kampfläufer und Raketen"), ("Electronics", "electronics plant: metal and gold", "better drones, combat walkers and missiles"), ("Électronique", "usine électronique : métal et or", "drones, marcheurs de combat et missiles améliorés"), ("Electrónica", "planta electrónica: metal y oro", "mejores drones, andadores de combate y misiles")),
+]
+# Völker mit eigenen Farbtönen, in der Reihenfolge von VOELKER: Bilder in webseite/bilder/voelker/
+FARBEN = ("rome", "classical_greece", "spain", "ottoman_empire", "great_britain", "france", "germany", "ukraine", "european_union")
 START_EPOCHE, START_VOLK = 6, 4

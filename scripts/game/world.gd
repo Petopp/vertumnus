@@ -31,6 +31,10 @@ var scout_sys = preload("res://scripts/game/movement/scout_system.gd").new(self)
 var geology_sys = preload("res://scripts/game/economy/geology_system.gd").new(self)
 var oil_sys = preload("res://scripts/game/economy/oil_system.gd").new(self)
 var workshop_sys = preload("res://scripts/game/economy/workshop_system.gd").new(self)
+var power_sys = preload("res://scripts/game/economy/power_system.gd").new(self)
+var courier_sys = preload("res://scripts/game/aviation/transport_drone_system.gd").new(self)
+var reach_view = preload("res://scripts/game/view/reach_view.gd").new(self)
+var cursor_view = preload("res://scripts/game/view/cursor_view.gd").new(self)
 var carrier_view = preload("res://scripts/game/view/carrier_view.gd").new(self)
 var model_preload = preload("res://scripts/game/view/model_preload.gd").new(self)
 var workshop_view = preload("res://scripts/game/view/workshop_view.gd").new(self)
@@ -68,7 +72,7 @@ var COAST_END := 196.0
 const SEA_LEVEL := -1.6
 const SNAPSHOT_INTERVAL := 0.1
 const FOG_INTERVAL := 0.25
-const RESOURCE_KEYS := ["food", "wood", "planks", "gold", "stone", "iron", "coal", "metal", "weapons", "bricks", "oil", "fuel"]
+const RESOURCE_KEYS := ["food", "wood", "planks", "gold", "stone", "iron", "coal", "metal", "weapons", "bricks", "oil", "fuel", "bread", "concrete", "electronics"]
 
 const PLAYER_COLORS := [
 	Color(0.95, 0.25, 0.25),
@@ -118,8 +122,14 @@ var removed_nodes: Dictionary = {}
 var ghost: MeshInstance3D
 var ghost_model: Node3D
 var ghost_panel: PanelContainer
+var goods_lines: VBoxContainer
+## Sichtbare Schilder des Geologen (Knotennummer -> true)
+var sign_ids := {}
 var ghost_icon: TextureRect
 var ghost_label: Label
+## Was fuer das geplante Gebaeude fehlt, rot
+var ghost_lack: Label
+var ghost_blocked := false
 var ghost_building := ""
 var map_scale := 1.0
 # Wasser, Inseln und Startplaetze (null bei Spielstaenden mit der alten Kartenform)
@@ -515,7 +525,7 @@ func _nodes_near(x: float, z: float, radius: float) -> Array:
 func _create_node_visual(id: int, node: Dictionary) -> void:
 	build_sys._create_node_visual(id, node)
 
-const START_STOCK := {"food": 350, "wood": 350, "gold": 250, "stone": 250, "iron": 150, "planks": 0, "coal": 0, "metal": 0, "weapons": 0, "bricks": 0, "oil": 0, "fuel": 0}
+const START_STOCK := {"food": 350, "wood": 350, "gold": 250, "stone": 250, "iron": 150, "planks": 0, "coal": 0, "metal": 0, "weapons": 0, "bricks": 0, "oil": 0, "fuel": 0, "bread": 0, "concrete": 0, "electronics": 0}
 
 
 func _start_epoch() -> int:
@@ -567,11 +577,13 @@ func _exit_tree() -> void:
 func _process(delta: float) -> void:
 	_update_camera(delta)
 	_update_ghost()
+	cursor_view.update(delta)
 	model_preload.tick(delta)
 	if not paused and not net_paused:
 		workshop_sys.grow(delta)
 		carrier_view.update(delta)
 		workshop_view.update(delta)
+		reach_view.update()
 
 	if Net.is_host:
 		if start_delay > 0.0:
@@ -638,6 +650,7 @@ func _process(delta: float) -> void:
 	if frame_count % 4 == 0:
 		hud_sys._update_site_labels()
 	hud_sys._update_idle_button()
+	hud_sys._update_finds_button()
 	hud_timer -= delta
 	if hud_timer <= 0.0:
 		hud_timer = 0.2
@@ -978,7 +991,8 @@ func _update_ghost() -> void:
 	if build_mode.is_empty() or not GameData.buildings.has(build_mode):
 		ghost.visible = false
 		ghost_model.visible = false
-		ghost_panel.visible = false
+		ghost_blocked = false
+		ghost_panel.visible = _update_sign_panel()
 		return
 	var building: Dictionary = GameData.buildings.get(build_mode, {})
 	var size: Array = building.get("size", [3.0, 2.0, 3.0])
@@ -1006,6 +1020,7 @@ func _update_ghost() -> void:
 	ghost.visible = true
 	ghost.rotation.y = turn
 	var blocked := _placement_problem(build_mode, point, turn) != ""
+	ghost_blocked = blocked
 	(ghost.material_override as StandardMaterial3D).albedo_color = Color(1.0, 0.2, 0.15, 0.45) if blocked else Color(0.3, 1.0, 0.4, 0.28)
 	ghost.scale = Vector3(float(size[0]), float(size[1]), float(size[2]))
 	ghost.position = point + Vector3(0.0, float(size[1]) * 0.5, 0.0)
@@ -1066,15 +1081,39 @@ func _update_ghost_panel(type_id: String, mouse: Vector2, building: Dictionary) 
 		int(building.get("size", [4, 3, 4])[0]),
 		int(building.get("size", [4, 3, 4])[2]),
 	]
-	var cost: Dictionary = building.get("cost", {})
+	var cost := _civ_cost(building.get("cost", {}), local_id, type_id)
 	if not cost.is_empty():
 		text += "\n" + Tooltips.cost_text(cost)
-	if Tooltips.workers_needed(type_id) > 0:
-		text += "\n" + Loc.t("Braucht Arbeiter: %d") % Tooltips.workers_needed(type_id)
+	ghost_lack.text = hud_sys._missing_text(cost)
+	ghost_lack.visible = ghost_lack.text != ""
+	if Tooltips.workers_text(type_id) != "":
+		text += "\n" + Tooltips.workers_text(type_id)
 	if not type_id in ["wall", "gate"] + SELF_TURNING:
 		text += Loc.t("\nR: drehen")
 	ghost_label.text = text
 	ghost_panel.tooltip_text = Tooltips.building_tooltip(type_id)
+	_place_ghost_panel(mouse)
+
+
+func _update_sign_panel() -> bool:
+	"""Schild des Geologen unter dem Mauszeiger: sagt ohne Klick, was dort liegt."""
+	var mouse := get_viewport().get_mouse_position()
+	if get_viewport().gui_get_hovered_control() != null or dragging:
+		return false
+	var id := _node_at(mouse, false, true)
+	if id < 0:
+		return false
+	ghost_panel.visible = true
+	ghost_icon.texture = hud_sys.good_icon(String(nodes[id]["ore"]))
+	ghost_label.text = hud_sys.sign_text(nodes[id])
+	ghost_lack.visible = false
+	_place_ghost_panel(mouse)
+	return true
+
+
+func _place_ghost_panel(mouse: Vector2) -> void:
+	# Klein beginnen, sonst bleibt die Tafel so gross wie ihr laengster Text
+	ghost_panel.reset_size()
 	var panel_size := ghost_panel.size
 	if panel_size.x <= 0.0:
 		panel_size = Vector2(220, 64)
@@ -1084,11 +1123,33 @@ func _update_ghost_panel(type_id: String, mouse: Vector2, building: Dictionary) 
 	ghost_panel.position = position
 
 
+## Gruppe 0 fuellt sich von selbst: alle eigenen Militaereinheiten ohne Gruppe 1 bis 9
+const FREE_GROUP := 10
+
+
+func free_military() -> Array:
+	var taken := {}
+	for group in control_groups:
+		if int(group) != FREE_GROUP:
+			for id in control_groups[group]:
+				taken[int(id)] = true
+	return entities.keys().filter(func(id): return int(entities[id].get("owner", -1)) == local_id and not taken.has(int(id)) and _is_military(entities[id]))
+
+
+func _release_from_groups(ids: Array) -> void:
+	"""Strg+0: Einheiten aus ihren Gruppen nehmen, Militaer steht danach wieder in Gruppe 0."""
+	for group in control_groups.keys():
+		control_groups[group] = control_groups[group].filter(func(id): return int(id) not in ids)
+		if control_groups[group].is_empty():
+			control_groups.erase(group)
+
+
 func _recall_group(group: int) -> void:
-	if not control_groups.has(group):
+	var members: Array = free_military() if group == FREE_GROUP else control_groups.get(group, [])
+	if members.is_empty() and (group == FREE_GROUP or not control_groups.has(group)):
 		return
 	selected.clear()
-	for raw_id in control_groups[group]:
+	for raw_id in members:
 		var id := int(raw_id)
 		if entities.has(id):
 			selected.append(id)
@@ -1110,17 +1171,21 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if OS.get_cmdline_user_args().has("--click-test") and event is InputEventMouseButton:
 		print("UNHANDLED MOUSE ", event.position, " pressed=", event.pressed)
-	# Kontrollgruppen: Strg+1..9 belegen, 1..9 abrufen
+	# Kontrollgruppen: Strg+1..9 belegen, 1..9 abrufen; 0 sind alle ohne Gruppe, Strg+0 nimmt aus der Gruppe
 	if event is InputEventKey and event.pressed and not event.echo:
 		var key_event := event as InputEventKey
 		var key: int = key_event.keycode
 		if (key >= KEY_1 and key <= KEY_9) or key == KEY_0:
 			var group: int = 10 if key == KEY_0 else key - KEY_0
 			if key_event.ctrl_pressed or key_event.alt_pressed or key_event.meta_pressed:
-				control_groups[group] = selected.duplicate()
+				if group == FREE_GROUP:
+					_release_from_groups(selected)
+					_show_message(Loc.t("Aus den Gruppen genommen: %d") % selected.size())
+				else:
+					control_groups[group] = selected.duplicate()
+					_show_message(Loc.t("Gruppe %d belegt (%d Einheiten)") % [group, selected.size()])
 				group_sig = ""
 				hud_sys._update_group_bar()
-				_show_message(Loc.t("Gruppe %d belegt (%d Einheiten)") % [group % 10, selected.size()])
 			else:
 				_recall_group(group)
 			get_viewport().set_input_as_handled()
@@ -1221,7 +1286,7 @@ func _seen_at(id: int) -> Vector3:
 	return (entry["root"] as Node3D).position
 
 
-func _pick_entity(screen_pos: Vector2, own_only: bool) -> int:
+func _pick_entity(screen_pos: Vector2, own_only: bool, buildings_only: bool = false) -> int:
 	"""Einheiten haben Vorrang; Gebaeude sind ueber Grundflaeche und Hoehe klickbar."""
 	var best_unit := -1
 	var best_unit_distance := 1.0
@@ -1231,7 +1296,7 @@ func _pick_entity(screen_pos: Vector2, own_only: bool) -> int:
 		var id := int(raw_id)
 		var entity: Dictionary = entities.get(id, {})
 		var root: Node3D = entity_visuals[id]["root"]
-		if entity.is_empty() or not root.visible or (own_only and not _can_select(entity)):
+		if entity.is_empty() or not root.visible or (own_only and not _can_select(entity)) or (buildings_only and String(entity.get("kind", "")) != "building"):
 			continue
 		# Hinter der Kamera liefert die Umrechnung unsinnige Bildpunkte: solche Einheiten fingen Klicks von weit weg ab
 		if camera.is_position_behind(root.position + camera.global_transform.basis.z * 2.0):
@@ -1359,7 +1424,7 @@ func _box_select(rect: Rect2, additive: bool) -> void:
 
 func _is_military(entity: Dictionary) -> bool:
 	"""Alles ausser Buergern, Fischerbooten und Gebaeuden."""
-	return String(entity.get("kind", "")) == "unit" and String(entity.get("role", "")) != "citizen" and not naval_sys._is_fishing_boat(entity) and String(entity.get("type", "")) not in ["geologist", "survey_ship", "oil_tanker"]
+	return String(entity.get("kind", "")) == "unit" and String(entity.get("role", "")) != "citizen" and not naval_sys._is_fishing_boat(entity) and String(entity.get("type", "")) not in ["geologist", "survey_ship", "oil_tanker", "transport_drone"]
 
 
 func _can_select(entity: Dictionary) -> bool:
@@ -1385,10 +1450,12 @@ func _context_order(screen_pos: Vector2, queue_waypoint: bool = false, attack_mo
 		var point := _ground_point(screen_pos)
 		var resource_id := _node_at(screen_pos, true)
 		var harbors: bool = selected.all(func(id): return String(entities[id].get("type", "")) in HARBORS)
-		if resource_id >= 0 and (harbors and String(nodes[resource_id].get("kind", "")) != "fish"):
-			resource_id = -1
+		# Das Vorkommen ist nur der Auftrag fuer neue Arbeiter. Die Fahne bleibt genau dort, wohin geklickt wurde
+		var with_citizens: bool = selected.any(func(id): return String(entities[id].get("type", "")) in ["settlement", "town_center", "capitol"])
 		if resource_id >= 0:
-			point = nodes[resource_id]["pos"]
+			var kind := String(nodes[resource_id].get("kind", ""))
+			if kind == "sign" or (kind != "fish" if harbors else not with_citizens):
+				resource_id = -1
 		for raw_id in selected:
 			if Net.is_host:
 				economy_sys._set_rally(local_id, int(raw_id), point, resource_id)
@@ -1456,6 +1523,12 @@ func _context_order(screen_pos: Vector2, queue_waypoint: bool = false, attack_mo
 			else:
 				_request_assist.rpc_id(1, helpers, target_entity)
 			return
+	if site < 0 and not attack_move and not _selected_citizens().is_empty():
+		# Ebenso beim Zuweisen: Wer vor dem Betrieb steht, faengt den Klick nicht ab
+		var standing := String(entities.get(target_entity, {}).get("kind", "")) == "unit"
+		var shop := _workplace_at(screen_pos, not standing)
+		if shop >= 0:
+			target_entity = shop
 	if target_entity >= 0 and not attack_move and not _selected_citizens().is_empty():
 		var farm: Dictionary = entities.get(target_entity, {})
 		if nodes.has(int(farm.get("farm_node", 0))):
@@ -1468,7 +1541,7 @@ func _context_order(screen_pos: Vector2, queue_waypoint: bool = false, attack_mo
 			_request_land.rpc_id(1, selected.duplicate(), target_entity)
 		_show_message(Loc.t("Landeanflug"))
 		return
-	if target_entity >= 0 and String(entities.get(target_entity, {}).get("type", "")) == drone_sys.STATION and selected.any(func(i): return drone_sys.is_drone(entities.get(i, {}))):
+	if target_entity >= 0 and drone_sys.is_base(entities.get(target_entity, {})) and selected.any(func(i): return drone_sys.is_drone(entities.get(i, {}))):
 		if Net.is_host:
 			flight_sys._land_planes(local_id, selected.duplicate(), target_entity)
 		else:
@@ -1508,6 +1581,21 @@ func _on_hull(id: int, screen_pos: Vector2) -> bool:
 	return absf(offset.dot(along)) < length * 0.5 + 1.0 and absf(offset.dot(Vector3(along.z, 0.0, -along.x))) < length * 0.2 + 1.5
 
 
+func _workplace_at(screen_pos: Vector2, exact: bool = false) -> int:
+	"""Eigenes Gebaeude mit Arbeitsplaetzen unter dem Mauszeiger, auch wenn Leute davorstehen.
+	exact: nur die Grundflaeche zaehlt, nicht Dach und Waende."""
+	var point := _ground_point(screen_pos)
+	for raw_id in entities:
+		var building: Dictionary = entities[raw_id]
+		if int(building.get("owner", -1)) != local_id or not nodes.has(int(building.get("farm_node", 0))):
+			continue
+		var half := _extent(String(building["type"]), float(building.get("yaw", 0.0)))
+		if absf(point.x - building["pos"].x) <= half.x + 0.6 and absf(point.z - building["pos"].z) <= half.y + 0.6:
+			return int(raw_id)
+	var above := -1 if exact else _pick_entity(screen_pos, true, true)
+	return above if nodes.has(int(entities.get(above, {}).get("farm_node", 0))) else -1
+
+
 func _site_at(screen_pos: Vector2) -> int:
 	"""Eigene Baustelle (oder beschaedigtes Gebaeude) unter dem Mauszeiger, auch wenn jemand davorsteht."""
 	var point := _ground_point(screen_pos)
@@ -1521,17 +1609,20 @@ func _site_at(screen_pos: Vector2) -> int:
 	return -1
 
 
-func _node_at(screen_pos: Vector2, exact: bool = false) -> int:
-	"""Vorkommen unter dem Mauszeiger. exact: fuer Befehle muss es wirklich getroffen sein, daneben ist freie Flaeche."""
+func _node_at(screen_pos: Vector2, exact: bool = false, signs_only: bool = false, among: Array = []) -> int:
+	"""Vorkommen unter dem Mauszeiger. exact: fuer Befehle muss es wirklich getroffen sein, daneben ist freie Flaeche. among: nur diese pruefen."""
 	var result := -1
 	var best := 1.0
-	for raw_id in node_visuals.keys():
+	for raw_id in among if not among.is_empty() else sign_ids.keys() if signs_only else node_visuals.keys():
 		var id := int(raw_id)
+		if not node_visuals.has(id):
+			sign_ids.erase(id)
+			continue
+		var kind := String(nodes.get(id, {}).get("kind", ""))
 		var root: Node3D = node_visuals[id]["root"]
 		if not root.visible or camera.is_position_behind(root.position + camera.global_transform.basis.z * 2.0):
 			continue
-		var kind := String(nodes.get(id, {}).get("kind", ""))
-		var height := 3.5 if kind == "wood" else 1.4
+		var height := 3.5 if kind == "wood" else (2.4 if kind == "sign" else 1.4)
 		var base := camera.unproject_position(root.position)
 		var top := camera.unproject_position(root.position + Vector3.UP * height)
 		var closest := Geometry2D.get_closest_point_to_segment(screen_pos, base, top)
@@ -1541,6 +1632,9 @@ func _node_at(screen_pos: Vector2, exact: bool = false) -> int:
 			var wide := 2.4 if kind == "fish" else (0.9 if kind == "wood" else 1.4)
 			reach = maxf(12.0, base.distance_to(camera.unproject_position(root.position + camera.global_transform.basis.x * wide)))
 		var score := closest.distance_to(screen_pos) / reach
+		if kind == "sign":
+			# Schilder sind schmal und stehen oft zwischen Baeumen
+			score *= 0.5
 		if score < best:
 			best = score
 			result = id
@@ -1551,10 +1645,14 @@ func _gather_voice(node_id: int) -> String:
 	var node: Dictionary = nodes.get(node_id, {})
 	if node.has("animal"):
 		return "hunt"
-	var kind := String(node.get("kind", ""))
-	if kind in ["wood", "food"]:
-		return kind
-	return "mine"
+	var shop := String(node.get("workshop", ""))
+	if shop in ["pit", "mine"]:
+		# Nach dem, was dort gefoerdert wird; ohne Fund ein allgemeiner Bergmannsspruch
+		var ore: String = workshop_sys.good_of(entities.get(int(node["farm"]), {"type": shop}))
+		return ore if ore != "" else "dig"
+	if shop != "":
+		return workshop_sys.CAMPS.get(shop, shop)
+	return String(node.get("kind", "wood")) if not node.has("farm") else "food"
 
 
 func _play_order_sound(ids: Array, action: String = "move") -> void:
@@ -1723,7 +1821,7 @@ func _wing_goal(plane: Dictionary, leader: Dictionary) -> Vector3:
 
 func _apply_move(owner: int, ids: Array, target: Vector3, queue_waypoint: bool = false) -> void:
 	var units: Array = []
-	for raw_id in ids:
+	for raw_id in workshop_sys.release(owner, ids):
 		var id := int(raw_id)
 		if not entities.has(id):
 			continue
@@ -1759,7 +1857,7 @@ func _apply_move(owner: int, ids: Array, target: Vector3, queue_waypoint: bool =
 
 func _apply_attack_move(owner: int, ids: Array, target: Vector3) -> void:
 	var units: Array = []
-	for raw_id in ids:
+	for raw_id in workshop_sys.release(owner, ids):
 		var id := int(raw_id)
 		if not entities.has(id):
 			continue
@@ -1789,7 +1887,7 @@ func _apply_patrol(owner: int, ids: Array, destination: Vector3) -> void:
 	"""Patrouille: Einheiten pendeln zwischen Startpunkt und Ziel und greifen
 	Feindliches auf dem Weg an."""
 	var units: Array = []
-	for raw_id in ids:
+	for raw_id in workshop_sys.release(owner, ids):
 		var id := int(raw_id)
 		if not entities.has(id):
 			continue
@@ -1821,8 +1919,7 @@ func _apply_gather(owner: int, ids: Array, node_id: int) -> void:
 		return
 	var node_position: Vector3 = nodes[node_id]["pos"]
 	var units: Array = []
-	if nodes[node_id].has("workshop"):
-		ids = workshop_sys.hire(owner, ids, node_id)
+	ids = workshop_sys.hire(owner, ids, node_id) if nodes[node_id].has("farm") else workshop_sys.release(owner, ids)
 	for raw_id in ids:
 		var id := int(raw_id)
 		if not entities.has(id):
@@ -1858,7 +1955,7 @@ func _apply_attack(owner: int, ids: Array, target_id: int) -> void:
 	var target: Dictionary = entities.get(target_id, {})
 	if target.is_empty():
 		return
-	for raw_id in ids:
+	for raw_id in workshop_sys.release(owner, ids):
 		var id := int(raw_id)
 		if not entities.has(id):
 			continue
@@ -2129,6 +2226,8 @@ func _hotkey(key: int, ctrl: bool) -> bool:
 		_on_hold()
 	elif key == KEY_K and not selected.is_empty():
 		_on_explore()
+	elif key == KEY_N:
+		hud_sys.show_next_find()
 	elif key == KEY_F5:
 		_save_game()
 	elif key == KEY_BACKSPACE:
@@ -2220,7 +2319,7 @@ func _on_hold() -> void:
 
 
 func _apply_hold(owner: int, ids: Array) -> void:
-	for raw_id in ids:
+	for raw_id in workshop_sys.release(owner, ids):
 		var entity: Dictionary = entities.get(int(raw_id), {})
 		if int(entity.get("owner", -1)) != owner or String(entity.get("kind", "")) != "unit" or _is_plane(entity):
 			continue
@@ -2253,7 +2352,7 @@ func _on_explore() -> void:
 
 
 func _apply_explore(owner: int, ids: Array) -> void:
-	for raw_id in ids:
+	for raw_id in workshop_sys.release(owner, ids):
 		var entity: Dictionary = entities.get(int(raw_id), {})
 		if int(entity.get("owner", -1)) == owner and scout_sys.can_explore(entity):
 			scout_sys.start(entity)
@@ -2519,7 +2618,7 @@ func _toggle_pause_menu() -> void:
 		button.pressed.connect(entry[1])
 		column.add_child(button)
 	var keys := Label.new()
-	keys.text = Loc.t("B Bauen · R Gebäude drehen · F Angriffsbewegung · X Stopp · G Position halten · K Erkunden\nH Haupthaus · . freier Bürger · Rücktaste zum Angriff · Rechtsklick auf die Karte: Befehl\nF2 Armee · Leertaste zur Auswahl · Entf auflösen · Umschalt mehrfach bauen\nMittlere Maustaste Karte ziehen · Strg/Opt+Zahl Gruppe")
+	keys.text = Loc.t("B Bauen · R Gebäude drehen · F Angriffsbewegung · X Stopp · G Position halten · K Erkunden\nH Haupthaus · . freier Bürger · N Funde des Geologen · Rücktaste zum Angriff · Rechtsklick auf die Karte: Befehl\nF2 Armee · Leertaste zur Auswahl · Entf auflösen · Umschalt mehrfach bauen\nMittlere Maustaste Karte ziehen · Strg/Opt+Zahl Gruppe")
 	keys.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(keys)
 
@@ -2724,7 +2823,7 @@ var save_name := ""
 const MapShapeScript := preload("res://scripts/game/map_shape.gd")
 const AiPlayerScript := preload("res://scripts/game/ai_player.gd")
 # Einzelstuecke ohne Nachfolger: werden nicht aufgewertet, der Computergegner bildet sie nicht aus
-const NO_SUCCESSOR := ["wall_breaker", "survey_ship", "oil_tanker"]
+const NO_SUCCESSOR := ["wall_breaker", "survey_ship", "oil_tanker", "transport_drone"]
 
 
 func _upgrade_target(unit_type: String, owner: int) -> String:
@@ -2954,7 +3053,9 @@ func _apply_build_order(owner: int, ids: Array, building_id: int) -> void:
 	if building.is_empty() or int(building.get("owner", -1)) != owner or not _needs_work(building) or String(building["type"]) == "oil_rig":
 		return
 	var center: Vector3 = building["pos"]
-	for raw_id in ids:
+	# Haeuser duerfen auch Arbeiter bauen, sonst kaeme man bei voller Bevoelkerung nicht mehr weiter
+	var room := int(GameData.buildings.get(String(building["type"]), {}).get("pop_cap", 0)) > 0
+	for raw_id in ids if room else workshop_sys.release(owner, ids):
 		var id := int(raw_id)
 		var entity: Dictionary = entities.get(id, {})
 		if int(entity.get("owner", -1)) != owner or String(entity.get("role", "")) != "citizen":
@@ -3397,6 +3498,7 @@ func _create_entity_visual(id: int, entity: Dictionary) -> void:
 		model_path = _building_model(type_id, owner)
 		if ResourceLoader.exists(model_path):
 			visual = ModelVisualScript.new()
+			visual.set("civ", _civ_of(owner))
 			visual.call("setup", model_path, "building", maxf(float(building_size[0]), float(building_size[2])), _player_color(owner), 0.0)
 		else:
 			visual = BuildingVisualScript.new()
@@ -3605,7 +3707,7 @@ func _simulate(delta: float) -> void:
 	drone_sys.begin()
 	scout_sys.tick(delta)
 	for entity in entities.values():
-		if entity["type"] in ["jammer", "drone_station"]:
+		if entity["type"] in ["jammer", "drone_station", "charging_pad"]:
 			drone_sys.note(entity)
 		if entity.has("runway_wait") and not flight_sys._landing_active(entity):
 			var wait := float(entity["runway_wait"]) - delta
@@ -3643,6 +3745,7 @@ func _simulate(delta: float) -> void:
 	geology_sys.step(delta)
 	oil_sys.step(delta)
 	workshop_sys.step(delta)
+	power_sys.step(delta)
 	if diag != null:
 		diag.measure("Bewegung", Time.get_ticks_usec() - t_diag)
 		t_diag = Time.get_ticks_usec()
@@ -3814,6 +3917,8 @@ func _simulate_unit(id: int, entity: Dictionary, delta: float) -> void:
 				geology_sys.rest(entity)
 			elif oil_sys.is_tanker(entity):
 				oil_sys.rest(entity, delta)
+			elif courier_sys.is_courier(entity):
+				courier_sys.rest(entity, delta)
 			elif String(entity.get("role", "")) not in ["citizen", "support"] and _scan_due(id, entity, delta):
 				combat_sys._auto_attack(id, entity)
 		"move":
@@ -3858,6 +3963,8 @@ func _simulate_unit(id: int, entity: Dictionary, delta: float) -> void:
 			geology_sys.survey(entity, delta)
 		"haul", "haul_home":
 			oil_sys.haul(id, entity, delta)
+		"ferry", "ferry_home":
+			courier_sys.haul(id, entity, delta)
 		"to_node":
 			var node_id := int(entity.get("gather_node", 0))
 			if not nodes.has(node_id):
@@ -4280,7 +4387,7 @@ func _nearest_node(position: Vector3) -> int:
 	var best := -1
 	var best_distance := 1.0e9
 	for id in nodes.keys():
-		if String(nodes[id].get("kind", "")) in ["fish", "sign"] or nodes[id].has("workshop"):
+		if String(nodes[id].get("kind", "")) in ["fish", "sign"] or nodes[id].has("farm"):
 			continue
 		var node: Dictionary = nodes[id]
 		if float(node.get("amount", 0.0)) <= 0.0:
@@ -4423,7 +4530,7 @@ func _request_stop(ids: Array) -> void:
 
 
 func _apply_stop(owner: int, ids: Array) -> void:
-	for raw_id in ids:
+	for raw_id in workshop_sys.release(owner, ids):
 		var entity: Dictionary = entities.get(int(raw_id), {})
 		if int(entity.get("owner", -1)) != owner:
 			continue
@@ -4666,7 +4773,7 @@ func _in_fog(point: Vector3) -> bool:
 	return fog_enabled and fog != null and not fog.is_cell_visible(point)
 
 
-const RESOURCE_NAMES := {"food": "Nahrung", "wood": "Holz", "planks": "Bretter", "gold": "Gold", "stone": "Stein", "iron": "Eisen", "coal": "Kohle", "metal": "Metall", "weapons": "Waffen", "bricks": "Ziegel", "oil": "Öl", "fuel": "Treibstoff"}
+const RESOURCE_NAMES := {"food": "Nahrung", "wood": "Holz", "planks": "Bretter", "gold": "Gold", "stone": "Stein", "iron": "Eisen", "coal": "Kohle", "metal": "Metall", "weapons": "Waffen", "bricks": "Ziegel", "oil": "Öl", "fuel": "Treibstoff", "bread": "Brot", "concrete": "Beton", "electronics": "Elektronik"}
 
 
 # Uebergang fuer Aufrufer ausserhalb der Welt (tests/t_stress.gd)

@@ -55,27 +55,51 @@ func _run() -> void:
 		if e.get("kind") == "unit" and int(e.get("owner", -1)) == me:
 			units.append(int(id))
 	_check("eigene Einheiten da", units.size() >= 2, str(units.size()))
-	world.selected.assign([units[0], units[1]])
-	_key(KEY_1, true)
-	world.selected.assign([units[1]])
-	_key(KEY_0, false, true)
-	await _frames(2)
-	world._update_group_bar()
-	_check("zwei Gruppenknoepfe", world.group_bar.get_child_count() == 2, str(world.group_bar.get_child_count()))
-	var first: Button = world.group_bar.get_child(0)
-	var second: Button = world.group_bar.get_child(1)
-	_check("Reihenfolge 1 dann 0", first.text.begins_with("1") and second.text.begins_with("0"), first.text + " / " + second.text)
-	_check("Symbol der fuehrenden Einheit", first.icon != null, str(first.icon))
+	var labels := func() -> Array:
+		world._update_group_bar()
+		return world.group_bar.get_children().map(func(button): return button.text)
+	for id in units:
+		if world._is_military(world.entities[id]):
+			world.entities.erase(id)
+	units = units.filter(func(id): return world.entities.has(id))
+	_check("Ohne Militaer und Gruppen ist die Leiste leer", labels.call().is_empty(), str(labels.call()))
+	# Neue Soldaten stehen von selbst in Gruppe 0, Buerger und Geologe nicht
+	var home: Vector3 = world.entities[units[0]]["pos"]
+	var army: Array = []
+	for i in 4:
+		army.append(world._create_unit("club_man", me, home + Vector3(2 + i, 0, 3)))
+	world._create_unit("geologist", me, home + Vector3(0, 0, 5))
+	world._create_unit("club_man", me + 1, home + Vector3(0, 0, 7))
+	_check("Vier freie Soldaten in Gruppe 0", labels.call() == ["0  x4"], str(labels.call()))
+	world.selected.assign([army[0]])
+	_key(KEY_9, true)
+	world.selected.assign([army[1], units[0]])
+	_key(KEY_1, false, true)
+	_check("Reihenfolge 1, 9, 0; nur belegte Gruppen", labels.call() == ["1  x2", "9  x1", "0  x2"], str(labels.call()))
+	_check("Jeder Knopf hat ein Symbol", world.group_bar.get_children().all(func(button): return button.icon != null))
 	world.selected.clear()
-	first.pressed.emit()
+	world.group_bar.get_child(0).pressed.emit()
 	_check("Klick waehlt Gruppe 1", world.selected.size() == 2, str(world.selected))
-	world.selected.clear()
 	_key(KEY_0)
-	_check("Taste 0 ruft Gruppe 10 ab", world.selected == [units[1]], str(world.selected))
-	# Tod der fuehrenden Einheit: naechste fuehrt
-	world.entities.erase(units[0])
-	world.group_sig = ""
-	world._update_group_bar()
-	_check("Gruppe 1 hat nur noch eine Einheit", world.group_bar.get_child(0).text.ends_with("x1"), world.group_bar.get_child(0).text)
+	_check("Taste 0 waehlt die Freien", world.selected.size() == 2 and army[2] in world.selected and army[3] in world.selected, str(world.selected))
+	world.selected.clear()
+	world.group_bar.get_child(2).pressed.emit()
+	_check("Klick auf 0 waehlt die Freien", world.selected.size() == 2, str(world.selected))
+	# Strg+0 nimmt aus der Gruppe
+	world.selected.assign([army[1]])
+	_key(KEY_0, true)
+	_check("Strg+0: zurueck in Gruppe 0", labels.call() == ["1  x1", "9  x1", "0  x3"], str(labels.call()))
+	# Alter Spielstand mit fest belegter Gruppe 0
+	world.control_groups[10] = [army[0], units[0]]
+	_check("Alte feste Gruppe 0 zaehlt nicht", labels.call() == ["1  x1", "9  x1", "0  x3"], str(labels.call()))
+	# Leere Gruppen verschwinden, auch die 0
+	world.entities.erase(army[0])
+	_check("Gruppe 9 ist gefallen und verschwindet", labels.call() == ["1  x1", "0  x3"], str(labels.call()))
+	world.selected.assign([army[1], army[2], army[3]])
+	_key(KEY_2, true)
+	_check("Alle zugewiesen: die 0 verschwindet", labels.call() == ["1  x1", "2  x3"], str(labels.call()))
+	world.selected.assign([army[1]])
+	_key(KEY_0)
+	_check("Taste 0 ohne Freie aendert nichts", world.selected == [army[1]], str(world.selected))
 	print("T Fehler gesamt ", bad)
 	QuitGuard.shutdown()

@@ -1,0 +1,20 @@
+{
+ "info": "Farbtoene der Gebaeude je Volk. boards: Felder der Texturtafeln (4 x 6) mit Bezugshelligkeit. civs: je Feld Farbe und Staerke (0 = Original, 1 = ganz umgefaerbt).",
+ "boards": {
+  "buildings": {"fields": ["ashlar", "rubble", "brick", "plaster", "tiles", "slate", "thatch", "planks", "beam", "paving", "concrete", "metal", "cloth", "door", "windows", "extras", "pantile", "glaze", "logs", "felt", "mosaic", "marble", "windows2", "portals"],
+   "light": [0.5324, 0.5183, 0.6598, 0.7812, 0.4164, 0.4469, 0.5123, 0.1511, 0.3218, 0.3997, 0.5319, 0.4807, 0.8569, 0.1128, 0.6289, 0.4506, 0.3579, 0.7108, 0.4814, 0.7915, 0.8781, 0.6672, 0.6348, 0.5662]},
+  "moderne": {"fields": ["ashlar", "brick", "concrete", "plaster", "slate", "pantile", "metal", "planks", "beam", "paving", "cloth", "glaze", "marble", "mosaic", "curtain", "panel", "asphalt", "field", "grass", "siding", "panes", "gates", "tech", "signs"],
+   "light": [0.5324, 0.6598, 0.5319, 0.8687, 0.4469, 0.3579, 0.4807, 0.1511, 0.3218, 0.3997, 0.8569, 0.7108, 0.6672, 0.8781, 0.6719, 0.8155, 0.4041, 0.5622, 0.4566, 0.8941, 0.6131, 0.5058, 0.5179, 0.7043]}
+ },
+ "civs": {
+  "germany": {"tiles": ["b4583f", 0.5], "slate": ["9c4632", 0.8], "pantile": ["b4452c", 0.6], "thatch": ["a88a55", 0.4], "plaster": ["f6f1e4", 0.75], "beam": ["4a2f1e", 0.7], "brick": ["a8452f", 0.5], "ashlar": ["b9aa94", 0.4], "siding": ["e9e2d0", 0.5]},
+  "great_britain": {"tiles": ["76716c", 0.9], "slate": ["6c6f74", 0.85], "pantile": ["76716c", 0.9], "thatch": ["8a7a5c", 0.6], "plaster": ["dcc48e", 0.8], "beam": ["3a2d25", 0.8], "brick": ["8a4433", 0.7], "ashlar": ["cdb27a", 0.7], "rubble": ["b8a074", 0.6], "concrete": ["cdbb94", 0.5], "siding": ["d8c69a", 0.6]},
+  "france": {"tiles": ["7d8a96", 0.92], "slate": ["788692", 0.85], "pantile": ["7d8a96", 0.92], "thatch": ["c0a468", 0.4], "plaster": ["f3e2c2", 0.8], "beam": ["8a7f72", 0.7], "brick": ["d9b08c", 0.75], "ashlar": ["efdfc0", 0.75], "rubble": ["e0cfae", 0.6], "concrete": ["efe2c8", 0.6], "siding": ["f0e2c6", 0.6]},
+  "ukraine": {"tiles": ["5a8a66", 0.9], "slate": ["558564", 0.85], "pantile": ["5a8a66", 0.9], "thatch": ["d8b040", 0.6], "plaster": ["fbfbff", 0.85], "beam": ["4e3524", 0.75], "brick": ["d8c08a", 0.7], "ashlar": ["e8e6e0", 0.7], "rubble": ["cfcac0", 0.5], "concrete": ["f0efe8", 0.6], "siding": ["f4f4f4", 0.6]},
+  "european_union": {"tiles": ["a3a4a8", 0.9], "slate": ["989ba2", 0.85], "pantile": ["a3a4a8", 0.9], "thatch": ["b8ab92", 0.6], "plaster": ["dfe6ee", 0.85], "beam": ["b08a60", 0.7], "brick": ["b9bcc4", 0.8], "ashlar": ["cfd6de", 0.75], "rubble": ["b9bfc6", 0.6], "concrete": ["dbe2ea", 0.6], "siding": ["dde4ec", 0.6]},
+  "rome": {"pantile": ["b8705a", 0.7], "tiles": ["b8705a", 0.7], "slate": ["a85a44", 0.75], "plaster": ["dcae84", 0.75], "ashlar": ["d8c6a0", 0.6], "rubble": ["c4ac86", 0.5], "brick": ["a85038", 0.7], "marble": ["f0e6d6", 0.5], "beam": ["5a3826", 0.6], "concrete": ["dcc8a4", 0.6], "siding": ["d9b080", 0.6]},
+  "classical_greece": {"pantile": ["dcae90", 0.7], "tiles": ["dcae90", 0.7], "slate": ["c89070", 0.75], "plaster": ["fafbff", 0.9], "ashlar": ["f0f0ec", 0.75], "rubble": ["dcdad4", 0.6], "brick": ["e6dccc", 0.75], "marble": ["fbfbff", 0.7], "beam": ["7a5a3c", 0.6], "concrete": ["f4f4f2", 0.7], "siding": ["f6f6f4", 0.7]},
+  "spain": {"pantile": ["b88a60", 0.75], "tiles": ["b88a60", 0.75], "slate": ["ae7a50", 0.75], "plaster": ["f2d898", 0.8], "ashlar": ["e2cc9c", 0.65], "rubble": ["c8a066", 0.6], "brick": ["c06a40", 0.7], "marble": ["f2e2c0", 0.5], "beam": ["40281c", 0.75], "concrete": ["ecd6a4", 0.6], "siding": ["efd394", 0.6]},
+  "ottoman_empire": {"pantile": ["6f9088", 0.85], "tiles": ["6f9088", 0.85], "slate": ["6c8c86", 0.85], "plaster": ["e6cdb8", 0.75], "ashlar": ["d6c4b4", 0.6], "rubble": ["bca898", 0.5], "brick": ["b8705c", 0.7], "marble": ["eee6de", 0.5], "beam": ["6a4030", 0.7], "concrete": ["e4d4c6", 0.6], "siding": ["e6d2c0", 0.6]}
+ }
+}

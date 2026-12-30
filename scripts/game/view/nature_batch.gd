@@ -106,7 +106,7 @@ func _process(_delta: float) -> void:
 			if _triangles(mesh) >= HEAVY:
 				_shade_needles(mesh)
 			studios.append(_studio(mesh))
-			if not outlines.has(mesh.get_instance_id()) and _triangles(mesh) >= HEAVY:
+			if not outlines.has(mesh.get_instance_id()) and _triangles(mesh) >= HEAVY and not _is_rock(mesh):
 				studios.append(_studio(mesh, true))
 		wanted.clear()
 		studio_wait = 4
@@ -220,6 +220,16 @@ func _shade_needles(mesh: Mesh) -> void:
 		mesh.surface_set_material(surface, darker)
 
 
+func _is_rock(mesh: Mesh) -> bool:
+	"""Felsen: dicht und flach. Sie werfen den Schatten selbst; eine Flaeche in der Mitte passt nicht zu ihrem breiten Fuss."""
+	for surface in mesh.get_surface_count():
+		var material := mesh.surface_get_material(surface) as BaseMaterial3D
+		if material == null or material.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+			return false
+	var size := mesh.get_aabb().size
+	return size.y < maxf(size.x, size.z) * 1.4
+
+
 func _triangles(mesh: Mesh) -> int:
 	var count := 0
 	for surface in mesh.get_surface_count():
@@ -299,7 +309,7 @@ func _rebuild(group: Dictionary) -> void:
 			var caster := _layer(view.multimesh, null, null, SHADOW)
 			caster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 			# Im Schatten genuegt ein grobes Modell
-			caster.lod_bias = 0.25
+			caster.lod_bias = 1.0 if _is_rock(group["mesh"]) else 0.25
 			group["caster"] = caster
 		group["view"] = view
 	view.multimesh.instance_count = places.size()

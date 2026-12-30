@@ -16,6 +16,9 @@ const GAP := 14.0
 ## Erst ab dieser Entfernung vom Start, damit das Dorf Platz hat
 const NEAR := Vector2(17.0, 34.0)
 const FAR := Vector2(42.0, 105.0)
+## Zu den festen Funden je Startplatz (drei je Erz, zwei Oel) kommen im Mittel so viele dazu: zusammen 6,48 und 4,32
+const MORE := 3.48
+const MORE_OIL := 2.32
 const RICH := {"gold": 3200, "iron": 3200, "coal": 2800, "oil": 3600}
 ## Oel unter dem Meer: Suche mit dem Suchschiff
 const SEA := Vector2(35.0, 150.0)
@@ -50,6 +53,15 @@ func scatter(spawns: Array) -> void:
 		for spawn: Vector3 in spawns:
 			_bury("oil", spawn, FAR, dice, spawns)
 			_sink(spawn, dice, spawns)
+	# Weitere Funde, fuer alle Startplaetze die gleichen Sorten. Der Bruchteil entscheidet per Zufall ueber einen zusaetzlichen
+	for part in ceili(MORE):
+		for ore in ORES + ["oil"]:
+			if dice.randf() >= (MORE_OIL if ore == "oil" else MORE) - part:
+				continue
+			for spawn: Vector3 in spawns:
+				_bury(ore, spawn, FAR, dice, spawns)
+				if ore == "oil":
+					_sink(spawn, dice, spawns)
 
 
 func _sink(spawn: Vector3, dice: RandomNumberGenerator, spawns: Array) -> void:
@@ -173,6 +185,8 @@ func survey(entity: Dictionary, delta: float) -> void:
 	entity["gather_type"] = ""
 	var further := bool(entity.get("further", false))
 	_report(entity, further)
+	if String(entity["type"]) == "survey_ship" and w.ai_state.has(int(entity["owner"])):
+		w.scout_sys.searched(int(entity["owner"]), entity["pos"], SHIP_RADIUS * 0.9)
 	if further:
 		w.scout_sys.start(entity)
 

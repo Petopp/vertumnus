@@ -536,7 +536,8 @@ func _client_zwei() -> void:
 	await _shot("countdown")
 	var stopped := await _until(func(): return Net.countdown < 0.0 and _world() == null, 10.0)
 	_check("Abbruch des Countdowns kommt an", stopped)
-	_check("Optionswechsel hebt Bereitschaft auf", not bool(Net.slots[me]["ready"]))
+	# Die Platzliste kann etwas nach dem Abbruch eintreffen
+	_check("Optionswechsel hebt Bereitschaft auf", await _until(func(): return not bool(Net.slots[me]["ready"]), 3.0))
 	_keep_ready()
 	await _in_game()
 

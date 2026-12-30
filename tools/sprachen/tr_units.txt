@@ -152,3 +152,4 @@ antimatter_walker|Antimaterieläufer|Marcheur à antimatière|Andador de antimat
 heavy_battle_walker|Schwerer Kampfläufer|Marcheur de combat lourd|Andador de combate pesado
 time_walker|Zeitläufer|Marcheur temporel|Andador temporal
 cloaked_walker|Tarnläufer|Marcheur furtif|Andador sigiloso
+transport_drone||Drone de transport|Dron de transporte

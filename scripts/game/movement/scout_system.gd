@@ -104,6 +104,17 @@ func _mark() -> void:
 		maps[owner] = map
 
 
+func searched(owner: int, spot: Vector3, radius: float) -> void:
+	"""Computergegner: Was das Suchschiff abgehorcht hat, muss es nicht noch einmal anfahren."""
+	if not maps.has(owner):
+		return
+	var map: PackedByteArray = maps[owner]
+	for index in map.size():
+		if map[index] == 0 and _center(index).distance_to(Vector3(spot.x, 0.0, spot.z)) <= radius:
+			map[index] = 1
+	maps[owner] = map
+
+
 func step(id: int, entity: Dictionary, delta: float) -> void:
 	var owner := int(entity["owner"])
 	if not maps.has(owner):

@@ -16,7 +16,7 @@ TRAITS = {
     "rome": {"carry": 15}, "classical_greece": {"research_speed": 12}, "mongols": {"cavalry_hp": 8},
     "ottoman_empire": {"temple_radius": 30}, "spain": {"epoch_discount": 5}, "great_britain": {"ship_hp": 8},
     "france": {"heal": 40}, "germany": {"build_speed": 12}, "ukraine": {"carry": 15},
-    "united_states": {"research_speed": 12}, "china": {"temple_work": 4}, "european_union": {"epoch_discount": 5},
+    "canada": {"research_speed": 12}, "china": {"temple_work": 4}, "european_union": {"epoch_discount": 5},
 }
 
 # id: (englischer Name, deutscher Name, Boni in Prozent)
@@ -57,7 +57,7 @@ CIVS = {
         "economy": {"farm": 22, "iron": 12}, "citizens": {"hp": 20, "attack": 20},
         "cav_ranged": {"hp": 18, "cost": 12}, "siege": {"range": 12, "fire_rate": 15},
         "inf_ranged": {"range": 12, "armor": 12}, "fighters": {"cost": 12, "build_time": 20}}),
-    "united_states": ("United States", "Vereinigte Staaten", {
+    "canada": ("Canada", "Kanada", {
         "economy": {"gold": 18, "wood": 12}, "civ": {"pop_cap": 10}, "citizens": {"build_time": 12},
         "arch_foot": {"hp": 15, "build_time": 18}, "ships_battle": {"hp": 18, "build_time": 18},
         "bombers": {"attack": 18, "cost": 12}, "helicopters": {"attack": 15, "hp": 15}}),

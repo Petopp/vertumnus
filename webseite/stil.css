@@ -81,14 +81,21 @@ figcaption{padding-top:8px;font-size:18px}
 .tasten dt{font-weight:700}.tasten dd{margin:0}
 kbd{font:inherit;padding:1px 8px;background:#fffaf0;border:1px solid #a8986d;border-bottom-width:3px;border-radius:4px}
 
-/* Vorschau auf die nächste Version */
-.neues{background:#3a2a1c}
-.neues h3{color:var(--gold)}
-.ketten{display:flex;flex-wrap:wrap;gap:24px clamp(32px,6vw,80px);margin:30px 0 6px}
-.ketten ul{display:flex;align-items:flex-start;gap:10px;margin:0;padding:0;list-style:none}
-.ketten li{width:76px;text-align:center;font-size:16px;line-height:1.3}
-.ketten img{width:56px;height:56px;margin:0 auto 6px}
-.ketten .pfeil{width:auto;font-size:26px;line-height:56px;color:var(--gold)}
+/* Rohstoffe und Waren: kurze Leiste, darunter die Tabelle zum Aufklappen */
+.waren{background:#3a2a1c}
+.waren h3{color:var(--gold)}
+.kurz{display:flex;flex-wrap:wrap;gap:14px 10px;margin:10px 0 0;padding:0;list-style:none}
+.kurz li{width:92px;text-align:center;font-size:16px;line-height:1.3}
+.kurz img{width:52px;height:52px;margin:0 auto 4px}
+.waren details{margin:32px 0 10px;border:1px solid #f2c65a66;border-radius:6px}
+.waren summary{padding:14px 18px;color:var(--gold);font-size:19px;cursor:pointer}
+.waren table{width:100%;border-collapse:collapse;line-height:1.4}
+.waren th,.waren td{padding:10px 18px;text-align:left;vertical-align:middle;border-top:1px solid #f2c65a33}
+.waren tbody th{font-weight:600;white-space:nowrap}
+.waren tbody img{display:inline-block;width:36px;height:36px;margin-right:12px;vertical-align:middle}
+.waren thead th{color:var(--gold);font-weight:400}
+.farben{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin:20px 0 0;padding:0;list-style:none;text-align:center}
+.farben img{width:100%;height:auto}
 
 .mehrspieler{background:var(--blau)}
 .mehrspieler .spalten{margin-top:8px}
@@ -119,6 +126,9 @@ footer .innen{display:grid;gap:4px}
   .stadt{grid-template-columns:1fr 1fr}
   .stadt figure:nth-child(2){grid-column:1/-1;grid-row:1}
   .flotte dl{grid-template-columns:1fr 1fr}
-  .ketten ul{gap:4px}.ketten li{width:62px;font-size:14px}.ketten img{width:44px;height:44px}.ketten .pfeil{font-size:20px;line-height:44px}
+  .waren thead{position:absolute;left:-9999px}
+  .waren tr{display:block;padding:12px 16px;border-top:1px solid #f2c65a33}
+  .waren tbody th,.waren td{display:block;padding:2px 0;border:0}
+  .waren td::before{content:attr(data-titel) ": ";color:var(--gold)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

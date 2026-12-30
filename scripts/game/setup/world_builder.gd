@@ -315,7 +315,15 @@ func _build_ghost() -> void:
 	w.ghost_label.add_theme_font_size_override("font_size", 16)
 	w.ghost_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	w.ghost_label.custom_minimum_size = Vector2(150, 0)
-	ghost_row.add_child(w.ghost_label)
+	var ghost_text := VBoxContainer.new()
+	ghost_text.add_theme_constant_override("separation", 0)
+	ghost_row.add_child(ghost_text)
+	ghost_text.add_child(w.ghost_label)
+	w.ghost_lack = Label.new()
+	w.ghost_lack.add_theme_font_size_override("font_size", 16)
+	w.ghost_lack.add_theme_color_override("font_color", Color(1.0, 0.36, 0.3))
+	w.ghost_lack.visible = false
+	ghost_text.add_child(w.ghost_lack)
 
 
 func _build_hud() -> void:
@@ -357,11 +365,22 @@ func _build_hud() -> void:
 		"stone": "button_stone.png", "iron": "button_iron.png", "planks": "button_planks.png",
 		"coal": "button_coal.png", "metal": "button_metal.png",
 		"weapons": "button_weapons.png", "bricks": "button_bricks.png", "oil": "button_oil.png", "fuel": "button_fuel.png",
+		"bread": "button_bread.png", "concrete": "button_concrete.png", "electronics": "button_electronics.png",
 	}
+	# Die Waren stehen in einer Reihe, bei wenig Platz in zweien, siehe hud_system._fit_bar
+	w.goods_lines = VBoxContainer.new()
+	w.goods_lines.add_theme_constant_override("separation", 0)
+	w.goods_lines.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	w.goods_lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(w.goods_lines)
+	for number in 2:
+		var line := HBoxContainer.new()
+		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		w.goods_lines.add_child(line)
 	for key in w.RESOURCE_KEYS:
 		var item := HBoxContainer.new()
 		item.add_theme_constant_override("separation", 4)
-		item.tooltip_text = Loc.t("res_" + key)
+		item.tooltip_text = Loc.t("%s: Im Lager ist Platz für %d") % [Loc.t("res_" + key), w.economy_sys.MOST]
 		var icon := TextureRect.new()
 		icon.texture = UiSkinScript.texture(String(icons[key]))
 		icon.custom_minimum_size = Vector2(26, 26)
@@ -372,7 +391,7 @@ func _build_hud() -> void:
 		label.text = Loc.t("res_" + key)
 		label.add_theme_font_size_override("font_size", 18)
 		item.add_child(label)
-		row.add_child(item)
+		w.goods_lines.get_child(0).add_child(item)
 		w.hud_labels[key] = label
 
 	var spacer := Control.new()
@@ -863,6 +882,8 @@ func _build_node_visual(id: int, node: Dictionary) -> void:
 			board.setup("res://assets/vehicles/schild_%s.glb" % node["ore"], "cargo", 11.0, Color.WHITE, 0.0)
 			board.position = node["pos"]
 			board.rotation.y = 0.35
+			board.set_meta("sign", true)
+			w.sign_ids[id] = true
 			w.visual_root.add_child(board)
 			w.node_visuals[id] = {"root": board}
 		return
@@ -1078,6 +1099,9 @@ func _spawn_initial() -> void:
 			w.players[pid]["coal"] = int(round(100.0 * plenty))
 		if w._start_epoch() >= 10:
 			w.players[pid]["fuel"] = int(round(200.0 * plenty))
+			w.players[pid]["concrete"] = int(round(80.0 * plenty))
+		if w._start_epoch() >= 12:
+			w.players[pid]["electronics"] = int(round(45.0 * plenty))
 		w._create_building("settlement", pid, center, true)
 		for k in range(4):
 			var angle := TAU * float(k) / 4.0

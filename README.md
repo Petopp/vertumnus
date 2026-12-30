@@ -72,11 +72,13 @@ Entwickelt und geprüft wird auf dem Mac. Unter Windows und Linux ist diese Fass
 | R (Umschalt + R) | Gebäude vor dem Bauen drehen (andersherum) |
 | H | Haupthaus |
 | Punkt oder Komma | nächster freier Bürger |
+| N | nächster Fund des Geologen, auf dem noch nichts gebaut ist |
 | L | freie Flugzeuge auswählen und starten |
 | F2 oder Strg + A | ganze Armee |
 | Leertaste | zur Auswahl springen |
 | Rücktaste | zum letzten Angriff auf eigene Leute springen |
-| Strg + 1…9, 0 / 1…9, 0 | Gruppe belegen / abrufen (Belegen auch mit Alt oder Cmd) |
+| Strg + 1…9 / 1…9 | Gruppe belegen / abrufen (Belegen auch mit Alt oder Cmd) |
+| 0 / Strg + 0 | alle Militäreinheiten ohne Gruppe auswählen / Auswahl aus ihrer Gruppe nehmen |
 | Entf | Ausgewähltes zerstören (Mac: fn + Rücktaste) |
 | Entf bei angeklicktem Vorkommen | Rohstoff oder Baum entfernen (Umschalt: gleiche Art im Umkreis) |
 | WASD, Pfeiltasten, Bildrand, mittlere Maustaste | Karte verschieben |

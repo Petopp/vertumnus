@@ -289,7 +289,7 @@ func _first() -> void:
 	await _click(menu.buttons["extras"])
 	await _click(menu.buttons["soldiers"])
 	await _wait(1.5)
-	_check("Soldaten-Schau offen, 50 Einheiten und 7 Soldatinnen", main.gallery != null and main.gallery.entries.size() == 57 * 4
+	_check("Soldaten-Schau offen, 49 Einheiten und 7 Soldatinnen", main.gallery != null and main.gallery.entries.size() == 56 * 4
 		and main.gallery.entries.all(func(e): return String(e["path"]).contains("soldier_") and e["visual"].animation_player != null))
 	await _key(KEY_ESCAPE)
 	await _wait(0.6)

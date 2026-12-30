@@ -1,13 +1,13 @@
-"""Betriebe der Warenketten: Holzfaellerhuette, Saegewerk, Bergwerk, Grube, Koehlerei, Schmelze,
-ihre beweglichen Teile, Fundschilder, Handkarren, Lastwagen und Ladung.
+"""Bewegliche Teile, Ladung, Karren, Lastwagen und Fundschilder der Warenketten, dazu Bausteine fuer die Betriebe.
 
-Erste Fassung: ein Aussehen fuer alle Bauregionen und Epochen. Alles selbst entworfen.
-Aufruf: cd tools && python3 -B textured_betriebe.py"""
+Die Betriebe selbst baut tools/betriebe_regionen.py. Alles selbst entworfen.
+Aufruf: cd tools && python3 -B textured_betriebe.py [Namensteil ...]"""
+import sys
 from math import cos, pi, sin, tau
 
 from textured_buildings import FOLDER, FRONT, Model, mul, write
 from textured_early import EARTH, ridge_roof, rock, yard
-from textured_kits import cart, disc, wheel
+from textured_kits import cart, disc, sack, wheel
 from textured_regions import pine
 
 FRESH, LOG = (1.0, 0.82, 0.55), (0.8, 0.62, 0.45)
@@ -33,41 +33,6 @@ def boards(m, x, z, layers=5, long=1.3, wide=0.55, y=0.05):
             m.box(x + a * long * 0.32, y + i * 0.09, z, 0.06, 0.035, wide, "beam", 0.8, skip=())
         for k in range(3):
             m.box(x + 0.02 * ((i + k) % 2), y + 0.035 + i * 0.09, z + (k - 1) * wide / 3, long, 0.05, wide / 3 - 0.02, "planks", mul(FRESH, 0.92 + 0.05 * ((i + k) % 3)), skip=())
-
-
-def lumber_camp(m):
-    yard(m, 4.6, 4.2)
-    m.box(-0.75, 0.05, -0.85, 2.1, 1.05, 1.5, "logs", 1.0)
-    ridge_roof(m, -0.75, 1.1, -0.85, 2.1, 1.5, 0.85, 0.26, "thatch", (0.72, 0.64, 0.5), "x", 0.0, "planks", 0.95)
-    m.picture((-0.75, 0.08, -0.09), FRONT, 0.5, 0.78, "plank_door", crop=(.08, .08, .92, 1))
-    trunks(m, 1.25, -0.85, 4, 1.5, 0.12, along="z")
-    trunks(m, -1.2, 1.15, 2, 1.3, 0.12)
-    m.round(0.35, 0.05, 1.0, 0.24, 0.32, 0.22, "logs", 10, LOG, top="planks")
-    m.beam((0.35, 0.36, 1.0), (0.62, 0.86, 1.1), 0.045, 1.2)
-    m.box(0.35, 0.36, 1.0, 0.05, 0.2, 0.16, "metal", 0.8, skip=())
-    pine(m, 1.85, 1.5, 1.15)
-    pine(m, 1.35, 1.75, 0.7)
-    pine(m, -2.0, -1.75, 1.5)
-    m.flag(-2.05, 0.05, 0.4, 1.7, 0.42, 0.3)
-
-
-def sawmill(m):
-    yard(m, 5.8, 4.9)
-    m.box(-0.5, 0.05, -1.75, 3.9, 1.35, 0.1, "planks", 0.95)
-    for x in (-2.4, -0.5, 1.4):
-        for z in (-1.75, 0.35):
-            m.beam((x, 0.05, z), (x, 1.5, z), 0.14, 0.95)
-    m.beam((-2.5, 1.45, 0.35), (1.5, 1.45, 0.35), 0.13)
-    m.gable(-0.5, 1.45, -0.7, 4.0, 2.3, 0.95, "planks", 0.22, wall="planks", stripe=True, tint=0.8)
-    m.box(-0.5, 0.05, -0.5, 3.0, 0.5, 0.5, "beam", 0.9)
-    m.box(0.75, 0.55, -0.5, 0.9, 0.06, 0.4, "planks", FRESH, skip=())
-    wheel(m, 1.55, 0.72, -1.2, 0.62)
-    trunks(m, -2.0, 1.45, 3, 1.4, 0.12)
-    boards(m, 0.1, 1.4, 6, 1.5, 0.6)
-    boards(m, 2.05, 0.95, 4, 0.95, 0.6)
-    boards(m, 1.75, 1.85, 3, 1.3, 0.45)
-    m.lathe(0.55, 0.05, 0.35, [(0.4, 0), (0.24, 0.13), (0, 0.24)], "thatch", (1.0, 0.86, 0.55), 11, 2)
-    m.flag(2.5, 0.05, -1.9, 2.0, 0.45, 0.32)
 
 
 def handcart(m):
@@ -117,55 +82,6 @@ def rails(m, x, z0, z1, y=0.06):
         m.box(x, y - 0.02, z0 + (z1 - z0) * i / steps, 0.62, 0.05, 0.1, "beam", 0.75)
 
 
-def mine(m):
-    """Stollen im Fels: hinten liegt der Berg."""
-    yard(m, 5.6, 5.2, (0.62, 0.55, 0.46))
-    for x, z, r, h in ((-1.55, -1.45, 1.05, 1.9), (1.5, -1.5, 1.1, 2.1), (0.0, -1.9, 1.25, 2.9), (-0.75, -1.75, 0.95, 2.4), (0.85, -1.85, 0.95, 2.6), (-2.2, -0.6, 0.55, 0.9), (2.2, -0.75, 0.5, 0.8)):
-        rock(m, x, 0.03, z, r, h, ROCK)
-    m.box(0, 0.05, -0.75, 1.05, 1.2, 0.5, "rubble", (0.1, 0.09, 0.08))
-    for z in (-0.4, 0.05):
-        for s in (-1, 1):
-            m.beam((s * 0.62, 0.05, z), (s * 0.5, 1.35, z), 0.17, 1.0)
-        m.beam((-0.78, 1.4, z), (0.78, 1.4, z), 0.19, 1.05)
-    for i in range(5):
-        m.beam((-0.66 + i * 0.33, 1.52, -0.75), (-0.66 + i * 0.33, 1.52, 0.2), 0.13, 0.95, "planks")
-    rails(m, 0, -0.5, 2.35)
-    m.box(-1.75, 0.05, 0.85, 1.3, 0.95, 1.15, "planks", 0.9)
-    m.gable(-1.75, 1.0, 0.85, 1.3, 1.15, 0.5, "planks", 0.16, wall="planks", stripe=True, tint=0.75)
-    m.picture((-1.75, 0.08, 1.44), FRONT, 0.45, 0.72, "plank_door", crop=(.08, .08, .92, 1))
-    lumps(m, 1.45, 0.05, 0.55, ORES["iron"], 14, 0.5, 0.17)
-    lumps(m, 1.6, 0.05, 1.65, ORES["coal"], 12, 0.42, 0.15)
-    m.barrel(0.75, 1.95, y=0.05)
-    m.flag(2.45, 0.05, 2.2, 1.9, 0.42, 0.3)
-
-
-def pit(m):
-    """Schacht mit Foerderturm im flachen Land."""
-    yard(m, 4.6, 4.6, (0.6, 0.48, 0.36))
-    for a, b in ((0, -1), (0, 1), (1, 0), (-1, 0)):
-        m.box(a * 0.62, 0.05, b * 0.62 - 0.3, 1.4 if b else 0.16, 0.26, 0.16 if b else 1.4, "logs", 0.95)
-    m.box(0, 0.06, -0.3, 1.1, 0.06, 1.1, "plaster", (0.05, 0.045, 0.04))
-    top = 3.1
-    for a in (-1, 1):
-        for b in (-1, 1):
-            m.beam((a * 0.95, 0.05, b * 0.95 - 0.3), (a * 0.24, top, b * 0.24 - 0.3), 0.14, 1.0)
-        m.beam((a * 0.72, 1.05, -1.02), (a * 0.72, 1.05, 0.42), 0.09, 0.9)
-        m.beam((-0.72, 1.05, a * 0.72 - 0.3), (0.72, 1.05, a * 0.72 - 0.3), 0.09, 0.9)
-        m.beam((-0.86, 0.35, a * 0.86 - 0.3), (0.5, 1.95, a * 0.5 - 0.3), 0.075, 0.9)
-    m.box(0, top, -0.3, 0.85, 0.09, 0.75, "planks", 0.9, skip=())
-    m.gable(0, top + 0.62, -0.3, 1.0, 0.95, 0.4, "planks", 0.14, stripe=True, tint=0.75)
-    for a in (-1, 1):
-        for b in (-1, 1):
-            m.beam((a * 0.36, top, b * 0.3 - 0.3), (a * 0.36, top + 0.66, b * 0.3 - 0.3), 0.07)
-    m.box(-1.55, 0.05, 1.2, 1.0, 0.8, 0.95, "planks", 0.95)
-    m.gable(-1.55, 0.85, 1.2, 1.0, 0.95, 0.42, "thatch", 0.15, wall="planks", tint=(0.72, 0.64, 0.5))
-    m.picture((-1.55, 0.07, 1.69), FRONT, 0.4, 0.64, "plank_door", crop=(.08, .08, .92, 1))
-    lumps(m, 1.5, 0.05, 1.2, (0.52, 0.4, 0.3), 18, 0.62, 0.2)
-    lumps(m, -1.75, 0.05, -1.4, (0.52, 0.4, 0.3), 12, 0.45, 0.17)
-    trunks(m, 1.65, -1.35, 2, 1.1, 0.1, along="z")
-    m.flag(2.0, 0.05, 2.0, 1.9, 0.42, 0.3)
-
-
 def dome(m, x, z, r, h, tint, y=0.05):
     m.lathe(x, y, z, [(r, 0), (r * 0.98, h * 0.3), (r * 0.8, h * 0.62), (r * 0.45, h * 0.9), (r * 0.16, h)], "plaster", tint, 14, 4)
     m.lathe(x, y + h, z, [(r * 0.16, 0), (0.0, 0.01)], "plaster", (0.05, 0.04, 0.04), 10, 1)
@@ -174,205 +90,10 @@ def dome(m, x, z, r, h, tint, y=0.05):
         m.box(x + cos(a) * r * 0.99, y + 0.04, z + sin(a) * r * 0.99, 0.13, 0.13, 0.13, "plaster", (0.08, 0.06, 0.05), skip=())
 
 
-def charcoal_kiln(m):
-    """Zwei erdbedeckte Meiler, einer noch als Holzstapel offen."""
-    yard(m, 5.0, 4.6, (0.42, 0.36, 0.31))
-    dome(m, -0.95, -0.75, 1.15, 1.75, (0.36, 0.27, 0.2))
-    for i in range(18):
-        a = i * tau / 18
-        m.beam((1.35 + 0.62 * cos(a), 0.05, 0.15 + 0.62 * sin(a)), (1.35 + 0.2 * cos(a), 1.05, 0.15 + 0.2 * sin(a)), 0.13, LOG)
-    trunks(m, 1.3, -1.6, 3, 1.4, 0.12)
-    trunks(m, -1.6, 1.55, 2, 1.1, 0.11)
-    lumps(m, 0.2, 0.05, 1.45, ORES["coal"], 16, 0.55, 0.16)
-    m.box(1.55, 0.05, 1.6, 0.9, 0.5, 0.6, "planks", 0.85)
-    lumps(m, 1.55, 0.42, 1.6, ORES["coal"], 8, 0.3, 0.12)
-    m.flag(-2.2, 0.05, 1.9, 1.8, 0.42, 0.3)
-
-
-def smelter(m):
-    """Schmelzofen mit Schlot, Blasebalg und Giessplatz."""
-    yard(m, 6.0, 5.2, (0.5, 0.44, 0.39))
-    m.box(-0.6, 0.05, -1.1, 3.7, 1.5, 2.1, "brick", 0.95)
-    m.gable(-0.6, 1.55, -1.1, 3.7, 2.1, 0.95, "tiles", 0.2, wall="brick", stripe=True, tint=0.8)
-    m.box(-0.6, 0.05, 0.12, 1.5, 1.35, 0.55, "rubble", (0.75, 0.68, 0.62), taper=0.08)
-    m.box(-0.6, 0.12, 0.405, 0.72, 0.62, 0.02, "plaster", (0.12, 0.05, 0.03), skip=())
-    m.box(1.75, 0.05, -1.35, 1.0, 3.4, 1.0, "brick", 0.85, taper=0.2)
-    m.box(1.75, 3.42, -1.35, 0.74, 0.16, 0.74, "ashlar", 0.8, skip=())
-    m.box(1.75, 3.57, -1.35, 0.42, 0.02, 0.42, "plaster", (0.04, 0.03, 0.03), skip=())
-    for x in (-1.9, 0.7):
-        m.picture((x, 0.55, -0.03), FRONT, 0.45, 0.6, "lattice")
-    for i in range(4):
-        m.box(-1.95 + i * 0.32, 0.05, 1.55, 0.2, 0.12, 0.85, "metal", (0.85, 0.88, 0.95), skip=())
-        m.box(-1.95 + i * 0.32, 0.17, 1.55, 0.18, 0.1, 0.75, "metal", (0.75, 0.78, 0.86), skip=())
-    lumps(m, 1.35, 0.05, 0.55, ORES["iron"], 12, 0.45, 0.16)
-    lumps(m, 2.2, 0.05, 1.35, ORES["coal"], 12, 0.42, 0.15)
-    m.box(0.45, 0.05, 1.5, 0.34, 0.34, 0.34, "beam", 0.8)
-    m.box(0.45, 0.39, 1.5, 0.5, 0.16, 0.2, "metal", 0.55, skip=())
-    m.flag(-2.65, 0.05, 2.1, 2.0, 0.45, 0.32)
-
-
-def warehouse(m):
-    """Lagerhaus: breite Halle mit offenem Tor und Laderampe, davor Kisten, Faesser und Saecke."""
-    yard(m, 7.0, 5.8, (0.58, 0.52, 0.44))
-    m.box(0, 0.05, -1.15, 5.4, 0.35, 3.0, "rubble", (0.8, 0.77, 0.72))
-    m.box(0, 0.4, -1.25, 5.1, 1.5, 2.6, "planks", 0.92)
-    m.gable(0, 1.9, -1.25, 5.3, 2.8, 1.3, "tiles", 0.28, wall="planks", stripe=True, tint=(0.75, 0.6, 0.5))
-    for x in (-2.5, -0.95, 0.95, 2.5):
-        m.beam((x, 0.4, 0.09), (x, 1.92, 0.09), 0.15, 0.8)
-    m.box(0, 0.42, 0.06, 1.7, 1.3, 0.03, "plaster", (0.1, 0.08, 0.06), skip=())
-    for s in (-1, 1):
-        m.box(s * 1.32, 0.42, 0.13, 0.86, 1.32, 0.07, "planks", 0.75, skip=())
-        m.beam((s * 0.95, 0.5, 0.19), (s * 1.7, 1.65, 0.19), 0.08, 0.9)
-        m.picture((s * 2.12, 0.95, 0.07), FRONT, 0.42, 0.5, "lattice")
-    m.beam((0, 2.55, 0.1), (0, 2.55, 0.85), 0.13, 0.9)
-    m.beam((0, 2.55, 0.75), (0, 1.75, 0.75), 0.03, 0.7)
-    m.box(0, 1.45, 0.75, 0.36, 0.32, 0.36, "planks", FRESH, skip=())
-    for x, z, w, h in ((-2.6, 1.0, 0.7, 0.6), (-1.95, 0.85, 0.5, 0.45), (-2.5, 1.85, 0.55, 0.5), (2.75, 0.85, 0.6, 0.55)):
-        m.box(x, 0.05, z, w, h, w, "planks", mul(FRESH, 0.9), skip=())
-        for s in (-1, 1):
-            m.beam((x + s * w * 0.5, 0.05, z + w * 0.5), (x + s * w * 0.5, 0.05 + h, z + w * 0.5), 0.07, 0.75)
-    m.box(-2.55, 0.65, 1.0, 0.45, 0.4, 0.45, "planks", mul(FRESH, 0.8), skip=())
-    for x, z in ((2.1, 1.0), (2.45, 1.4), (2.0, 1.5)):
-        m.barrel(x, z, 0.2, 0.5, 0.05)
-    m.flag(3.1, 0.05, 2.4, 2.1, 0.45, 0.32)
-
-
-def armory(m):
-    """Waffenschmiede: offene Esse, Amboss, Schleifstein und Staender mit Speeren und Schilden."""
-    yard(m, 5.6, 5.0, (0.5, 0.45, 0.4))
-    m.box(-0.7, 0.05, -1.35, 3.4, 1.45, 1.7, "rubble", (0.8, 0.76, 0.7))
-    m.gable(-0.7, 1.5, -1.35, 3.4, 1.7, 0.85, "tiles", 0.22, wall="planks", stripe=True, tint=(0.6, 0.62, 0.7))
-    m.box(1.6, 0.05, -1.3, 1.1, 0.75, 1.1, "brick", 0.85)
-    m.box(1.6, 0.8, -1.3, 0.8, 0.05, 0.8, "plaster", (0.1, 0.05, 0.03), skip=())
-    for s in (-1, 1):
-        for z in (-1.75, -0.85):
-            m.beam((1.6 + s * 0.48, 0.8, z), (1.6 + s * 0.3, 1.7, -1.3), 0.09, 0.8, "metal")
-    m.box(1.6, 1.65, -1.3, 0.75, 1.5, 0.75, "brick", 0.75, taper=0.14)
-    m.picture((-1.5, 0.08, -0.49), FRONT, 0.55, 0.95, "plank_door", crop=(.08, .08, .92, 1))
-    m.picture((-0.2, 0.6, -0.49), FRONT, 0.45, 0.55, "lattice")
-    m.box(0.6, 0.05, 0.9, 0.34, 0.36, 0.34, "beam", 0.8)
-    m.box(0.6, 0.41, 0.9, 0.55, 0.17, 0.2, "metal", 0.55, skip=())
-    for x in (-2.15, -0.75):
-        m.beam((x, 0.05, 1.35), (x, 1.15, 1.35), 0.09, 0.9)
-    for y in (0.45, 1.05):
-        m.beam((-2.25, y, 1.35), (-0.65, y, 1.35), 0.07, 0.9)
-    for i in range(5):
-        x = -2.0 + i * 0.27
-        m.beam((x, 0.08, 1.55), (x, 1.75, 1.28), 0.045, 1.2)
-        m.beam((x, 1.75, 1.28), (x, 1.98, 1.24), 0.09, 1.1, "metal")
-    for i in range(3):
-        m.place(1.15 + i * 0.5, 0.0, 1.75, 0)
-        disc(m, 0, 0.36, 0, 0.3, 0.06, "metal", 0.95 - 0.12 * i, 14)
-        disc(m, 0, 0.36, 0.05, 0.1, 0.06, "planks", 0.8, 10)
-        m.place()
-    lumps(m, 2.2, 0.05, 0.1, ORES["coal"], 12, 0.36, 0.14)
-    m.flag(-2.45, 0.05, 2.0, 1.9, 0.42, 0.3)
-
-
-def brickworks(m):
-    """Ziegelei: Lehmgrube, gewoelbter Brennofen und Stapel fertiger Ziegel."""
-    yard(m, 5.8, 5.2, (0.66, 0.5, 0.38))
-    for i in range(7):
-        a, b = pi * i / 7, pi * (i + 1) / 7
-        m.face([(-0.9 - 1.25 * cos(a), 0.05 + 1.35 * sin(a), z) for z in (-2.1,)] + [(-0.9 - 1.25 * cos(b), 0.05 + 1.35 * sin(b), -2.1), (-0.9 - 1.25 * cos(b), 0.05 + 1.35 * sin(b), 0.0), (-0.9 - 1.25 * cos(a), 0.05 + 1.35 * sin(a), 0.0)],
-               "brick", 0.95, outward=(-cos((a + b) / 2), sin((a + b) / 2), 0))
-    for z, out in ((0.0, 1), (-2.1, -1)):
-        m.face([(-0.9 - 1.25 * cos(pi * i / 7), 0.05 + 1.35 * sin(pi * i / 7), z) for i in range(8)], "brick", 0.8, outward=(0, 0, out))
-    m.box(-0.9, 0.05, 0.02, 0.72, 0.7, 0.04, "plaster", (0.12, 0.05, 0.03), skip=())
-    m.box(-0.9, 1.2, -1.5, 0.7, 1.5, 0.7, "brick", 0.8, taper=0.1)
-    m.lathe(1.55, 0.02, -1.35, [(1.05, 0.0), (0.95, 0.16), (0.8, 0.05)], "plaster", (0.62, 0.36, 0.22), 14, 3)
-    m.lathe(1.55, 0.06, -1.35, [(0.8, 0.0), (0.0, 0.01)], "plaster", (0.42, 0.24, 0.15), 14, 1)
-    lumps(m, 2.3, 0.05, -0.2, (0.62, 0.36, 0.22), 10, 0.36, 0.15)
-    for x, z, high in ((-2.1, 1.3, 4), (-1.1, 1.45, 3), (1.7, 1.5, 5)):
-        for row in range(high):
-            for i in range(3):
-                m.box(x + (i - 1) * 0.27, 0.05 + row * 0.13, z, 0.25, 0.12, 0.75, "plaster", mul((0.78, 0.36, 0.24), 0.88 + 0.08 * ((i + row) % 3)), skip=())
-    m.box(0.4, 0.05, 1.1, 0.95, 0.42, 0.55, "planks", 0.9)
-    for i in range(3):
-        m.box(0.12 + i * 0.28, 0.47, 1.1, 0.24, 0.1, 0.42, "plaster", (0.62, 0.36, 0.22), skip=())
-    m.flag(2.5, 0.05, 2.1, 1.9, 0.42, 0.3)
-
-
 def tank(m, x, z, r, h, tint=(0.86, 0.88, 0.9), stripe=False):
     m.round(x, 0.05, z, r, h, r, "metal", 16, tint, top="metal")
     m.round(x, 0.05 + h * 0.7, z, r + 0.015, h * 0.12, r + 0.015, "cloth" if stripe else "metal", 16, 1.0 if stripe else 0.6, player=stripe)
     m.lathe(x, 0.05 + h, z, [(r, 0.0), (r * 0.5, 0.12), (0.0, 0.16)], "metal", tint, 16, 2)
-
-
-def oil_pump(m):
-    """Pumpjack: Bock, Antrieb und Tank; der Pferdekopf ist ein bewegliches Teil."""
-    yard(m, 5.0, 5.0, (0.45, 0.42, 0.4))
-    m.box(0.2, 0.05, -0.4, 3.0, 0.14, 0.9, "metal", 0.6)
-    for s in (-1, 1):
-        for x in (-0.45, 0.45):
-            m.beam((x, 0.15, -0.4 + s * 0.42), (0.0, 2.0, -0.4 + s * 0.1), 0.12, (0.85, 0.6, 0.15), "metal")
-    m.box(1.35, 0.19, -0.4, 0.6, 0.6, 0.62, "metal", (0.35, 0.45, 0.4))
-    m.box(-1.25, 0.05, -0.4, 0.3, 0.5, 0.3, "metal", 0.5)
-    m.beam((-1.25, 0.2, -0.4), (-1.25, 0.2, 1.3), 0.12, 0.7, "metal")
-    m.beam((-1.25, 0.2, 1.3), (0.2, 0.2, 1.3), 0.12, 0.7, "metal")
-    tank(m, 1.0, 1.35, 0.72, 1.15, stripe=True)
-    for x, z in ((-1.9, -1.7), (-1.5, -1.8), (-1.75, -1.35)):
-        m.barrel(x, z, y=0.05)
-    m.flag(-2.1, 0.05, 2.0, 1.9, 0.42, 0.3)
-
-
-def refinery(m):
-    """Raffinerie: Tanks, zwei Destillationstuerme, Rohrbruecke und Fackel."""
-    yard(m, 7.4, 6.6, (0.5, 0.5, 0.5))
-    m.box(-1.9, 0.05, -1.9, 2.6, 1.3, 1.7, "brick", 0.9)
-    m.box(-1.9, 1.35, -1.9, 2.75, 0.14, 1.85, "plaster", (0.35, 0.37, 0.4), skip=())
-    m.box(-1.9, 1.02, -1.9, 2.64, 0.2, 1.74, "cloth", player=True, skip=())
-    for x in (-2.6, -1.9, -1.2):
-        m.picture((x, 0.4, -1.04), FRONT, 0.42, 0.5, "lattice")
-    for x, h, r in ((0.35, 3.9, 0.4), (1.35, 3.1, 0.34)):
-        m.round(x, 0.05, -1.7, r, h, r, "metal", 14, (0.8, 0.84, 0.88), top="metal")
-        for k in range(1, 4):
-            m.round(x, h * k / 4, -1.7, r + 0.1, 0.07, r + 0.1, "metal", 14, 0.55, skip=())
-    m.beam((2.9, 0.05, -2.4), (2.9, 4.2, -2.4), 0.16, 0.6, "metal")
-    m.round(2.9, 4.2, -2.4, 0.16, 0.2, 0.2, "metal", 10, 0.5)
-    tank(m, 2.35, 0.3, 0.95, 1.35, stripe=True)
-    tank(m, 2.35, 2.2, 0.7, 1.0)
-    for y in (0.75, 1.0):
-        m.beam((0.35, y, -1.25), (0.35, y, 0.3), 0.11, (0.8, 0.5, 0.15), "metal")
-        m.beam((0.35, y, 0.3), (1.6, y, 0.3), 0.11, (0.8, 0.5, 0.15), "metal")
-    m.beam((0.35, 0.05, 0.3), (0.35, 1.05, 0.3), 0.1, 0.6, "metal")
-    for i in range(7):
-        m.barrel(-2.6 + (i % 4) * 0.42, 1.55 + (i // 4) * 0.45, y=0.05)
-    m.flag(-3.3, 0.05, 2.8, 2.0, 0.45, 0.32)
-
-
-def oil_rig(m):
-    """Bohrinsel: vier Beine im Wasser, Plattform mit Bohrturm, Kran, Haus und Hubschrauberplatz. Wasserlinie auf y = 0."""
-    for x in (-2.6, 2.6):
-        for z in (-2.6, 2.6):
-            m.round(x, -2.6, z, 0.34, 4.6, 0.34, "metal", 12, (0.9, 0.62, 0.15))
-            m.round(x, -0.2, z, 0.42, 0.45, 0.42, "metal", 12, (0.75, 0.2, 0.12), skip=())
-    for a, b in (((-2.6, -2.6), (2.6, -2.6)), ((-2.6, 2.6), (2.6, 2.6)), ((-2.6, -2.6), (-2.6, 2.6)), ((2.6, -2.6), (2.6, 2.6))):
-        m.beam((a[0], 0.1, a[1]), (b[0], 1.7, b[1]), 0.12, (0.9, 0.62, 0.15), "metal")
-        m.beam((a[0], 1.7, a[1]), (b[0], 0.1, b[1]), 0.12, (0.9, 0.62, 0.15), "metal")
-    m.box(0, 1.9, 0, 6.6, 0.4, 6.6, "metal", (0.55, 0.57, 0.6), skip=())
-    m.box(0, 2.02, 0, 6.68, 0.16, 6.68, "cloth", player=True, skip=("top", "bottom"))
-    top = 2.3
-    for a in (-1, 1):
-        for b in (-1, 1):
-            m.beam((-1.0 + a * 0.95, top, -0.9 + b * 0.95), (-1.0 + a * 0.22, top + 4.4, -0.9 + b * 0.22), 0.13, (0.85, 0.25, 0.15), "metal")
-        for k in range(4):
-            w0, w1 = 0.95 - 0.18 * k, 0.95 - 0.18 * (k + 1)
-            y0, y1 = top + 1.1 * k, top + 1.1 * (k + 1)
-            m.beam((-1.0 - w0, y0, -0.9 + a * w0), (-1.0 + w1, y1, -0.9 + a * w1), 0.06, 0.9, "metal")
-            m.beam((-1.0 + a * w0, y0, -0.9 - w0), (-1.0 + a * w1, y1, -0.9 + w1), 0.06, 0.9, "metal")
-    m.box(-1.0, top + 4.4, -0.9, 0.7, 0.16, 0.7, "metal", 0.6, skip=())
-    m.box(1.75, top, -1.7, 2.2, 1.1, 1.7, "plaster", (0.9, 0.91, 0.92))
-    m.box(1.75, top + 1.1, -1.7, 2.35, 0.1, 1.85, "metal", 0.6, skip=())
-    for x in (1.15, 1.75, 2.35):
-        m.picture((x, top + 0.35, -0.84), FRONT, 0.4, 0.45, "lattice")
-    m.round(1.9, top, 1.75, 1.15, 0.12, 1.15, "metal", 18, (0.35, 0.4, 0.38), top="metal")
-    m.box(1.9, top + 0.125, 1.75, 0.16, 0.01, 1.0, "plaster", (0.95, 0.9, 0.3), skip=())
-    for z in (1.15, 2.3):
-        m.round(-2.2, top, z, 0.5, 1.0, 0.5, "metal", 14, (0.85, 0.87, 0.9), top="metal")
-    m.beam((-0.6, top, 2.6), (-0.6, top + 1.7, 2.6), 0.2, (0.9, 0.62, 0.15), "metal")
-    m.beam((-0.6, top + 1.7, 2.6), (0.4, top + 2.4, 4.0), 0.12, (0.9, 0.62, 0.15), "metal")
-    m.flag(3.1, top, 3.1, 1.5, 0.45, 0.32)
 
 
 def part_pump(m):
@@ -407,6 +128,86 @@ def barrels(tint):
             for y in (0.16, 0.36):
                 m.round(x, y, 0, 0.205, 0.035, 0.205, "metal", 12, mul(tint, 0.7) if isinstance(tint, tuple) else 0.6, skip=())
     return build
+
+
+GREY, DARK, YELLOW = (0.72, 0.72, 0.7), (0.3, 0.32, 0.35), (0.95, 0.72, 0.15)
+
+
+def drum(m, x, y, z, r, long, cell, tint, count=14):
+    """Liegender Zylinder entlang Z, rundum aus einem Stoff."""
+    ring = [(x + r * cos(i * tau / count), y + r * sin(i * tau / count)) for i in range(count)]
+    for s in (-1, 1):
+        m.face([(a, b, z + s * long / 2) for a, b in ring], cell, tint, outward=(0, 0, s))
+    for (a, b), (c, d) in zip(ring, ring[1:] + ring[:1]):
+        m.face([(a, b, z - long / 2), (c, d, z - long / 2), (c, d, z + long / 2), (a, b, z + long / 2)], cell, tint, outward=((a + c) / 2 - x, (b + d) / 2 - y, 0))
+
+
+def loaf(m, x, y, z, s=1.0, tint=(0.68, 0.42, 0.2)):
+    m.lathe(x, y, z, [(0.1 * s, 0), (0.15 * s, 0.05 * s), (0.11 * s, 0.12 * s), (0, 0.15 * s)], "plaster", tint, 9, 1)
+
+
+def transformer(m, x, z):
+    m.box(x, 0.05, z, 0.62, 0.62, 0.42, "metal", (0.5, 0.58, 0.55), skip=())
+    for i in range(5):
+        m.box(x - 0.24 + i * 0.12, 0.12, z + 0.25, 0.04, 0.46, 0.1, "metal", 0.6, skip=())
+    for i in (-1, 0, 1):
+        m.lathe(x + i * 0.18, 0.67, z, [(0.05, 0), (0.07, 0.06), (0.04, 0.1), (0.07, 0.16), (0.03, 0.26)], "plaster", (0.75, 0.38, 0.25), 8, 1)
+
+
+def panel_row(m, x, z, long):
+    """Geneigte Solarmodule auf einem Gestell, nach vorn geneigt."""
+    low, high = 0.35, 1.15
+    m.face([(x - long / 2, low, z + 0.55), (x + long / 2, low, z + 0.55), (x + long / 2, high, z - 0.4), (x - long / 2, high, z - 0.4)], "metal", (0.16, 0.24, 0.5), outward=(0, 1, 0.6))
+    m.face([(x - long / 2, low - 0.04, z + 0.55), (x + long / 2, low - 0.04, z + 0.55), (x + long / 2, high - 0.04, z - 0.4), (x - long / 2, high - 0.04, z - 0.4)], "metal", 0.5, outward=(0, -1, -0.6))
+    count = round(long / 0.6)
+    for i in range(count + 1):
+        a = x - long / 2 + long * i / count
+        m.beam((a, low + 0.01, z + 0.55), (a, high + 0.01, z - 0.4), 0.035, 1.1, "metal")
+    for t in (0.0, 0.5, 1.0):
+        m.beam((x - long / 2, low + (high - low) * t + 0.01, z + 0.55 - 0.95 * t), (x + long / 2, low + (high - low) * t + 0.01, z + 0.55 - 0.95 * t), 0.035, 1.1, "metal")
+    for a in (x - long * 0.35, x + long * 0.35):
+        m.beam((a, 0.05, z - 0.3), (a, high - 0.1, z - 0.3), 0.08, 0.6, "metal")
+        m.beam((a, 0.05, z + 0.4), (a, low + 0.08, z + 0.4), 0.08, 0.6, "metal")
+
+
+def part_rotor(m):
+    """Rotor des Windrads, Achse entlang Z."""
+    m.lathe(0, -0.16, 0, [(0, 0), (0.16, 0.06), (0.16, 0.26), (0, 0.32)], "plaster", (0.9, 0.91, 0.93), 12, 1)
+    for i in range(3):
+        a = i * tau / 3 + pi / 2
+        c, s = cos(a), sin(a)
+        for way in (-1, 1):
+            m.face([(c * 0.12 - s * 0.09, s * 0.12 + c * 0.09, 0.06 + way * 0.02), (c * 0.6 - s * 0.17, s * 0.6 + c * 0.17, 0.06 + way * 0.02),
+                    (c * 2.15, s * 2.15, 0.06 + way * 0.02), (c * 0.6 + s * 0.08, s * 0.6 - c * 0.08, 0.06 + way * 0.02), (c * 0.12 + s * 0.09, s * 0.12 - c * 0.09, 0.06 + way * 0.02)],
+                   "plaster", (0.97, 0.98, 1.0), outward=(0, 0, way))
+
+
+def part_drum(m):
+    """Mischtrommel des Betonwerks, Achse entlang Z."""
+    for z, r in ((-0.36, 0.3), (0.0, 0.42), (0.36, 0.3)):
+        drum(m, 0, 0, z, r, 0.36, "metal", (0.92, 0.6, 0.15))
+    for i in range(4):
+        a = i * tau / 4
+        m.beam((0.42 * cos(a), 0.42 * sin(a), -0.2), (0.42 * cos(a + 0.5), 0.42 * sin(a + 0.5), 0.2), 0.07, 0.4, "metal")
+    drum(m, 0, 0, 0.55, 0.17, 0.05, "plaster", 0.2)
+
+
+def basket(m):
+    m.box(0, 0, 0, 1.1, 0.22, 0.75, "planks", 0.85, taper=-0.06)
+    for i in range(10):
+        loaf(m, -0.36 + (i % 4) * 0.24 + 0.1 * (i // 8), 0.18 + 0.1 * (i // 8), -0.2 + ((i // 4) % 2) * 0.36, 1.05, mul((0.7, 0.43, 0.2), 0.9 + 0.05 * (i % 3)))
+
+
+def slabs(m):
+    for i in range(4):
+        m.box(0, i * 0.15, 0, 1.15, 0.12, 0.8, "plaster", mul(GREY, 0.92 + 0.06 * (i % 2)), skip=())
+
+
+def circuit(m):
+    m.box(0, 0, 0, 1.05, 0.3, 0.75, "metal", (0.35, 0.4, 0.46), skip=())
+    for i in range(6):
+        m.box(-0.42 + i * 0.17, 0.26, 0, 0.04, 0.26, 0.6, "plaster", (0.15, 0.62, 0.3), skip=())
+        m.box(-0.39 + i * 0.17, 0.36, 0.05, 0.04, 0.1, 0.18, "plaster", (0.95, 0.8, 0.3), skip=())
 
 
 # --- bewegliche Teile, siehe scripts/game/view/workshop_view.gd; Drehpunkt im Ursprung ---
@@ -490,14 +291,15 @@ def tools(m):
 
 if __name__ == "__main__":
     vehicles = FOLDER.parent / "vehicles"
-    buildings = {"lumber_camp_02": lumber_camp, "sawmill_03": sawmill, "mine_02": mine, "pit_01": pit, "charcoal_kiln_03": charcoal_kiln, "smelter_05": smelter,
-                 "warehouse_02": warehouse, "armory_05": armory, "brickworks_03": brickworks, "oil_pump_09": oil_pump, "refinery_09": refinery, "oil_rig_10": oil_rig}
     small = {"karren": handcart, "lastwagen": lorry, "ware_bretter": stack, "ware_staemme": timber, "ware_metall": ingots, "gepaeck_geologe": pack, "symbol_geologe": tools,
              "teil_saege": part_saw, "teil_stamm": part_log, "teil_lore": part_tram, "teil_seilscheibe": part_pulley, "teil_kuebel": part_bucket, "teil_pumpe": part_pump,
-             "ware_waffen": spears, "ware_ziegel": bricks, "ware_treibstoff": barrels((0.75, 0.16, 0.12))}
+             "ware_waffen": spears, "ware_ziegel": bricks, "ware_treibstoff": barrels((0.75, 0.16, 0.12)),
+             "teil_rotor": part_rotor, "teil_trommel": part_drum, "ware_brot": basket, "ware_beton": slabs, "ware_elektronik": circuit}
     small |= {"ware_" + ore: heap(tint) for ore, tint in ORES.items() if ore != "oil"} | {"ware_oil": barrels((0.16, 0.17, 0.19))} | {"schild_" + ore: sign(ore) for ore in ("gold", "iron", "coal", "oil")}
-    jobs = [(FOLDER / f"bld_{key}.glb", build, "") for key, build in buildings.items()]
-    jobs += [(vehicles / f"{key}.glb", build, "../buildings/") for key, build in small.items()]
+    jobs = [(vehicles / f"{key}.glb", build, "../buildings/") for key, build in small.items()]
+    if sys.argv[1:]:
+        # Nur die genannten Modelle neu schreiben
+        jobs = [job for job in jobs if any(name in job[0].stem for name in sys.argv[1:])]
     for path, build, texture in jobs:
         model = Model()
         # Gebaeude und ihre Teile behalten den Ursprung, damit die Teile an ihren Platz passen

@@ -64,7 +64,7 @@ func _new_game(map: String, seed_value: int, foes: int) -> void:
 
 func _rich(pid: int) -> void:
 	for key in ["food", "wood", "planks", "gold", "stone", "iron", "coal", "metal", "weapons", "bricks", "oil", "fuel"]:
-		world.players[pid][key] = 50000
+		world.players[pid][key] = 5000
 
 
 func _center(pid: int) -> int:
@@ -172,7 +172,8 @@ func _land() -> void:
 	var armed_attack: int = fresh[0]["attack"]
 	economy._refresh_stats(me)
 	_check("Bewaffnung bleibt nach Forschung erhalten", int(fresh[0]["attack"]) == armed_attack, "%d %s" % [armed_attack, fresh[0]["attack"]])
-	p["bricks"] = 25
+	# Ab Epoche 10 nur noch halb so viele Ziegel je Haus
+	p["bricks"] = 15
 	var houses: Array = []
 	before = world.entities.keys()
 	for ring in 12:
@@ -249,7 +250,7 @@ func _sea() -> void:
 	await _seconds(80.0)
 	var platform: Dictionary = world.entities[rig]
 	_check("Bohrinsel steht fertig im Wasser", float(platform["build_progress"]) >= 1.0 and absf(platform["pos"].y - world.SEA_LEVEL) < 0.1 and int(platform["hp"]) == int(platform["max_hp"]), "%s %s/%s" % [platform["build_progress"], platform["hp"], platform["max_hp"]])
-	_check("Tank fuellt sich, nichts kommt an Land", float(platform.get("store", 0.0)) > 20.0 and int(p["oil"]) == 50000, str(platform.get("store")))
+	_check("Tank fuellt sich, nichts kommt an Land", float(platform.get("store", 0.0)) > 20.0 and int(p["oil"]) == 5000, str(platform.get("store")))
 	platform["hp"] = int(platform["hp"]) - 100
 	await _seconds(60.0)
 	_check("Bohrinsel repariert sich selbst", int(platform["hp"]) == int(platform["max_hp"]), str(platform["hp"]))
@@ -298,8 +299,13 @@ func _computer() -> void:
 	await _await_world(old)
 	Engine.time_scale = 8.0
 	# Seit die Gegner eigene Vorlieben haben, steigen manche erst um Minute 18 auf: laenger zusehen
+	# Wer irgendwann Treibstoff gemacht hat: die Raffinerie kann spaeter verloren gehen und neu gebaut werden
+	var refined := {}
 	for part in 20:
 		await _seconds(90.0)
+		for e in world.entities.values():
+			if String(e["type"]) == "refinery" and int(e.get("made", 0)) > 0:
+				refined[int(e["owner"])] = true
 		print("T     Minute %d: %s" % [part * 1.5 + 1.5, world.ai_state.keys().map(func(pid): return "E%d %s%s" % [world.players[pid]["epoch"], "spart " if world.ai_state[pid].get("saving", false) else "", world.RESOURCE_KEYS.map(func(key): return int(world.players[pid][key]))])])
 	Engine.time_scale = 1.0
 	for pid in world.ai_state:
@@ -317,6 +323,6 @@ func _computer() -> void:
 		for key in world.RESOURCE_KEYS:
 			stock[key] = int(p[key])
 		print("T     Computer %s E%d Vorrat %s Ertrag %s Bestand %s, %d mit Waffen oder Ziegeln" % [pid, p["epoch"], stock, output, count, strong])
-		_check("Computer %s macht Treibstoff" % pid, int(output.get("refinery", 0)) > 0)
+		_check("Computer %s macht Treibstoff" % pid, refined.has(int(pid)))
 		_check("Computer %s macht Waffen oder Ziegel" % pid, int(output.get("armory", 0)) + int(output.get("brickworks", 0)) > 0)
 		_check("Computer %s kommt voran" % pid, int(p["epoch"]) >= 10, "Epoche %d" % p["epoch"])

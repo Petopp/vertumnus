@@ -10,7 +10,11 @@ const FILL_LAN := 15000
 # So viele Modelle laedt der Ladebildschirm gleichzeitig
 var AT_ONCE := int(OS.get_environment("EE_ZUGLEICH")) if OS.has_environment("EE_ZUGLEICH") else 6
 
+# Waehrend des Spiels: so viele Sekunden Ruhe nach jedem Modell, das nur auf Vorrat geladen wird
+var REST := float(OS.get_environment("EE_RUHE")) if OS.has_environment("EE_RUHE") else 0.4
+
 var w: GameWorld
+var rest := 0.0
 # Was bald gebraucht wird, kommt vor dem, was vielleicht gebraucht wird
 var urgent: Array[String] = []
 var later: Array[String] = []
@@ -89,6 +93,15 @@ func citizen_ready(look: String) -> bool:
 	return all
 
 
+static func fetch(path: String) -> PackedScene:
+	"""Fertiges Modell uebernehmen, ohne load_threaded_get: Godot 4.3 meldet ein Modell schon als geladen, waehrend der
+	Lade-Faden noch damit arbeitet. load_threaded_get loescht dann den Auftrag unter ihm weg, und das Programm stuerzt ab.
+	load() nimmt dasselbe Modell, der Auftrag bleibt bis zum Programmende bestehen (ein kleiner Eintrag je Modell)."""
+	while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		OS.delay_msec(1)
+	return load(path) as PackedScene
+
+
 func tick(delta: float) -> void:
 	if not w.setup_done or not threads:
 		return
@@ -101,11 +114,12 @@ func tick(delta: float) -> void:
 		if state == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			return
 		if state == ResourceLoader.THREAD_LOAD_LOADED:
-			var scene := ResourceLoader.load_threaded_get(loading) as PackedScene
+			var scene := fetch(loading)
 			if scene != null and not ready(loading):
 				ModelVisualScript._scenes[loading] = scene
 		loading = ""
-	if urgent.is_empty() and not later.is_empty() and _used() > budget:
+	rest -= delta
+	if urgent.is_empty() and (rest > 0.0 or later.is_empty() or _used() > budget):
 		return
 	while loading == "" and not (urgent.is_empty() and later.is_empty()):
 		var path: String = urgent.pop_front() if not urgent.is_empty() else later.pop_front()
@@ -113,6 +127,7 @@ func tick(delta: float) -> void:
 			continue
 		if ResourceLoader.load_threaded_request(path) == OK:
 			loading = path
+			rest = REST
 
 
 func _look_ahead() -> void:
@@ -174,12 +189,20 @@ func fill(progress: Callable, from: float) -> bool:
 	var began := Time.get_ticks_msec()
 	var limit := FILL_LAN if Net.in_lan() else FILL_ALONE
 	var running: Array[String] = []
+	# Von jeder Art laedt das erste Modell allein. Sonst legen zwei Faeden denselben Shader an, und einer bleibt
+	# bis zum Programmende uebrig ("shaders ... were never freed")
+	var kinds := {}
+	var first := ""
 	while not later.is_empty() or not running.is_empty():
 		var closing: bool = _used() > budget or Time.get_ticks_msec() - began > limit
 		if closing and running.is_empty():
 			break
 		while not closing and running.size() < AT_ONCE and not later.is_empty():
-			var path: String = later.pop_front()
+			var path: String = later[0]
+			var kind := path.get_base_dir() + path.get_file().get_slice("_", 0) + path.get_extension()
+			if running.has(first) or not running.is_empty() and not kinds.has(kind):
+				break
+			later.pop_front()
 			if ready(path) or not ResourceLoader.exists(path):
 				continue
 			if not threads:
@@ -187,13 +210,16 @@ func fill(progress: Callable, from: float) -> bool:
 				break
 			if ResourceLoader.load_threaded_request(path) == OK:
 				running.append(path)
+				if not kinds.has(kind):
+					kinds[kind] = true
+					first = path
 		var here: bool = await progress.call(lerpf(from, 0.99, 1.0 - float(later.size() + running.size()) / maxi(1, total)), Loc.t("Modelle werden geladen …"))
 		for path in running.duplicate():
 			# Wurde die Partie verlassen, die laufenden Dateien trotzdem noch abholen
 			if here and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 				continue
 			running.erase(path)
-			var scene := ResourceLoader.load_threaded_get(path) as PackedScene
+			var scene := fetch(path)
 			if scene != null:
 				ModelVisualScript._scenes[path] = scene
 		if not here:
@@ -207,5 +233,5 @@ func finish() -> void:
 	urgent.clear()
 	later.clear()
 	if loading != "":
-		ResourceLoader.load_threaded_get(loading)
+		fetch(loading)
 		loading = ""

@@ -1,17 +1,20 @@
 extends RefCounted
 # Sichtbare Traeger zwischen Betrieben und Zentrum. Reine Anzeige auf jedem Rechner:
 # keine Einheiten, keine Bevoelkerung, kein Netzverkehr, kein Einfluss auf den Vorrat.
-# Transportdrohnen der letzten Epochen gehoeren nicht hierher: die baut der Spieler selbst (docs/PLAN_WARENKETTEN.md).
+# Transportdrohnen baut der Spieler selbst (aviation/transport_drone_system.gd); wo sie abholen, faehrt hier niemand.
 
 const ModelVisualScript := preload("res://scripts/game/model_visual.gd")
 const MOST := 150
-const PER_WORKSHOP := {"lumber_camp": 1, "sawmill": 2, "charcoal_kiln": 1, "smelter": 2, "mine": 2, "pit": 1, "armory": 1, "brickworks": 1, "oil_pump": 1, "refinery": 1}
-const LOAD := {"wood": "ware_staemme", "planks": "ware_bretter", "metal": "ware_metall", "gold": "ware_gold", "iron": "ware_iron", "coal": "ware_coal", "stone": "ware_stone", "weapons": "ware_waffen", "bricks": "ware_ziegel", "oil": "ware_oil", "fuel": "ware_treibstoff"}
+const PER_WORKSHOP := {"lumber_camp": 1, "stonecutter": 1, "sawmill": 2, "charcoal_kiln": 1, "smelter": 2, "mine": 2, "pit": 1, "armory": 1, "brickworks": 1, "oil_pump": 1, "refinery": 1, "bakery": 1, "concrete_plant": 1, "electronics_plant": 1}
+const LOAD := {"wood": "ware_staemme", "planks": "ware_bretter", "metal": "ware_metall", "gold": "ware_gold", "iron": "ware_iron", "coal": "ware_coal", "stone": "ware_stone", "weapons": "ware_waffen", "bricks": "ware_ziegel", "oil": "ware_oil", "fuel": "ware_treibstoff", "bread": "ware_brot", "concrete": "ware_beton", "electronics": "ware_elektronik"}
 ## Hierhin wird gebracht: das naechste davon
 const STORES := ["settlement", "town_center", "capitol", "warehouse"]
-## Abstand zur Hauswand beim Halten je Fahrzeug, Dauer des Auf- und Abladens
+## Abstand zur Hauswand beim Halten je Fahrzeug, Dauer des Auf- und Abladens je Fahrzeug
 const BERTH := [0.9, 1.7, 1.9]
-const LOADING := 1.6
+const LOADING := [3.4, 2.4, 2.4]
+## Mit dem Korb: so weit geht es ins Haus hinein, Anteil der Ladezeit fuer Hinein- und fuer Hinausgehen
+const DOOR := 2.6
+const INSIDE := 0.3
 ## Weiter herausgezoomt sind sie zu klein und werden nicht gezeichnet
 const TOP := 75.0
 const FOLDER := "res://assets/vehicles/%s.glb"
@@ -57,7 +60,7 @@ func _recruit() -> void:
 		count[carrier["home"]] = int(count.get(carrier["home"], 0)) + 1
 	for id in w.entities:
 		var building: Dictionary = w.entities[id]
-		if not PER_WORKSHOP.has(String(building.get("type", ""))) or not _busy(building):
+		if not PER_WORKSHOP.has(String(building.get("type", ""))) or not _busy(building) or w.courier_sys.serves(building):
 			continue
 		if carriers.size() >= MOST:
 			return
@@ -128,7 +131,7 @@ func _send(id: int, building: Dictionary) -> void:
 	var path := _route(from, _doorstep(store, from, stage, lane))
 	if path.is_empty():
 		return
-	var carrier := {"home": id, "pos": from, "loaded": true, "path": path, "yaw": atan2(path[0].x - from.x, path[0].z - from.z), "stage": stage, "lane": lane, "pause": 0.0, "good": w.workshop_sys.good_of(building)}
+	var carrier := {"home": id, "pos": from, "loaded": true, "path": path, "yaw": atan2(path[0].x - from.x, path[0].z - from.z), "stage": stage, "lane": lane, "pause": LOADING[stage], "wall": building["pos"], "good": w.workshop_sys.good_of(building)}
 	_dress(carrier, building)
 	carriers.append(carrier)
 
@@ -173,17 +176,22 @@ func _advance(carrier: Dictionary, delta: float) -> bool:
 	var pos: Vector3 = carrier["pos"]
 	if float(carrier["pause"]) > 0.0:
 		carrier["pause"] = float(carrier["pause"]) - delta
+		if carrier["stage"] == 0:
+			# Aus dem Haus kommt man mit dem Ruecken zur Wand, Fahrzeuge bleiben stehen
+			var wall: Vector3 = pos - carrier["wall"]
+			carrier["yaw"] = atan2(wall.x, wall.z)
 		return true
 	if path.is_empty():
 		var building: Dictionary = w.entities.get(carrier["home"], {})
 		if building.is_empty():
 			return false
-		carrier["pause"] = LOADING
+		carrier["pause"] = LOADING[carrier["stage"]]
+		carrier["wall"] = _store_for(building).get("pos", building["pos"]) if carrier["loaded"] else building["pos"]
 		carrier["loaded"] = not bool(carrier["loaded"])
 		if carrier["loaded"]:
 			var store := _store_for(building)
 			# Nach einem Epochenwechsel kommt ein neuer Traeger
-			if store.is_empty() or not _busy(building) or _stage(building) != int(carrier["stage"]) or w.workshop_sys.good_of(building) != carrier["good"]:
+			if store.is_empty() or not _busy(building) or w.courier_sys.serves(building) or _stage(building) != int(carrier["stage"]) or w.workshop_sys.good_of(building) != carrier["good"]:
 				return false
 			path = _route(pos, _doorstep(store, pos, carrier["stage"], carrier["lane"]))
 		else:
@@ -209,16 +217,61 @@ func _advance(carrier: Dictionary, delta: float) -> bool:
 	return true
 
 
+func _move_goods(carrier: Dictionary, handled: float) -> void:
+	"""Ware beim Aufladen in einem Bogen von der Hauswand auf die Ladeflaeche, beim Abladen zurueck."""
+	var goods: Node3D = carrier["goods"]
+	var on_board := handled if carrier["loaded"] else 1.0 - handled
+	# In der ersten und letzten halben Sekunde ruht sie, damit man sie ankommen sieht
+	on_board = smoothstep(0.15, 0.85, on_board)
+	goods.visible = on_board > 0.02
+	if not carrier.has("bed"):
+		carrier["bed"] = goods.position
+		carrier["full"] = goods.scale
+	if on_board >= 1.0:
+		goods.position = carrier["bed"]
+		goods.scale = carrier["full"]
+		return
+	var root: Node3D = carrier["root"]
+	var way: Vector3 = carrier["wall"] - carrier["pos"]
+	way.y = 0.0
+	var wall: Vector3 = root.basis.inverse() * way.limit_length(2.2)
+	goods.position = (wall + Vector3.UP * 0.5).lerp(carrier["bed"], on_board) + Vector3.UP * sin(on_board * PI) * 0.9
+	goods.scale = carrier["full"] * lerpf(0.35, 1.0, on_board)
+
+
+func _step_inside(root: Node3D, carrier: Dictionary, handled: float) -> void:
+	"""Durch die Hauswand hinein, drinnen nicht zu sehen, umgedreht wieder heraus."""
+	var depth := clampf(minf(handled, 1.0 - handled) / INSIDE, 0.0, 1.0)
+	carrier["figure"].visible = depth < 1.0
+	if depth <= 0.0:
+		return
+	var way: Vector3 = carrier["wall"] - carrier["pos"]
+	way.y = 0.0
+	root.position += way.limit_length(DOOR) * depth
+	root.rotation.y = atan2(way.x, way.z) + (PI if handled > 0.5 else 0.0)
+
+
 func _draw(carrier: Dictionary, delta: float, index: int) -> void:
 	var root: Node3D = carrier["root"]
 	root.position = carrier["pos"]
 	root.rotation.y = carrier["yaw"]
+	# Beim Halten: 0 am Anfang, 1 am Ende des Auf- oder Abladens
+	var handled := 1.0 - clampf(float(carrier["pause"]) / float(LOADING[carrier["stage"]]), 0.0, 1.0)
+	var busy := float(carrier["pause"]) > 0.0
+	if carrier["stage"] == 0:
+		_step_inside(root, carrier, handled if busy else 1.0)
 	if carrier.has("goods"):
-		carrier["goods"].visible = carrier["loaded"]
+		_move_goods(carrier, handled if busy else 1.0)
 	if carrier.has("figure"):
 		# Figuren nur in jedem zweiten Bild bewegen
 		carrier["wait"] = float(carrier.get("wait", 0.0)) + delta
 		if (turn + index) % 2 == 0:
-			carrier["figure"].animate(carrier["wait"], "to_drop" if carrier["loaded"] else "move", true, "wood")
+			if busy:
+				# Mit dem Karren ruhig stehen. Mit dem Korb hineingehen und mit oder ohne Ware wieder herauskommen
+				var walking: bool = carrier["stage"] == 0
+				var holding: bool = walking and (handled > 0.5) == bool(carrier["loaded"])
+				carrier["figure"].animate(carrier["wait"], "to_drop" if holding else ("move" if walking else "idle"), walking, "wood" if walking else "wait")
+			else:
+				carrier["figure"].animate(carrier["wait"], "to_drop" if carrier["loaded"] else "move", true, "wood")
 			carrier["figure"].advance_animation(carrier["wait"], 1)
 			carrier["wait"] = 0.0

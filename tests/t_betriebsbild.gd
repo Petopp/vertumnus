@@ -63,7 +63,7 @@ func _new_game(map: String, seed_value: int, foes: int) -> void:
 
 func _rich(pid: int) -> void:
 	for key in ["food", "wood", "planks", "gold", "stone", "iron", "coal", "metal", "weapons", "bricks", "oil", "fuel"]:
-		world.players[pid][key] = 50000
+		world.players[pid][key] = 5000
 
 
 func _center(pid: int) -> int:
@@ -78,6 +78,16 @@ func _run() -> void:
 		await get_tree().process_frame
 	if OS.get_environment("EE_TEIL") == "oel":
 		await _oil()
+		print("T Fehler gesamt ", bad)
+		QuitGuard.shutdown()
+		return
+	if OS.get_environment("EE_TEIL") == "neu":
+		await _news()
+		print("T Fehler gesamt ", bad)
+		QuitGuard.shutdown()
+		return
+	if OS.get_environment("EE_TEIL") == "frueh":
+		await _early()
 		print("T Fehler gesamt ", bad)
 		QuitGuard.shutdown()
 		return
@@ -168,3 +178,148 @@ func _oil() -> void:
 			get_viewport().get_texture().get_image().save_png("%s/%s_%d.png" % [folder, type_id, shot + 1])
 			await _seconds(0.7)
 		_check("Bild " + type_id, true)
+
+
+func _shoot(name: String) -> void:
+	get_viewport().get_texture().get_image().save_png("%s/%s.png" % [OS.get_environment("SHOTDIR"), name])
+
+
+func _early() -> void:
+	"""EE_TEIL=frueh: Felsen mit Schatten, Grube der ersten Epoche, Hof mit Arbeitern, Traeger beim Abladen, volle Titelleiste."""
+	Net.start_epoch = 2
+	await _new_game("continental", 21, 1)
+	var me: int = world.local_id
+	_rich(me)
+	var home: Vector3 = world._player_spawn(0)
+	var geo = world.geology_sys
+	var rocks: Array = world.nodes.values().filter(func(n): return n["kind"] == "stone")
+	rocks.sort_custom(func(a, b): return a["pos"].distance_to(home) < b["pos"].distance_to(home))
+	for i in 3:
+		world._create_unit("citizen", me, world.navigation.walkable_goal(rocks[i * 3]["pos"] + Vector3(3, 0, 3)))
+	for i in 3:
+		world.camera_rig.position = rocks[i * 3]["pos"]
+		world.camera_base_position = Vector3(0, 15, 13)
+		await _seconds(1.5)
+		_shoot("fels_%d" % i)
+	var pit := _place("pit", me, geo.deposits[geo.nearest(home, 60.0)]["pos"], 0.0)
+	var farm := _place("farm", me, home, 14.0)
+	for shop in [[pit, 4], [farm, 5]]:
+		var people: Array = []
+		for i in shop[1]:
+			people.append(world._create_unit("citizen", me, world.navigation.walkable_goal(world.entities[shop[0]]["pos"] + Vector3(4 + i, 0, 5))))
+		world._apply_gather(me, people, int(world.entities[shop[0]]["farm_node"]))
+	world.camera_rig.position = world.entities[pit]["pos"]
+	world.camera_base_position = Vector3(0, 13, 11)
+	await _seconds(9.0)
+	world.selected.assign([pit])
+	await _seconds(0.6)
+	_shoot("grube_1")
+	world.camera_rig.position = world.entities[farm]["pos"]
+	world.selected.assign([farm])
+	await _seconds(1.0)
+	_shoot("hof")
+	await _unloading("korb")
+	world.players[me]["epoch"] = 7
+	await _seconds(8.0)
+	await _unloading("karren")
+	world.players[me]["epoch"] = 13
+	world.selected.assign([_center(me)])
+	await _seconds(1.5)
+	_shoot("leiste")
+	var bar: Control = world.goods_lines.get_parent().get_parent().get_parent()
+	print("T     Leiste: ", bar.size, " ", bar.get_combined_minimum_size(), " ", get_viewport().get_visible_rect().size, " Reihen ", world.goods_lines.get_children().map(func(l): return l.get_combined_minimum_size()), " Knopf ", world.hud_options_button.get_combined_minimum_size())
+	_check("Bilder", true)
+
+
+func _unloading(name: String) -> void:
+	var waited := 0.0
+	while waited < 40.0 and not world.carrier_view.carriers.any(func(c): return float(c["pause"]) > 1.5 and not c["loaded"]):
+		await _frames(1)
+		waited += get_process_delta_time()
+	for carrier in world.carrier_view.carriers:
+		if float(carrier["pause"]) > 1.0 and not carrier["loaded"]:
+			world.camera_rig.position = carrier["pos"]
+			world.camera_base_position = Vector3(0, 8, 7)
+			for shot in 4:
+				_shoot("%s_%d" % [name, shot])
+				await _seconds(0.45)
+			return
+
+
+func _news() -> void:
+	"""EE_TEIL=neu: Steinmetz in vier Zeitstufen, Nachpflanzen an und aus, roter Preis im Hinweis und am Bauplan."""
+	Net.start_epoch = 4
+	await _new_game("continental", 21, 1)
+	var me: int = world.local_id
+	_rich(me)
+	var home: Vector3 = world._player_spawn(0)
+	var hut := _place("stonecutter", me, home, 14.0)
+	var camp := _place("lumber_camp", me, home, 14.0)
+	for shop in [hut, camp]:
+		var people: Array = []
+		for i in 3:
+			people.append(world._create_unit("citizen", me, world.navigation.walkable_goal(world.entities[shop]["pos"] + Vector3(4 + i, 0, 5))))
+		world._apply_gather(me, people, int(world.entities[shop]["farm_node"]))
+	world.camera_base_position = Vector3(0, 13, 11)
+	world.camera_rig.position = world.entities[hut]["pos"]
+	await _seconds(3.0)
+	_shoot("steinmetz_4")
+	world.selected.assign([hut])
+	world.camera_base_position = Vector3(0, 30, 24)
+	await _seconds(1.0)
+	_shoot("steinmetz_umkreis")
+	world.selected.assign([camp])
+	world.camera_rig.position = world.entities[camp]["pos"]
+	await _seconds(1.0)
+	_shoot("pflanzen_an")
+	for id in world._nodes_near(world.entities[camp]["pos"].x, world.entities[camp]["pos"].z, 23.0):
+		if world.nodes[id]["kind"] == "wood" and not world.nodes[id].has("farm"):
+			world._remove_node(id)
+	world.fog_enabled = false
+	world.fog.visible = false
+	world._update_prop_visibility()
+	world.camera_rig.position = world.entities[camp]["pos"]
+	await _seconds(0.3)
+	var fresh: int = world.next_node_id
+	world.workshop_sys._plant(world.entities[camp])
+	if world.nodes.has(fresh):
+		world.camera_rig.position = world.nodes[fresh]["pos"]
+		world.camera_base_position = Vector3(0, 9, 8)
+		await _seconds(1.0)
+		_shoot("setzling")
+	world.workshop_sys.toggle(me, camp)
+	await _seconds(0.5)
+	_shoot("pflanzen_aus")
+	world.players[me]["stone"] = 10
+	world.selected.assign([world.workshop_sys.workers_of(hut)[0]])
+	world._open_build()
+	await _seconds(0.6)
+	for child in world.buttons_box.get_children():
+		if child is Button and child.tooltip_text.begins_with(GameData.building_name("temple")):
+			var spot: Vector2 = child.get_global_transform_with_canvas() * (child.size * 0.5)
+			get_window().grab_focus()
+			get_viewport().warp_mouse(spot + Vector2(0, -60))
+			await _seconds(0.2)
+			get_viewport().warp_mouse(spot)
+			for x in [-3, 0]:
+				var event := InputEventMouseMotion.new()
+				event.position = spot + Vector2(x, 0)
+				event.global_position = event.position
+				event.relative = Vector2(3, 0)
+				get_viewport().push_input(event, true)
+				await _frames(2)
+	await _seconds(1.0)
+	_shoot("preis_rot")
+	world._on_build_selected("temple")
+	get_viewport().warp_mouse(get_viewport().get_visible_rect().size * 0.5)
+	await _seconds(0.4)
+	_shoot("bauplan_rot")
+	world._cancel_menu()
+	for epoch in [6, 10, 14]:
+		world.players[me]["epoch"] = epoch
+		var other := _place("stonecutter", me, home, 20.0)
+		world.camera_rig.position = world.entities[other]["pos"]
+		world.camera_base_position = Vector3(0, 11, 9)
+		await _seconds(1.5)
+		_shoot("steinmetz_%d" % epoch)
+	_check("Bilder", true)

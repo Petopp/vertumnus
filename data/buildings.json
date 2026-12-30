@@ -772,6 +772,31 @@
     ],
     "last_epoch": 15
   },
+  "stonecutter": {
+    "id": "stonecutter",
+    "name": "Stonecutter",
+    "de": "Steinmetz",
+    "epoch": 2,
+    "available_all": false,
+    "role": "stonecutter",
+    "cost": {
+      "wood": 50
+    },
+    "hp": 420,
+    "attack": 0,
+    "range": 0.0,
+    "vision": 8.0,
+    "pop_cap": 0,
+    "build_time": 14.0,
+    "trains": [],
+    "research": [],
+    "size": [
+      5.0,
+      3.4,
+      4.6
+    ],
+    "last_epoch": 15
+  },
   "sawmill": {
     "id": "sawmill",
     "name": "Sawmill",
@@ -1028,7 +1053,11 @@
     "build_time": 45.0,
     "trains": [],
     "research": [],
-    "size": [12.0, 11.0, 12.0],
+    "size": [
+      12.0,
+      11.0,
+      12.0
+    ],
     "last_epoch": 15
   },
   "warehouse": {
@@ -1054,6 +1083,166 @@
       7.4,
       3.8,
       6.2
+    ],
+    "last_epoch": 15
+  },
+  "bakery": {
+    "id": "bakery",
+    "name": "Bakery",
+    "de": "Backhaus",
+    "epoch": 4,
+    "available_all": false,
+    "role": "bakery",
+    "cost": {
+      "wood": 70,
+      "stone": 50
+    },
+    "hp": 560,
+    "attack": 0,
+    "range": 0.0,
+    "vision": 8.0,
+    "pop_cap": 0,
+    "build_time": 18.0,
+    "trains": [],
+    "research": [],
+    "size": [
+      5.8,
+      3.2,
+      5.2
+    ],
+    "last_epoch": 15
+  },
+  "concrete_plant": {
+    "id": "concrete_plant",
+    "name": "Concrete Plant",
+    "de": "Betonwerk",
+    "epoch": 10,
+    "available_all": false,
+    "role": "concrete_plant",
+    "cost": {
+      "wood": 40,
+      "stone": 120,
+      "iron": 60
+    },
+    "hp": 1100,
+    "attack": 0,
+    "range": 0.0,
+    "vision": 8.0,
+    "pop_cap": 0,
+    "build_time": 28.0,
+    "trains": [],
+    "research": [],
+    "size": [
+      7.7,
+      4.6,
+      6.9
+    ],
+    "last_epoch": 15
+  },
+  "electronics_plant": {
+    "id": "electronics_plant",
+    "name": "Electronics Plant",
+    "de": "Elektronikwerk",
+    "epoch": 12,
+    "available_all": false,
+    "role": "electronics_plant",
+    "cost": {
+      "stone": 130,
+      "iron": 110,
+      "gold": 60
+    },
+    "hp": 1100,
+    "attack": 0,
+    "range": 0.0,
+    "vision": 8.0,
+    "pop_cap": 0,
+    "build_time": 30.0,
+    "trains": [],
+    "research": [],
+    "size": [
+      7.3,
+      3.4,
+      6.3
+    ],
+    "last_epoch": 15
+  },
+  "power_plant": {
+    "id": "power_plant",
+    "name": "Power Plant",
+    "de": "Kraftwerk",
+    "epoch": 11,
+    "available_all": false,
+    "role": "power_plant",
+    "cost": {
+      "stone": 160,
+      "iron": 140
+    },
+    "hp": 1300,
+    "attack": 0,
+    "range": 0.0,
+    "vision": 8.0,
+    "pop_cap": 0,
+    "build_time": 32.0,
+    "trains": [],
+    "research": [],
+    "size": [
+      8.5,
+      5.2,
+      7.5
+    ],
+    "last_epoch": 15
+  },
+  "solar_park": {
+    "id": "solar_park",
+    "name": "Solar and Wind Park",
+    "de": "Solar- und Windpark",
+    "epoch": 14,
+    "available_all": false,
+    "role": "solar_park",
+    "cost": {
+      "stone": 80,
+      "iron": 160,
+      "gold": 180
+    },
+    "hp": 900,
+    "attack": 0,
+    "range": 0.0,
+    "vision": 8.0,
+    "pop_cap": 0,
+    "build_time": 32.0,
+    "trains": [],
+    "research": [],
+    "size": [
+      8.5,
+      6.4,
+      7.5
+    ],
+    "last_epoch": 15
+  },
+  "charging_pad": {
+    "id": "charging_pad",
+    "name": "Charging Pad",
+    "de": "Ladestation",
+    "epoch": 13,
+    "available_all": false,
+    "role": "charging_pad",
+    "cost": {
+      "stone": 40,
+      "iron": 60,
+      "gold": 30
+    },
+    "hp": 500,
+    "attack": 0,
+    "range": 0.0,
+    "vision": 8.0,
+    "pop_cap": 0,
+    "build_time": 14.0,
+    "trains": [],
+    "research": [],
+    "size": [
+      5.6,
+      1.8,
+      3.6
     ],
     "last_epoch": 15
   }

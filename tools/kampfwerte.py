@@ -204,7 +204,7 @@ time_walker 1 1.1 11 8 0 walker
 cloaked_walker 1.4 1.2 10 6.8 0 walker_heavy
 """}
 OWN_HINT = {"scout_drone": "drone_scout", "interceptor_drone": "drone_hunter", "kamikaze_drone": "drone_ram",
-    "attack_drone": "drone_rocket", "swarm_drone": "drone_swarm", "jammer": "jammer"}
+    "attack_drone": "drone_rocket", "swarm_drone": "drone_swarm", "transport_drone": "drone_cargo", "jammer": "jammer", "geologist": "geologist", "survey_ship": "survey_ship", "oil_tanker": "tanker"}
 # Muss zu TRANSPORTS und CARRIER_SLOTS in scripts/game/world.gd passen (geprueft in tests/t_kampf.gd)
 CARRY = {"transport_raft": 8, "transport_copper": 12, "transport_bronze": 14, "transport_imperial": 18, "transport_atomic": 24,
     "heavy_transport_ship": 30, "helicopter_transport": 5, "heavy_transport_helicopter": 10, "enterprise_carrier": 10, "supercarrier": 10}
@@ -219,6 +219,7 @@ breaker|Smashes walls and buildings at close range|Zertrümmert Mauern und Gebä
 bow|Ranged: strong against foot soldiers, nearly useless against armour and buildings|Fernkampf: stark gegen Fußsoldaten, fast wirkungslos gegen Panzer und Gebäude|À distance : fort contre les fantassins, presque sans effet sur blindés et bâtiments|A distancia: fuerte contra la infantería, casi inútil contra blindados y edificios
 musket|Firearm with a short range, strong against soldiers and cavalry|Feuerwaffe mit kurzer Reichweite, stark gegen Soldaten und Reiter|Arme à feu à courte portée, forte contre soldats et cavaliers|Arma de fuego de corto alcance, fuerte contra soldados y jinetes
 rifle|Rifle: strong against soldiers, weak against armour; also hits drones|Gewehr: stark gegen Soldaten, schwach gegen Panzer; trifft auch Drohnen|Fusil : fort contre les soldats, faible contre les blindés ; touche aussi les drones|Fusil: fuerte contra soldados, débil contra blindados; también alcanza drones
+sniper|Hits single soldiers from very far away; also hits drones|Trifft einzelne Soldaten aus sehr großer Entfernung; trifft auch Drohnen|Touche des soldats isolés de très loin ; touche aussi les drones|Alcanza a soldados aislados desde muy lejos; también alcanza drones
 machinegun|Hits several soldiers standing close together; also hits drones|Trifft mehrere Soldaten, die dicht beieinander stehen; trifft auch Drohnen|Touche plusieurs soldats groupés ; touche aussi les drones|Alcanza a varios soldados agrupados; también alcanza drones
 flame|Very short range: strong against soldiers and buildings|Sehr kurze Reichweite: stark gegen Soldaten und Gebäude|Très courte portée : fort contre soldats et bâtiments|Alcance muy corto: fuerte contra soldados y edificios
 antitank|Pierces armour, weak against soldiers|Durchschlägt Panzer, schwach gegen Soldaten|Perce les blindages, faible contre les soldats|Perfora blindajes, débil contra soldados
@@ -266,6 +267,10 @@ drone_hunter|Hunts drones; the battery is limited|Jagt Drohnen; der Akku ist beg
 drone_ram|Dives into its target and is destroyed; strong against vehicles|Stürzt sich ins Ziel und wird dabei zerstört; stark gegen Fahrzeuge|Plonge sur sa cible et se détruit ; fort contre les véhicules|Se lanza contra el objetivo y se destruye; fuerte contra vehículos
 drone_rocket|Fires rockets at vehicles; the battery is limited|Schießt Raketen auf Fahrzeuge; der Akku ist begrenzt|Tire des roquettes sur les véhicules ; batterie limitée|Dispara cohetes a vehículos; batería limitada
 drone_swarm|Seven small drones against soldiers; the battery is limited|Sieben kleine Drohnen gegen Soldaten; der Akku ist begrenzt|Sept petits drones contre les soldats ; batterie limitée|Siete drones pequeños contra soldados; batería limitada
+drone_cargo|Flies goods from workshops to the nearest warehouse by itself; the workshop runs faster|Bringt Waren von Betrieben selbstständig ins nächste Lager; der Betrieb arbeitet schneller|Livre seul les marchandises des ateliers à l'entrepôt le plus proche ; l'atelier travaille plus vite|Lleva solo las mercancías de los talleres al almacén más cercano; el taller trabaja más rápido
+geologist|Finds gold, iron and coal in the ground|Findet Gold, Eisen und Kohle im Boden|Trouve or, fer et charbon dans le sol|Encuentra oro, hierro y carbón en el suelo
+survey_ship|Finds oil under the sea|Findet Öl unter dem Meer|Trouve du pétrole sous la mer|Encuentra petróleo bajo el mar
+tanker|Brings oil from rigs to the harbour by itself|Bringt Öl von Bohrinseln selbstständig in den Hafen|Transporte seul le pétrole des plateformes au port|Lleva solo el petróleo de las plataformas al puerto
 jammer|Disrupts enemy drones nearby|Stört gegnerische Drohnen in der Nähe|Brouille les drones ennemis proches|Interfiere con los drones enemigos cercanos
 """
 # Sichtweite je Bereich; Schuetzen und Spaeher sehen weiter. Schwere Waffen schiessen weiter, als sie sehen.

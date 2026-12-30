@@ -550,5 +550,8 @@
  ],
  "swarm_drone": [
   "air_"
+ ],
+ "transport_drone": [
+  "air_"
  ]
 }

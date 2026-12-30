@@ -59,7 +59,7 @@ func _run() -> void:
 	var home: Vector3 = world._player_spawn(ids.find(me))
 	var types: Array = GameData.units.keys().filter(func(t): return MV.unit_model(t).contains("/soldier_"))
 	types.sort()
-	_check("38 Fusssoldaten und 12 Berittene haben eine neue Figur", types.size() == 50, str(types.size()))
+	_check("37 Fusssoldaten und 12 Berittene haben eine neue Figur", types.size() == 49, str(types.size()))
 	var women := 0
 	for type_id in types:
 		var men_path: String = MV.unit_model(type_id)

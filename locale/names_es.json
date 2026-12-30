@@ -183,7 +183,8 @@
   "attack_drone": "Dron de ataque",
   "swarm_drone": "Enjambre de drones",
   "survey_ship": "Buque de prospección",
-  "oil_tanker": "Petrolero"
+  "oil_tanker": "Petrolero",
+  "transport_drone": "Dron de transporte"
  },
  "building": {
   "laser_defense": "Defensa láser",
@@ -197,6 +198,7 @@
   "university": "Universidad",
   "barracks": "Cuartel",
   "lumber_camp": "Cabaña de leñadores",
+  "stonecutter": "Cantería",
   "sawmill": "Aserradero",
   "pit": "Pozo minero",
   "mine": "Mina",
@@ -207,6 +209,12 @@
   "brickworks": "Ladrillera",
   "oil_pump": "Bomba de petróleo",
   "refinery": "Refinería",
+  "charging_pad": "Estación de carga",
+  "solar_park": "Parque solar y eólico",
+  "power_plant": "Central eléctrica",
+  "electronics_plant": "Planta electrónica",
+  "concrete_plant": "Planta de hormigón",
+  "bakery": "Panadería",
   "oil_rig": "Plataforma petrolífera",
   "stable": "Establo",
   "dock": "Puerto",
@@ -294,7 +302,7 @@
   "france": "Francia",
   "germany": "Alemania",
   "ukraine": "Ucrania",
-  "united_states": "Estados Unidos",
+  "canada": "Canadá",
   "china": "China",
   "european_union": "Unión Europea"
  },
@@ -353,9 +361,6 @@
  },
  "special": {
   "Gathers, builds and repairs": "Recolecta, construye y repara",
-  "Finds oil under the sea": "Encuentra petróleo bajo el mar",
-  "Brings oil from rigs to the harbour by itself": "Lleva solo el petróleo de las plataformas al puerto",
-  "Finds gold, iron and coal in the ground": "Encuentra oro, hierro y carbón en el suelo",
   "Close combat: strong against foot soldiers": "Cuerpo a cuerpo: fuerte contra la infantería",
   "Close combat: strong against cavalry": "Cuerpo a cuerpo: fuerte contra la caballería",
   "Throws over a short distance": "Lanza a corta distancia",
@@ -411,6 +416,10 @@
   "Dives into its target and is destroyed; strong against vehicles": "Se lanza contra el objetivo y se destruye; fuerte contra vehículos",
   "Fires rockets at vehicles; the battery is limited": "Dispara cohetes a vehículos; batería limitada",
   "Seven small drones against soldiers; the battery is limited": "Siete drones pequeños contra soldados; batería limitada",
+  "Flies goods from workshops to the nearest warehouse by itself; the workshop runs faster": "Lleva solo las mercancías de los talleres al almacén más cercano; el taller trabaja más rápido",
+  "Finds gold, iron and coal in the ground": "Encuentra oro, hierro y carbón en el suelo",
+  "Finds oil under the sea": "Encuentra petróleo bajo el mar",
+  "Brings oil from rigs to the harbour by itself": "Lleva solo el petróleo de las plataformas al puerto",
   "Disrupts enemy drones nearby": "Interfiere con los drones enemigos cercanos"
  }
 }

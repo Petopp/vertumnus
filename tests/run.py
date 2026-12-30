@@ -6,6 +6,9 @@
     python3 tests/run.py drohnen          Drohnen: Station, Akku, Laden, Kamikaze, Abfangen, Stoersender (gut 2 Minuten)
     python3 tests/run.py treibstoff       Waffen, Ziegel, Oel, Raffinerie, Bohrinsel, Tanker; EE_TEIL=land, meer oder computer
     python3 tests/run.py bergbau          Bodenschaetze, Geologe, Grube, Bergwerk, Koehlerei, Schmelze, Computergegner
+    python3 tests/run.py arbeiter         Arbeitsplaetze, Bevoelkerung, Lagergrenze, Schilder, Titelleiste (rund eine halbe Minute)
+    python3 tests/run.py sammelpunkt      Sammelpunkte stehen dort, wohin geklickt wurde (rund eine halbe Minute)
+    python3 tests/run.py spaet            Brot, Strom, Beton, Elektronik, Transportdrohnen; EE_TEIL=ketten, drohnen, computer oder insel
     python3 tests/run.py waren            Warenkette Holz: Huette, Saegewerk, Traeger, Computergegner (gut 3 Minuten)
     python3 tests/run.py berge_form berge Berge: Form auf 60 Karten; im Spiel Paesse, Vorkommen, Flug, Kamera, Computergegner
     python3 tests/run.py matrix           Gefechte aller Einheiten ueber die Epochen hinweg, mehrere Prozesse
@@ -25,6 +28,8 @@
     python3 tests/run.py menue [erst groessen lan]   Hauptmenue mit Maus- und Tastenereignissen im Fenster
     python3 tests/run.py mp [zwei 2v2 ...]   Mehrspieler-Faelle mit mehreren Fenstern (t_mp.gd)
     python3 tests/run.py leistung 1.0:continental   Bildrate mit grosser Flotte (mit Fenster)
+    python3 tests/run.py ladefaeden       Alle Modelle im Hintergrund laden, fuenfmal: stuerzt Godot dabei ab?
+    python3 tests/run.py aufstieg         Epochenaufstieg ueber einer grossen Stadt: wie stark bremst er? Vollbild, rund 4 Minuten
     python3 tests/run.py bremse           Lange Partie mit einem Spiel im Vollbild: was bremst? Rund 10 Minuten; BREMSE_MARKEN=1,10,20,30
     python3 tests/run.py bildrate         Bildrate im Vollbild, Teile einzeln abgeschaltet; BILD_ZOOM=1: alle Zoomstufen mit Heer
     python3 tests/run.py langlauf         sechs Computer, 30 Spielminuten, Messwerte bei 0/5/10/20/30 min
@@ -41,6 +46,7 @@ Godot 4.3 wird ueber die Umgebungsvariable GODOT, den Suchpfad, /Applications/Go
 oder werkzeug/godot-win64/ gefunden. Gearbeitet wird in Kopien unter tests/_work/.
 Achtung: Die Kopien teilen sich den Spielstandordner (user://) mit dem echten Spiel.
 """
+import hashlib
 import os
 import re
 import shutil
@@ -59,9 +65,9 @@ WORK = HERE / "_work"
 OUT = WORK / "ergebnisse"
 
 # Name -> Zeitgrenze in Sekunden
-SINGLE = {"treibstoff": 700, "bergbau": 700, "waren": 500, "berge": 700, "werte": 60, "kampf": 400, "neu": 900, "soldaten": 300, "drohnen": 400, "todo": 1800, "dock": 1200, "play": 700, "save": 700, "crowd": 700,
+SINGLE = {"sammelpunkt": 120, "arbeiter": 200, "spaet": 900, "treibstoff": 700, "bergbau": 700, "waren": 500, "berge": 700, "werte": 60, "kampf": 400, "neu": 900, "soldaten": 300, "drohnen": 400, "todo": 1800, "dock": 1200, "play": 700, "save": 700, "crowd": 700,
           "react": 700, "gruppen": 300, "teams": 400, "phase15": 900, "phase2": 300, "speicher": 900, "zyklen": 1200, "langlauf": 2700, "heli": 700, "island": 900, "game": 1500, "stress": 2400, "pace": 2400}
-ALL = ["skripte", "modelle", "rpc", "vermittler", "krypto", "air", "phase15", "phase2", "werte", "waren", "bergbau", "treibstoff", "berge_form", "berge", "kampf", "neu", "soldaten", "drohnen", "todo", "dock", "play", "save", "crowd", "react", "gruppen", "teams", "heli", "island", "game", "stress", "speicher"]
+ALL = ["skripte", "sammelpunkt", "modelle", "rpc", "vermittler", "krypto", "air", "phase15", "phase2", "werte", "waren", "arbeiter", "bergbau", "treibstoff", "spaet", "berge_form", "berge", "kampf", "neu", "soldaten", "drohnen", "todo", "dock", "play", "save", "crowd", "react", "gruppen", "teams", "heli", "island", "game", "stress", "speicher"]
 # Name -> (Testdatei, Ersetzungen in network_manager.gd)
 LAN = {
     "standard": ("t_lan2", []),
@@ -96,7 +102,47 @@ def _sync_assets(copy: Path) -> None:
         subprocess.run(["rsync", "-a", "--delete", "--exclude=*.import"] + pair, check=False)
         subprocess.run(["rsync", "-rc", "--delete", "--include=*/", "--include=*.import", "--exclude=*"] + pair, check=False)
     else:
-        shutil.copytree(ROOT / "assets", copy / "assets", dirs_exist_ok=True)
+        # Ohne rsync (Windows): .import-Dateien ebenfalls nur bei anderem Inhalt, geloeschte Dateien auch dort entfernen
+        def carry(source: str, target: str) -> str:
+            if source.endswith(".import") and os.path.exists(target) and Path(source).read_bytes() == Path(target).read_bytes():
+                return target
+            return shutil.copy2(source, target)
+
+        shutil.copytree(ROOT / "assets", copy / "assets", dirs_exist_ok=True, copy_function=carry)
+        for old in sorted((copy / "assets").rglob("*"), reverse=True):
+            if old.is_file() and not (ROOT / old.relative_to(copy)).exists():
+                old.unlink()
+
+
+def _import_mark(copy: Path) -> str:
+    """Fingerabdruck von allem, was Godot einliest: Bilder, Modelle, Toene, Projektdatei und die Klassennamen der Skripte."""
+    total = hashlib.sha256()
+    for folder, folders, names in os.walk(copy / "assets"):
+        folders.sort()
+        for name in sorted(names):
+            info = os.stat(os.path.join(folder, name))
+            total.update(("%s/%s %d %d\n" % (folder, name, info.st_size, info.st_mtime_ns)).encode())
+    total.update((copy / "project.godot").read_bytes())
+    for script in sorted((copy / "scripts").rglob("*.gd")):
+        text = read(script)
+        # Nur Klassen mit Namen kennt Godot vorab; die eingehaengte Testdatei hat keinen
+        if not re.search(r"^class_name ", text, flags=re.M):
+            continue
+        for line in re.findall(r"^(?:class_name|extends|@tool|@icon).*$", text, flags=re.M):
+            total.update(("%s %s\n" % (script.relative_to(copy), line)).encode())
+    return total.hexdigest()
+
+
+def read_in(godot: str, copy: Path) -> None:
+    """Testkopie von Godot einlesen lassen; entfaellt, wenn sich seit dem letzten Mal nichts daran geaendert hat."""
+    note = copy / ".godot" / "ee_eingelesen.txt"
+    if note.exists() and (copy / ".godot" / "imported").exists() and note.read_text(encoding="utf-8") == _import_mark(copy):
+        return
+    note.unlink(missing_ok=True)
+    done = subprocess.run([godot, "--headless", "--path", str(copy), "--import"], capture_output=True, timeout=1800)
+    if done.returncode == 0:
+        # Erst danach merken: Das Einlesen legt selbst .import-Dateien an
+        note.write_text(_import_mark(copy), encoding="utf-8")
 
 
 def prepare(slot: str, test: str, godot: str, hook: str, network=()) -> Path:
@@ -126,7 +172,7 @@ def prepare(slot: str, test: str, godot: str, hook: str, network=()) -> Path:
         text, count = re.subn(old, new, text, flags=re.M)
         assert count == 1, old
     net.write_text(text, encoding="utf-8")
-    subprocess.run([godot, "--headless", "--path", str(copy), "--import"], capture_output=True, timeout=1800)
+    read_in(godot, copy)
     return copy
 
 
@@ -151,7 +197,9 @@ def run(command, limit: int, env=None, endless: bool = False) -> str:
     """endless: Der Prozess beendet sich nicht selbst, die Zeitgrenze ist sein normales Ende."""
     try:
         done = subprocess.run(command, capture_output=True, timeout=limit, env=env)
-        return (done.stdout + done.stderr).decode("utf-8", "replace")
+        text = (done.stdout + done.stderr).decode("utf-8", "replace")
+        # Ein Absturz mitten im Test faellt sonst nicht auf: es fehlen nur die restlichen Zeilen
+        return text if done.returncode == 0 else text + "\nT FEHLER Programm endete mit Rueckgabewert %d (Absturz?)\n" % done.returncode
     except subprocess.TimeoutExpired as late:
         text = ((late.stdout or b"") + (late.stderr or b"")).decode("utf-8", "replace")
         return text if endless else text + "\nT FEHLER Zeitgrenze erreicht\n"
@@ -189,8 +237,11 @@ def single(name: str, godot: str) -> int:
     place = os.environ.get("EE_PLATZ", "")
     slot = "einzel" + place
     if place and not (WORK / slot).exists() and (WORK / "einzel").exists():
-        clone = ["cp", "-cR"] if sys.platform == "darwin" else ["cp", "-R", "--reflink=auto"]
-        subprocess.run(clone + [str(WORK / "einzel"), str(WORK / slot)], check=True)
+        if os.name == "nt":
+            shutil.copytree(WORK / "einzel", WORK / slot)
+        else:
+            clone = ["cp", "-cR"] if sys.platform == "darwin" else ["cp", "-R", "--reflink=auto"]
+            subprocess.run(clone + [str(WORK / "einzel"), str(WORK / slot)], check=True)
     copy = prepare(slot, test, godot, "world")
     if place:
         project = copy / "project.godot"
@@ -569,6 +620,20 @@ def brake(godot: str) -> int:
     return report("bremse", run([godot, "--path", str(copy), "--", "--skirmish-test"], 2400))
 
 
+def rise(godot: str) -> int:
+    """Wie stark bremst ein Epochenaufstieg ueber einer grossen Stadt? Vollbild, rund 4 Minuten (t_aufstieg.gd)."""
+    copy = prepare("profil", "t_aufstieg", godot, "world")
+    return report("aufstieg", run([godot, "--path", str(copy), "--", "--skirmish-test"], 1500))
+
+
+def load_threads(godot: str) -> int:
+    """Laden im Hintergrund: alle Modelle fuenfmal in einem frischen Programm (t_ladefaeden.gd), mit Fenster."""
+    copy = prepare("profil", "t_ladefaeden", godot, "world")
+    return report("ladefaeden", "".join(run([godot, "--path", str(copy), "--resolution", "640x360", "-s", "res://scripts/t_ladefaeden.gd",
+                                             # Nach Abstuerzen fragt macOS sonst in einem Fenster, ob es alte Fenster wieder oeffnen soll
+                                             "--", "-ApplePersistenceIgnoreState", "YES"], 120) for _ in range(5)))
+
+
 def flight(godot: str) -> int:
     """Flugbewegungen, Luftkaempfe und Bomben im sichtbaren Fenster (t_flug.gd), Bildfolgen in ergebnisse/flug/."""
     copy = prepare("fenster", "t_flug", godot, "world")
@@ -680,7 +745,7 @@ def visible_copy(godot: str, slot: str, script: str, flag: str) -> Path:
                           lambda m: m.group(0) + hook, read(menu), flags=re.M)
     assert count == 1, "Einhaengestelle in lobby.gd nicht gefunden"
     menu.write_text(text, encoding="utf-8")
-    subprocess.run([godot, "--headless", "--path", str(copy), "--import"], capture_output=True, timeout=1800)
+    read_in(godot, copy)
     return copy
 
 
@@ -912,6 +977,10 @@ def main() -> None:
                 bad += frame_rate(godot)
             elif name == "bremse":
                 bad += brake(godot)
+            elif name == "ladefaeden":
+                bad += load_threads(godot)
+            elif name == "aufstieg":
+                bad += rise(godot)
             elif name == "profil":
                 bad += profile(godot)
             elif name == "flug":
